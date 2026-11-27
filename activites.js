@@ -1,0 +1,54 @@
+// =====================================================================
+//  PORTAIL DES ACTIVITÉS — C'EST LE SEUL FICHIER À MODIFIER
+// =====================================================================
+//  Règles à respecter (sinon la page affiche un message d'erreur) :
+//   - chaque texte est entre guillemets "..."
+//   - chaque activité est entre accolades { ... } et suivie d'une virgule
+//   - pas d'accents ni d'espaces dans les noms de fichiers et de dossiers
+// =====================================================================
+
+const PORTAIL = {
+  titre: "Activités de M. Rey",
+  sousTitre: "Bac Pro MSPC — Maintenance des systèmes de production connectés",
+
+  // Adresse de la page de dépôt des travaux. Laisser "" pour masquer le bouton.
+  lienDepot: "",
+
+  // Classes proposées dans le filtre en haut de la page.
+  classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
+
+  // Date affichée en bas de la page.
+  miseAJour: "27/11/2026",
+};
+
+// Catégories (l'ordre ici = l'ordre d'affichage).
+// icone possible : "automate", "verin", "eclair", "engrenage"
+const CATEGORIES = [
+  { id: "automatismes",     nom: "Automatismes",     icone: "automate"  },
+  { id: "pneumatique",      nom: "Pneumatique",      icone: "verin"     },
+  { id: "electrotechnique", nom: "Électrotechnique", icone: "eclair"    },
+  { id: "mecanique",        nom: "Mécanique",        icone: "engrenage" },
+];
+
+// ---------------------------------------------------------------------
+//  LISTE DES ACTIVITÉS
+// ---------------------------------------------------------------------
+//  Modèle à copier-coller (enlever les // au début des lignes) :
+//
+//  {
+//    titre: "Nom de l'activité",
+//    categorie: "pneumatique",                      // un id de la liste CATEGORIES
+//    fichier: "pneumatique/mon-activite.html",      // chemin du fichier
+//    description: "Une phrase pour dire ce qu'on y fait.",
+//    classes: ["1MSPC1", "1MSPC3"],                 // [] = toutes les classes
+//    nouveau: true,                                 // facultatif : badge « Nouveau »
+//  },
+//
+//  Activité avec des images ou d'autres fichiers à côté : mettre tout son
+//  dossier dans la catégorie, et indiquer la page principale, par exemple
+//    fichier: "pneumatique/verins/index.html",
+// ---------------------------------------------------------------------
+
+const ACTIVITES = [
+
+];
