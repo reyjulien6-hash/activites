@@ -181,7 +181,10 @@
 </script>
 
 <!-- La liste des activités est dans ce fichier : -->
-<script src="activites.js"></script>
+<script>
+  // Charge toujours la dernière version de la liste (évite l'ancienne version gardée par le navigateur)
+  document.write('<script src="activites.js?v=' + Date.now() + '"><\/script>');
+</script>
 
 <script>
 (function(){
