@@ -12,7 +12,7 @@ const PORTAIL = {
   sousTitre: "Bac Pro MSPC — Maintenance des systèmes de production connectés",
 
   // Adresse de la page de dépôt des travaux. Laisser "" pour masquer le bouton.
-  lienDepot: "",
+  lienDepot: "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec",
 
   // Classes proposées dans le filtre en haut de la page.
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
