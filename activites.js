@@ -51,4 +51,13 @@ const CATEGORIES = [
 
 const ACTIVITES = [
 
+  {
+    titre: "Atelier pneumatique — TP101",
+    categorie: "pneumatique",
+    fichier: "pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
+    description: "Atelier pneumatique interactif, avec le schéma.",
+    classes: [],
+    nouveau: true,
+  },
+
 ];
