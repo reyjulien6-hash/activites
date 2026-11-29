@@ -69,4 +69,13 @@ const ACTIVITES = [
     nouveau: true,
   },
 
+  {
+    titre: "Démontage / remontage d’un vérin pneumatique",
+    categorie: "mecanique",
+    fichier: "mecanique/Dem_Rem_Verin.html",
+    description: "Simulateur 3D d’un vérin ISO 15552, puis fiche de démontage-remontage en binôme ou trinôme, avec photos, rendue dans le Drive.",
+    classes: [],
+    nouveau: true,
+  },
+
 ];
