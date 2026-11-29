@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
 
   // Date affichée en bas de la page.
-  miseAJour: "27/11/2026",
+  miseAJour: "29/11/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -56,6 +56,15 @@ const ACTIVITES = [
     categorie: "pneumatique",
     fichier: "pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
     description: "Atelier pneumatique interactif, avec le schéma.",
+    classes: [],
+    nouveau: true,
+  },
+
+  {
+    titre: "Démontage / remontage du moteur asynchrone",
+    categorie: "mecanique",
+    fichier: "mecanique/Dem_Rem_Moteur.html",
+    description: "Simulateur 3D du moteur ABB, puis fiche de démontage-remontage en binôme ou trinôme, avec photos, rendue dans le Drive.",
     classes: [],
     nouveau: true,
   },
