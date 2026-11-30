@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>TP Logique combinatoire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Lato:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout : bandeau violet façon livret, onglets par partie, une partie à la fois ; chaque question = bloc numéroté avec ses outils */
+:root{
+  --bg:#F6F4F9; --surface:#FFFFFF; --ink:#231A2E; --muted:#675D73; --line:#E1DAE9;
+  --purple:#6B2D86; --band:#6B2D86; --on-band:#FFFFFF; --purple-soft:#F1E9F6;
+  --teal:#11907F; --teal-soft:#E3F4F1; --orange:#D9720F; --orange-soft:#FDF1E4;
+  --ok:#1E8048; --ok-soft:#E4F4EA; --bad:#BF372D; --bad-soft:#FBE9E7;
+  --plus:#C8372D; --minus:#2C5AA0; --lit:#FFC531; --lit-glow:rgba(255,197,49,.45);
+  --cord0:#D2362B; --cord1:#2A2A2E; --cord2:#2C5AA0; --cord3:#D9A20F;
+  --boxbg:#E9E7EC; --boxedge:#B9B4C1; --term:#C7302A;
+  --f-display:"Poppins",system-ui,sans-serif; --f-body:"Lato",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16111C; --surface:#201929; --ink:#EEE8F4; --muted:#A99EB6; --line:#372D44;
+  --purple:#C49BDD; --band:#4B1F60; --on-band:#FFFFFF; --purple-soft:#2B2137;
+  --teal:#3EC6B4; --teal-soft:#16302D; --orange:#F2A04E; --orange-soft:#33240F;
+  --ok:#55C988; --ok-soft:#173023; --bad:#F2796F; --bad-soft:#3A1C1A;
+  --plus:#F0685D; --minus:#709CE8; --lit:#FFD25A; --lit-glow:rgba(255,210,90,.4);
+  --cord0:#F0685D; --cord1:#C9C3D2; --cord2:#709CE8; --cord3:#F0C24A;
+  --boxbg:#2C2535; --boxedge:#4D4359; --term:#E2554B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16111C; --surface:#201929; --ink:#EEE8F4; --muted:#A99EB6; --line:#372D44;
+  --purple:#C49BDD; --band:#4B1F60; --on-band:#FFFFFF; --purple-soft:#2B2137;
+  --teal:#3EC6B4; --teal-soft:#16302D; --orange:#F2A04E; --orange-soft:#33240F;
+  --ok:#55C988; --ok-soft:#173023; --bad:#F2796F; --bad-soft:#3A1C1A;
+  --plus:#F0685D; --minus:#709CE8; --lit:#FFD25A; --lit-glow:rgba(255,210,90,.4);
+  --cord0:#F0685D; --cord1:#C9C3D2; --cord2:#709CE8; --cord3:#F0C24A;
+  --boxbg:#2C2535; --boxedge:#4D4359; --term:#E2554B; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
+
+/* top bar */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-family:var(--f-display);color:var(--purple);font-size:15px}
+.brand span{font-size:13px;color:var(--muted)}
+.pill{font-family:var(--f-mono);font-size:13px;background:var(--teal-soft);color:var(--teal);padding:5px 10px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;border:0;background:none;padding:12px 12px 10px;border-bottom:3px solid transparent;cursor:pointer;color:var(--muted);font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tab .num{font-family:var(--f-display);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px}
+.tab[aria-current="page"]{color:var(--purple);border-bottom-color:var(--purple)}
+.tab[aria-current="page"] .num{background:var(--teal);color:#fff}
+.tab .done{font-size:11px;font-family:var(--f-mono);color:var(--teal);font-weight:500}
+
+/* part band */
+.band{background:var(--band);color:var(--on-band);margin-top:24px;display:flex;align-items:stretch;border-radius:4px;overflow:hidden}
+.band .n{font-family:var(--f-display);font-weight:700;font-size:30px;background:rgba(0,0,0,.18);display:grid;place-items:center;min-width:64px}
+.band .t{padding:14px 18px}
+.band h2{font-size:24px}
+.band p{margin:2px 0 0;opacity:.85;font-size:14px}
+
+.hero{background:var(--band);color:var(--on-band);border-radius:4px;margin-top:24px;padding:28px 24px 18px;position:relative;overflow:hidden}
+.hero .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
+.hero h1{font-size:clamp(32px,7vw,48px);margin-top:6px}
+.hero p{max-width:34em;opacity:.9;margin:8px 0 0}
+.hero .heq{font-family:var(--f-display);font-weight:600;margin-top:14px;font-size:18px}
+.hero svg.ladder{--ink:#fff;margin-top:6px;opacity:.95}
+.hero svg.ladder .tl,.hero svg.ladder .tn,.hero svg.ladder .rl-p,.hero svg.ladder .rl-n{fill:#fff}
+.hero svg.ladder .rail-p,.hero svg.ladder .rail-n{stroke:#fff}
+
+main{padding-bottom:60px}
+.sub{margin-top:36px;padding-top:4px}
+.sub h3{font-size:20px;color:var(--purple)}
+.sub .eqbig{font-family:var(--f-display);font-weight:700;font-size:22px;text-align:center;margin:14px 0 6px;color:var(--purple)}
+.sub .situ{font-style:italic;color:var(--muted);font-size:15px;margin:6px 0 0}
+.prose{margin-top:20px}
+.prose p{margin:0 0 10px;max-width:68ch}
+.box{border-left:4px solid var(--teal);background:var(--teal-soft);padding:12px 16px;margin:16px 0;border-radius:0 4px 4px 0}
+.box.warn{border-color:var(--orange);background:var(--orange-soft)}
+.box b.h{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.box ul{margin:0;padding-left:18px}
+.tbl{overflow-x:auto;margin:14px 0}
+.tbl table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface)}
+.tbl th{background:var(--band);color:var(--on-band);font-family:var(--f-display);font-weight:600;font-size:13px;padding:8px 10px;text-align:left}
+.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:middle;font-size:15px}
+
+/* question */
+.q{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.q .head{display:flex;gap:10px;align-items:baseline}
+.q .qn{font-family:var(--f-display);font-weight:700;color:var(--teal);font-size:18px;flex:none}
+.q .prompt{flex:1;min-width:0}
+.q .pts{color:var(--muted);font-size:13px;white-space:nowrap}
+.w{margin-top:14px}
+.fig{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.fig svg{display:block;max-width:100%;height:auto}
+
+svg.ladder{font-family:var(--f-body)}
+svg .w,svg .wl{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+svg .dsh{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:2 2;fill:none}
+svg .rail-p{stroke:var(--plus);stroke-width:3}
+svg .rail-n{stroke:var(--minus);stroke-width:3}
+svg .rl-p{fill:var(--plus);font-weight:700;font-size:12px;text-anchor:middle}
+svg .rl-n{fill:var(--minus);font-weight:700;font-size:12px;text-anchor:middle}
+svg .tl{fill:var(--ink);font-weight:700;font-size:13px;text-anchor:middle}
+svg .tn{fill:var(--orange);font-size:10px;text-anchor:middle;font-family:var(--f-mono)}
+svg .dot{fill:var(--ink)}
+svg .lampc{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+svg .coil{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+svg .gate{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+svg .gs{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle}
+svg .bub{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+svg .gl{fill:var(--ink);font-size:13px;font-weight:700}
+
+/* truth table */
+.tt-wrap{display:inline-block;max-width:100%;overflow-x:auto}
+table.tt{border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--surface)}
+.tt th{background:var(--band);color:var(--on-band);font-family:var(--f-display);font-weight:600;font-size:13px;padding:6px 14px}
+.tt td{border:1px solid var(--line);text-align:center;padding:0;width:52px;height:44px}
+.tt th.out{border-left:3px solid var(--purple)}
+.tt td.out{border-left:3px solid var(--purple);background:var(--orange-soft)}
+.cell{width:100%;height:100%;min-height:44px;border:0;background:none;cursor:pointer;font-weight:700;font-size:16px;color:var(--ok)}
+.cell:hover{background:var(--purple-soft)}
+.tt td.out.okc{background:var(--ok-soft)} .tt td.out.badc{background:var(--bad-soft)} .tt td.out.badc .cell{color:var(--bad)}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;border:1.5px solid var(--purple);background:var(--purple);color:var(--surface);padding:7px 14px;border-radius:4px;cursor:pointer;font-weight:700;font-size:14px}
+:root .btn{color:#fff;background:var(--band);border-color:var(--band)}
+.btn.ghost{background:transparent;color:var(--purple);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--purple)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.fb{font-size:14px;font-weight:700}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.info{color:var(--muted);font-weight:400}
+
+/* equation builder */
+.eqline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;min-height:50px;font-family:var(--f-display);font-weight:600;font-size:19px}
+.eqline .lhs{color:var(--purple)}
+.eqline .ph{color:var(--muted);font-family:var(--f-body);font-weight:400;font-size:14px}
+.eqline .tk{padding:0 1px}
+.eqline .op{color:var(--teal);padding:0 3px}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pal button{min-height:44px;border:1.5px solid var(--line);background:var(--surface);padding:6px 11px;border-radius:4px;cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:15px;min-width:42px}
+.pal button:hover{border-color:var(--purple)}
+.pal button small{font-family:var(--f-body);font-weight:700;font-size:11px;color:var(--muted);margin-left:3px}
+.pal button.nf small{color:var(--plus)}
+.pal button.o{color:var(--teal)}
+.pal .sep{width:1px;background:var(--line);margin:0 4px}
+.prevlab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:12px 0 4px}
+.eqsmall{font-family:var(--f-display);font-size:15px;margin-top:6px;color:var(--muted)}
+
+textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;resize:vertical}
+textarea:focus{border-color:var(--purple);outline:none}
+input[type=text],select{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:4px;padding:6px 8px}
+.corr{margin-top:10px;background:var(--ok-soft);border-left:4px solid var(--ok);padding:10px 14px;border-radius:0 4px 4px 0}
+.corr b{font-size:13px;color:var(--ok);text-transform:uppercase;letter-spacing:.05em}
+.corr p{margin:4px 0 0}
+
+/* criteria */
+.crit{display:grid;grid-template-columns:1fr auto;border:1.5px solid var(--purple);border-radius:4px;background:var(--purple-soft)}
+.crit>div{padding:10px 14px;min-width:0}
+.crit>div+div{border-left:1.5px solid var(--purple)}
+.crit>div>b{font-family:var(--f-display);color:var(--purple);display:block}
+.crit label{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+@media (max-width:520px){.crit{grid-template-columns:1fr}.crit>div+div{border-left:0;border-top:1.5px solid var(--purple)}}
+
+/* wiring board */
+.board svg{width:100%;max-width:680px;display:block;margin:0 auto;touch-action:manipulation;user-select:none}
+.board .boxr{fill:var(--boxbg);stroke:var(--boxedge);stroke-width:2}
+.board .boxlab{fill:var(--muted);font-size:12px;font-weight:700;text-anchor:middle}
+.board .rowlab{font-size:12px;font-weight:700}
+.board .rowlab.h{fill:var(--orange)} .board .rowlab.no{fill:var(--purple)} .board .rowlab.nf{fill:var(--plus)}
+.board .engr{stroke:var(--muted);stroke-width:1.5;fill:none}
+.board .tlab{fill:var(--muted);font-size:10px;font-family:var(--f-mono);text-anchor:middle}
+.board [data-t]{cursor:pointer}
+.board .term{fill:var(--term);stroke:rgba(0,0,0,.25);stroke-width:2}
+.board .hole{fill:#111}
+.board .sel .term{stroke:var(--teal);stroke-width:5}
+.board .supply .term{fill:var(--surface);stroke-width:4}
+.board .supply.p .term{stroke:var(--plus)} .board .supply.n .term{stroke:var(--minus)}
+.board .supply.sel .term{stroke:var(--teal)}
+.board .slab{font-weight:700;font-size:14px;text-anchor:middle}
+.board .slab.p{fill:var(--plus)} .board .slab.n{fill:var(--minus)}
+.board .cord{fill:none;stroke-width:4;stroke-linecap:round;opacity:.92;pointer-events:none}
+.board .c0{stroke:var(--cord0)} .board .c1{stroke:var(--cord1)} .board .c2{stroke:var(--cord2)} .board .c3{stroke:var(--cord3)}
+.board .hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.board .hit:hover+.cord,.board .hit:focus+.cord{stroke-dasharray:6 4}
+.board .lamp{fill:#5FB8C2;stroke:rgba(0,0,0,.3);stroke-width:2;transition:fill .15s}
+.board .lamp.on{fill:var(--lit);filter:drop-shadow(0 0 8px var(--lit-glow))}
+.board [data-b]{cursor:pointer}
+.board .pb{stroke:rgba(0,0,0,.35);stroke-width:3}
+.board .pb.k{fill:#2B2B30} .board .pb.r{fill:#D63A34}
+.board .pressed .pb{stroke:var(--teal);stroke-width:5}
+.board .pbl{fill:var(--teal);font-size:11px;font-weight:700;text-anchor:middle}
+.board .status{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px;margin-top:4px}
+.chip{padding:3px 10px;border-radius:99px;background:var(--line);font-weight:700;font-size:13px}
+.chip.on{background:var(--lit);color:#3A2A00}
+.chip.err{background:var(--bad);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+/* relay */
+.relay{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+.hold{border:0;border-radius:50%;width:62px;height:62px;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);touch-action:none}
+.hold.k{background:#2B2B30} .hold.r{background:#D63A34}
+.hold.down{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.relay .lab{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+.relay .st{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+
+/* self-eval */
+.se{width:100%;border-collapse:collapse;min-width:460px}
+.se td{border-bottom:1px solid var(--line);padding:8px 6px;font-size:15px}
+.seg{display:flex;gap:4px}
+.seg button{width:34px;height:30px;border:1.5px solid var(--line);background:var(--surface);border-radius:4px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+.diag{display:grid;gap:14px}
+.drow{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:12px}
+.drow .sym{font-weight:700;margin-bottom:8px}
+.drow .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drow .two>div{min-width:0}
+.drow label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:560px){.drow .two{grid-template-columns:1fr}}
+
+.idcard{display:flex;flex-direction:column;gap:2px;margin-top:16px;background:var(--surface);border:1.5px solid var(--purple);border-radius:6px;padding:14px 16px}
+.idcard span{font-size:14px;color:var(--muted)}
+.idcard b{font-family:var(--f-display);font-size:20px;color:var(--purple)}
+.steps{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:baseline}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--f-display);font-weight:700;background:var(--teal);color:#fff;border-radius:50%;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap}
+.scorebox{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--orange);border-radius:6px;padding:16px;margin-top:16px}
+.scorebox .big{font-family:var(--f-display);font-weight:700;font-size:36px;color:var(--orange);font-variant-numeric:tabular-nums}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notes tr.totr td{font-weight:700;background:var(--purple-soft)}
+.steps.send{gap:18px;margin-top:8px}
+.steps.send li>div{flex:1;min-width:0}
+.kv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.kv span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;min-width:52px}
+.kv code{font-family:var(--f-mono);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 8px;word-break:break-all;user-select:all}
+.btn.sm{padding:4px 10px;font-size:13px;min-height:36px}
+.choices{display:grid;gap:6px}
+.opt{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--purple)}
+.aid{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px}
+.aid summary{cursor:pointer;font-weight:700;color:var(--purple)}
+.aid ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.copyarea{width:100%;margin-top:10px;font-family:var(--f-mono);font-size:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Lycée Chennevière Malézieux</b><span>Bac Pro MSPC · Première · TP Logique combinatoire, niveau 0</span></div>
+  <span class="pill" id="pill">0 / 0 pts</span>
+</div></header>
+<nav class="tabs" aria-label="Parties du TP"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main"></main>
+
+<!-- module commun des activités (version GitHub, puis copie intégrée de secours) -->
+<script src="https://reyjulien6-hash.github.io/activites/eleve.js"></script>
+<script>
+/* =====================================================================
+ *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
+ *  Version 1.0
+ *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
+ *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
+ *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
+ *  - travail en binôme / trinôme (option groupe)
+ *  - code professeur (MSMA) vérifié dans la page, jamais écrit en clair
+ *  - mode hors connexion : nom saisi à la main, sauvegarde et rendu par fichier
+ *  Utilisation : voir la compétence « activite-eleve-individuelle » ou « activite-eleve-groupe ».
+ * ===================================================================== */
+(function () {
+  "use strict";
+  if (window.Eleve) return;
+
+  /* ---------- Réglages communs à toutes les activités ---------- */
+  var DEPOT_URL = "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec";
+  var PROF = { salt: "3a293ecd13044548eec5e6ec059e148b", iter: 150000, hash: "fdf9dc3a2f7906cd8eca236796e3e128e5f9cf93589dcb8774862185195799b4" }; // MSMA
+  var PROF_MIN = 15; // minutes de déverrouillage
+  var REFERENTIEL = {
+    "C1.1": "Analyser l'organisation fonctionnelle, structurelle et temporelle d'un système",
+    "C1.2": "Identifier et caractériser la chaîne d'énergie",
+    "C1.3": "Identifier et caractériser la chaîne d'information",
+    "C1.4": "Préparer son intervention de maintenance",
+    "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
+    "C1.6": "Participer à la mise en œuvre d'un plan de prévention",
+    "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
+    "C2.1": "Exécuter des opérations de surveillance et d'inspection",
+    "C2.2": "Réaliser des opérations de maintenance préventive",
+    "C3.1": "Diagnostiquer les pannes",
+    "C3.2": "Réaliser des opérations de maintenance corrective",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral"
+  };
+  var NIVEAUX = [
+    { min: 0.8, code: "4", lab: "Très bonne maîtrise", col: "#0a7a2f" },
+    { min: 0.6, code: "3", lab: "Maîtrise satisfaisante", col: "#4cbb5a" },
+    { min: 0.4, code: "2", lab: "Maîtrise fragile", col: "#f5d000" },
+    { min: 0, code: "1", lab: "Maîtrise insuffisante", col: "#e53225" }
+  ];
+  var STATUTS = { A: { code: "A", lab: "Absent", col: "#1aa3e8" }, D: { code: "D", lab: "Dispensé", col: "#1aa3e8" } };
+  var AUCUNE = { code: "0", lab: "Aucune évaluation", col: "#cdd6de" };
+
+  /* ---------- Petits outils ---------- */
+  var SESS = "eleve-sess", PROFK = "eleve-prof";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function jget(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
+  function jset(st, k, v) { try { v == null ? st.removeItem(k) : st.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function fmt(x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function propre(s) { return String(s || "").trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-"); }
+  function nomFichier(e, act) { return [propre(String(e.nom).toUpperCase()), propre(e.prenom), propre(e.classe), propre(act)].join("_") + ".html"; }
+  /* « MBAPTE KOUAKOU Julien » → nom « MBAPTE KOUAKOU », prénom « Julien » */
+  function decoupe(full) {
+    var t = String(full || "").trim().split(/\s+/).filter(Boolean), i = 0;
+    while (i < t.length && t[i] === t[i].toUpperCase() && /\p{L}/u.test(t[i])) i++;
+    if (i === 0) i = 1; if (i >= t.length && t.length > 1) i = t.length - 1;
+    return { nom: t.slice(0, i).join(" "), prenom: t.slice(i).join(" ") };
+  }
+  function b64(str) { var u = new TextEncoder().encode(str), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+  function telecharger(nom, texte, type) {
+    try { var u = URL.createObjectURL(new Blob([texte], { type: type || "text/html" })), a = document.createElement("a");
+      a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return true; }
+    catch (e) { return false; }
+  }
+  async function appel(corps) {
+    var r;
+    try { r = await fetch(DEPOT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), redirect: "follow" }); }
+    catch (e) { throw new Error("Pas de connexion avec le Drive du professeur : vérifiez l'accès à Internet."); }
+    var j = null; try { j = await r.json(); } catch (e) { }
+    if (!j) throw new Error("Réponse illisible du dépôt : réessayez dans un instant.");
+    if (!j.ok) throw new Error(String(j.erreur || "Demande refusée."));
+    return j;
+  }
+  function niveauDe(taux) { if (taux == null) return AUCUNE; var p = Math.round(taux * 100); for (var i = 0; i < NIVEAUX.length; i++) if (p >= Math.round(NIVEAUX[i].min * 100)) return NIVEAUX[i]; return AUCUNE; }
+
+  /* ---------- Code professeur ---------- */
+  async function hashPw(pw) {
+    var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    var b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(PROF.salt), iterations: PROF.iter, hash: "SHA-256" }, k, 256);
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  }
+  function profActif() { var t = jget(sessionStorage, PROFK); return !!t && Date.now() - t < PROF_MIN * 60000; }
+
+  /* ---------- État du module ---------- */
+  var C = null;            // configuration de l'activité
+  var S = null;            // session : {code, nomComplet, classe, sousDossiers} | {horsLigne:true, ...}
+  var membres = [];        // groupe : [{nom, prenom, classe, nomComplet}] (élève connecté inclus, en premier)
+  var codes = {};          // nomComplet → code, en mémoire seulement (jamais enregistrés)
+  var sale = false, enCours = false, dernier = null, erreur = "", timer = null;
+
+  function cleLocale() { return "eleve:" + C.activite; }
+  function proprietaire() { return S ? (S.classe + "|" + S.nomComplet) : ""; }
+  function moi() { if (!S) return null; var d = decoupe(S.nomComplet); return { nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: S.nomComplet }; }
+  function paquet() { return { app: "eleve", v: 1, activite: C.activite, date: new Date().toISOString(), membres: membres.map(function (m) { return m.nomComplet; }), etat: C.etat() }; }
+  function ecrireLocal() { jset(localStorage, cleLocale(), { owner: proprietaire(), mtime: Date.now(), paquet: paquet() }); }
+  function appliquer(p) {
+    if (!p || !p.etat) return;
+    if (C.groupe && Array.isArray(p.membres) && S) {
+      membres = [moi()];
+      p.membres.forEach(function (n) { if (n !== S.nomComplet) { var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: n }); } });
+    }
+    try { C.restaurer(p.etat); } catch (e) { console.error(e); }
+  }
+  async function sauver(force) {
+    if (!S || S.horsLigne || enCours) return false;
+    if (!sale && !force) return true;
+    enCours = true; var avant = sale; sale = false; barre();
+    var contenu = JSON.stringify(paquet()), cibles = [S.code];
+    if (C.groupe) Object.keys(codes).forEach(function (n) { if (codes[n] !== S.code) cibles.push(codes[n]); });
+    try {
+      for (var i = 0; i < cibles.length; i++) await appel({ action: "sauver", code: cibles[i], fichier: C.activite, contenu: contenu });
+      dernier = new Date(); erreur = ""; enCours = false; barre(); return true;
+    } catch (e) { sale = sale || avant; erreur = e.message; enCours = false; barre(); return false; }
+  }
+
+  async function connexion(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    var j = await appel({ action: "connexion", code: code });
+    S = { code: code, nomComplet: String(j.nom || ""), classe: String(j.classe || ""), sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers.map(String) : [] };
+    codes = {}; codes[S.nomComplet] = code; membres = [moi()];
+    var cloud = null;
+    try { var r = await appel({ action: "charger", code: code, fichier: C.activite }); if (r.contenu) { var p = JSON.parse(r.contenu); if (p && p.etat) cloud = { p: p, t: Date.parse(p.date || r.date) || 0 }; } } catch (e) { }
+    var loc = jget(localStorage, cleLocale());
+    var garderLocal = loc && loc.owner === proprietaire() && (!cloud || loc.mtime > cloud.t);
+    if (garderLocal) { appliquer(loc.paquet); sale = !cloud || loc.mtime > cloud.t; }
+    else { if (loc) jset(localStorage, cleLocale(), null); if (cloud) appliquer(cloud.p); else { try { C.restaurer(null); } catch (e) { } } sale = false; }
+    dernier = cloud ? new Date(cloud.t) : null;
+    jset(sessionStorage, SESS, { code: code, nomComplet: S.nomComplet, classe: S.classe, sousDossiers: S.sousDossiers });
+    ecrireLocal(); barre(); notifier();
+    if (sale) sauver();
+    return { repris: !!cloud && !garderLocal };
+  }
+  async function deconnexion() {
+    if (S && !S.horsLigne) {
+      var ok = await sauver(true);
+      if (!ok && !(await confirmer("Le travail n'a pas pu être enregistré dans le Drive. Quitter quand même ? Il restera seulement sur ce poste."))) return;
+      jset(localStorage, cleLocale(), null);
+    }
+    jset(sessionStorage, SESS, null); jset(sessionStorage, PROFK, null);
+    S = null; membres = []; codes = {}; sale = false;
+    try { C.restaurer(null); } catch (e) { }
+    barre(); notifier(); fenetreConnexion();
+  }
+  function notifier() { try { if (C.identiteChange) C.identiteChange(api.identite()); } catch (e) { console.error(e); } }
+
+  /* ---------- Groupe ---------- */
+  async function ajouterMembre(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    if (Object.keys(codes).some(function (n) { return codes[n] === code; })) throw new Error("Cet élève fait déjà partie du groupe.");
+    var max = (C.groupe && C.groupe.max) || 3;
+    if (membres.length >= max) throw new Error("Le groupe est complet (" + max + " élèves au plus).");
+    var j = await appel({ action: "connexion", code: code });
+    var n = String(j.nom || ""), cl = String(j.classe || "");
+    if (cl !== S.classe) throw new Error("Ce coéquipier est en " + cl + " : les groupes se font dans la même classe (" + S.classe + ").");
+    codes[n] = code;
+    if (membres.some(function (m) { return m.nomComplet === n; })) { barre(); return; }
+    var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: cl, nomComplet: n });
+    // la sauvegarde va aussi dans l'espace du coéquipier (uniquement tant que la page est ouverte)
+    sale = true; ecrireLocal(); barre(); notifier(); sauver();
+  }
+
+  /* ---------- Fiche A4 ---------- */
+  function ficheHTML(d) {
+    // d : {activite, titre, eleve:{nom,prenom,classe}, groupe:[noms], parties:[{lab,note,max,detail,C}], sur20, appreciation, ajust:{note,motif}, html, provisoire}
+    var parts = d.parties || [], tot = 0, max = 0, encours = false;
+    parts.forEach(function (p) { if (p.note == null) encours = true; else tot += +p.note; max += +p.max; });
+    var note = d.sur20 && max ? r2(tot * 20 / max) : r2(tot), sur = d.sur20 ? 20 : max;
+    if (d.ajust && d.ajust.note != null && d.ajust.note !== "") note = r2(+d.ajust.note);
+    var codesC = []; parts.forEach(function (p) { (p.C || []).forEach(function (c) { if (codesC.indexOf(c) < 0) codesC.push(c); }); }); codesC.sort();
+    var comp = codesC.map(function (c) {
+      var ps = parts.filter(function (p) { return (p.C || []).indexOf(c) >= 0 && p.note != null; }), W = 0, N = 0;
+      ps.forEach(function (p) { W += +p.max; N += +p.note; });
+      var st = d.statuts && d.statuts[c] && STATUTS[d.statuts[c]], taux = W ? N / W : null;
+      return { c: c, lab: (C && C.referentiel && C.referentiel[c]) || REFERENTIEL[c] || "", taux: taux, niv: st || niveauDe(taux), statut: !!st };
+    });
+    var e = d.eleve || {}, grp = (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); });
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(nomFichier(e, d.activite).replace(/\.html$/, "")) + '</title><style>' +
+      '@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:10.5px/1.35 Arial,Helvetica,sans-serif;color:#18222d;margin:0;background:#e9eef2}' +
+      '.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:9mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}.bar{max-width:210mm;margin:12px auto 0;text-align:right}' +
+      '.bar button{font:600 14px Arial,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid #0b5cad;background:#0b5cad;color:#fff;cursor:pointer}' +
+      'header{display:flex;gap:10px;border-bottom:2px solid #18222d;padding-bottom:6px;margin-bottom:6px}header .id{flex:1}h1{font-size:16px;margin:0 0 2px}.k{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5a6878}' +
+      '.idt{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;margin-top:5px;font-size:11px}.idt b{font-weight:400;color:#5a6878}.idt span{font-weight:700;border-bottom:1px dotted #9aa8b5}' +
+      '.note{min-width:40mm;border:2.5px solid #0b5cad;border-radius:8px;text-align:center;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;color:#0b5cad}.note .l{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.note .v{font-size:34px;font-weight:800;line-height:1.05}.note .v small{font-size:15px}.note .s{font-size:8.5px;color:#5a6878}' +
+      'h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:7px 0 3px;color:#0b5cad}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd6de;padding:2.5px 5px;text-align:left;vertical-align:top}th{background:#eef2f5;font-size:9.5px}' +
+      'td.n{text-align:center;white-space:nowrap;font-weight:700;font-size:12px;width:16mm}td.c{font-size:9px;color:#3c4a57;width:22mm}ul{margin:0;padding-left:12px;font-size:9px;color:#3c4a57}tr.t td{background:#eef4fb;font-weight:800;font-size:12px}' +
+      '.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}.box{border:1px solid #cdd6de;border-radius:4px;padding:4px 6px;min-height:13mm}.foot{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}' +
+      '.leg{font-size:8px;color:#5a6878;margin-top:3px}.grp{background:#f3f0fb;border:1px solid #c9c0ea;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}.adj{background:#fff6d6;border:1px solid #e6c84a;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}img{max-width:100%}' +
+      '@media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}</style></head><body>' +
+      '<div class="bar"><button type="button" onclick="window.print()">Imprimer</button></div><div class="page" id="pg">' +
+      '<header><div class="id"><div class="k">Bac Pro MSPC · Fiche d\'évaluation</div><h1>' + esc(d.titre || d.activite) + '</h1><div class="idt"><b>Nom</b><span>' + esc(String(e.nom || "").toUpperCase()) + '</span><b>Prénom</b><span>' + esc(e.prenom) + '</span><b>Classe</b><span>' + esc(e.classe) + '</span><b>Date</b><span>' + new Date().toLocaleDateString("fr-FR") + '</span></div></div>' +
+      '<div class="note"><div class="l">Note</div><div class="v">' + (encours && !(d.ajust && d.ajust.note != null && d.ajust.note !== "") ? "…" : fmt(note)) + '<small>/' + sur + '</small></div>' + (encours ? '<div class="s">provisoire</div>' : "") + '</div></header>' +
+      (grp.length ? '<div class="grp">Travail réalisé en ' + (grp.length === 1 ? "binôme" : "trinôme") + ' avec ' + esc(grp.join(" et ")) + '.</div>' : "") +
+      (d.ajust && (d.ajust.note != null && d.ajust.note !== "" || d.ajust.motif) ? '<div class="adj">Ajustement du professeur' + (d.ajust.note != null && d.ajust.note !== "" ? " : note fixée à " + fmt(+d.ajust.note) + " / " + sur : "") + (d.ajust.motif ? " — " + esc(d.ajust.motif) : "") + '.</div>' : "") +
+      '<h2>Notes par partie</h2><table><tr><th>Partie</th><th>Note</th><th>Détail</th><th>Compétences</th></tr>' +
+      parts.map(function (p, i) { return '<tr><td><b>' + (i + 1) + ". " + esc(p.lab) + '</b></td><td class="n">' + (p.note == null ? "…" : fmt(+p.note)) + " / " + p.max + '</td><td><ul>' + (p.detail || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></td><td class="c">' + esc((p.C || []).join(", ")) + '</td></tr>'; }).join("") +
+      '<tr class="t"><td>Total</td><td class="n">' + fmt(r2(tot)) + " / " + max + '</td><td colspan="2">' + (d.sur20 && max !== 20 ? '<span style="font-weight:400;font-size:9.5px">ramené sur 20 : ' + fmt(r2(tot * 20 / (max || 1))) + '</span>' : "") + '</td></tr></table>' +
+      (comp.length ? '<h2>Évaluation des compétences</h2><table><tr><th style="width:12mm">Code</th><th>Compétence</th><th style="width:16mm">Réussite</th><th style="width:48mm">Niveau</th></tr>' +
+        comp.map(function (r) { return '<tr><td><b>' + r.c + '</b></td><td>' + esc(r.lab) + '</td><td class="n" style="font-size:10.5px">' + (r.taux == null || r.statut ? "—" : Math.round(r.taux * 100) + " %") + '</td><td><i class="dot" style="background:' + r.niv.col + '"></i><b>' + r.niv.code + " – " + r.niv.lab + '</b></td></tr>'; }).join("") +
+        '</table><div class="leg">4 Très bonne maîtrise (≥ 80 %) · 3 Maîtrise satisfaisante (60–79 %) · 2 Maîtrise fragile (40–59 %) · 1 Maîtrise insuffisante (&lt; 40 %) · A Absent · D Dispensé · 0 Aucune évaluation</div>' : "") +
+      (d.html || "") +
+      '<div class="foot"><div><h2>Appréciation</h2><div class="box">' + esc(d.appreciation || "") + '</div></div><div><h2>Visa de l\'enseignant</h2><div class="box"></div></div></div></div>' +
+      '<script>(function(){var p=document.getElementById("pg");addEventListener("beforeprint",function(){p.style.zoom="";var h=(297-18)*96/25.4,r=p.scrollHeight/h;if(r>1)p.style.zoom=String(Math.floor(100/r)/100);});addEventListener("afterprint",function(){p.style.zoom="";});})();<\/script>' +
+      (d.donnees ? '<script type="application/json" id="eleve-fiche">' + JSON.stringify(d.donnees).replace(/</g, "\\u003c") + '<\/script>' : "") +
+      '</body></html>';
+  }
+
+  /* ---------- Interface : styles ---------- */
+  function styles() {
+    if (document.getElementById("eleve-css")) return;
+    var s = document.createElement("style"); s.id = "eleve-css";
+    s.textContent = '.ev-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px max(2vw,12px);background:#f3f0fb;border-bottom:1px solid #c9c0ea;font:15px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-bar .ev-who{margin-right:auto}.ev-bar .ev-st{font-size:13px;color:#5a6878}.ev-bar .ev-st.ko{color:#c3352d;font-weight:600}' +
+      '.ev-b{font:600 14px system-ui,"Segoe UI",Arial,sans-serif;min-height:40px;padding:7px 13px;border-radius:7px;border:1px solid #b9b1dc;background:#fff;color:#18222d;cursor:pointer}.ev-b:disabled{opacity:.55;cursor:default}' +
+      '.ev-b.p{background:#5b4bb5;border-color:#5b4bb5;color:#fff}.ev-l{background:none;border:0;color:#5b4bb5;text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0}' +
+      '.ev-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-card{background:#fff;border-radius:12px;max-width:500px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}' +
+      '.ev-card h2{margin:0 0 8px;font-size:22px;line-height:1.15}.ev-card p{margin:0 0 10px}.ev-card label{display:block;font-weight:600;font-size:14px;margin-top:6px}' +
+      '.ev-row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}.ev-in{flex:1;min-width:0;font:18px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:2px solid #5b4bb5;border-radius:8px;min-height:44px}' +
+      '.ev-tx{width:100%;font:16px system-ui,Arial,sans-serif;padding:8px 10px;border:1px solid #b9b1dc;border-radius:8px;min-height:42px}' +
+      '.ev-msg{color:#c3352d;font-weight:600;min-height:1.3em;margin:6px 0 0;font-size:14px}.ev-ok{color:#23804f;font-weight:600}.ev-list{margin:6px 0;padding:0;list-style:none}.ev-list li{padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
+      '.ev-sm{font-size:13px;color:#5a6878}@media(prefers-color-scheme:dark){.ev-bar{background:#221d3a;border-color:#3d3566;color:#e6e2f5}.ev-bar .ev-st{color:#a9a3c4}.ev-b{background:#1a1730;color:#e6e2f5;border-color:#4a4180}.ev-card{background:#1a1d24;color:#e6e8ee}.ev-in,.ev-tx{background:#12141a;color:#e6e8ee}.ev-sm{color:#a0a6b3}}';
+    document.head.appendChild(s);
+  }
+  function fenetre(html) {
+    var ov = document.createElement("div"); ov.className = "ev-ov"; ov.innerHTML = '<div class="ev-card" role="dialog" aria-modal="true">' + html + "</div>";
+    document.body.appendChild(ov); return ov;
+  }
+  function confirmer(texte) {
+    return new Promise(function (res) {
+      var ov = fenetre("<p>" + esc(texte) + '</p><div class="ev-row"><button class="ev-b p" data-r="1">Oui</button><button class="ev-b" data-r="0">Non</button></div>');
+      ov.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) { ov.remove(); res(b.dataset.r === "1"); } });
+    });
+  }
+
+  /* ---------- Interface : bandeau ---------- */
+  var BAR = null;
+  function barre() {
+    if (!C) return;
+    if (!BAR) { BAR = document.createElement("div"); BAR.className = "ev-bar"; BAR.setAttribute("role", "region"); BAR.setAttribute("aria-label", "Élève");
+      var h = C.barre ? (typeof C.barre === "string" ? document.querySelector(C.barre) : C.barre) : null;
+      if (h) h.appendChild(BAR); else document.body.insertBefore(BAR, document.body.firstChild); }
+    if (!S) { BAR.innerHTML = '<span class="ev-who">' + esc(C.titre || C.activite) + '</span><button class="ev-b p" data-a="login">Se connecter avec mon code</button>'; return; }
+    var noms = membres.map(function (m) { return m.prenom + " " + m.nom; });
+    var who = S.horsLigne ? "Hors connexion · " + esc(noms.join(", ")) + " · " + esc(S.classe)
+      : (C.groupe && membres.length > 1 ? "Groupe : <b>" + esc(noms.join(" · ")) + "</b> · " + esc(S.classe) : "Bonjour <b>" + esc(noms[0]) + "</b> · " + esc(S.classe));
+    var st = S.horsLigne ? "Travail gardé sur ce poste" : enCours ? "Enregistrement…" : erreur ? "Non enregistré : " + esc(erreur) : sale ? "Modifications en attente d'enregistrement" : dernier ? "Enregistré dans le Drive à " + dernier.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "Connecté";
+    var max = (C.groupe && C.groupe.max) || 3;
+    BAR.innerHTML = '<span class="ev-who">' + who + '</span><span class="ev-st' + (erreur && !S.horsLigne ? " ko" : "") + '" role="status">' + st + "</span>" +
+      (C.groupe && !S.horsLigne && membres.length < max ? '<button class="ev-b" data-a="add">Ajouter un coéquipier</button>' : "") +
+      (C.groupe && membres.length > 1 ? '<button class="ev-b" data-a="adj">Ajuster (professeur)</button>' : "") +
+      (S.horsLigne ? '<button class="ev-b" data-a="file-save">Enregistrer dans un fichier</button><label class="ev-b" style="display:inline-flex;align-items:center">Reprendre un fichier<input type="file" accept=".json" data-a="file-load" hidden></label>'
+        : '<button class="ev-b" data-a="save"' + (enCours ? " disabled" : "") + ">Enregistrer maintenant</button>") +
+      '<button class="ev-b p" data-a="rendre">Rendre mon travail</button><button class="ev-b" data-a="out">' + (S.horsLigne ? "Quitter" : "Changer d'élève") + "</button>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ev-bar [data-a]"); if (!b || !C) return;
+    var a = b.dataset.a;
+    if (a === "login") fenetreConnexion(true);
+    else if (a === "save") sauver(true);
+    else if (a === "out") deconnexion();
+    else if (a === "add") fenetreAjout();
+    else if (a === "adj") fenetreAjust();
+    else if (a === "rendre") fenetreRendre();
+    else if (a === "file-save") { var n = membres[0] || {}; telecharger(propre(n.nom) + "_" + propre(n.prenom) + "_" + propre(C.activite) + "_sauvegarde.json", JSON.stringify(paquet()), "application/json"); }
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches('.ev-bar [data-a="file-load"]')) return;
+    var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    var fr = new FileReader(); fr.onload = function () { try { var p = JSON.parse(fr.result); if (p.activite !== C.activite) throw 0; appliquer(p); ecrireLocal(); barre(); } catch (x) { fenetre('<p>Ce fichier n\'est pas une sauvegarde de cette activité.</p><button class="ev-b p" onclick="this.closest(\'.ev-ov\').remove()">Fermer</button>'); } };
+    fr.readAsText(f);
+  });
+
+  /* ---------- Interface : fenêtres ---------- */
+  function fenetreConnexion(manuel) {
+    var ov = fenetre('<h2>' + esc(C.titre || C.activite) + '</h2><p>Identifiez-vous avec votre <b>code de dépôt</b> : celui de la page de dépôt des travaux. Votre travail sera enregistré et vous le retrouverez sur n\'importe quel poste.</p>' +
+      '<form data-f="1"><label for="ev-code">Code de dépôt</label><div class="ev-row"><input class="ev-in" id="ev-code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="••••••" required><button class="ev-b p" type="submit">Se connecter</button></div></form>' +
+      '<p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">' + (manuel ? "Annuler" : "Travailler sans connexion (nom saisi à la main, travail gardé sur ce poste)") + "</button>");
+    var inp = ov.querySelector("#ev-code"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); if (!manuel) fenetreHorsLigne(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Connexion…"; msg.textContent = "";
+      try { await connexion(inp.value); ov.remove(); }
+      catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = "Se connecter"; inp.select(); }
+    };
+  }
+  function fenetreHorsLigne() {
+    var max = C.groupe ? ((C.groupe.max) || 3) : 1, champs = "";
+    for (var i = 0; i < max; i++) champs += '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend class="ev-sm">' + (i === 0 ? "Élève" : "Coéquipier " + i + " (facultatif)") + '</legend><label>Nom<input class="ev-tx" data-n="' + i + '" data-k="nom"' + (i === 0 ? " required" : "") + '></label><label>Prénom<input class="ev-tx" data-n="' + i + '" data-k="prenom"' + (i === 0 ? " required" : "") + "></label></fieldset>";
+    var ov = fenetre('<h2>Travailler sans connexion</h2><p class="ev-sm">Le travail reste sur ce poste. Pour le rendre, téléchargez la fiche et déposez-la ensuite sur la page de dépôt des travaux.</p><form data-f="1">' + champs +
+      '<label>Classe<input class="ev-tx" id="ev-cl" required></label><div class="ev-row" style="margin-top:12px"><button class="ev-b p" type="submit">Commencer</button><button class="ev-b" type="button" data-x="1">Revenir à la connexion</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); fenetreConnexion(false); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var cl = ov.querySelector("#ev-cl").value.trim(); membres = [];
+      for (var i = 0; i < max; i++) { var n = ov.querySelector('[data-n="' + i + '"][data-k="nom"]').value.trim(), p = ov.querySelector('[data-n="' + i + '"][data-k="prenom"]').value.trim();
+        if (n || p) membres.push({ nom: n.toUpperCase(), prenom: p, classe: cl, nomComplet: (n.toUpperCase() + " " + p).trim() }); }
+      S = { horsLigne: true, nomComplet: membres[0].nomComplet, classe: cl, sousDossiers: [] };
+      var loc = jget(localStorage, cleLocale()); if (loc && loc.owner === proprietaire()) { var keep = membres.slice(); appliquer(loc.paquet); membres = keep; } else { try { C.restaurer(null); } catch (x) { } }
+      ov.remove(); ecrireLocal(); barre(); notifier();
+    };
+  }
+  function fenetreAjout() {
+    var ov = fenetre('<h2>Ajouter un coéquipier</h2><p>Le coéquipier tape lui-même <b>son code de dépôt</b>. Il reste masqué et n\'est pas conservé.</p><form><label for="ev-c2">Code du coéquipier</label><div class="ev-row"><input class="ev-in" id="ev-c2" type="password" autocomplete="off" maxlength="12" required><button class="ev-b p" type="submit">Ajouter</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Fermer</button>');
+    var inp = ov.querySelector("input"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; msg.textContent = "";
+      try { await ajouterMembre(inp.value); ov.remove(); } catch (err) { msg.textContent = err.message; b.disabled = false; inp.select(); }
+    };
+  }
+  async function demanderProf() {
+    if (profActif()) return true;
+    return new Promise(function (res) {
+      var ov = fenetre('<h2>Code professeur</h2><form><div class="ev-row"><input class="ev-in" type="password" autocomplete="off" required style="text-transform:none"><button class="ev-b p" type="submit">Valider</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Annuler</button>');
+      var inp = ov.querySelector("input"); inp.focus();
+      ov.querySelector("[data-x]").onclick = function () { ov.remove(); res(false); };
+      ov.querySelector("form").onsubmit = async function (e) {
+        e.preventDefault(); var h = await hashPw(inp.value);
+        if (h === PROF.hash) { jset(sessionStorage, PROFK, Date.now()); ov.remove(); res(true); }
+        else { ov.querySelector(".ev-msg").textContent = "Code incorrect."; inp.select(); }
+      };
+    });
+  }
+  async function fenetreAjust() {
+    if (!(await demanderProf())) return;
+    var aj = ajust || {};
+    var ov = fenetre('<h2>Ajuster un membre du groupe</h2><p class="ev-sm">Laissez la note vide pour garder la note calculée. Le motif apparaît sur la fiche de l\'élève.</p><form>' +
+      membres.map(function (m, i) { var a = aj[m.nomComplet] || {}; return '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend><b>' + esc(m.prenom + " " + m.nom) + '</b></legend><label>Note fixée (sur ' + (C.sur20 ? 20 : "la note maximale") + ')<input class="ev-tx" data-i="' + i + '" data-k="note" inputmode="decimal" value="' + esc(a.note == null ? "" : a.note) + '"></label><label>Motif<input class="ev-tx" data-i="' + i + '" data-k="motif" value="' + esc(a.motif || "") + '" placeholder="ex. absent la moitié de la séance"></label></fieldset>'; }).join("") +
+      '<div class="ev-row"><button class="ev-b p" type="submit">Enregistrer</button><button class="ev-b" type="button" data-x="1">Annuler</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var res = {};
+      membres.forEach(function (m, i) { var n = ov.querySelector('[data-i="' + i + '"][data-k="note"]').value.trim().replace(",", "."), mo = ov.querySelector('[data-i="' + i + '"][data-k="motif"]').value.trim();
+        if (n !== "" || mo) res[m.nomComplet] = { note: n === "" || !isFinite(+n) ? null : +n, motif: mo }; });
+      ajust = res; ov.remove(); api.modifie();
+    };
+  }
+  var ajust = null; // ajustements en attente d'intégration dans l'état (lus par etatComplet)
+  async function fenetreRendre() {
+    var raison = ""; try { raison = C.peutRendre ? (C.peutRendre() || "") : ""; } catch (e) { raison = String(e.message || e); }
+    if (raison) { var o = fenetre("<h2>Pas encore</h2><p>" + esc(raison) + '</p><button class="ev-b p" data-x="1">Compris</button>'); o.querySelector("[data-x]").onclick = function () { o.remove(); }; return; }
+    if (S.horsLigne) {
+      var ok = membres.map(function (m) { return telecharger(nomFichier(m, C.activite), ficheDe(m), "text/html"); });
+      var o2 = fenetre("<h2>Fiches téléchargées</h2><p>" + membres.map(function (m) { return esc(nomFichier(m, C.activite)); }).join("<br>") + '</p><p class="ev-sm">Déposez-les sur la page de dépôt des travaux.</p><button class="ev-b p" data-x="1">Fermer</button>');
+      o2.querySelector("[data-x]").onclick = function () { o2.remove(); }; return;
+    }
+    await sauver(true);
+    var etat = membres.map(function (m) { return { m: m, code: codes[m.nomComplet] || null, res: null }; });
+    var ov = fenetre("");
+    function dessine() {
+      var sd = S.sousDossiers || [];
+      ov.firstChild.innerHTML = "<h2>Rendre le travail</h2>" + (membres.length > 1 ? '<p class="ev-sm">Chaque élève reçoit sa fiche dans son propre dossier. Les coéquipiers dont le code n\'est plus en mémoire le retapent ici.</p>' : "") +
+        (sd.length ? '<label for="ev-sd">Dossier</label><select id="ev-sd" class="ev-tx">' + sd.map(function (d) { return "<option>" + esc(d) + "</option>"; }).join("") + '<option value="">(dossier élève)</option></select>' : "") +
+        '<ul class="ev-list">' + etat.map(function (x, i) {
+          return "<li><b>" + esc(x.m.prenom + " " + x.m.nom) + '</b><span class="ev-sm">' + esc(nomFichier(x.m, C.activite)) + "</span>" +
+            (x.res === "ok" ? '<span class="ev-ok">✔ déposée</span>' : x.code ? (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : '<span class="ev-sm">prêt</span>') :
+              '<input class="ev-in" style="max-width:9em;font-size:16px" type="password" autocomplete="off" placeholder="son code" data-i="' + i + '">' + (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : "")) + "</li>";
+        }).join("") + "</ul>" +
+        '<div class="ev-row"><button class="ev-b p" data-go="1">' + (etat.some(function (x) { return x.res && x.res !== "ok"; }) ? "Réessayer" : "Déposer") + '</button><button class="ev-b" data-x="1">' + (etat.every(function (x) { return x.res === "ok"; }) ? "Fermer" : "Annuler") + "</button></div>";
+    }
+    dessine();
+    ov.addEventListener("click", async function (e) {
+      if (e.target.closest("[data-x]")) { ov.remove(); return; }
+      if (!e.target.closest("[data-go]")) return;
+      var sdSel = ov.querySelector("#ev-sd"), sd = sdSel ? sdSel.value : "";
+      ov.querySelectorAll("input[data-i]").forEach(function (i) { var x = etat[+i.dataset.i]; x.saisi = i.value.toUpperCase().replace(/\s+/g, ""); });
+      e.target.disabled = true; e.target.textContent = "Dépôt en cours…";
+      for (var i = 0; i < etat.length; i++) {
+        var x = etat[i]; if (x.res === "ok") continue;
+        try {
+          if (!x.code) {
+            if (!x.saisi) throw new Error("code manquant");
+            var j = await appel({ action: "connexion", code: x.saisi });
+            if (String(j.nom) !== x.m.nomComplet) throw new Error("ce code n'est pas celui de " + x.m.prenom + " " + x.m.nom);
+            x.code = x.saisi; codes[x.m.nomComplet] = x.saisi;
+          }
+          var corps = { action: "deposer", code: x.code, sousDossier: sd, nomFichier: nomFichier(x.m, C.activite), typeMime: "text/html", contenu: b64(ficheDe(x.m)), activite: C.activite, groupe: membres.length > 1 ? membres.map(function (m) { return m.nomComplet; }).join(" + ") : "" };
+          try { await appel(corps); } catch (err) { if (sd && /Sous-dossier introuvable/.test(err.message)) { corps.sousDossier = ""; await appel(corps); } else throw err; }
+          x.res = "ok";
+        } catch (err) { x.res = err.message; }
+      }
+      dessine();
+    });
+  }
+  function ficheDe(m) {
+    var aj = (ajust || {})[m.nomComplet] || null, el = { nom: m.nom, prenom: m.prenom, classe: m.classe };
+    var d = C.fiche({ eleve: el, groupe: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }), ajust: aj }) || {};
+    d.activite = C.activite; d.eleve = { nom: m.nom, prenom: m.prenom, classe: m.classe, nomComplet: m.prenom + " " + m.nom }; d.groupe = membres.map(function (x) { return x.prenom + " " + x.nom; });
+    if (d.sur20 == null) d.sur20 = !!C.sur20; d.ajust = aj; d.titre = d.titre || C.titre;
+    return ficheHTML(d);
+  }
+
+  /* ---------- API publique ---------- */
+  var api = {
+    version: "1.0",
+    init: function (cfg) {
+      C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
+      var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };
+      var restAct = C.restaurer; C.restaurer = function (e) { ajust = e && e.__ajust ? e.__ajust : null; return restAct(e); };
+      styles();
+      var go = function () {
+        var s = jget(sessionStorage, SESS), loc = jget(localStorage, cleLocale());
+        if (s && s.code) {
+          S = s; codes = {}; codes[s.nomComplet] = s.code; membres = [moi()];
+          if (loc && loc.owner === proprietaire()) appliquer(loc.paquet); else connexion(s.code).catch(function () { S = null; barre(); fenetreConnexion(false); });
+          barre(); notifier();
+        } else { barre(); fenetreConnexion(false); }
+        timer = setInterval(function () { if (sale) sauver(); }, 30000);
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && sale) sauver(); });
+        addEventListener("beforeunload", function (e) { if (S && !S.horsLigne && sale) { sauver(); e.preventDefault(); e.returnValue = ""; } });
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    },
+    /** À appeler à chaque changement du travail de l'élève. */
+    modifie: function () { if (!S) return; sale = !S.horsLigne; ecrireLocal(); barre(); },
+    /** Élève connecté et groupe : {connecte, horsLigne, nom, prenom, classe, membres:[{nom,prenom,classe}]} */
+    identite: function () { var m = membres[0] || {}; return { connecte: !!S && !S.horsLigne, horsLigne: !!(S && S.horsLigne), nom: m.nom || "", prenom: m.prenom || "", classe: (S && S.classe) || "", membres: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }) }; },
+    /** Code professeur (MSMA) : ouvre la fenêtre si besoin, renvoie true si déverrouillé (15 min). */
+    prof: { verifier: demanderProf, actif: profActif },
+    niveau: function (taux) { var n = niveauDe(taux); return { code: n.code, lab: n.lab, couleur: n.col }; },
+    referentiel: REFERENTIEL,
+    ficheHTML: function (d) { return ficheHTML(d); },
+    rendre: function () { if (S) fenetreRendre(); else fenetreConnexion(true); },
+    enregistrer: function () { return sauver(true); }
+  };
+  window.Eleve = api;
+})();
+
+</script>
+<script>
+/* ---------- état ---------- */
+/* tout le travail de l'élève est dans st ; il est enregistré par le module Eleve (Drive du professeur) */
+const ACT='TP-Logique-Combinatoire-N0', TITRE='TP Logique combinatoire · Niveau 0';
+const vide=()=>({a:{},sc:{},tr:{},rev:{},sign:{}});
+let st=vide();
+function norm(e){const v=vide(); if(e&&typeof e==='object') Object.keys(v).forEach(k=>{if(e[k]&&typeof e[k]==='object') v[k]=e[k]}); return v}
+function save(){try{Eleve.modifie()}catch(e){} refreshMeta();}
+
+/* ---------- logique ---------- */
+const ALLV=['S1','S2','S3','S4'];
+const V=n=>({op:'var',name:n,neg:false}), N=n=>({op:'var',name:n,neg:true});
+const A=(...k)=>({op:'and',kids:k}), O=(...k)=>({op:'or',kids:k});
+function evalAst(n,e){ if(n.op==='var'){const v=!!e[n.name]; return n.neg?!v:v} if(n.op==='and') return n.kids.every(k=>evalAst(k,e)); return n.kids.some(k=>evalAst(k,e)); }
+function usedVars(n,s=new Set()){ if(n.op==='var') s.add(n.name); else n.kids.forEach(k=>usedVars(k,s)); return s; }
+function envOf(mask,vars){const e={}; vars.forEach((v,i)=>e[v]=(mask>>(vars.length-1-i))&1); return e;}
+function parse(toks){
+  if(!toks.length) return {error:'Construisez d’abord votre réponse.'};
+  let i=0; const pk=()=>toks[i];
+  function expr(){const k=[term()]; while(pk()&&pk().t==='+'){i++;k.push(term())} return k.length>1?{op:'or',kids:k}:k[0]}
+  function term(){const k=[fac()]; while(pk()&&pk().t==='.'){i++;k.push(fac())} return k.length>1?{op:'and',kids:k}:k[0]}
+  function fac(){const t=pk(); if(!t) throw 'Votre réponse se termine par un opérateur.';
+    if(t.t==='v'){i++;return {op:'var',name:t.name,neg:t.neg}}
+    if(t.t==='('){i++; const e=expr(); if(!pk()||pk().t!==')') throw 'Une parenthèse n’est pas refermée.'; i++; return e}
+    if(t.t===')') throw 'Parenthèse fermante mal placée.';
+    throw 'Il manque un contact : deux opérateurs se suivent ou l’expression commence par un opérateur.';}
+  try{const e=expr(); if(i<toks.length) return {error:toks[i].t===')'?'Parenthèse fermante en trop.':'Il manque un opérateur (· ou +) entre deux éléments.'}; return {ast:e}}
+  catch(m){return {error:m}}
+}
+const yesno=b=>b?'allumé':'éteint';
+
+/* ---------- dessin ladder ---------- */
+const CW=74, RH=64, PAD=14;
+const Ln=(x1,y1,x2,y2,c='w')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const Tx=(x,y,s,c)=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const Dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" class="dot"/>`;
+function termNums(n){ if(/^KA/.test(n.name)) return ['13','14']; return n.neg?['1','2']:['3','4']; }
+function contact(n,x,y){
+  const [a,b]=termNums(n); let s=Ln(x,y,x+24,y)+Ln(x+50,y,x+CW,y);
+  if(n.neg){ s+=Ln(x+24,y,x+54,y-13)+Ln(x+50,y,x+50,y-12); }
+  else { s+=Ln(x+24,y,x+47,y-13); }
+  if(!/^KA/.test(n.name)) s+=`<path d="M${x+36} ${y-7} V${y+9} M${x+31} ${y+9} H${x+41}" class="dsh"/>`;
+  return s+Tx(x+37,y-22,n.name,'tl')+Tx(x+20,y+17,a,'tn')+Tx(x+55,y+17,b,'tn');
+}
+function lay(n){
+  if(n.op==='var') return {w:CW,h:RH,draw:(x,y)=>contact(n,x,y)};
+  const ks=n.kids.map(lay);
+  if(n.op==='and') return {w:ks.reduce((s,k)=>s+k.w,0),h:Math.max(...ks.map(k=>k.h)),draw:(x,y)=>{let s='',cx=x; ks.forEach(k=>{s+=k.draw(cx,y);cx+=k.w}); return s}};
+  const W=Math.max(...ks.map(k=>k.w))+2*PAD, H=ks.reduce((s,k)=>s+k.h,0);
+  return {w:W,h:H,draw:(x,y)=>{let s='',cy=y,last=y; ks.forEach(k=>{last=cy; s+=Ln(x,cy,x+PAD,cy)+k.draw(x+PAD,cy)+Ln(x+PAD+k.w,cy,x+W,cy); cy+=k.h}); return s+Ln(x,y,x,last)+Ln(x+W,y,x+W,last)+Dot(x,y)+Dot(x+W,y)}};
+}
+function loadSVG(ld,x,y){
+  if(ld.kind==='coil') return Ln(x,y,x+22,y)+`<rect x="${x+22}" y="${y-9}" width="26" height="18" class="coil"/>`+Ln(x+48,y,x+70,y)+Tx(x+35,y-18,ld.name,'tl')+Tx(x+20,y+20,'A1','tn')+Tx(x+52,y+20,'A2','tn');
+  return Ln(x,y,x+24,y)+`<circle cx="${x+35}" cy="${y}" r="10" class="lampc"/>`+Ln(x+28,y-7,x+42,y+7)+Ln(x+28,y+7,x+42,y-7)+Ln(x+46,y,x+70,y)+Tx(x+35,y-18,ld.name,'tl')+Tx(x+22,y+20,'X1','tn')+Tx(x+50,y+20,'X2','tn');
+}
+function ladderSVG(rungs,label){
+  const x0=34, Ls=rungs.map(r=>({l:r.e?lay(r.e):null,load:r.load||{kind:'lamp',name:'H1'}}));
+  const inner=Math.max(...Ls.map(r=>16+(r.l?r.l.w:0)+70+16),180), xr=x0+inner;
+  let y=70, body='';
+  Ls.forEach(r=>{let x=x0+16; body+=Ln(x0,y,x,y); if(r.l){body+=r.l.draw(x,y); x+=r.l.w} body+=loadSVG(r.load,x,y); x+=70; body+=Ln(x,y,xr,y)+Dot(x0,y)+Dot(xr,y); y+=Math.max(r.l?r.l.h:RH,RH)});
+  const H=y-RH+40, W=xr+34;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" class="ladder" role="img" aria-label="${label||'Schéma ladder'}">${Tx(x0,16,'+24 V','rl-p')}${Tx(xr,16,'0 V','rl-n')}${Ln(x0,24,x0,H-6,'rail-p')}${Ln(xr,24,xr,H-6,'rail-n')}${body}</svg>`;
+}
+const lamp1=e=>[{e,load:{kind:'lamp',name:'H1'}}];
+
+/* ---------- logigrammes ---------- */
+function gate(x,y,h,sym,neg){let s=`<rect x="${x}" y="${y}" width="46" height="${h}" class="gate"/>`+Tx(x+23,y+19,sym,'gs'); if(neg) s+=`<circle cx="${x+51}" cy="${y+h/2}" r="5" class="bub"/>`; return s;}
+function logiSVG(which){
+  let s=Tx(8,59,'S1','gl')+Tx(8,89,'S2','gl')+Tx(8,159,'S3','gl')+Ln(32,55,70,55)+Ln(32,85,70,85);
+  if(which==='a'){
+    s+=gate(70,40,60,'≥1')+Ln(116,70,200,70)+Ln(32,155,70,155)+gate(70,135,40,'1',true)+Ln(126,155,200,155)+gate(200,50,120,'&');
+  } else {
+    s+=gate(70,40,60,'&')+Ln(116,70,200,70)+Ln(32,155,200,155)+gate(200,50,120,'≥1');
+  }
+  s+=Ln(246,110,300,110)+Tx(306,115,'H1','gl');
+  return `<svg viewBox="0 0 340 190" width="340" role="img" aria-label="Logigramme">${s}</svg>`;
+}
+function miniGate(n,sym,neg){
+  let s=''; if(n===1){s+=Ln(22,28,40,28)+Tx(6,32,'e','gl')} else {s+=Ln(26,20,40,20)+Ln(26,36,40,36)+Tx(4,24,'e1','gl')+Tx(4,40,'e2','gl')}
+  s+=gate(40,8,40,sym,neg)+Ln(neg?96:86,28,116,28)+Tx(120,32,'S','gl');
+  return `<svg viewBox="0 0 136 56" width="120" role="img" aria-label="Symbole ${sym}">${s}</svg>`;
+}
+
+/* ---------- contenu ---------- */
+const ov=s=>`<span class="ov">${s}</span>`;
+const EQ1=[['P','S1a'],['P','S2a'],['S1b','S3a'],['S2b','S3a'],['S3b','H1a'],['H1b','N']];
+const FAULTS=[
+ {l:'Le cordon de sortie de S2 est absent : la branche S2 est ouverte.',w:EQ1.filter(x=>!(x[0]==='S2b'&&x[1]==='S3a'))},
+ {l:'Un cordon shunte S3 : l’arrêt ne coupe plus H1.',w:EQ1.concat([['S3a','H1a']])},
+ {l:'Le retour du voyant H1 vers le 0 V est absent.',w:EQ1.filter(x=>!(x[0]==='H1b'))},
+ {l:'S1 et S2 sont câblés en série au lieu d’être en parallèle.',w:[['P','S1a'],['S1b','S2a'],['S2b','S3a'],['S3b','H1a'],['H1b','N']]}
+];
+const PARTS=[
+{id:'accueil',n:'0',title:'Avant de commencer',short:'Accueil',blocks:[
+ {k:'hero'},
+ {k:'eleve'},
+ {k:'html',html:`<div class="prose"><h3>Objectifs</h3><p>À la fin de ce TP, je suis capable de :</p>
+ <ul><li>identifier un contact NO et un contact NF, leurs symboles et leurs repères de bornes ;</li>
+ <li>distinguer l’action sur un bouton (variable logique) de l’état de son contact ;</li>
+ <li>passer d’un schéma ladder à une équation et à une table de vérité, dans les deux sens ;</li>
+ <li>câbler un circuit en TBTS 24 V en respectant les règles de sécurité, puis le tester ;</li>
+ <li>proposer une démarche de diagnostic simple à partir d’un symptôme.</li></ul>
+ <h3 style="margin-top:22px">Matériel et affectation des boutons</h3>
+ <p>Chaque poste dispose de deux boîtiers, d’une alimentation 24 V DC, de cordons de sécurité 4 mm et d’un multimètre.</p>
+ <div class="tbl"><table><thead><tr><th>Boîtier</th><th>Bouton noir (NO)</th><th>Bouton rouge (NF)</th><th>Voyant</th></tr></thead>
+ <tbody><tr><td>Boîtier 1</td><td>S1</td><td>S3</td><td>H1</td></tr><tr><td>Boîtier 2</td><td>S2</td><td>S4</td><td>H2</td></tr></tbody></table></div>
+ <div class="box warn"><b class="h">Conséquence importante</b>Chaque bouton ne possède qu’un seul contact. S1 et S2 ne peuvent apparaître que sous la forme S1 et S2, S3 et S4 uniquement sous la forme ${ov('S3')} et ${ov('S4')}. Vous devrez en tenir compte (partie 5).</div>
+ <div class="box"><b class="h">Sécurité, même en 24 V</b><ul>
+ <li>Je câble et je modifie mon montage alimentation coupée.</li>
+ <li>J’utilise uniquement des cordons de sécurité en bon état ; je signale tout cordon abîmé.</li>
+ <li>Je fais vérifier mon câblage par le professeur avant la première mise sous tension.</li>
+ <li>Les mesures de continuité à l’ohmmètre se font toujours hors tension.</li>
+ <li>En cas d’anomalie (échauffement, odeur, court-circuit) : je coupe l’alimentation et je préviens.</li>
+ <li>En fin de séance : alimentation coupée, cordons rangés, poste propre.</li></ul></div>
+ <h3 style="margin-top:22px">Méthode de travail pour chaque exercice</h3>
+ <ol class="steps"><li><span><b>Analyser</b> : je lis le besoin et j’identifie les entrées et la sortie.</span></li>
+ <li><span><b>Schématiser</b> : j’écris l’équation, je dessine le schéma ladder, je remplis la table.</span></li>
+ <li><span><b>Câbler</b> : hors tension, en suivant mon schéma, du +24 V vers le 0 V.</span></li>
+ <li><span><b>Faire vérifier</b> : le professeur contrôle avant mise sous tension.</span></li>
+ <li><span><b>Tester</b> : je teste toutes les lignes de ma table de vérité.</span></li>
+ <li><span><b>Conclure</b> : je compare le résultat attendu et le résultat obtenu, je valide ou je corrige.</span></li></ol>
+ <div class="box"><b class="h">Comment utiliser cette appli</b><ul><li>Connectez-vous avec votre <b>code de dépôt</b> : votre travail est enregistré automatiquement dans le Drive du professeur et vous le retrouvez sur n’importe quel poste.</li><li>Les tables de vérité, les équations, les schémas et le câblage simulé sont corrigés automatiquement. Chaque essai raté retire 25 % des points de l’exercice (minimum 50 %).</li><li>Pour les questions rédigées, écrivez d’abord votre réponse, puis comparez-la à la correction : votre réponse est alors verrouillée.</li><li>Le simulateur ne remplace pas le banc : câblez ensuite pour de vrai ; le professeur teste et valide votre montage avec son code.</li><li>À la fin, onglet <b>Bilan et note</b> : « Rendre mon travail » dépose votre fiche dans votre dossier.</li></ul></div></div>`}
+]},
+{id:'p1',n:'1',title:'Les variables logiques',sub:'Action sur le bouton ou état du contact ?',short:'Variables',blocks:[
+ {k:'html',html:`<div class="prose"><p>Un système en logique combinatoire fournit toujours la même sortie pour une même combinaison d’entrées : il n’a pas de mémoire. Les variables logiques ne prennent que deux valeurs, 0 ou 1.</p>
+ <div class="tbl"><table><thead><tr><th>Composant</th><th>Symbole</th><th>S = 0<br>relâché</th><th>S = 1<br>appuyé</th><th>Dans l’équation</th></tr></thead><tbody>
+ <tr><td>Bouton-poussoir NO (normalement ouvert), bornes 3-4</td><td>@@NO@@</td><td>contact ouvert</td><td>contact fermé</td><td><b>S1</b></td></tr>
+ <tr><td>Bouton-poussoir NF (normalement fermé), bornes 1-2</td><td>@@NF@@</td><td>contact fermé</td><td>contact ouvert</td><td><b>${ov('S3')}</b> (S3 barre)</td></tr>
+ <tr><td>Voyant H1, bornes X1-X2</td><td>@@H@@</td><td>H1 = 0, éteint</td><td>H1 = 1, allumé</td><td>—</td></tr></tbody></table></div>
+ <div class="box"><b class="h">À retenir</b>La variable S représente toujours l’action de l’opérateur : S = 1 quand on appuie. C’est le type de contact qui décide comment on l’écrit : un contact NO s’écrit S, un contact NF s’écrit ${ov('S')}.<br>Trois façons de représenter une fonction logique : le schéma ladder, la table de vérité et l’équation logique.</div></div>`},
+ {k:'sub',title:'Activité 1 · Mesurer pour comprendre'},
+ {k:'q',n:'Q1',pts:2,p:`Hors tension, placez l’ohmmètre (ou le testeur de continuité) sur les bornes de chaque bouton du boîtier 1 et complétez le tableau.`,w:[{t:'q1',pts:2}]},
+ {k:'q',n:'Q2',pts:1,p:`Un technicien dit : « S3 vaut 0, donc son contact est ouvert. » A-t-il raison ? Justifiez.`,w:[{t:'text',ans:`Non : S3 = 0 signifie que le bouton n’est pas appuyé. S3 étant un NF, son contact est alors fermé (le courant passe).`}]},
+ {k:'q',n:'Q3',pts:1,p:`Sur le boîtier, comment reconnaît-on un NO d’un NF sans instrument de mesure ? (2 indices)`,w:[{t:'text',ans:`Le symbole gravé à côté des bornes, le repère des bornes (3-4 = NO, 1-2 = NF) et, par convention, la couleur (rouge = arrêt, souvent NF).`}]}
+]},
+{id:'p2',n:'2',title:'Opérateurs ET, OU, NON',sub:'Série, parallèle et contact NF',short:'ET · OU · NON',blocks:[
+ {k:'sub',title:'Opérateur ET',situ:'Deux contacts NO en série'},
+ {k:'q',n:'Q4',pts:1,p:`À partir du schéma, complétez la table de vérité en testant mentalement chaque combinaison.`,w:[{t:'fig',r:lamp1(A(V('S1'),V('S2')))},{t:'truth',vars:['S1','S2'],f:e=>e.S1&&e.S2,pts:1}]},
+ {k:'q',n:'Q5',pts:1,p:`Écrivez l’équation logique de H1 et lisez-la en français (« H1 est allumé si… »).`,w:[{t:'eq',pal:['S1','S2'],f:e=>e.S1&&e.S2,pts:.5},{t:'text',rows:2,ph:'H1 est allumé si…',ans:`H1 = S1 · S2 : H1 est allumé si S1 ET S2 sont appuyés.`}]},
+ {k:'q',n:'Q6',pts:2,p:`Tracez les fils : partez du <b style="color:var(--plus)">+24 V</b>, traversez les contacts, le voyant, et revenez au <b style="color:var(--minus)">0 V</b>.`,w:[{t:'wire',f:e=>e.S1&&e.S2,pts:2}]},
+ {k:'q',n:'Q7',pts:2,p:`Câblez sur le banc, faites vérifier, puis testez toutes les lignes de la table. Les points sont attribués quand le professeur valide votre montage sur le banc (après le câblage simulé de Q6).`,w:[{t:'val',pts:2,link:'Q6-0',crit:`H1 s’allume <b>uniquement</b> quand S1 et S2 sont appuyés ensemble ; les 4 lignes de la table sont vérifiées.`}]},
+ {k:'q',n:'Q8',pts:2,p:`<b>Analyse.</b> Sur une presse, la <b>commande bimanuelle</b> utilise un ET entre deux boutons. Pourquoi ? Pourquoi les boutons sont-ils éloignés l’un de l’autre ?`,w:[{t:'text',ans:`Le ET oblige l’opérateur à occuper ses deux mains : elles ne peuvent pas être dans la zone dangereuse. Les boutons sont éloignés pour qu’on ne puisse pas les actionner avec une seule main (ou main + coude).`}]},
+ {k:'sub',title:'Opérateur OU',situ:'Deux contacts NO en parallèle (dérivation)'},
+ {k:'q',n:'Q9',pts:1,p:`À partir du schéma, complétez la table de vérité en testant mentalement chaque combinaison.`,w:[{t:'fig',r:lamp1(O(V('S1'),V('S2')))},{t:'truth',vars:['S1','S2'],f:e=>e.S1||e.S2,pts:1}]},
+ {k:'q',n:'Q10',pts:1,p:`Écrivez l’équation logique de H1 et lisez-la en français.`,w:[{t:'eq',pal:['S1','S2'],f:e=>e.S1||e.S2,pts:.5},{t:'text',rows:2,ph:'H1 est allumé si…',ans:`H1 = S1 + S2 : H1 est allumé si S1 OU S2 (ou les deux) sont appuyés.`}]},
+ {k:'q',n:'Q11',pts:2,p:`Tracez les fils : partez du +24 V, traversez les contacts, le voyant, et revenez au 0 V.`,w:[{t:'wire',f:e=>e.S1||e.S2,pts:2}]},
+ {k:'q',n:'Q12',pts:2,p:`Câblez sur le banc, faites vérifier, puis testez toutes les lignes de la table. Les points sont attribués quand le professeur valide votre montage sur le banc (après le câblage simulé de Q11).`,w:[{t:'val',pts:2,link:'Q11-0',crit:`H1 s’allume dès qu’<b>au moins un</b> bouton est appuyé, et reste éteint si aucun ne l’est.`}]},
+ {k:'q',n:'Q13',pts:2,p:`<b>Analyse.</b> Dans la table, combien de combinaisons allument H1 ? Citez un équipement industriel ou domestique utilisant un OU entre deux boutons.`,w:[{t:'text',ans:`3 combinaisons sur 4. Exemples : sonnette commandée depuis deux portes, appel d’ascenseur depuis la cabine ou le palier, deux postes de mise en marche d’un convoyeur.`}]},
+ {k:'sub',title:'Opérateur NON',situ:'Un contact NF (bouton rouge S3)'},
+ {k:'q',n:'Q14',pts:1,p:`À partir du schéma, complétez la table de vérité.`,w:[{t:'fig',r:lamp1(N('S3'))},{t:'truth',vars:['S3'],f:e=>!e.S3,pts:1}]},
+ {k:'q',n:'Q15',pts:1,p:`Écrivez l’équation logique de H1 et lisez-la en français.`,w:[{t:'eq',pal:['S3'],f:e=>!e.S3,pts:.5},{t:'text',rows:2,ph:'H1 est allumé si…',ans:`H1 = ${ov('S3')} : H1 est allumé si S3 n’est PAS appuyé.`}]},
+ {k:'q',n:'Q16',pts:2,p:`Tracez les fils : partez du +24 V, traversez le contact, le voyant, et revenez au 0 V.`,w:[{t:'wire',f:e=>!e.S3,pts:2}]},
+ {k:'q',n:'Q17',pts:2,p:`Câblez sur le banc, faites vérifier, puis testez toutes les lignes de la table. Les points sont attribués quand le professeur valide votre montage sur le banc (après le câblage simulé de Q16).`,w:[{t:'val',pts:2,link:'Q16-0',crit:`H1 est allumé au repos et s’éteint pendant l’appui sur S3.`}]},
+ {k:'q',n:'Q18',pts:2,p:`<b>Analyse.</b> Les boutons d’<b>arrêt</b> et d’<b>arrêt d’urgence</b> sont toujours NF. Imaginez qu’un fil se coupe : que se passe-t-il avec un arrêt NO ? avec un arrêt NF ? Concluez.`,w:[{t:'text',rows:4,ans:`Avec un NO, un fil coupé rend l’arrêt inopérant sans que personne ne s’en aperçoive : danger. Avec un NF, un fil coupé ouvre le circuit : la machine s’arrête. C’est la sécurité positive : un défaut provoque l’arrêt.`}]}
+]},
+{id:'p3',n:'3',title:'Lire un schéma',sub:'Du schéma ladder vers l’équation et la table',short:'Lire un schéma',blocks:[
+ {k:'html',html:`<div class="prose"><p>Pour chaque schéma : repérez les contacts en série (ET, noté « · ») et en parallèle (OU, noté « + »), n’oubliez pas la barre pour les contacts NF, puis complétez la table.</p></div>`},
+ {k:'sub',title:'Schéma A'},
+ {k:'q',n:'Q19',pts:2,p:`Écrivez l’équation du schéma A, puis complétez sa table de vérité.`,w:[{t:'fig',r:lamp1(A(V('S1'),O(V('S2'),V('S3'))))},{t:'eq',pal:['S1','S2','S3'],f:e=>e.S1&&(e.S2||e.S3),pts:1},{t:'truth',vars:['S1','S2','S3'],f:e=>e.S1&&(e.S2||e.S3),pts:1}]},
+ {k:'q',n:'Q20',pts:1,p:`Peut-on câbler le schéma A avec nos deux boîtiers ? Justifiez à l’aide du tableau d’affectation (Accueil).`,w:[{t:'text',ans:`Non : il faut trois contacts NO (S1, S2, S3), or nos boîtiers n’en ont que deux ; S3 n’existe qu’en NF.`}]},
+ {k:'sub',title:'Schéma B'},
+ {k:'q',n:'Q21',pts:2,p:`Écrivez l’équation du schéma B, puis complétez sa table de vérité.`,w:[{t:'fig',r:lamp1(O(A(V('S1'),V('S2')),N('S3')))},{t:'eq',pal:['S1','S2','S3'],f:e=>(e.S1&&e.S2)||!e.S3,pts:1},{t:'truth',vars:['S1','S2','S3'],f:e=>(e.S1&&e.S2)||!e.S3,pts:1}]},
+ {k:'q',n:'Q22',pts:1,p:`Pourquoi H1 est-il allumé alors qu’on n’appuie sur aucun bouton ?`,w:[{t:'text',ans:`Parce que la branche ${ov('S3')} est fermée au repos : S3 = 0 donc ${ov('S3')} = 1.`}]},
+ {k:'sub',title:'Schéma C'},
+ {k:'q',n:'Q23',pts:2,p:`Écrivez l’équation du schéma C, puis complétez sa table de vérité.`,w:[{t:'fig',r:lamp1(A(N('S3'),N('S4')))},{t:'eq',pal:['S3','S4'],f:e=>!e.S3&&!e.S4,pts:1},{t:'truth',vars:['S3','S4'],f:e=>!e.S3&&!e.S4,pts:1}]},
+ {k:'q',n:'Q24',pts:1,p:`Comparez la table du schéma C à celle de l’opérateur OU (partie 2). Que remarquez-vous ? Cherchez le nom de cet opérateur dans le mémo de la partie 5.`,w:[{t:'text',ans:`La sortie est exactement l’inverse du OU : c’est un NON-OU (NOR). H1 = ${ov('S3 + S4')} = ${ov('S3')} · ${ov('S4')}.`}]},
+ {k:'q',n:'Q25',pts:2,p:`<b>Erreur à trouver.</b> Un élève a dessiné le schéma ci-dessous pour l’équation H1 = S1 · ${ov('S3')}. Trouvez son erreur et corrigez-la.`,w:[{t:'fig',r:lamp1(A(V('S1'),V('S3')))},{t:'text',ans:`S3 est dessiné avec un contact NO : le schéma réalise H1 = S1 · S3. Il faut un contact NF pour S3 (bornes 1-2), soit le bouton rouge.`}]}
+]},
+{id:'p4',n:'4',title:'De l’équation au câblage',sub:'Trois équations à schématiser, câbler et tester',short:'Équation → câblage',blocks:[
+ {k:'sub',title:'Équation 1',eq:`H1 = (S1 + S2) · ${ov('S3')}`,situ:`Situation : un convoyeur peut être mis en marche depuis deux postes (S1 ou S2). Le bouton d’arrêt S3 est commun aux deux postes. H1 représente le moteur.`},
+ {k:'q',n:'Q26',pts:3,p:`Construisez le schéma ladder avec les contacts, puis complétez la table de vérité.`,w:[{t:'eq',mode:'ladder',pal:['S1','S2','S3'],f:e=>(e.S1||e.S2)&&!e.S3,pts:1.5},{t:'truth',vars:['S1','S2','S3'],f:e=>(e.S1||e.S2)&&!e.S3,pts:1.5}]},
+ {k:'q',n:'Q27',pts:1,p:`Si l’on appuie en même temps sur S1 et sur S3, H1 est-il allumé ? Pourquoi dit-on que l’arrêt est <b>prioritaire</b> ?`,w:[{t:'text',ans:`Non : S3 appuyé ouvre le contact NF placé en série avec toute la partie « marche ». Quelle que soit la marche, l’arrêt l’emporte.`}]},
+ {k:'q',n:'Q28',pts:3,p:`Tracez le câblage, puis câblez sur le banc, faites vérifier et testez les 8 lignes.`,w:[{t:'wire',f:e=>(e.S1||e.S2)&&!e.S3,pts:3},{t:'val',link:'Q28-0',crit:`H1 s’allume avec S1 ou S2, et S3 appuyé éteint H1 <b>quelle que soit</b> la position de S1 et S2 (arrêt prioritaire).`}]},
+ {k:'sub',title:'Équation 2',eq:`H1 = S1 · S2 · ${ov('S3')}`,situ:`Situation : une presse ne descend (H1) que si l’opérateur appuie sur les deux boutons de la commande bimanuelle S1 et S2, et si l’arrêt d’urgence S3 n’est pas actionné.`},
+ {k:'q',n:'Q29',pts:3,p:`Construisez le schéma ladder, puis complétez la table de vérité.`,w:[{t:'eq',mode:'ladder',pal:['S1','S2','S3'],f:e=>e.S1&&e.S2&&!e.S3,pts:1.5},{t:'truth',vars:['S1','S2','S3'],f:e=>e.S1&&e.S2&&!e.S3,pts:1.5}]},
+ {k:'q',n:'Q30',pts:1,p:`Combien de lignes de la table allument H1 ? Pourquoi est-ce rassurant pour la sécurité de l’opérateur ?`,w:[{t:'text',ans:`Une seule (1 1 0). La presse ne peut descendre que dans une situation parfaitement définie : deux mains occupées et arrêt d’urgence non actionné.`}]},
+ {k:'q',n:'Q31',pts:3,p:`Tracez le câblage, puis câblez sur le banc, faites vérifier et testez les 8 lignes.`,w:[{t:'wire',f:e=>e.S1&&e.S2&&!e.S3,pts:3},{t:'val',link:'Q31-0',crit:`Une seule ligne de la table allume H1 : S1 = 1, S2 = 1, S3 = 0.`}]},
+ {k:'sub',title:'Équation 3',eq:`H1 = S1 + S2 · ${ov('S3')}`,situ:`Situation : le voyant « machine sous tension » H1 s’allume en mode réglage (S1), ou en mode automatique (S2) à condition que le capot ne soit pas ouvert (S3 = 1 : capot ouvert).`},
+ {k:'q',n:'Q32',pts:3,p:`Construisez le schéma ladder, puis complétez la table de vérité.`,w:[{t:'eq',mode:'ladder',pal:['S1','S2','S3'],f:e=>e.S1||(e.S2&&!e.S3),pts:1.5},{t:'truth',vars:['S1','S2','S3'],f:e=>e.S1||(e.S2&&!e.S3),pts:1.5}]},
+ {k:'q',n:'Q33',pts:1,p:`Comparez avec l’équation 1. Ici, S3 agit-il sur S1 ? Expliquez la différence de place du contact ${ov('S3')} dans les deux schémas.`,w:[{t:'text',ans:`Non : S3 n’est en série qu’avec S2 ; S1 contourne S3. Dans l’équation 1, S3 est en série avec toute la dérivation, il agit sur S1 et sur S2.`}]},
+ {k:'q',n:'Q34',pts:3,p:`Tracez le câblage, puis câblez sur le banc, faites vérifier et testez les 8 lignes.`,w:[{t:'wire',f:e=>e.S1||(e.S2&&!e.S3),pts:3},{t:'val',link:'Q34-0',crit:`H1 s’allume toujours avec S1 ; avec S2 seulement si S3 n’est pas appuyé.`}]}
+]},
+{id:'p5',n:'5',title:'Logigrammes et limites du matériel',sub:'Une autre représentation des mêmes équations',short:'Logigrammes',blocks:[
+ {k:'html',html:`<div class="prose"><p>En électronique et en pneumatique, les équations sont souvent représentées par des logigrammes : le symbole de l’opérateur, les entrées à gauche, la sortie à droite. Un petit rond sur la sortie indique une négation.</p>
+ <div class="tbl"><table><thead><tr><th>Opérateur</th><th>Équation</th><th>Symbole</th><th>Montage à contacts</th></tr></thead><tbody>
+ <tr><td>OUI</td><td>S = e</td><td>${miniGate(1,'1')}</td><td>1 contact NO</td></tr>
+ <tr><td>NON</td><td>S = ${ov('e')}</td><td>${miniGate(1,'1',true)}</td><td>1 contact NF</td></tr>
+ <tr><td>ET</td><td>S = e1 · e2</td><td>${miniGate(2,'&')}</td><td>2 NO en série</td></tr>
+ <tr><td>OU</td><td>S = e1 + e2</td><td>${miniGate(2,'≥1')}</td><td>2 NO en parallèle</td></tr>
+ <tr><td>NON-ET (NAND)</td><td>S = ${ov('e1 · e2')}</td><td>${miniGate(2,'&',true)}</td><td><i>à trouver (Q37)</i></td></tr>
+ <tr><td>NON-OU (NOR)</td><td>S = ${ov('e1 + e2')}</td><td>${miniGate(2,'≥1',true)}</td><td><i>à trouver (Q37)</i></td></tr></tbody></table></div></div>`},
+ {k:'q',n:'Q35',pts:2,p:`Écrivez l’équation de chaque logigramme.`,w:[{t:'logi',which:'a'},{t:'eq',pal:['S1','S2','S3'],f:e=>(e.S1||e.S2)&&!e.S3,pts:1,label:'Logigramme de gauche'},{t:'logi',which:'b'},{t:'eq',pal:['S1','S2','S3'],f:e=>(e.S1&&e.S2)||e.S3,pts:1,label:'Logigramme de droite'}]},
+ {k:'q',n:'Q36',pts:1,p:`Le logigramme de droite peut-il être câblé avec nos boîtiers ? Si non, quel matériel faudrait-il ?`,w:[{t:'text',ans:`Non : S3 y apparaît sans barre, il faudrait un contact NO pour S3. Il faudrait un bouton à contact NO supplémentaire (ou un bouton à double contact NO + NF).`}]},
+ {k:'sub',title:'Activité · Câbler les opérateurs NAND et NOR'},
+ {k:'q',n:'Q37',pts:3,p:`Le NOR se réalise avec deux NF en série : H1 = ${ov('S3')} · ${ov('S4')} (schéma C). Trouvez de même le montage du NAND avec S3 et S4, construisez-le, câblez-le et vérifiez sa table.`,w:[{t:'eq',mode:'ladder',pal:['S3','S4'],f:e=>!e.S3||!e.S4,pts:1},{t:'truth',vars:['S3','S4'],f:e=>!(e.S3&&e.S4),pts:1},{t:'wire',f:e=>!(e.S3&&e.S4),pts:1}]},
+ {k:'q',n:'Q38',pts:2,p:`<b>Le va-et-vient.</b> L’éclairage d’un couloir obéit à H1 = S1 · ${ov('S2')} + ${ov('S1')} · S2 (OU exclusif). Chaque bouton doit y apparaître avec et sans barre. Est-ce réalisable avec nos boîtiers ? Quel composant utilise-t-on dans une installation domestique ?`,w:[{t:'text',ans:`Non : chaque bouton n’a qu’un contact. Il faudrait des boutons à deux contacts (NO + NF) liés mécaniquement. En habitat, on utilise deux interrupteurs va-et-vient (inverseurs).`}]},
+ {k:'q',n:'Q39',pts:2,p:`Construisez malgré tout le schéma ladder du va-et-vient et complétez sa table.`,w:[{t:'eq',mode:'ladder',pal:['S1','S2'],f:e=>(e.S1&&!e.S2)||(!e.S1&&e.S2),pts:1},{t:'truth',vars:['S1','S2'],f:e=>e.S1!==e.S2,pts:1}]}
+]},
+{id:'p6',n:'6',title:'Diagnostic de pannes',sub:'Symptôme → hypothèse → vérification',short:'Diagnostic',blocks:[
+ {k:'html',html:`<div class="prose"><p>Un collègue a câblé l’équation 1, H1 = (S1 + S2) · ${ov('S3')}. Le schéma prévu est rappelé ci-dessous. Pour chaque symptôme observé, proposez une cause possible et la mesure qui permettrait de la confirmer.</p></div>`},
+ {k:'fig',r:lamp1(A(O(V('S1'),V('S2')),N('S3')))},
+ {k:'html',html:`<div class="box"><b class="h">Rappel · méthode</b>On observe le symptôme sous tension ; on vérifie ensuite la continuité hors tension à l’ohmmètre, ou la présence du 24 V au voltmètre en suivant le circuit du +24 V vers le 0 V.</div>`},
+ {k:'q',n:'Q40',pts:4,p:`Complétez le tableau de diagnostic.`,w:[{t:'diag'}]},
+ {k:'q',n:'Q41',pts:3,p:`<b>Mise en situation.</b> Une panne a été introduite dans le câblage de l’équation 1, H1 = (S1 + S2) · ${ov('S3')}. Testez le montage avec les boutons, identifiez la panne, puis réparez-la.`,w:[{t:'wire',f:e=>(e.S1||e.S2)&&!e.S3,pts:1.5,fault:true},{t:'choice',pts:1.5,label:'Quelle est la panne ?',opts:FAULTS.map(f=>f.l).concat(['Le voyant H1 est grillé.']),correct:()=>(st.a['Q41-0']||{}).fault}]}
+]},
+{id:'p7',n:'7',title:'Pour aller plus loin',sub:'Vers la logique séquentielle (niveau 1)',short:'Niveau 1',blocks:[
+ {k:'html',html:`<div class="prose"><p>Voici le schéma d’une marche / arrêt avec auto-maintien. KA1 est un relais : quand sa bobine est alimentée, tous ses contacts KA1 changent d’état. S1 est le bouton de marche, S3 le bouton d’arrêt.</p></div>`},
+ {k:'fig',r:[{e:A(N('S3'),O(V('S1'),V('KA1'))),load:{kind:'coil',name:'KA1'}},{e:V('KA1'),load:{kind:'lamp',name:'H1'}}]},
+ {k:'relay'},
+ {k:'q',n:'Q42',pts:2,p:`On appuie sur S1 puis on le relâche. Décrivez ce qui se passe pour KA1 et H1.`,w:[{t:'text',ans:`KA1 est alimenté, son contact KA1 (13-14) se ferme et « double » S1 : quand on relâche S1, KA1 reste alimenté par son propre contact. H1 reste allumé.`}]},
+ {k:'q',n:'Q43',pts:1,p:`On appuie puis on relâche S3. Que se passe-t-il ?`,w:[{t:'text',ans:`S3 ouvre le circuit : KA1 retombe, son contact s’ouvre, H1 s’éteint et reste éteint après relâchement de S3.`}]},
+ {k:'q',n:'Q44',pts:2,p:`S1 = 0 et S3 = 0 : H1 peut être allumé ou éteint. Pourquoi ce montage n’est-il plus de la logique combinatoire ?`,w:[{t:'text',ans:`Pour une même combinaison d’entrées, la sortie dépend de ce qui s’est passé avant : le montage a une mémoire. C’est de la logique séquentielle.`}]}
+]},
+{id:'bilan',n:'✓',title:'Bilan et évaluation',sub:'Auto-évaluation, dernière question et rendu',short:'Bilan et note',blocks:[
+ {k:'selfeval'},
+ {k:'q',n:'Q45',pts:0,p:`Quelle est la notion qui vous a posé le plus de difficultés ? Qu’est-ce qui vous a aidé à la comprendre ?`,w:[{t:'text',rows:4,ans:null}]},
+ {k:'html',html:`<div class="box"><b class="h">L’essentiel à retenir</b><ul>
+ <li>Série = ET (·) ; parallèle = OU (+) ; contact NF = NON (barre).</li>
+ <li>La variable représente l’action sur le bouton, le type de contact fixe son écriture.</li>
+ <li>Un arrêt est toujours NF et placé en série : il est prioritaire (sécurité positive).</li>
+ <li>Une table à n entrées compte 2<sup>n</sup> lignes : 4 lignes pour 2 entrées, 8 pour 3.</li>
+ <li>Combinatoire : pas de mémoire. Dès qu’il y a un auto-maintien, on passe au séquentiel.</li></ul></div>`},
+ {k:'score'}
+]}
+];
+const DIAG=[
+ {s:`H1 s’allume avec S1 mais jamais avec S2.`,c:`Branche S2 ouverte : cordon absent ou mal enfiché, contact S2 défectueux.`,v:`Hors tension, S2 appuyé : continuité entre les bornes 3 et 4 de S2, puis de chaque cordon de la branche.`},
+ {s:`H1 s’allume sans qu’on touche aucun bouton.`,c:`S1 ou S2 câblé sur le contact NF (bornes 1-2) au lieu du NO, ou pont entre les deux rails.`,v:`Vérifier les bornes utilisées ; débrancher S1 puis S2 pour trouver la branche fautive.`},
+ {s:`H1 reste allumé même quand on appuie sur S3.`,c:`S3 shunté : cordon en parallèle sur S3, ou S3 contourné par erreur (H1 relié directement à la dérivation).`,v:`Hors tension, S3 appuyé : il ne doit plus y avoir continuité entre la sortie de la dérivation et X1.`},
+ {s:`H1 ne s’allume jamais, quels que soient les boutons.`,c:`Alimentation coupée, voyant grillé, retour 0 V absent, ou S3 câblé sur un NO.`,v:`Mesurer 24 V aux bornes de l’alimentation, puis aux bornes X1-X2 de H1 avec S1 appuyé.`}
+];
+const COMP=['Identifier NO / NF et leurs bornes (partie 1)','Établir une table de vérité','Écrire une équation à partir d’un schéma (partie 3)','Dessiner un schéma ladder à partir d’une équation (partie 4)','Câbler proprement, du +24 V vers le 0 V','Respecter les règles de sécurité','Tester toutes les combinaisons et conclure','Exploiter un logigramme (partie 5)','Diagnostiquer une panne (partie 6)'];
+
+/* correction des questions rédigées par mots-clés */
+const KW={
+ 'Q2-0':{g:[/\bnon\b/,/ferme/,/(pas appuy|relach|repos|n.est pas appuy)/],need:2},
+ 'Q3-0':{g:[/(symbole|grav|dessin|logo|picto)/,/(1-2|3-4|1 et 2|3 et 4|borne|repere|numero)/,/(rouge|noir|couleur)/],need:2},
+ 'Q5-1':{g:[/\bet\b|les deux|ensemble|tous/,/appu/]},
+ 'Q8-0':{g:[/(deux mains|2 mains|les mains|chaque main)/,/(zone|danger|presse|outil|ecras|bless|coinc)/,/(eloign|distance|ecart|seule main|une main|coude)/]},
+ 'Q10-1':{g:[/\bou\b/,/appu/]},
+ 'Q13-0':{g:[/(\b3\b|trois)/,/(sonnette|ascenseur|convoyeur|interrupteur|eclairage|lumiere|poste|porte|machine|alarme|portail|escalier|tapis)/]},
+ 'Q15-1':{g:[/(pas|non|relach|n.est)/,/(appu|s3)/]},
+ 'Q18-0':{g:[/(inoperant|ne marche|ne fonctionne|impossible|plus d.arret|ne s.arrete pas|ne peut pas|ne peut plus|continue|rien ne se passe|aucun effet)/,/(s.arrete|arret de la machine|coupe|ouvre le circuit|s.eteint|stoppe)/,/(securite|defaut|danger)/]},
+ 'Q20-0':{g:[/\bnon\b/,/(nf|deux|\b2\b|trois|\b3\b|seulement)/]},
+ 'Q22-0':{g:[/(ferme|barre|s3 ?= ?0|repos|normalement ferme|nf)/,/(s3|branche|parallele|passe)/]},
+ 'Q24-0':{g:[/(inverse|contraire|oppose|complement)/,/(nor|non.?ou)/]},
+ 'Q25-1':{g:[/(\bno\b|normalement ouvert|ouvert|3-4)/,/(\bnf\b|ferme|1-2|rouge|barre)/]},
+ 'Q27-0':{g:[/(\bnon\b|eteint)/,/(serie|\bnf\b|ouvre|coupe|priorit|emporte|quelle que)/]},
+ 'Q30-0':{g:[/(une seule|seule|\bune\b|\b1\b)/,/(mains|urgence|securite|operateur|danger)/]},
+ 'Q33-0':{g:[/\bnon\b/,/(serie|s2|derivation|toute|contourne|parallele)/]},
+ 'Q36-0':{g:[/\bnon\b/,/(\bno\b|normalement ouvert|bouton|contact|double)/]},
+ 'Q38-0':{g:[/\bnon\b/,/(deux contacts|double|2 contacts|no ?\+ ?nf|no et nf|lies|un seul contact|qu.un contact)/,/(va.et.vient|inverseur|commutateur)/]},
+ 'Q42-0':{g:[/(alimente|colle|excite|enclench|actionne)/,/(maintien|reste|contact ka1|automaintien|double|memoire|13)/,/(allum)/]},
+ 'Q43-0':{g:[/(ouvre|coupe|tombe|retombe|desexcit|plus aliment|decolle)/,/(eteint|eteind|s.eteint)/]},
+ 'Q44-0':{g:[/(memoire|memoris|avant|precedent|passe|historique|anterieur|souvient)/,/(sequentiel)/]},
+ 'Q40-0:c0':{g:[/(s2|branche|cordon|fil|contact|borne)/]}, 'Q40-0:v0':{g:[/(continuit|ohm|mesur|testeur|voltm|multim)/]},
+ 'Q40-0:c1':{g:[/(\bnf\b|1-2|pont|shunt|court|inverse|mauvais|mauvaise borne|ferme)/]}, 'Q40-0:v1':{g:[/(borne|debranch|continuit|ohm|verifi|mesur)/]},
+ 'Q40-0:c2':{g:[/(shunt|pont|contourn|court.circuit|parallele|\bno\b|mal cabl|cordon|direct)/]}, 'Q40-0:v2':{g:[/(continuit|ohm|mesur|s3 appuy|testeur)/]},
+ 'Q40-0:c3':{g:[/(aliment|voyant|lampe|grill|0 ?v|retour|s3|fil|cordon|fusible|ampoule)/]}, 'Q40-0:v3':{g:[/(24 ?v|tension|voltm|mesur|continuit|alimentation|multim)/]}
+};
+const normT=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'");
+function kwScore(spec,pts,ans){ if(!spec) return 0; const n=normT(ans); const m=spec.g.filter(r=>r.test(n)).length; return Math.round(pts*Math.min(1,m/(spec.need||spec.g.length))*4)/4; }
+function textScore(id,pts,ans){ if(!ans||ans.trim().length<3) return 0; return kwScore(KW[id],pts,ans); }
+
+/* index des widgets */
+const WIDX=[]; PARTS.forEach(p=>p.blocks.forEach(b=>{if(b.k!=='q') return;
+  const fixed=b.w.reduce((s,w)=>s+(w.pts||0),0), free=b.w.filter(w=>(w.t==='text'&&w.ans)||w.t==='diag');
+  free.forEach(w=>{w.pts=Math.max(0,((b.pts||0)-fixed)/free.length)});
+  b.w.forEach((w,i)=>{w.key=b.n+'-'+i; w.part=p.id; w.qn=b.n; w.prompt=b.p; WIDX.push(w)})}));
+const NOGRADE=['p5','p6']; const graded=w=>!NOGRADE.includes(w.part);
+const AUTO=WIDX.filter(w=>w.pts>0&&graded(w));
+const MAXP=AUTO.reduce((s,w)=>s+w.pts,0);
+const INSTANT=['truth','eq','wire','q1','choice'];
+const factor=k=>Math.max(.5,1-.25*(st.tr[k]||0));
+const q4=x=>Math.round(x*4)/4;
+function wScore(w){
+  if(!w.pts) return 0;
+  if(INSTANT.includes(w.t)) return st.sc[w.key]===undefined?0:q4(st.sc[w.key]*(w.t==='choice'?1:factor(w.key)));
+  if(w.t==='val') return st.sign[w.key]?w.pts:0;
+  if(w.t==='text') return textScore(w.key,w.pts,st.a[w.key]);
+  if(w.t==='diag'){const a=st.a[w.key]||{}, per=w.pts/(DIAG.length*2); let s=0; DIAG.forEach((_,i)=>{s+=textScore(w.key+':c'+i,per,a['c'+i])+textScore(w.key+':v'+i,per,a['v'+i])}); return q4(s);}
+  return 0;}
+const total=()=>bilan().tot;
+const note20=()=>Math.round(total()*20/MAXP*100)/100;
+function fail(k){st.tr[k]=(st.tr[k]||0)+1}
+function triesNote(w){const n=st.tr[w.key]||0; return n&&graded(w)?` <span style="font-weight:400;color:var(--muted)">(${n} essai${n>1?'s':''} raté${n>1?'s':''} : ${Math.round(factor(w.key)*100)} % des points)</span>`:'';}
+function isDone(w){const a=st.a[w.key]; if(['fig','logi'].includes(w.t)) return null;
+  if(w.t==='truth') return !!a&&a.every(x=>x!=='');
+  if(w.t==='eq'||w.t==='wire'||w.t==='choice') return st.sc[w.key]!==undefined;
+  if(w.t==='q1') return !!a&&Object.keys(a).length>=8&&Object.values(a).every(Boolean);
+  if(w.t==='text') return !!a&&a.trim().length>2;
+  if(w.t==='val') return !!st.sign[w.key];
+  if(w.t==='diag') return !!a&&DIAG.every((_,i)=>(a['c'+i]||'').trim()&&(a['v'+i]||'').trim());
+  return null;}
+const fmt=x=>(Math.round(x*100)/100).toString().replace('.',',');
+function refreshMeta(){
+  const ins=AUTO.filter(w=>INSTANT.includes(w.t)||w.t==='val'), got=ins.reduce((s,w)=>s+wScore(w),0), mx=ins.reduce((s,w)=>s+w.pts,0);
+  document.getElementById('pill').textContent=`Exercices et montages : ${fmt(got)} / ${fmt(mx)} pts`;
+  document.querySelectorAll('.tab').forEach(t=>{const ws=WIDX.filter(w=>w.part===t.dataset.id&&isDone(w)!==null); const d=t.querySelector('.done'); if(d) d.textContent=ws.length?`${ws.filter(isDone).length}/${ws.length}`:'';});
+
+}
+function fb(el,cls,msg){el.className='fb '+cls; el.innerHTML=msg;}
+
+/* ---------- widgets ---------- */
+function wTruth(w,host){
+  const n=w.vars.length, R=1<<n; let a=st.a[w.key]; if(!a||a.length!==R) a=st.a[w.key]=Array(R).fill('');
+  let h=`<div class="tt-wrap"><table class="tt"><thead><tr>${w.vars.map(v=>`<th>${v}</th>`).join('')}<th class="out">H1</th></tr></thead><tbody>`;
+  for(let r=0;r<R;r++){const e=envOf(r,w.vars); h+=`<tr>${w.vars.map(v=>`<td>${e[v]}</td>`).join('')}<td class="out"><button type="button" class="cell" data-r="${r}" aria-label="H1, ligne ${r+1}">${a[r]}</button></td></tr>`}
+  host.innerHTML=h+`</tbody></table></div><div class="actions"><button type="button" class="btn" data-check>Vérifier la table</button><span class="fb info" role="status">Touchez une case de H1 pour écrire 0 ou 1.</span></div>`;
+  const out=host.querySelector('.fb');
+  function check(silent){
+    if(a.some(x=>x==='')){fb(out,'bad','Complétez toutes les lignes avant de vérifier.');return}
+    let c=0; host.querySelectorAll('.cell').forEach(b=>{const r=+b.dataset.r, ok=(w.f(envOf(r,w.vars))?'1':'0')===a[r]; if(ok)c++; b.parentNode.classList.toggle('okc',ok); b.parentNode.classList.toggle('badc',!ok)});
+    st.sc[w.key]=w.pts*c/R; if(!silent&&c<R) fail(w.key);
+    fb(out,c===R?'ok':'bad',(c===R?`Table juste : ${R}/${R} lignes.`:`${c}/${R} lignes justes. Les lignes en rouge sont à revoir.`)+triesNote(w)); save();
+  }
+  host.addEventListener('click',ev=>{const b=ev.target.closest('.cell'); if(b){const r=+b.dataset.r; a[r]=a[r]==='0'?'1':'0'; b.textContent=a[r]; b.parentNode.classList.remove('okc','badc'); delete st.sc[w.key]; fb(out,'info',''); save(); return}
+    if(ev.target.closest('[data-check]')) check();});
+  if(st.sc[w.key]!==undefined) check(true);
+}
+function tokHTML(t){ if(t.t==='v') return `<span class="tk">${t.neg?ov(t.name):t.name}</span>`; if(t.t==='.') return `<span class="op">·</span>`; if(t.t==='+') return `<span class="op">+</span>`; return `<span class="op">${t.t}</span>`;}
+function tokText(t){ if(t.t==='v') return t.neg?'/'+t.name:t.name; return t.t==='.'?'·':t.t; }
+function wEq(w,host){
+  const lad=w.mode==='ladder'; let toks=st.a[w.key]; if(!Array.isArray(toks)) toks=st.a[w.key]=[];
+  const pal=w.pal.flatMap(v=>[{t:'v',name:v,neg:false},{t:'v',name:v,neg:true}]);
+  let p=`<div class="pal" role="group" aria-label="Éléments">`;
+  pal.forEach((t,i)=>{p+= lad?`<button type="button" class="${t.neg?'nf':''}" data-i="${i}">${t.name}<small>${t.neg?'NF':'NO'}</small></button>`:`<button type="button" data-i="${i}">${t.neg?ov(t.name):t.name}</button>`});
+  p+=`<span class="sep"></span><button type="button" class="o" data-op=".">${lad?'en série ·':'·'}</button><button type="button" class="o" data-op="+">${lad?'en parallèle +':'+'}</button><button type="button" class="o" data-op="(">(</button><button type="button" class="o" data-op=")">)</button>`;
+  p+=`<span class="sep"></span><button type="button" data-del aria-label="Effacer le dernier élément">⌫</button><button type="button" data-clr>Tout effacer</button></div>`;
+  host.innerHTML=(w.label?`<div class="prevlab">${w.label}</div>`:'')+(lad?`<div class="prevlab">Votre schéma</div><div class="fig" data-prev></div><div class="eqsmall" data-eq></div>`:`<div class="eqline" data-eq></div>`)+p+(lad?'':`<div class="prevlab">Schéma correspondant à votre équation</div><div class="fig" data-prev></div>`)+`<div class="actions"><button type="button" class="btn" data-check>Vérifier</button><span class="fb" role="status"></span></div>`+(lad?`<p class="hint">Assemblez les contacts dans l’ordre de l’équation. « en série » = ET, « en parallèle » = OU, les parenthèses regroupent une dérivation.</p>`:'');
+  const eqEl=host.querySelector('[data-eq]'), prev=host.querySelector('[data-prev]'), out=host.querySelector('.fb');
+  function draw(){
+    const body=toks.length?toks.map(tokHTML).join(' '):`<span class="ph">${lad?'Ajoutez des contacts ci-dessous':'Composez l’équation avec les touches ci-dessous'}</span>`;
+    eqEl.innerHTML=lad?(toks.length?`Équation obtenue : H1 = ${toks.map(tokHTML).join(' ')}`:''):`<span class="lhs">H1 =</span>${body}`;
+    const r=parse(toks); prev.innerHTML=ladderSVG(lamp1(r.ast||null));
+    if(lad&&!toks.length) prev.insertAdjacentHTML('afterbegin',`<p class="hint" style="margin:4px 0">Ajoutez des contacts ci-dessous.</p>`);
+  }
+  function check(silent){
+    const r=parse(toks); if(r.error){ if(!silent) fb(out,'bad',r.error); return}
+    const used=[...usedVars(r.ast)]; let bad=null;
+    for(let m=0;m<16;m++){const e=envOf(m,ALLV); if(!!evalAst(r.ast,e)!==!!w.f(e)){bad=e;break}}
+    if(!bad){st.sc[w.key]=w.pts; fb(out,'ok',(lad?'Schéma juste.':'Équation juste.')+triesNote(w));}
+    else{st.sc[w.key]=0; if(!silent) fail(w.key); const vs=ALLV.filter(v=>used.includes(v)||w.pal.includes(v)); const exp=!!w.f(bad);
+      fb(out,'bad',`Pas encore. Avec ${vs.map(v=>`${v} = ${bad[v]}`).join(', ')}, H1 devrait être ${yesno(exp)} mais votre ${lad?'schéma':'équation'} le donne ${yesno(!exp)}.`+triesNote(w));}
+    save();
+  }
+  host.addEventListener('click',ev=>{const b=ev.target.closest('button'); if(!b) return;
+    if(b.dataset.i!==undefined) toks.push({...pal[+b.dataset.i]});
+    else if(b.dataset.op) toks.push({t:b.dataset.op});
+    else if(b.hasAttribute('data-del')) toks.pop();
+    else if(b.hasAttribute('data-clr')) toks.length=0;
+    else if(b.hasAttribute('data-check')){check();return}
+    else return;
+    delete st.sc[w.key]; fb(out,'',''); draw(); save();});
+  draw(); if(st.sc[w.key]!==undefined) check(true);
+}
+function wText(w,host){
+  host.innerHTML=`<textarea id="t-${w.key}" rows="${w.rows||3}" placeholder="${w.ph||'Votre réponse…'}" aria-label="Réponse ${w.qn}"></textarea>`+(w.ans?`<div class="actions"><button type="button" class="btn ghost" data-rev>Comparer avec la correction</button><span class="fb info">Rédigez d’abord votre réponse.</span></div><div class="corr" hidden><b>Réponse attendue</b><p>${w.ans}</p></div>`:'');
+  const ta=host.querySelector('textarea'); ta.value=st.a[w.key]||'';
+  const btn=host.querySelector('[data-rev]'), info=host.querySelector('.fb'), corr=host.querySelector('.corr');
+  const lock=()=>{ta.readOnly=true; corr.hidden=false; btn.disabled=true; btn.textContent='Correction affichée'; info.hidden=false; info.textContent='Réponse verrouillée : elle ne peut plus être modifiée.'};
+  const upd=()=>{if(!btn||st.rev[w.key])return; const ok=ta.value.trim().length>=3; btn.disabled=!ok; info.hidden=false; info.textContent=ok?'Attention : après affichage de la correction, votre réponse sera verrouillée.':'Rédigez d’abord votre réponse.'};
+  ta.addEventListener('input',()=>{if(st.rev[w.key])return; st.a[w.key]=ta.value; upd(); save()}); upd();
+  if(btn){ if(st.rev[w.key]) lock(); btn.addEventListener('click',()=>{st.rev[w.key]=true; st.a[w.key]=ta.value; save(); lock()}); }
+}
+function wQ1(w,host){
+  const a=st.a[w.key]||(st.a[w.key]={});
+  const sel=(id,opts)=>`<select id="q1-${id}" data-k="${id}" aria-label="${id}"><option value="">—</option>${opts.map(o=>`<option${a[id]===o?' selected':''}>${o}</option>`).join('')}</select>`;
+  const row=(b,lab)=>`<tr><td><b>${lab}</b></td><td>${sel(b+'b',['1-2','3-4'])}</td><td>${sel(b+'r',['oui','non'])}</td><td>${sel(b+'a',['oui','non'])}</td><td>${sel(b+'t',['NO','NF'])}</td></tr>`;
+  host.innerHTML=`<div class="tbl"><table><thead><tr><th>Bouton</th><th>Bornes</th><th>Relâché : continuité ?</th><th>Appuyé : continuité ?</th><th>Type</th></tr></thead><tbody>${row('S1','S1 (noir)')}${row('S3','S3 (rouge)')}</tbody></table></div><div class="actions"><button type="button" class="btn" data-check>Vérifier</button><span class="fb" role="status"></span></div>`;
+  const SOL={S1b:'3-4',S1r:'non',S1a:'oui',S1t:'NO',S3b:'1-2',S3r:'oui',S3a:'non',S3t:'NF'}, out=host.querySelector('.fb');
+  function check(silent){ const ks=Object.keys(SOL); if(ks.some(k=>!a[k])){fb(out,'bad','Complétez toutes les cases.');return}
+    let c=0; ks.forEach(k=>{const ok=a[k]===SOL[k]; if(ok)c++; host.querySelector(`[data-k="${k}"]`).style.borderColor=ok?'var(--ok)':'var(--bad)'});
+    st.sc[w.key]=w.pts*c/ks.length; if(!silent&&c<ks.length) fail(w.key); fb(out,c===ks.length?'ok':'bad',(c===ks.length?'Tableau juste.':`${c}/8 cases justes.`)+triesNote(w)); save();}
+  host.addEventListener('change',ev=>{const s=ev.target.closest('select'); if(!s)return; a[s.dataset.k]=s.value; s.style.borderColor=''; delete st.sc[w.key]; fb(out,'',''); save()});
+  host.querySelector('[data-check]').addEventListener('click',()=>check(false));
+  if(st.sc[w.key]!==undefined) check(true);
+}
+/* banc de câblage */
+function boxTerms(x0,b){const H='H'+b,NO=b===1?'S1':'S2',NF=b===1?'S3':'S4';
+  return {[H+'a']:[x0+35,124,'X1'],[H+'b']:[x0+115,124,'X2'],[NO+'a']:[x0+35,204,'3'],[NO+'b']:[x0+115,204,'4'],[NF+'a']:[x0+35,284,'1'],[NF+'b']:[x0+115,284,'2']};}
+const TERMS=Object.assign({N:[255,52,''],P:[325,52,'']},boxTerms(50,1),boxTerms(380,2));
+const TNAME={P:'+24 V',N:'0 V'};
+function termLabel(id){ if(TNAME[id]) return TNAME[id]; const dev=id.slice(0,-1); return `${dev} (${TERMS[id][2]})`; }
+function simulate(wires,pr){const p={}; const f=a=>{while(p[a]!==undefined)a=p[a];return a}; const u=(a,b)=>{a=f(a);b=f(b); if(a!==b)p[a]=b};
+  wires.forEach(([a,b])=>u(a,b)); if(pr.S1)u('S1a','S1b'); if(pr.S2)u('S2a','S2b'); if(!pr.S3)u('S3a','S3b'); if(!pr.S4)u('S4a','S4b');
+  const P=f('P'),Nn=f('N'), short=P===Nn; const lit=h=>{const a=f(h+'a'),b=f(h+'b'); return !short&&((a===P&&b===Nn)||(a===Nn&&b===P))};
+  return {H1:lit('H1'),H2:lit('H2'),short};}
+function staticBoard(){
+  let s='';
+  s+=Tx(255,28,'0 V','slab n')+Tx(325,28,'+24 V','slab p');
+  [[50,1],[380,2]].forEach(([x0,b])=>{const NO=b===1?'S1':'S2',NF=b===1?'S3':'S4';
+    s+=`<rect x="${x0}" y="92" width="150" height="270" rx="10" class="boxr"/>`+Tx(x0+75,382,'Boîtier '+b,'boxlab');
+    s+=`<circle cx="${x0+75}" cy="124" r="6" class="engr"/><path d="M${x0+71} 120 l8 8 M${x0+79} 120 l-8 8" class="engr"/>`;
+    s+=`<path d="M${x0+56} 204 h10 l16 -9 M${x0+84} 204 h10" class="engr"/>`;
+    s+=`<path d="M${x0+56} 284 h10 l20 -10 M${x0+84} 284 v-9 M${x0+84} 284 h10" class="engr"/>`;
+    s+=`<text x="${x0+158}" y="128" class="rowlab h">H${b}</text><text x="${x0+158}" y="208" class="rowlab no">${NO} · NO</text><text x="${x0+158}" y="288" class="rowlab nf">${NF} · NF</text>`;
+    Object.entries(boxTerms(x0,b)).forEach(([id,[x,y,l]])=>{s+=Tx(x,y-15,l,'tlab')});
+  });
+  return s;
+}
+function wWire(w,host){
+  if(w.fault&&!(st.a[w.key]&&st.a[w.key].fault!==undefined)){const f=Math.floor(Math.random()*FAULTS.length); st.a[w.key]={w:FAULTS[f].w.map(x=>x.slice()),fault:f}; save()}
+  const a=st.a[w.key]||(st.a[w.key]={w:[]}); const pr={S1:0,S2:0,S3:0,S4:0}; let sel=null;
+  host.classList.add('board');
+  host.innerHTML=`<div class="fig"><svg viewBox="0 0 640 396" role="application" aria-label="Banc de câblage : touchez deux bornes pour poser un cordon"><g>${staticBoard()}</g><g data-dyn></g></svg>
+   <div class="status" data-st></div></div>
+   <p class="hint">${w.fault?'Le montage est déjà câblé avec une panne. Appuyez sur les boutons pour observer le symptôme, puis réparez en ajoutant ou en retirant des cordons. ':''}Touchez une borne puis une autre pour poser un cordon. Touchez un cordon pour l’enlever. Touchez un bouton pour le maintenir appuyé (puis à nouveau pour le relâcher) et observez le voyant.</p>
+   <div class="actions"><button type="button" class="btn" data-check>${w.fault?'Vérifier ma réparation':'Vérifier mon câblage'}</button><button type="button" class="btn ghost" data-clr>${w.fault?'Remettre le montage de départ':'Retirer tous les cordons'}</button><span class="fb" role="status"></span></div>`;
+  const dyn=host.querySelector('[data-dyn]'), stEl=host.querySelector('[data-st]'), out=host.querySelector('.fb');
+  function render(){
+    const sim=simulate(a.w,pr); let s='';
+    a.w.forEach(([p,q],i)=>{const [x1,y1]=TERMS[p],[x2,y2]=TERMS[q]; const d=Math.hypot(x2-x1,y2-y1); const cy=Math.max(y1,y2)+24+d*.18; const path=`M${x1} ${y1} Q${(x1+x2)/2} ${cy} ${x2} ${y2}`;
+      s+=`<path d="${path}" class="hit" data-w="${i}" tabindex="0" role="button" aria-label="Cordon ${termLabel(p)} vers ${termLabel(q)}, retirer"/><path d="${path}" class="cord c${i%4}"/>`});
+    [[50,1],[380,2]].forEach(([x0,b])=>{const NO=b===1?'S1':'S2',NF=b===1?'S3':'S4';
+      s+=`<circle cx="${x0+75}" cy="158" r="15" class="lamp ${sim['H'+b]?'on':''}"/>`;
+      [[NO,240,'k',16],[NF,320,'r',18]].forEach(([id,y,c,r])=>{s+=`<g data-b="${id}" tabindex="0" role="button" aria-pressed="${!!pr[id]}" aria-label="Bouton ${id}" class="${pr[id]?'pressed':''}"><circle cx="${x0+75}" cy="${y}" r="${r}" class="pb ${c}"/>${pr[id]?Tx(x0+75,y+r+13,'appuyé','pbl'):''}</g>`});
+    });
+    Object.entries(TERMS).forEach(([id,[x,y]])=>{const sup=id==='P'||id==='N'; s+=`<g data-t="${id}" tabindex="0" role="button" aria-label="Borne ${termLabel(id)}" class="${sup?'supply '+(id==='P'?'p':'n'):''} ${sel===id?'sel':''}"><circle cx="${x}" cy="${y}" r="${sup?12:10}" class="term"/><circle cx="${x}" cy="${y}" r="4" class="hole"/></g>`});
+    dyn.innerHTML=s;
+    stEl.innerHTML=sim.short?`<span class="chip err">Court-circuit : le +24 V touche le 0 V</span>`:`<span class="chip ${sim.H1?'on':''}">H1 ${yesno(sim.H1)}</span><span class="chip ${sim.H2?'on':''}">H2 ${yesno(sim.H2)}</span><span class="chip">${a.w.length} cordon${a.w.length>1?'s':''}</span>`;
+  }
+  function act(el){
+    if(!el) return;
+    if(el.dataset.t){const id=el.dataset.t; if(!sel){sel=id} else if(sel===id){sel=null} else {const k=[sel,id].sort().join('|'); if(!a.w.some(x=>[...x].sort().join('|')===k)) a.w.push([sel,id]); sel=null; changed()} render(); return}
+    if(el.dataset.w!==undefined){a.w.splice(+el.dataset.w,1); changed(); render(); return}
+    if(el.dataset.b){pr[el.dataset.b]^=1; render();}
+  }
+  function changed(){delete st.sc[w.key]; fb(out,'',''); save()}
+  dyn.addEventListener('click',ev=>act(ev.target.closest('[data-t],[data-w],[data-b]')));
+  dyn.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); act(ev.target.closest('[data-t],[data-w],[data-b]'))} if(ev.key==='Escape'){sel=null;render()}});
+  host.querySelector('[data-clr]').addEventListener('click',()=>{a.w.length=0; if(w.fault) FAULTS[a.fault].w.forEach(x=>a.w.push(x.slice())); sel=null; changed(); render()});
+  host.querySelector('[data-check]').addEventListener('click',()=>check(false));
+  function check(silent){
+    if(!a.w.length){if(!silent) fb(out,'bad','Posez d’abord des cordons.'); return}
+    const used=['S1','S2','S3','S4'].filter(v=>a.w.some(x=>x.some(t=>t.startsWith(v))));
+    for(let m=0;m<16;m++){const e=envOf(m,ALLV), r=simulate(a.w,e);
+      const desc=used.length?used.map(v=>`${v} = ${e[v]}`).join(', '):'aucun bouton câblé';
+      if(r.short){st.sc[w.key]=0; if(!silent) fail(w.key); fb(out,'bad',`Court-circuit quand ${desc} : le +24 V est relié au 0 V sans passer par le voyant. Coupez tout et revoyez le câblage.`+triesNote(w)); save(); return}
+      if(!!r.H1!==!!w.f(e)){st.sc[w.key]=0; if(!silent) fail(w.key); fb(out,'bad',`Pas encore. Avec ${desc}, H1 devrait être ${yesno(!!w.f(e))} mais il est ${yesno(r.H1)}.`+triesNote(w)); save(); return}
+    }
+    st.sc[w.key]=w.pts; fb(out,'ok',(w.fault?'Réparation réussie : le montage fonctionne pour toutes les combinaisons.':'Câblage juste : H1 se comporte comme prévu pour toutes les combinaisons. Vous pouvez câbler sur le banc.')+triesNote(w)); save();
+  }
+  render(); if(st.sc[w.key]!==undefined) check(true);
+}
+function wVal(w,host){
+  const draw=()=>{const sim=st.sc[w.link]>0, sg=st.sign[w.key];
+    host.innerHTML=`<div class="crit"><div><b>Critères de réussite</b>${w.crit}<p class="hint">Câblage simulé (${w.link.split('-')[0]}) : ${sim?'juste ✔':'pas encore juste'}.</p></div><div><b>Validation du professeur</b><span class="chip ${sg?'on':''}">${sg?'Validé le '+dateFr(sg.d):'Non validé'}</span><div class="actions"><button type="button" class="btn ${sg?'ghost':''}" data-sig>${sg?'Retirer la validation':'Valider le montage'}</button></div></div></div><p class="hint">Réservé au professeur (code professeur), après le test de toutes les combinaisons sur le banc.</p>`};
+  draw();
+  host.addEventListener('click',async ev=>{if(!ev.target.closest('[data-sig]')) return; if(!(await Eleve.prof.verifier())) return;
+    if(st.sign[w.key]) delete st.sign[w.key]; else st.sign[w.key]={d:new Date().toISOString()}; save(); draw();});
+}
+function wDiag(w,host){
+  const a=st.a[w.key]||(st.a[w.key]={});
+  host.innerHTML=`<div class="diag">${DIAG.map((d,i)=>`<div class="drow"><div class="sym">${d.s}</div><div class="two"><div><label for="dc${i}">Cause possible</label><textarea id="dc${i}" rows="3" data-k="c${i}"></textarea></div><div><label for="dv${i}">Vérification proposée</label><textarea id="dv${i}" rows="3" data-k="v${i}"></textarea></div></div><div class="actions"><button type="button" class="btn ghost" data-rev="${i}">Comparer avec la correction</button></div><div class="corr" hidden data-c="${i}"><b>Réponse attendue</b><p><b style="text-transform:none;color:inherit;letter-spacing:0">Cause :</b> ${d.c}</p><p><b style="text-transform:none;color:inherit;letter-spacing:0">Vérification :</b> ${d.v}</p></div></div>`).join('')}</div>`;
+  host.querySelectorAll('textarea').forEach(t=>{t.value=a[t.dataset.k]||''});
+  const lock=i=>{host.querySelectorAll(`[data-k="c${i}"],[data-k="v${i}"]`).forEach(t=>t.readOnly=true); host.querySelector(`[data-c="${i}"]`).hidden=false; const b=host.querySelector(`[data-rev="${i}"]`); b.disabled=true; b.textContent='Correction affichée · réponses verrouillées'};
+  const upd=()=>DIAG.forEach((_,i)=>{if(st.rev[w.key+':'+i])return; host.querySelector(`[data-rev="${i}"]`).disabled=!((a['c'+i]||'').trim().length>2&&(a['v'+i]||'').trim().length>2)});
+  host.addEventListener('input',ev=>{const t=ev.target.closest('textarea'); if(t&&!t.readOnly){a[t.dataset.k]=t.value; upd(); save()}});
+  host.addEventListener('click',ev=>{const b=ev.target.closest('[data-rev]'); if(!b||b.disabled)return; const i=b.dataset.rev; st.rev[w.key+':'+i]=true; save(); lock(i)});
+  DIAG.forEach((_,i)=>{if(st.rev[w.key+':'+i]) lock(i)}); upd();
+  host.insertAdjacentHTML('afterbegin','<p class="hint" style="margin:0 0 8px">Après affichage de la correction d’une ligne, ses deux réponses sont verrouillées.</p>');
+}
+function wChoice(w,host){
+  const a=st.a[w.key];
+  host.innerHTML=`<div class="prevlab">${w.label}</div><div class="choices" role="radiogroup">${w.opts.map((o,i)=>`<label class="opt"><input type="radio" name="c-${w.key}" value="${i}" ${a===i?'checked':''} ${st.sc[w.key]!==undefined?'disabled':''}> <span>${o}</span></label>`).join('')}</div><div class="actions"><button type="button" class="btn" data-ok ${st.sc[w.key]!==undefined?'disabled':''}>Valider ma réponse</button><span class="fb" role="status">${st.sc[w.key]===undefined?'<span style="font-weight:400;color:var(--muted)">Une seule tentative.</span>':''}</span></div>`;
+  const out=host.querySelector('.fb');
+  const show=()=>{const c=w.correct(); fb(out,st.sc[w.key]>0?'ok':'bad',st.sc[w.key]>0?'Bonne réponse.':`Ce n’est pas la bonne panne. Réponse : ${w.opts[c]}`)};
+  if(st.sc[w.key]!==undefined) show();
+  host.addEventListener('change',ev=>{const r=ev.target.closest('input'); if(r){st.a[w.key]=+r.value; save()}});
+  host.querySelector('[data-ok]').addEventListener('click',()=>{if(st.a[w.key]===undefined){fb(out,'bad','Choisissez une réponse.');return}
+    const c=w.correct(); if(c===undefined){fb(out,'bad','Ouvrez d’abord le montage ci-dessus.');return}
+    st.sc[w.key]=st.a[w.key]===c?w.pts:0; save(); host.querySelectorAll('input,[data-ok]').forEach(x=>x.disabled=true); show()});
+}
+function wRelay(host){
+  let S1=0,S3=0,KA=0;
+  host.innerHTML=`<div class="prevlab">Simulateur · maintenez les boutons appuyés</div><div class="relay">
+   <div><button type="button" class="hold k" data-h="S1" aria-label="S1 marche, maintenir">S1</button><div class="lab">Marche (NO)</div></div>
+   <div><button type="button" class="hold r" data-h="S3" aria-label="S3 arrêt, maintenir">S3</button><div class="lab">Arrêt (NF)</div></div>
+   <div class="st" aria-live="polite"></div></div>`;
+  const stEl=host.querySelector('.st');
+  function upd(){KA=(!S3&&(S1||KA))?1:0; stEl.innerHTML=`<span class="chip">S1 = ${S1}</span><span class="chip">S3 = ${S3}</span><span class="chip ${KA?'on':''}">Bobine KA1 ${KA?'alimentée':'au repos'}</span><span class="chip">Contact KA1 ${KA?'fermé':'ouvert'}</span><span class="chip ${KA?'on':''}">H1 ${yesno(KA)}</span>`;}
+  const set=(b,v)=>{if(b.dataset.h==='S1')S1=v; else S3=v; b.classList.toggle('down',!!v); upd()};
+  host.querySelectorAll('.hold').forEach(b=>{
+    b.addEventListener('pointerdown',e=>{b.setPointerCapture&&b.setPointerCapture(e.pointerId); set(b,1)});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>set(b,0)));
+    b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault(); set(b,1)}});
+    b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter') set(b,0)});
+  });
+  upd();
+}
+function wSelf(host){
+  const a=st.a.self||(st.a.self={});
+  host.innerHTML=`<div class="sub"><h3>Auto-évaluation</h3><p class="situ" style="font-style:normal">Notez de 1 (je ne sais pas faire) à 4 (je peux l’expliquer à un camarade).</p></div><div class="tbl"><table class="se"><tbody>${COMP.map((c,i)=>`<tr><td>${c}</td><td><div class="seg" role="group" aria-label="${c}">${[1,2,3,4].map(n=>`<button type="button" data-c="${i}" data-n="${n}" aria-pressed="${a[i]===n}">${n}</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
+  host.addEventListener('click',ev=>{const b=ev.target.closest('[data-n]'); if(!b)return; const i=b.dataset.c, n=+b.dataset.n; a[i]=a[i]===n?undefined:n; b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===a[i])); save()});
+}
+function qScore(b){return q4(b.w.reduce((s,w)=>s+(graded(w)?wScore(w):0),0))}
+const qGraded=b=>b.w.length&&graded(b.w[0]);
+function answerLines(b){
+  const out=[];
+  b.w.forEach(w=>{const a=st.a[w.key], sc=st.sc[w.key], g=graded(w); const mark=!g?(sc===undefined?'non vérifié':(sc>=w.pts?'juste':'à revoir')):w.pts?(INSTANT.includes(w.t)&&sc===undefined?'non vérifié':`${fmt(wScore(w))} / ${fmt(w.pts)}`):'';
+    if(w.t==='truth') out.push({t:`Table de vérité, colonne H1 : ${a?a.map(x=>x||'_').join(' '):'non remplie'}   (${mark})`});
+    if(w.t==='eq') out.push({t:'',h:`${esc(w.label?w.label+' : ':'')}${w.mode==='ladder'?'Schéma construit':'Équation'} : H1 = ${a&&a.length?a.map(tokHTML).join(' '):'—'}   (${esc(mark)})`});
+    if(w.t==='wire') out.push({t:`Câblage simulé${w.fault?' (réparation)':''} : ${a&&a.w.length?a.w.map(([p1,q1])=>termLabel(p1)+' -> '+termLabel(q1)).join(' ; '):'aucun cordon'}   (${mark})`});
+    if(w.t==='q1') out.push({t:a?`S1 : bornes ${a.S1b||'_'}, relâché ${a.S1r||'_'}, appuyé ${a.S1a||'_'}, type ${a.S1t||'_'}  ·  S3 : bornes ${a.S3b||'_'}, relâché ${a.S3r||'_'}, appuyé ${a.S3a||'_'}, type ${a.S3t||'_'}   (${mark})`:'Tableau non rempli'});
+    if(w.t==='choice') out.push({t:`${w.label} ${a!==undefined?w.opts[a]:'—'}   (${mark})`});
+    if(w.t==='val') out.push({t:`Montage sur le banc : ${st.sign[w.key]?'validé par le professeur le '+dateFr(st.sign[w.key].d):'non validé par le professeur'}${w.pts&&g?`   (${fmt(wScore(w))} / ${fmt(w.pts)})`:''}`});
+    if(w.t==='text'){ out.push({t:a&&a.trim()?a.trim():'(pas de réponse)',muted:!(a&&a.trim())}); if(w.pts&&g) out.push({t:`${fmt(wScore(w))} / ${fmt(w.pts)} (mots-clés)${st.rev[w.key]?' · correction consultée après la réponse':''}`,note:true}); }
+    if(w.t==='diag'){const per=w.pts/(DIAG.length*2); DIAG.forEach((d,i)=>{const c=(a||{})['c'+i]||'', v=(a||{})['v'+i]||'';
+      out.push({t:d.s,bold:true}); out.push({t:`Cause : ${c||'—'}`,ind:4}); if(g) out.push({t:`${fmt(textScore(w.key+':c'+i,per,c))} / ${fmt(per)}`,note:true,ind:4});
+      out.push({t:`Vérification : ${v||'—'}`,ind:4}); if(g) out.push({t:`${fmt(textScore(w.key+':v'+i,per,v))} / ${fmt(per)}`,note:true,ind:4});});}
+  });
+  return out;
+}
+/* ---------- fiche rendue (module Eleve) ---------- */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateFr=d=>{const x=new Date(d); return x.toLocaleDateString('fr-FR')+' à '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+/* énoncé pour la fiche : balises retirées, barres (NF) conservées */
+function rich(s){return esc(String(s==null?'':s).replace(/<span class="ov">(.*?)<\/span>/g,'\u0001$1\u0002').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ')).replace(/\u0001/g,'<span class="ov">').replace(/\u0002/g,'</span>')}
+/* une ligne de la fiche par type d'exercice, avec ses compétences (référentiel Bac Pro MSPC) */
+const GROUPES=[
+ {lab:'Identification des contacts NO / NF (mesure)',types:['q1'],C:['C1.3']},
+ {lab:'Tables de vérité, équations et schémas ladder',types:['truth','eq'],C:['C1.1','C1.3']},
+ {lab:'Câblage simulé',types:['wire'],C:['C1.4']},
+ {lab:'Montages câblés et testés sur le banc (validés par le professeur)',types:['val'],C:['C1.5','C1.7']},
+ {lab:'Questions rédigées : analyse et sécurité (estimées par mots-clés)',types:['text'],C:['C1.7','C3.3']}
+];
+function partStats(){return PARTS.filter(p=>!NOGRADE.includes(p.id)&&p.blocks.some(b=>b.k==='q'&&b.pts)).map(p=>{let tot=0,got=0; p.blocks.forEach(b=>{if(b.k!=='q')return; tot+=b.pts||0; got+=qScore(b)}); return {p,tot,got:q4(got)}})}
+function bilan(){
+  const parties=GROUPES.map(g=>{
+    const ws=AUTO.filter(w=>g.types.includes(w.t)), max=q4(ws.reduce((s,w)=>s+w.pts,0)), note=q4(ws.reduce((s,w)=>s+wScore(w),0));
+    let detail;
+    if(g.types.includes('val')) detail=WIDX.filter(w=>w.t==='val'&&graded(w)).map(w=>`${w.qn} : ${st.sign[w.key]?'validé le '+dateFr(st.sign[w.key].d):'non validé'}${w.pts?` (${fmt(wScore(w))} / ${fmt(w.pts)})`:' (non noté)'}`);
+    else {const q={}; ws.forEach(w=>{const x=q[w.qn]||(q[w.qn]={s:0,m:0}); x.s+=wScore(w); x.m+=w.pts}); detail=[Object.keys(q).map(k=>`${k} ${fmt(q4(q[k].s))}/${fmt(q[k].m)}`).join(' · ')]}
+    return {lab:g.lab,note,max,C:g.C,detail};
+  }).filter(p=>p.max>0);
+  return {parties,tot:q4(parties.reduce((s,p)=>s+p.note,0))};
+}
+function ficheExtra(){
+  const ps=partStats(), se=st.a.self||{};
+  let h=`<style>.ov{text-decoration:overline}.ann{break-before:page;page-break-before:always;padding-top:2px}.ann h3{font-size:11px;margin:8px 0 2px;background:#eef2f5;padding:3px 6px}.qq{border-bottom:1px solid #cdd6de;padding:3px 0 4px;break-inside:avoid;page-break-inside:avoid}.qh{display:flex;gap:8px;justify-content:space-between;align-items:baseline}.qh b{color:#0b5cad}.qp{color:#5a6878;font-size:9.5px}.ln{margin:1px 0 0 12px;font-size:10px;white-space:pre-wrap}.ln.nt{color:#11907f;font-style:italic}.ln.mu{color:#8a96a3}.ln.i{margin-left:24px}.ln.b{font-weight:700}</style>`;
+  h+=`<h2>Détail par partie du TP</h2><table><tr><th>Partie</th><th>Barème</th><th>Points</th></tr>${ps.map(x=>`<tr><td>${esc(x.p.n+'. '+x.p.title)}</td><td class="n">${fmt(x.tot)}</td><td class="n">${fmt(x.got)}</td></tr>`).join('')}</table>`;
+  h+=`<div class="leg">Parties 5 (logigrammes) et 6 (diagnostic) non notées. Exercices corrigés par l’appli : chaque essai raté retire 25 % des points de l’exercice (minimum 50 %). Montages sur le banc : points comptés après validation du professeur. Questions rédigées : note estimée par mots-clés, réponses en annexe.</div>`;
+  h+=`<h2>Auto-évaluation de l’élève (1 à 4)</h2><table>${COMP.map((c,i)=>`<tr><td>${esc(c)}</td><td class="n">${se[i]||'—'}</td></tr>`).join('')}</table>`;
+  h+=`<div class="ann" id="ann"><h2>Annexe · Réponses de l’élève</h2>`;
+  PARTS.forEach(p=>{const qs=p.blocks.filter(b=>b.k==='q'); if(!qs.length) return;
+    h+=`<h3>${esc(p.n+'. '+p.title)}${NOGRADE.includes(p.id)?' (partie non notée)':''}</h3>`;
+    qs.forEach(b=>{h+=`<div class="qq"><div class="qh"><span><b>${b.n}</b> <span class="qp">${rich(b.p)}</span></span><b style="white-space:nowrap">${b.pts?(qGraded(b)?fmt(qScore(b))+' / '+fmt(b.pts):'non noté'):''}</b></div>`+
+      answerLines(b).map(l=>`<div class="ln${l.note?' nt':''}${l.muted?' mu':''}${l.ind?' i':''}${l.bold?' b':''}">${l.h||esc(l.t)}</div>`).join('')+`</div>`});
+  });
+  h+=`</div><script>document.addEventListener("DOMContentLoaded",function(){var f=document.querySelector(".foot"),a=document.getElementById("ann");if(f&&a)a.parentNode.insertBefore(f,a);var p=document.getElementById("pg");if(p)addEventListener("beforeprint",function(){p.style.zoom="";});});<\/script>`;
+  return h;
+}
+function ficheDonnees(){const B=bilan(); return {parties:B.parties,appreciation:'',html:ficheExtra(),donnees:{activite:ACT,points:B.tot,max:MAXP,note20:note20(),etat:st}}}
+function apercuFiche(){const id=Eleve.identite(), d=ficheDonnees();
+  return Eleve.ficheHTML(Object.assign(d,{activite:ACT,titre:TITRE,sur20:true,eleve:{nom:id.nom||'NOM',prenom:id.prenom||'Prénom',classe:id.classe||'Classe'}}));}
+
+/* ---------- rendu des parties ---------- */
+function renderTabs(cur){
+  document.getElementById('tabs').innerHTML=PARTS.map(p=>`<button type="button" class="tab" data-id="${p.id}" ${p.id===cur?'aria-current="page"':''}><span class="num">${p.n}</span>${p.short}<span class="done"></span></button>`).join('');
+}
+function render(id){
+  const p=PARTS.find(x=>x.id===id)||PARTS[0]; renderTabs(p.id);
+  const m=document.getElementById('main'); m.innerHTML='';
+  if(p.id!=='accueil') m.insertAdjacentHTML('beforeend',`<div class="band"><div class="n">${p.n}</div><div class="t"><h2>${p.title}</h2><p>${p.sub}${NOGRADE.includes(p.id)?' · partie non notée':''}</p></div></div>`);
+  p.blocks.forEach(b=>{
+    const d=document.createElement('div'); m.appendChild(d);
+    if(b.k==='hero'){d.className='hero'; d.innerHTML=`<div class="eyebrow">Livret de travaux pratiques · Niveau 0</div><h1>Logique combinatoire</h1><p>Des boutons-poussoirs aux équations logiques : analyser, schématiser, câbler, tester, dépanner.</p><div class="heq">H1 = S1 · S2 · ${ov('S3')}</div><div style="overflow-x:auto">${ladderSVG(lamp1(A(V('S1'),V('S2'),N('S3'))),'Schéma de couverture')}</div><p style="font-size:13px;margin-top:4px">Formateur : Hassan Houraji</p>`; return}
+    if(b.k==='eleve'){const id=Eleve.identite(); d.className='idcard';
+      d.innerHTML=(id.connecte||id.horsLigne)?`<span>Vous travaillez en tant que</span><b>${esc(id.prenom)} ${esc(id.nom)}</b><span>Classe ${esc(id.classe)}${id.horsLigne?' · hors connexion : travail gardé sur ce poste':' · travail enregistré automatiquement dans le Drive du professeur'}</span>`:`<span>Vous n’êtes pas connecté.</span><b>Connectez-vous avec votre code de dépôt</b><span>Bouton « Se connecter avec mon code » en haut de la page.</span>`; return}
+    if(b.k==='html'){d.innerHTML=b.html.replace('@@NO@@',mini(V('S1'))).replace('@@NF@@',mini(N('S3'))).replace('@@H@@',miniLamp()); return}
+    if(b.k==='sub'){d.className='sub'; d.innerHTML=`<h3>${b.title}</h3>${b.eq?`<div class="eqbig">${b.eq}</div>`:''}${b.situ?`<p class="situ">${b.situ}</p>`:''}`; return}
+    if(b.k==='fig'){d.className='w fig'; d.innerHTML=ladderSVG(b.r); return}
+    if(b.k==='relay'){d.className='w'; wRelay(d); return}
+    if(b.k==='selfeval'){wSelf(d); return}
+    if(b.k==='score'){
+      const B=bilan(), ps=partStats();
+      const nv=WIDX.filter(w=>w.t==='val'&&graded(w)&&w.pts&&!st.sign[w.key]).map(w=>w.qn);
+      d.innerHTML=`<div class="sub"><h3>Ma note</h3><p class="situ" style="font-style:normal">La note porte sur les parties 1 à 4 et 7 ; les parties 5 (logigrammes) et 6 (diagnostic) ne sont pas notées. Les exercices sont corrigés par l’appli : chaque essai raté retire 25 % des points de l’exercice (minimum 50 %). Les montages câblés sur le banc ne rapportent leurs points qu’une fois validés par le professeur. Les questions rédigées sont estimées par mots-clés ; le professeur relit vos réponses sur la fiche.</p></div>
+      <div class="scorebox"><span class="big">${fmt(note20())} / 20</span><span>${fmt(B.tot)} / ${fmt(MAXP)} points</span></div>
+      ${nv.length?`<div class="box warn"><b class="h">Montages pas encore validés</b>${nv.join(', ')} : faites valider votre montage sur le banc par le professeur avant de rendre votre travail.</div>`:''}
+      <div class="tbl"><table class="notes"><thead><tr><th>Partie</th><th>Barème</th><th>Points</th></tr></thead><tbody>
+      ${ps.map(x=>`<tr><td>${x.p.n}. ${x.p.title}</td><td>${fmt(x.tot)}</td><td>${fmt(x.got)}</td></tr>`).join('')}
+      <tr class="totr"><td>Total</td><td>${fmt(MAXP)}</td><td>${fmt(B.tot)}</td></tr></tbody></table></div>
+      <div class="tbl"><table class="notes"><thead><tr><th>Type d’exercice</th><th>Compétences</th><th>Barème</th><th>Points</th></tr></thead><tbody>
+      ${B.parties.map(x=>`<tr><td>${x.lab}</td><td>${x.C.join(', ')}</td><td>${fmt(x.max)}</td><td>${fmt(x.note)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="sub"><h3>Rendre mon travail</h3></div>
+      <p style="max-width:68ch">Votre fiche (note, compétences, toutes vos réponses) est déposée directement dans votre dossier sur le Drive du professeur. Vous pouvez la rendre de nouveau plus tard : la nouvelle fiche remplace l’ancienne.</p>
+      <div class="actions"><button type="button" class="btn" data-rendre>Rendre mon travail</button><button type="button" class="btn ghost" data-apercu>Voir ma fiche</button><span class="fb" data-rfb role="status"></span></div>
+      <div class="sub"><h3>Recommencer</h3></div>
+      <div class="actions"><span class="confirm" data-rz><button type="button" class="btn ghost" data-reset>Réinitialiser l’activité (code professeur)</button></span></div>`;
+      const rfb=d.querySelector('[data-rfb]');
+      d.querySelector('[data-rendre]').addEventListener('click',()=>Eleve.rendre());
+      d.querySelector('[data-apercu]').addEventListener('click',()=>{
+        try{const u=URL.createObjectURL(new Blob([apercuFiche()],{type:'text/html'})); const w=window.open(u,'_blank'); setTimeout(()=>URL.revokeObjectURL(u),60000);
+          if(!w) fb(rfb,'bad','Le navigateur a bloqué l’ouverture de la fiche : autorisez les fenêtres pour cette page.');}
+        catch(err){fb(rfb,'bad','La fiche n’a pas pu être affichée.')}});
+      const rz=d.querySelector('[data-rz]');
+      const rzBase=rz.innerHTML;
+      rz.addEventListener('click',async ev=>{
+        if(ev.target.closest('[data-reset]')){ if(!(await Eleve.prof.verifier())) return;
+          rz.innerHTML=`<span>Effacer tout le travail de cet élève ?</span><button type="button" class="btn" data-yes style="background:var(--bad);border-color:var(--bad)">Oui, effacer</button><button type="button" class="btn ghost" data-no>Annuler</button>`; }
+        else if(ev.target.closest('[data-yes]')){st=vide(); save(); location.hash='#accueil'; render('accueil'); window.scrollTo(0,0);}
+        else if(ev.target.closest('[data-no]')) rz.innerHTML=rzBase;
+      });
+      return}
+    if(b.k==='q'){d.className='q'; d.id=b.n.toLowerCase();
+      d.innerHTML=`<div class="head"><span class="qn">${b.n}.</span><div class="prompt">${b.p}${b.pts?` <span class="pts">(${qGraded(b)?fmt(b.pts)+' pt':'non noté'})</span>`:''}</div></div>`;
+      b.w.forEach(w=>{const h=document.createElement('div'); h.className='w'; d.appendChild(h);
+        ({truth:wTruth,eq:wEq,text:wText,q1:wQ1,wire:wWire,val:wVal,diag:wDiag,choice:wChoice}[w.t]||((w,h)=>{
+          if(w.t==='fig'){h.classList.add('fig'); h.innerHTML=ladderSVG(w.r)}
+          if(w.t==='logi'){h.classList.add('fig'); h.innerHTML=logiSVG(w.which)}
+        }))(w,h)});
+    }
+  });
+  const i=PARTS.indexOf(p), prev=PARTS[i-1], next=PARTS[i+1];
+  m.insertAdjacentHTML('beforeend',`<div class="pager">${prev?`<a class="btn ghost" href="#${prev.id}" style="text-decoration:none">← ${prev.short}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next.id}" style="text-decoration:none">${next.short} →</a>`:''}</div>`);
+  refreshMeta();
+}
+function mini(n){return `<svg viewBox="0 0 74 52" width="74" role="img" aria-label="Symbole">${contact(n,0,32)}</svg>`}
+function miniLamp(){return `<svg viewBox="0 0 70 52" width="70" role="img" aria-label="Voyant">${loadSVG({kind:'lamp',name:'H1'},0,30)}</svg>`}
+document.getElementById('tabs').addEventListener('click',ev=>{const t=ev.target.closest('.tab'); if(t) location.hash='#'+t.dataset.id});
+function route(){const id=(location.hash||'').slice(1); render(PARTS.some(p=>p.id===id)?id:'accueil'); window.scrollTo(0,0)}
+const curId=()=>{const id=(location.hash||'').slice(1); return PARTS.some(p=>p.id===id)?id:'accueil'};
+Eleve.init({
+  activite:ACT, titre:TITRE, sur20:true,
+  etat:()=>st,
+  restaurer:e=>{st=norm(e); render(curId());},
+  peutRendre:()=>WIDX.some(w=>isDone(w))?'':'Vous n’avez encore répondu à aucune question.',
+  fiche:()=>ficheDonnees(),
+  identiteChange:()=>render(curId())
+});
+window.addEventListener('hashchange',route); route();
+</script>
+
+</body>
+</html>
