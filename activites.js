@@ -78,4 +78,13 @@ const ACTIVITES = [
     nouveau: true,
   },
 
+  {
+    titre: "TP Logique combinatoire — Niveau 0",
+    categorie: "automatismes",
+    fichier: "automatismes/TP_Logique_Combinatoire_Niveau0.html",
+    description: "Contacts NO / NF, ET, OU, NON : tables de vérité, équations, schémas ladder, câblage simulé puis sur le banc, diagnostic.",
+    classes: ["1MSPC1", "1MSPC3"],
+    nouveau: true,
+  },
+  
 ];
