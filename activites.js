@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
 
   // Date affichée en bas de la page.
-  miseAJour: "29/11/2026",
+  miseAJour: "01/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -57,6 +57,15 @@ const ACTIVITES = [
     fichier: "pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
     description: "Atelier pneumatique interactif, avec le schéma.",
     classes: [],
+    nouveau: true,
+  },
+
+  {
+    titre: "Platine 100 × 100 — Séance 2 : taraudage, lamage, sciage, limage",
+    categorie: "mecanique",
+    fichier: "mecanique/Fab_Platine_S2.html",
+    description: "Contrôle de sa pièce sur photo, mesures au pied à coulisse, préparation avec fiches ressources, puis taraudage M8, lamage et chanfreins guidés par animations. 4 h, évaluation formative.",
+    classes: ["2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
 

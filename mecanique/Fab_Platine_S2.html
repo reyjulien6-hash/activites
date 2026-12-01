@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platine 100×100 – Séance 2 : taraudage, lamage, sciage, limage</title>
+<style>
+:root{--lav:#7b6cc4;--lav-f:#5b4bb5;--lav-c:#efecfa;--txt:#1d2230;--gris:#5a6878;--ok:#1f8a4c;--ko:#c3352d;--warn:#b7791f;--bord:#d9d4ef}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:var(--txt);background:#f6f5fb}
+main{max-width:980px;margin:0 auto;padding:12px 12px 80px}
+h1{font-size:1.35rem;margin:10px 0 2px;color:var(--lav-f)}
+.sous{color:var(--gris);font-size:.92rem;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;position:sticky;top:0;background:#f6f5fb;z-index:5}
+.tab{flex:0 0 auto;min-height:44px;padding:8px 12px;border:1px solid var(--bord);background:#fff;border-radius:22px;font:600 14px system-ui,sans-serif;cursor:pointer;color:var(--txt)}
+.tab.on{background:var(--lav-f);color:#fff;border-color:var(--lav-f)}
+.tab .ok{color:var(--ok)}.tab.on .ok{color:#c9f5d9}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:16px;margin:10px 0}
+.carte h2{font-size:1.15rem;margin:0 0 6px}
+.carte h3{font-size:1rem;margin:14px 0 6px}
+.badge{display:inline-block;background:var(--lav-c);color:var(--lav-f);font:700 12px system-ui,sans-serif;padding:3px 8px;border-radius:5px;margin:0 4px 6px 0}
+.info{background:var(--lav-c);border-left:4px solid var(--lav);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.95rem}
+.alerte{background:#fff4e0;border-left:4px solid var(--warn);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.95rem}
+.btn{min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--lav-f);background:var(--lav-f);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+.btn.s{background:#fff;color:var(--lav-f)}
+.btn:disabled{opacity:.5;cursor:default}
+.rang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--bord);padding:6px;text-align:left;vertical-align:middle}
+th{background:var(--lav-c)}
+.tbl{overflow-x:auto}
+input[type=number],input[type=text],select,textarea{font:16px system-ui,sans-serif;padding:8px;border:1px solid #bdb6de;border-radius:7px;min-height:40px;width:100%;background:#fff;color:var(--txt)}
+textarea{min-height:80px;resize:vertical}
+.vert{color:var(--ok);font-weight:700}.rouge{color:var(--ko);font-weight:700}
+/* photo */
+.zone-photo{position:relative;border:2px dashed var(--lav);border-radius:10px;background:#fbfaff;text-align:center;padding:12px}
+#cv{width:100%;height:auto;display:block;border-radius:6px;touch-action:manipulation;cursor:crosshair}
+.pts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pt{min-height:40px;min-width:52px;padding:6px 10px;border-radius:20px;border:1px solid var(--bord);background:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;color:var(--txt)}
+.pt.fait{border-color:var(--ok);color:var(--ok)}
+.pt.actif{background:#e0261c;color:#fff;border-color:#e0261c}
+.reglage{display:grid;grid-template-columns:auto auto;gap:12px;align-items:center;justify-content:start}
+#loupe{width:150px;height:150px;border:2px solid var(--lav-f);border-radius:50%;background:#000}
+.croix{display:grid;grid-template-columns:repeat(3,48px);gap:4px}
+.croix button{min-height:44px;font-size:18px;border-radius:8px;border:1px solid var(--bord);background:#fff;cursor:pointer}
+.q{border-top:1px solid #eee;padding:10px 0}
+.q:first-child{border-top:0}
+.q p{margin:0 0 6px;font-weight:600}
+.choix{display:flex;flex-direction:column;gap:6px}
+.choix label{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--bord);border-radius:8px;cursor:pointer;min-height:44px;background:#fff}
+.choix input{width:20px;height:20px;flex:0 0 auto}
+.choix label.bon{border-color:var(--ok);background:#e8f7ee}
+.choix label.faux{border-color:var(--ko);background:#fdeceb}
+.op{border:1px solid var(--bord);border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+.op h3{margin:0 0 4px}
+.etapes{margin:6px 0;padding-left:22px}
+.etapes li{margin:3px 0}
+.auto{display:flex;flex-wrap:wrap;gap:6px}
+.auto label{flex:1 1 52px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--bord);border-radius:8px;cursor:pointer;background:#fff;font-size:.95rem;text-align:center;padding:4px}
+.auto input{display:none}
+.auto label:has(input:checked){background:var(--lav-f);color:#fff;border-color:var(--lav-f)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--bord);border-radius:8px;margin:5px 0;background:#fff;cursor:pointer}
+.check input{width:22px;height:22px}
+.score{font-weight:700;color:var(--lav-f)}
+.deroule td:first-child{white-space:nowrap;font-weight:700;color:var(--lav-f)}
+.pied{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+img.mini{max-width:100%;max-height:320px;border-radius:8px;border:1px solid var(--bord)}
+.prof{border:2px solid var(--lav-f);background:#faf9ff}
+
+/* guides animés */
+.g-ov{position:fixed;inset:0;z-index:2000;background:rgba(15,15,35,.6);display:flex;align-items:center;justify-content:center;padding:10px}
+.g-card{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:calc(100vh - 20px);overflow:auto;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.g-card.large{max-width:940px}
+.g-tete{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--lav-f);font-size:1.05rem}
+.g-x{min-width:44px;min-height:44px;border:0;background:var(--lav-c);border-radius:50%;font-size:18px;cursor:pointer}
+.g-prog{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.g-pt{min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--bord);background:#fff;font-weight:700;cursor:pointer}
+.g-pt.ok{background:#e8f7ee;border-color:var(--ok);color:var(--ok)}
+.g-pt.on{background:var(--lav-f);color:#fff;border-color:var(--lav-f)}
+.g-svg{background:#fbfaff;border:1px solid var(--bord);border-radius:10px;padding:6px}
+.scene{width:100%;height:auto;max-height:48vh;display:block}
+.g-txt{font-size:1.05rem;margin:10px 2px;line-height:1.5}
+.g-num{display:inline-block;background:var(--lav-c);color:var(--lav-f);font-weight:700;font-size:.85rem;padding:2px 8px;border-radius:5px;margin-right:4px}
+.g-fait{background:#f3fbf6;border-color:var(--ok);font-weight:600}
+.g-nav{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.g-vid{margin-top:10px}.g-vid summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.g-yt{position:relative;padding-top:56.25%}.g-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+.sim-zone{overflow-x:auto;border:1px solid var(--bord);border-radius:8px;background:#fff;margin:8px 0}
+.aide{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btn.aid{background:#fff4e0;color:#7a4b00;border-color:#e6b35c}
+.plan-d{margin:10px 0;border:1px solid var(--bord);border-radius:10px;background:#fff}
+.plan-d summary{cursor:pointer;font-weight:700;padding:10px 12px;min-height:44px;color:var(--lav-f)}
+.plan-z{max-width:460px;margin:0 auto;padding:0 8px}.plan{width:100%;height:auto}
+.plan-d .sous{padding:0 12px 8px;margin:0}
+.etl{list-style:none;padding:0;margin:8px 0}
+.etl li{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--bord);border-radius:8px;margin:5px 0;cursor:pointer;background:#fff;min-height:44px}
+.etl li .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--lav-c);color:var(--lav-f);font-weight:700;display:flex;align-items:center;justify-content:center}
+.etl li.ok .n{background:var(--ok);color:#fff}
+.etl li .v{margin-left:auto;font-size:.85rem;color:var(--lav-f);white-space:nowrap}
+.res-bar{background:#fffaf0;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;margin:8px 0}
+.res-bar .btn{min-height:40px;padding:6px 10px;font-size:13px}
+.res-c h3{color:var(--lav-f)}.res-c ol{padding-left:22px}.res-c li{margin:4px 0}
+.q-t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.q-t p{flex:1}
+.btn-aide{flex:0 0 auto;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid #e6b35c;background:#fff4e0;color:#7a4b00;font:600 13px system-ui,sans-serif;cursor:pointer}
+@media (max-width:560px){.g-ov{padding:0}.g-card{border-radius:0;max-height:100vh;height:100%}}
+@media (max-width:560px){.reglage{grid-template-columns:1fr}#loupe{margin:0 auto}h1{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Platine 100 × 100 – Séance 2</h1>
+  <div class="sous">2de Bac Pro MSPC · Fabrication · Taraudage, lamage, sciage, limage · 4 h · Évaluation formative</div>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="vue"></div>
+</main>
+
+<script src="https://reyjulien6-hash.github.io/activites/eleve.js"></script>
+<script>
+/* =====================================================================
+ *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
+ *  Version 1.0
+ *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
+ *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
+ *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
+ *  - travail en binôme / trinôme (option groupe)
+ *  - code professeur (MSMA) vérifié dans la page, jamais écrit en clair
+ *  - mode hors connexion : nom saisi à la main, sauvegarde et rendu par fichier
+ *  Utilisation : voir la compétence « activite-eleve-individuelle » ou « activite-eleve-groupe ».
+ * ===================================================================== */
+(function () {
+  "use strict";
+  if (window.Eleve) return;
+
+  /* ---------- Réglages communs à toutes les activités ---------- */
+  var DEPOT_URL = "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec";
+  var PROF = { salt: "3a293ecd13044548eec5e6ec059e148b", iter: 150000, hash: "fdf9dc3a2f7906cd8eca236796e3e128e5f9cf93589dcb8774862185195799b4" }; // MSMA
+  var PROF_MIN = 15; // minutes de déverrouillage
+  var REFERENTIEL = {
+    "C1.1": "Analyser l'organisation fonctionnelle, structurelle et temporelle d'un système",
+    "C1.2": "Identifier et caractériser la chaîne d'énergie",
+    "C1.3": "Identifier et caractériser la chaîne d'information",
+    "C1.4": "Préparer son intervention de maintenance",
+    "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
+    "C1.6": "Participer à la mise en œuvre d'un plan de prévention",
+    "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
+    "C2.1": "Exécuter des opérations de surveillance et d'inspection",
+    "C2.2": "Réaliser des opérations de maintenance préventive",
+    "C3.1": "Diagnostiquer les pannes",
+    "C3.2": "Réaliser des opérations de maintenance corrective",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral"
+  };
+  var NIVEAUX = [
+    { min: 0.8, code: "4", lab: "Très bonne maîtrise", col: "#0a7a2f" },
+    { min: 0.6, code: "3", lab: "Maîtrise satisfaisante", col: "#4cbb5a" },
+    { min: 0.4, code: "2", lab: "Maîtrise fragile", col: "#f5d000" },
+    { min: 0, code: "1", lab: "Maîtrise insuffisante", col: "#e53225" }
+  ];
+  var STATUTS = { A: { code: "A", lab: "Absent", col: "#1aa3e8" }, D: { code: "D", lab: "Dispensé", col: "#1aa3e8" } };
+  var AUCUNE = { code: "0", lab: "Aucune évaluation", col: "#cdd6de" };
+
+  /* ---------- Petits outils ---------- */
+  var SESS = "eleve-sess", PROFK = "eleve-prof";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function jget(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
+  function jset(st, k, v) { try { v == null ? st.removeItem(k) : st.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function fmt(x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function propre(s) { return String(s || "").trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-"); }
+  function nomFichier(e, act) { return [propre(String(e.nom).toUpperCase()), propre(e.prenom), propre(e.classe), propre(act)].join("_") + ".html"; }
+  /* « MBAPTE KOUAKOU Julien » → nom « MBAPTE KOUAKOU », prénom « Julien » */
+  function decoupe(full) {
+    var t = String(full || "").trim().split(/\s+/).filter(Boolean), i = 0;
+    while (i < t.length && t[i] === t[i].toUpperCase() && /\p{L}/u.test(t[i])) i++;
+    if (i === 0) i = 1; if (i >= t.length && t.length > 1) i = t.length - 1;
+    return { nom: t.slice(0, i).join(" "), prenom: t.slice(i).join(" ") };
+  }
+  function b64(str) { var u = new TextEncoder().encode(str), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+  function telecharger(nom, texte, type) {
+    try { var u = URL.createObjectURL(new Blob([texte], { type: type || "text/html" })), a = document.createElement("a");
+      a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return true; }
+    catch (e) { return false; }
+  }
+  async function appel(corps) {
+    var r;
+    try { r = await fetch(DEPOT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), redirect: "follow" }); }
+    catch (e) { throw new Error("Pas de connexion avec le Drive du professeur : vérifiez l'accès à Internet."); }
+    var j = null; try { j = await r.json(); } catch (e) { }
+    if (!j) throw new Error("Réponse illisible du dépôt : réessayez dans un instant.");
+    if (!j.ok) throw new Error(String(j.erreur || "Demande refusée."));
+    return j;
+  }
+  function niveauDe(taux) { if (taux == null) return AUCUNE; var p = Math.round(taux * 100); for (var i = 0; i < NIVEAUX.length; i++) if (p >= Math.round(NIVEAUX[i].min * 100)) return NIVEAUX[i]; return AUCUNE; }
+
+  /* ---------- Code professeur ---------- */
+  async function hashPw(pw) {
+    var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    var b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(PROF.salt), iterations: PROF.iter, hash: "SHA-256" }, k, 256);
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  }
+  function profActif() { var t = jget(sessionStorage, PROFK); return !!t && Date.now() - t < PROF_MIN * 60000; }
+
+  /* ---------- État du module ---------- */
+  var C = null;            // configuration de l'activité
+  var S = null;            // session : {code, nomComplet, classe, sousDossiers} | {horsLigne:true, ...}
+  var membres = [];        // groupe : [{nom, prenom, classe, nomComplet}] (élève connecté inclus, en premier)
+  var codes = {};          // nomComplet → code, en mémoire seulement (jamais enregistrés)
+  var sale = false, enCours = false, dernier = null, erreur = "", timer = null;
+
+  function cleLocale() { return "eleve:" + C.activite; }
+  function proprietaire() { return S ? (S.classe + "|" + S.nomComplet) : ""; }
+  function moi() { if (!S) return null; var d = decoupe(S.nomComplet); return { nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: S.nomComplet }; }
+  function paquet() { return { app: "eleve", v: 1, activite: C.activite, date: new Date().toISOString(), membres: membres.map(function (m) { return m.nomComplet; }), etat: C.etat() }; }
+  function ecrireLocal() { jset(localStorage, cleLocale(), { owner: proprietaire(), mtime: Date.now(), paquet: paquet() }); }
+  function appliquer(p) {
+    if (!p || !p.etat) return;
+    if (C.groupe && Array.isArray(p.membres) && S) {
+      membres = [moi()];
+      p.membres.forEach(function (n) { if (n !== S.nomComplet) { var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: n }); } });
+    }
+    try { C.restaurer(p.etat); } catch (e) { console.error(e); }
+  }
+  async function sauver(force) {
+    if (!S || S.horsLigne || enCours) return false;
+    if (!sale && !force) return true;
+    enCours = true; var avant = sale; sale = false; barre();
+    var contenu = JSON.stringify(paquet()), cibles = [S.code];
+    if (C.groupe) Object.keys(codes).forEach(function (n) { if (codes[n] !== S.code) cibles.push(codes[n]); });
+    try {
+      for (var i = 0; i < cibles.length; i++) await appel({ action: "sauver", code: cibles[i], fichier: C.activite, contenu: contenu });
+      dernier = new Date(); erreur = ""; enCours = false; barre(); return true;
+    } catch (e) { sale = sale || avant; erreur = e.message; enCours = false; barre(); return false; }
+  }
+
+  async function connexion(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    var j = await appel({ action: "connexion", code: code });
+    S = { code: code, nomComplet: String(j.nom || ""), classe: String(j.classe || ""), sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers.map(String) : [] };
+    codes = {}; codes[S.nomComplet] = code; membres = [moi()];
+    var cloud = null;
+    try { var r = await appel({ action: "charger", code: code, fichier: C.activite }); if (r.contenu) { var p = JSON.parse(r.contenu); if (p && p.etat) cloud = { p: p, t: Date.parse(p.date || r.date) || 0 }; } } catch (e) { }
+    var loc = jget(localStorage, cleLocale());
+    var garderLocal = loc && loc.owner === proprietaire() && (!cloud || loc.mtime > cloud.t);
+    if (garderLocal) { appliquer(loc.paquet); sale = !cloud || loc.mtime > cloud.t; }
+    else { if (loc) jset(localStorage, cleLocale(), null); if (cloud) appliquer(cloud.p); else { try { C.restaurer(null); } catch (e) { } } sale = false; }
+    dernier = cloud ? new Date(cloud.t) : null;
+    jset(sessionStorage, SESS, { code: code, nomComplet: S.nomComplet, classe: S.classe, sousDossiers: S.sousDossiers });
+    ecrireLocal(); barre(); notifier();
+    if (sale) sauver();
+    return { repris: !!cloud && !garderLocal };
+  }
+  async function deconnexion() {
+    if (S && !S.horsLigne) {
+      var ok = await sauver(true);
+      if (!ok && !(await confirmer("Le travail n'a pas pu être enregistré dans le Drive. Quitter quand même ? Il restera seulement sur ce poste."))) return;
+      jset(localStorage, cleLocale(), null);
+    }
+    jset(sessionStorage, SESS, null); jset(sessionStorage, PROFK, null);
+    S = null; membres = []; codes = {}; sale = false;
+    try { C.restaurer(null); } catch (e) { }
+    barre(); notifier(); fenetreConnexion();
+  }
+  function notifier() { try { if (C.identiteChange) C.identiteChange(api.identite()); } catch (e) { console.error(e); } }
+
+  /* ---------- Groupe ---------- */
+  async function ajouterMembre(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    if (Object.keys(codes).some(function (n) { return codes[n] === code; })) throw new Error("Cet élève fait déjà partie du groupe.");
+    var max = (C.groupe && C.groupe.max) || 3;
+    if (membres.length >= max) throw new Error("Le groupe est complet (" + max + " élèves au plus).");
+    var j = await appel({ action: "connexion", code: code });
+    var n = String(j.nom || ""), cl = String(j.classe || "");
+    if (cl !== S.classe) throw new Error("Ce coéquipier est en " + cl + " : les groupes se font dans la même classe (" + S.classe + ").");
+    codes[n] = code;
+    if (membres.some(function (m) { return m.nomComplet === n; })) { barre(); return; }
+    var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: cl, nomComplet: n });
+    // la sauvegarde va aussi dans l'espace du coéquipier (uniquement tant que la page est ouverte)
+    sale = true; ecrireLocal(); barre(); notifier(); sauver();
+  }
+
+  /* ---------- Fiche A4 ---------- */
+  function ficheHTML(d) {
+    // d : {activite, titre, eleve:{nom,prenom,classe}, groupe:[noms], parties:[{lab,note,max,detail,C}], sur20, appreciation, ajust:{note,motif}, html, provisoire}
+    var parts = d.parties || [], tot = 0, max = 0, encours = false;
+    parts.forEach(function (p) { if (p.note == null) encours = true; else tot += +p.note; max += +p.max; });
+    var note = d.sur20 && max ? r2(tot * 20 / max) : r2(tot), sur = d.sur20 ? 20 : max;
+    if (d.ajust && d.ajust.note != null && d.ajust.note !== "") note = r2(+d.ajust.note);
+    var codesC = []; parts.forEach(function (p) { (p.C || []).forEach(function (c) { if (codesC.indexOf(c) < 0) codesC.push(c); }); }); codesC.sort();
+    var comp = codesC.map(function (c) {
+      var ps = parts.filter(function (p) { return (p.C || []).indexOf(c) >= 0 && p.note != null; }), W = 0, N = 0;
+      ps.forEach(function (p) { W += +p.max; N += +p.note; });
+      var st = d.statuts && d.statuts[c] && STATUTS[d.statuts[c]], taux = W ? N / W : null;
+      return { c: c, lab: (C && C.referentiel && C.referentiel[c]) || REFERENTIEL[c] || "", taux: taux, niv: st || niveauDe(taux), statut: !!st };
+    });
+    var e = d.eleve || {}, grp = (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); });
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(nomFichier(e, d.activite).replace(/\.html$/, "")) + '</title><style>' +
+      '@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:10.5px/1.35 Arial,Helvetica,sans-serif;color:#18222d;margin:0;background:#e9eef2}' +
+      '.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:9mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}.bar{max-width:210mm;margin:12px auto 0;text-align:right}' +
+      '.bar button{font:600 14px Arial,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid #0b5cad;background:#0b5cad;color:#fff;cursor:pointer}' +
+      'header{display:flex;gap:10px;border-bottom:2px solid #18222d;padding-bottom:6px;margin-bottom:6px}header .id{flex:1}h1{font-size:16px;margin:0 0 2px}.k{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5a6878}' +
+      '.idt{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;margin-top:5px;font-size:11px}.idt b{font-weight:400;color:#5a6878}.idt span{font-weight:700;border-bottom:1px dotted #9aa8b5}' +
+      '.note{min-width:40mm;border:2.5px solid #0b5cad;border-radius:8px;text-align:center;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;color:#0b5cad}.note .l{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.note .v{font-size:34px;font-weight:800;line-height:1.05}.note .v small{font-size:15px}.note .s{font-size:8.5px;color:#5a6878}' +
+      'h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:7px 0 3px;color:#0b5cad}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd6de;padding:2.5px 5px;text-align:left;vertical-align:top}th{background:#eef2f5;font-size:9.5px}' +
+      'td.n{text-align:center;white-space:nowrap;font-weight:700;font-size:12px;width:16mm}td.c{font-size:9px;color:#3c4a57;width:22mm}ul{margin:0;padding-left:12px;font-size:9px;color:#3c4a57}tr.t td{background:#eef4fb;font-weight:800;font-size:12px}' +
+      '.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}.box{border:1px solid #cdd6de;border-radius:4px;padding:4px 6px;min-height:13mm}.foot{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}' +
+      '.leg{font-size:8px;color:#5a6878;margin-top:3px}.grp{background:#f3f0fb;border:1px solid #c9c0ea;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}.adj{background:#fff6d6;border:1px solid #e6c84a;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}img{max-width:100%}' +
+      '@media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}</style></head><body>' +
+      '<div class="bar"><button type="button" onclick="window.print()">Imprimer</button></div><div class="page" id="pg">' +
+      '<header><div class="id"><div class="k">Bac Pro MSPC · Fiche d\'évaluation</div><h1>' + esc(d.titre || d.activite) + '</h1><div class="idt"><b>Nom</b><span>' + esc(String(e.nom || "").toUpperCase()) + '</span><b>Prénom</b><span>' + esc(e.prenom) + '</span><b>Classe</b><span>' + esc(e.classe) + '</span><b>Date</b><span>' + new Date().toLocaleDateString("fr-FR") + '</span></div></div>' +
+      '<div class="note"><div class="l">Note</div><div class="v">' + (encours && !(d.ajust && d.ajust.note != null && d.ajust.note !== "") ? "…" : fmt(note)) + '<small>/' + sur + '</small></div>' + (encours ? '<div class="s">provisoire</div>' : "") + '</div></header>' +
+      (grp.length ? '<div class="grp">Travail réalisé en ' + (grp.length === 1 ? "binôme" : "trinôme") + ' avec ' + esc(grp.join(" et ")) + '.</div>' : "") +
+      (d.ajust && (d.ajust.note != null && d.ajust.note !== "" || d.ajust.motif) ? '<div class="adj">Ajustement du professeur' + (d.ajust.note != null && d.ajust.note !== "" ? " : note fixée à " + fmt(+d.ajust.note) + " / " + sur : "") + (d.ajust.motif ? " — " + esc(d.ajust.motif) : "") + '.</div>' : "") +
+      '<h2>Notes par partie</h2><table><tr><th>Partie</th><th>Note</th><th>Détail</th><th>Compétences</th></tr>' +
+      parts.map(function (p, i) { return '<tr><td><b>' + (i + 1) + ". " + esc(p.lab) + '</b></td><td class="n">' + (p.note == null ? "…" : fmt(+p.note)) + " / " + p.max + '</td><td><ul>' + (p.detail || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></td><td class="c">' + esc((p.C || []).join(", ")) + '</td></tr>'; }).join("") +
+      '<tr class="t"><td>Total</td><td class="n">' + fmt(r2(tot)) + " / " + max + '</td><td colspan="2">' + (d.sur20 && max !== 20 ? '<span style="font-weight:400;font-size:9.5px">ramené sur 20 : ' + fmt(r2(tot * 20 / (max || 1))) + '</span>' : "") + '</td></tr></table>' +
+      (comp.length ? '<h2>Évaluation des compétences</h2><table><tr><th style="width:12mm">Code</th><th>Compétence</th><th style="width:16mm">Réussite</th><th style="width:48mm">Niveau</th></tr>' +
+        comp.map(function (r) { return '<tr><td><b>' + r.c + '</b></td><td>' + esc(r.lab) + '</td><td class="n" style="font-size:10.5px">' + (r.taux == null || r.statut ? "—" : Math.round(r.taux * 100) + " %") + '</td><td><i class="dot" style="background:' + r.niv.col + '"></i><b>' + r.niv.code + " – " + r.niv.lab + '</b></td></tr>'; }).join("") +
+        '</table><div class="leg">4 Très bonne maîtrise (≥ 80 %) · 3 Maîtrise satisfaisante (60–79 %) · 2 Maîtrise fragile (40–59 %) · 1 Maîtrise insuffisante (&lt; 40 %) · A Absent · D Dispensé · 0 Aucune évaluation</div>' : "") +
+      (d.html || "") +
+      '<div class="foot"><div><h2>Appréciation</h2><div class="box">' + esc(d.appreciation || "") + '</div></div><div><h2>Visa de l\'enseignant</h2><div class="box"></div></div></div></div>' +
+      '<script>(function(){var p=document.getElementById("pg");addEventListener("beforeprint",function(){p.style.zoom="";var h=(297-18)*96/25.4,r=p.scrollHeight/h;if(r>1)p.style.zoom=String(Math.floor(100/r)/100);});addEventListener("afterprint",function(){p.style.zoom="";});})();<\/script>' +
+      (d.donnees ? '<script type="application/json" id="eleve-fiche">' + JSON.stringify(d.donnees).replace(/</g, "\\u003c") + '<\/script>' : "") +
+      '</body></html>';
+  }
+
+  /* ---------- Interface : styles ---------- */
+  function styles() {
+    if (document.getElementById("eleve-css")) return;
+    var s = document.createElement("style"); s.id = "eleve-css";
+    s.textContent = '.ev-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px max(2vw,12px);background:#f3f0fb;border-bottom:1px solid #c9c0ea;font:15px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-bar .ev-who{margin-right:auto}.ev-bar .ev-st{font-size:13px;color:#5a6878}.ev-bar .ev-st.ko{color:#c3352d;font-weight:600}' +
+      '.ev-b{font:600 14px system-ui,"Segoe UI",Arial,sans-serif;min-height:40px;padding:7px 13px;border-radius:7px;border:1px solid #b9b1dc;background:#fff;color:#18222d;cursor:pointer}.ev-b:disabled{opacity:.55;cursor:default}' +
+      '.ev-b.p{background:#5b4bb5;border-color:#5b4bb5;color:#fff}.ev-l{background:none;border:0;color:#5b4bb5;text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0}' +
+      '.ev-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-card{background:#fff;border-radius:12px;max-width:500px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}' +
+      '.ev-card h2{margin:0 0 8px;font-size:22px;line-height:1.15}.ev-card p{margin:0 0 10px}.ev-card label{display:block;font-weight:600;font-size:14px;margin-top:6px}' +
+      '.ev-row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}.ev-in{flex:1;min-width:0;font:18px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:2px solid #5b4bb5;border-radius:8px;min-height:44px}' +
+      '.ev-tx{width:100%;font:16px system-ui,Arial,sans-serif;padding:8px 10px;border:1px solid #b9b1dc;border-radius:8px;min-height:42px}' +
+      '.ev-msg{color:#c3352d;font-weight:600;min-height:1.3em;margin:6px 0 0;font-size:14px}.ev-ok{color:#23804f;font-weight:600}.ev-list{margin:6px 0;padding:0;list-style:none}.ev-list li{padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
+      '.ev-sm{font-size:13px;color:#5a6878}@media(prefers-color-scheme:dark){.ev-bar{background:#221d3a;border-color:#3d3566;color:#e6e2f5}.ev-bar .ev-st{color:#a9a3c4}.ev-b{background:#1a1730;color:#e6e2f5;border-color:#4a4180}.ev-card{background:#1a1d24;color:#e6e8ee}.ev-in,.ev-tx{background:#12141a;color:#e6e8ee}.ev-sm{color:#a0a6b3}}';
+    document.head.appendChild(s);
+  }
+  function fenetre(html) {
+    var ov = document.createElement("div"); ov.className = "ev-ov"; ov.innerHTML = '<div class="ev-card" role="dialog" aria-modal="true">' + html + "</div>";
+    document.body.appendChild(ov); return ov;
+  }
+  function confirmer(texte) {
+    return new Promise(function (res) {
+      var ov = fenetre("<p>" + esc(texte) + '</p><div class="ev-row"><button class="ev-b p" data-r="1">Oui</button><button class="ev-b" data-r="0">Non</button></div>');
+      ov.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) { ov.remove(); res(b.dataset.r === "1"); } });
+    });
+  }
+
+  /* ---------- Interface : bandeau ---------- */
+  var BAR = null;
+  function barre() {
+    if (!C) return;
+    if (!BAR) { BAR = document.createElement("div"); BAR.className = "ev-bar"; BAR.setAttribute("role", "region"); BAR.setAttribute("aria-label", "Élève");
+      var h = C.barre ? (typeof C.barre === "string" ? document.querySelector(C.barre) : C.barre) : null;
+      if (h) h.appendChild(BAR); else document.body.insertBefore(BAR, document.body.firstChild); }
+    if (!S) { BAR.innerHTML = '<span class="ev-who">' + esc(C.titre || C.activite) + '</span><button class="ev-b p" data-a="login">Se connecter avec mon code</button>'; return; }
+    var noms = membres.map(function (m) { return m.prenom + " " + m.nom; });
+    var who = S.horsLigne ? "Hors connexion · " + esc(noms.join(", ")) + " · " + esc(S.classe)
+      : (C.groupe && membres.length > 1 ? "Groupe : <b>" + esc(noms.join(" · ")) + "</b> · " + esc(S.classe) : "Bonjour <b>" + esc(noms[0]) + "</b> · " + esc(S.classe));
+    var st = S.horsLigne ? "Travail gardé sur ce poste" : enCours ? "Enregistrement…" : erreur ? "Non enregistré : " + esc(erreur) : sale ? "Modifications en attente d'enregistrement" : dernier ? "Enregistré dans le Drive à " + dernier.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "Connecté";
+    var max = (C.groupe && C.groupe.max) || 3;
+    BAR.innerHTML = '<span class="ev-who">' + who + '</span><span class="ev-st' + (erreur && !S.horsLigne ? " ko" : "") + '" role="status">' + st + "</span>" +
+      (C.groupe && !S.horsLigne && membres.length < max ? '<button class="ev-b" data-a="add">Ajouter un coéquipier</button>' : "") +
+      (C.groupe && membres.length > 1 ? '<button class="ev-b" data-a="adj">Ajuster (professeur)</button>' : "") +
+      (S.horsLigne ? '<button class="ev-b" data-a="file-save">Enregistrer dans un fichier</button><label class="ev-b" style="display:inline-flex;align-items:center">Reprendre un fichier<input type="file" accept=".json" data-a="file-load" hidden></label>'
+        : '<button class="ev-b" data-a="save"' + (enCours ? " disabled" : "") + ">Enregistrer maintenant</button>") +
+      '<button class="ev-b p" data-a="rendre">Rendre mon travail</button><button class="ev-b" data-a="out">' + (S.horsLigne ? "Quitter" : "Changer d'élève") + "</button>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ev-bar [data-a]"); if (!b || !C) return;
+    var a = b.dataset.a;
+    if (a === "login") fenetreConnexion(true);
+    else if (a === "save") sauver(true);
+    else if (a === "out") deconnexion();
+    else if (a === "add") fenetreAjout();
+    else if (a === "adj") fenetreAjust();
+    else if (a === "rendre") fenetreRendre();
+    else if (a === "file-save") { var n = membres[0] || {}; telecharger(propre(n.nom) + "_" + propre(n.prenom) + "_" + propre(C.activite) + "_sauvegarde.json", JSON.stringify(paquet()), "application/json"); }
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches('.ev-bar [data-a="file-load"]')) return;
+    var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    var fr = new FileReader(); fr.onload = function () { try { var p = JSON.parse(fr.result); if (p.activite !== C.activite) throw 0; appliquer(p); ecrireLocal(); barre(); } catch (x) { fenetre('<p>Ce fichier n\'est pas une sauvegarde de cette activité.</p><button class="ev-b p" onclick="this.closest(\'.ev-ov\').remove()">Fermer</button>'); } };
+    fr.readAsText(f);
+  });
+
+  /* ---------- Interface : fenêtres ---------- */
+  function fenetreConnexion(manuel) {
+    var ov = fenetre('<h2>' + esc(C.titre || C.activite) + '</h2><p>Identifiez-vous avec votre <b>code de dépôt</b> : celui de la page de dépôt des travaux. Votre travail sera enregistré et vous le retrouverez sur n\'importe quel poste.</p>' +
+      '<form data-f="1"><label for="ev-code">Code de dépôt</label><div class="ev-row"><input class="ev-in" id="ev-code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="••••••" required><button class="ev-b p" type="submit">Se connecter</button></div></form>' +
+      '<p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">' + (manuel ? "Annuler" : "Travailler sans connexion (nom saisi à la main, travail gardé sur ce poste)") + "</button>");
+    var inp = ov.querySelector("#ev-code"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); if (!manuel) fenetreHorsLigne(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Connexion…"; msg.textContent = "";
+      try { await connexion(inp.value); ov.remove(); }
+      catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = "Se connecter"; inp.select(); }
+    };
+  }
+  function fenetreHorsLigne() {
+    var max = C.groupe ? ((C.groupe.max) || 3) : 1, champs = "";
+    for (var i = 0; i < max; i++) champs += '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend class="ev-sm">' + (i === 0 ? "Élève" : "Coéquipier " + i + " (facultatif)") + '</legend><label>Nom<input class="ev-tx" data-n="' + i + '" data-k="nom"' + (i === 0 ? " required" : "") + '></label><label>Prénom<input class="ev-tx" data-n="' + i + '" data-k="prenom"' + (i === 0 ? " required" : "") + "></label></fieldset>";
+    var ov = fenetre('<h2>Travailler sans connexion</h2><p class="ev-sm">Le travail reste sur ce poste. Pour le rendre, téléchargez la fiche et déposez-la ensuite sur la page de dépôt des travaux.</p><form data-f="1">' + champs +
+      '<label>Classe<input class="ev-tx" id="ev-cl" required></label><div class="ev-row" style="margin-top:12px"><button class="ev-b p" type="submit">Commencer</button><button class="ev-b" type="button" data-x="1">Revenir à la connexion</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); fenetreConnexion(false); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var cl = ov.querySelector("#ev-cl").value.trim(); membres = [];
+      for (var i = 0; i < max; i++) { var n = ov.querySelector('[data-n="' + i + '"][data-k="nom"]').value.trim(), p = ov.querySelector('[data-n="' + i + '"][data-k="prenom"]').value.trim();
+        if (n || p) membres.push({ nom: n.toUpperCase(), prenom: p, classe: cl, nomComplet: (n.toUpperCase() + " " + p).trim() }); }
+      S = { horsLigne: true, nomComplet: membres[0].nomComplet, classe: cl, sousDossiers: [] };
+      var loc = jget(localStorage, cleLocale()); if (loc && loc.owner === proprietaire()) { var keep = membres.slice(); appliquer(loc.paquet); membres = keep; } else { try { C.restaurer(null); } catch (x) { } }
+      ov.remove(); ecrireLocal(); barre(); notifier();
+    };
+  }
+  function fenetreAjout() {
+    var ov = fenetre('<h2>Ajouter un coéquipier</h2><p>Le coéquipier tape lui-même <b>son code de dépôt</b>. Il reste masqué et n\'est pas conservé.</p><form><label for="ev-c2">Code du coéquipier</label><div class="ev-row"><input class="ev-in" id="ev-c2" type="password" autocomplete="off" maxlength="12" required><button class="ev-b p" type="submit">Ajouter</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Fermer</button>');
+    var inp = ov.querySelector("input"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; msg.textContent = "";
+      try { await ajouterMembre(inp.value); ov.remove(); } catch (err) { msg.textContent = err.message; b.disabled = false; inp.select(); }
+    };
+  }
+  async function demanderProf() {
+    if (profActif()) return true;
+    return new Promise(function (res) {
+      var ov = fenetre('<h2>Code professeur</h2><form><div class="ev-row"><input class="ev-in" type="password" autocomplete="off" required style="text-transform:none"><button class="ev-b p" type="submit">Valider</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Annuler</button>');
+      var inp = ov.querySelector("input"); inp.focus();
+      ov.querySelector("[data-x]").onclick = function () { ov.remove(); res(false); };
+      ov.querySelector("form").onsubmit = async function (e) {
+        e.preventDefault(); var h = await hashPw(inp.value);
+        if (h === PROF.hash) { jset(sessionStorage, PROFK, Date.now()); ov.remove(); res(true); }
+        else { ov.querySelector(".ev-msg").textContent = "Code incorrect."; inp.select(); }
+      };
+    });
+  }
+  async function fenetreAjust() {
+    if (!(await demanderProf())) return;
+    var aj = ajust || {};
+    var ov = fenetre('<h2>Ajuster un membre du groupe</h2><p class="ev-sm">Laissez la note vide pour garder la note calculée. Le motif apparaît sur la fiche de l\'élève.</p><form>' +
+      membres.map(function (m, i) { var a = aj[m.nomComplet] || {}; return '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend><b>' + esc(m.prenom + " " + m.nom) + '</b></legend><label>Note fixée (sur ' + (C.sur20 ? 20 : "la note maximale") + ')<input class="ev-tx" data-i="' + i + '" data-k="note" inputmode="decimal" value="' + esc(a.note == null ? "" : a.note) + '"></label><label>Motif<input class="ev-tx" data-i="' + i + '" data-k="motif" value="' + esc(a.motif || "") + '" placeholder="ex. absent la moitié de la séance"></label></fieldset>'; }).join("") +
+      '<div class="ev-row"><button class="ev-b p" type="submit">Enregistrer</button><button class="ev-b" type="button" data-x="1">Annuler</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var res = {};
+      membres.forEach(function (m, i) { var n = ov.querySelector('[data-i="' + i + '"][data-k="note"]').value.trim().replace(",", "."), mo = ov.querySelector('[data-i="' + i + '"][data-k="motif"]').value.trim();
+        if (n !== "" || mo) res[m.nomComplet] = { note: n === "" || !isFinite(+n) ? null : +n, motif: mo }; });
+      ajust = res; ov.remove(); api.modifie();
+    };
+  }
+  var ajust = null; // ajustements en attente d'intégration dans l'état (lus par etatComplet)
+  async function fenetreRendre() {
+    var raison = ""; try { raison = C.peutRendre ? (C.peutRendre() || "") : ""; } catch (e) { raison = String(e.message || e); }
+    if (raison) { var o = fenetre("<h2>Pas encore</h2><p>" + esc(raison) + '</p><button class="ev-b p" data-x="1">Compris</button>'); o.querySelector("[data-x]").onclick = function () { o.remove(); }; return; }
+    if (S.horsLigne) {
+      var ok = membres.map(function (m) { return telecharger(nomFichier(m, C.activite), ficheDe(m), "text/html"); });
+      var o2 = fenetre("<h2>Fiches téléchargées</h2><p>" + membres.map(function (m) { return esc(nomFichier(m, C.activite)); }).join("<br>") + '</p><p class="ev-sm">Déposez-les sur la page de dépôt des travaux.</p><button class="ev-b p" data-x="1">Fermer</button>');
+      o2.querySelector("[data-x]").onclick = function () { o2.remove(); }; return;
+    }
+    await sauver(true);
+    var etat = membres.map(function (m) { return { m: m, code: codes[m.nomComplet] || null, res: null }; });
+    var ov = fenetre("");
+    function dessine() {
+      var sd = S.sousDossiers || [];
+      ov.firstChild.innerHTML = "<h2>Rendre le travail</h2>" + (membres.length > 1 ? '<p class="ev-sm">Chaque élève reçoit sa fiche dans son propre dossier. Les coéquipiers dont le code n\'est plus en mémoire le retapent ici.</p>' : "") +
+        (sd.length ? '<label for="ev-sd">Dossier</label><select id="ev-sd" class="ev-tx">' + sd.map(function (d) { return "<option>" + esc(d) + "</option>"; }).join("") + '<option value="">(dossier élève)</option></select>' : "") +
+        '<ul class="ev-list">' + etat.map(function (x, i) {
+          return "<li><b>" + esc(x.m.prenom + " " + x.m.nom) + '</b><span class="ev-sm">' + esc(nomFichier(x.m, C.activite)) + "</span>" +
+            (x.res === "ok" ? '<span class="ev-ok">✔ déposée</span>' : x.code ? (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : '<span class="ev-sm">prêt</span>') :
+              '<input class="ev-in" style="max-width:9em;font-size:16px" type="password" autocomplete="off" placeholder="son code" data-i="' + i + '">' + (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : "")) + "</li>";
+        }).join("") + "</ul>" +
+        '<div class="ev-row"><button class="ev-b p" data-go="1">' + (etat.some(function (x) { return x.res && x.res !== "ok"; }) ? "Réessayer" : "Déposer") + '</button><button class="ev-b" data-x="1">' + (etat.every(function (x) { return x.res === "ok"; }) ? "Fermer" : "Annuler") + "</button></div>";
+    }
+    dessine();
+    ov.addEventListener("click", async function (e) {
+      if (e.target.closest("[data-x]")) { ov.remove(); return; }
+      if (!e.target.closest("[data-go]")) return;
+      var sdSel = ov.querySelector("#ev-sd"), sd = sdSel ? sdSel.value : "";
+      ov.querySelectorAll("input[data-i]").forEach(function (i) { var x = etat[+i.dataset.i]; x.saisi = i.value.toUpperCase().replace(/\s+/g, ""); });
+      e.target.disabled = true; e.target.textContent = "Dépôt en cours…";
+      for (var i = 0; i < etat.length; i++) {
+        var x = etat[i]; if (x.res === "ok") continue;
+        try {
+          if (!x.code) {
+            if (!x.saisi) throw new Error("code manquant");
+            var j = await appel({ action: "connexion", code: x.saisi });
+            if (String(j.nom) !== x.m.nomComplet) throw new Error("ce code n'est pas celui de " + x.m.prenom + " " + x.m.nom);
+            x.code = x.saisi; codes[x.m.nomComplet] = x.saisi;
+          }
+          var corps = { action: "deposer", code: x.code, sousDossier: sd, nomFichier: nomFichier(x.m, C.activite), typeMime: "text/html", contenu: b64(ficheDe(x.m)), activite: C.activite, groupe: membres.length > 1 ? membres.map(function (m) { return m.nomComplet; }).join(" + ") : "" };
+          try { await appel(corps); } catch (err) { if (sd && /Sous-dossier introuvable/.test(err.message)) { corps.sousDossier = ""; await appel(corps); } else throw err; }
+          x.res = "ok";
+        } catch (err) { x.res = err.message; }
+      }
+      dessine();
+    });
+  }
+  function ficheDe(m) {
+    var aj = (ajust || {})[m.nomComplet] || null, el = { nom: m.nom, prenom: m.prenom, classe: m.classe };
+    var d = C.fiche({ eleve: el, groupe: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }), ajust: aj }) || {};
+    d.activite = C.activite; d.eleve = { nom: m.nom, prenom: m.prenom, classe: m.classe, nomComplet: m.prenom + " " + m.nom }; d.groupe = membres.map(function (x) { return x.prenom + " " + x.nom; });
+    if (d.sur20 == null) d.sur20 = !!C.sur20; d.ajust = aj; d.titre = d.titre || C.titre;
+    return ficheHTML(d);
+  }
+
+  /* ---------- API publique ---------- */
+  var api = {
+    version: "1.0",
+    init: function (cfg) {
+      C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
+      var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };
+      var restAct = C.restaurer; C.restaurer = function (e) { ajust = e && e.__ajust ? e.__ajust : null; return restAct(e); };
+      styles();
+      var go = function () {
+        var s = jget(sessionStorage, SESS), loc = jget(localStorage, cleLocale());
+        if (s && s.code) {
+          S = s; codes = {}; codes[s.nomComplet] = s.code; membres = [moi()];
+          if (loc && loc.owner === proprietaire()) appliquer(loc.paquet); else connexion(s.code).catch(function () { S = null; barre(); fenetreConnexion(false); });
+          barre(); notifier();
+        } else { barre(); fenetreConnexion(false); }
+        timer = setInterval(function () { if (sale) sauver(); }, 30000);
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && sale) sauver(); });
+        addEventListener("beforeunload", function (e) { if (S && !S.horsLigne && sale) { sauver(); e.preventDefault(); e.returnValue = ""; } });
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    },
+    /** À appeler à chaque changement du travail de l'élève. */
+    modifie: function () { if (!S) return; sale = !S.horsLigne; ecrireLocal(); barre(); },
+    /** Élève connecté et groupe : {connecte, horsLigne, nom, prenom, classe, membres:[{nom,prenom,classe}]} */
+    identite: function () { var m = membres[0] || {}; return { connecte: !!S && !S.horsLigne, horsLigne: !!(S && S.horsLigne), nom: m.nom || "", prenom: m.prenom || "", classe: (S && S.classe) || "", membres: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }) }; },
+    /** Code professeur (MSMA) : ouvre la fenêtre si besoin, renvoie true si déverrouillé (15 min). */
+    prof: { verifier: demanderProf, actif: profActif },
+    niveau: function (taux) { var n = niveauDe(taux); return { code: n.code, lab: n.lab, couleur: n.col }; },
+    referentiel: REFERENTIEL,
+    ficheHTML: function (d) { return ficheHTML(d); },
+    rendre: function () { if (S) fenetreRendre(); else fenetreConnexion(true); },
+    enregistrer: function () { return sauver(true); }
+  };
+  window.Eleve = api;
+})();
+
+</script>
+
+<script>
+/* =====================================================================
+   RÉGLAGES DE LA PIÈCE (à modifier ici si la pièce change)
+   Repère : origine O en bas à gauche, Ref X = bord bas, Ref Y = bord gauche
+   ===================================================================== */
+const CONFIG = {
+  plaque: 100,          // dimension nominale (mm)
+  tolPhoto: 1.0,        // tolérance de la mesure par photo (mm) : la photo est moins précise que le pied à coulisse
+  tolPAC: 0.5,          // tolérance des entraxes au pied à coulisse (mm)
+  entraxe: 60,
+  trous: [
+    { id: "C1", x: 20, y: 20, op: "Taraudage M8" },
+    { id: "C2", x: 80, y: 20, op: "Taraudage M8" },
+    { id: "C3", x: 20, y: 80, op: "Lamage Ø10 (vis M5)" },
+    { id: "C4", x: 80, y: 80, op: "Lamage Ø10 (vis M5)" },
+    { id: "C0", x: 50, y: 50, op: "Pas d'usinage (repère)" }
+  ],
+  coins: [
+    { id: "O", lab: "Coin bas gauche (origine O)", x: 0, y: 0 },
+    { id: "A", lab: "Coin bas droit", x: 100, y: 0 },
+    { id: "B", lab: "Coin haut droit", x: 100, y: 100 },
+    { id: "D", lab: "Coin haut gauche", x: 0, y: 100 }
+  ]
+};
+
+/* ---------------- Contenu pédagogique ---------------- */
+const DEROULE = [
+  ["0 h 00", "Accueil, EPI, connexion, photo de ma pièce", "15 min"],
+  ["0 h 15", "Étape 1 : contrôle de la pièce sur la photo", "20 min"],
+  ["0 h 35", "Étape 2 : mesures au pied à coulisse", "15 min"],
+  ["0 h 50", "Étapes 3 et 4 : préparation (gamme, outils, sécurité)", "25 min"],
+  ["1 h 15", "Étape 5a : perçage Ø6,8 + taraudage M8 de C1 et C2", "40 min"],
+  ["1 h 55", "Pause", "10 min"],
+  ["2 h 05", "Étape 5b : lamage Ø10 de C3 et C4", "40 min"],
+  ["2 h 45", "Étape 5c : 4 chanfreins 5 × 45° (traçage, sciage, limage)", "50 min"],
+  ["3 h 35", "Étape 6 : contrôle final, photo, bilan, rendu", "15 min"],
+  ["3 h 50", "Nettoyage et rangement du poste", "10 min"]
+];
+
+const QUIZ = {
+  prep: {
+    titre: "Préparation : gamme et outillage", pts: 4, C: ["C1.4"],
+    questions: [
+      { q: "Diamètre de l'avant-trou pour tarauder en M8 (pas 1,25 mm) ?", c: ["Ø6 mm (on garde le trou)", "Ø6,8 mm", "Ø7,5 mm", "Ø8 mm"], r: 1, aide: "Règle : Ø avant-trou = Ø nominal − pas = 8 − 1,25 = 6,75 → foret Ø6,8. Le trou Ø6 est trop petit : il faut repercer." },
+      { q: "Dans quel ordre utilise-t-on le jeu de tarauds ?", c: ["Finisseur, puis ébaucheur", "Ébaucheur (n°1), intermédiaire (n°2), finisseur (n°3)", "N'importe lequel suffit"], r: 1, aide: "Du taraud le plus conique (ébaucheur, 1 bague) au finisseur (3 bagues)." },
+      { q: "Pendant le taraudage, tous les demi-tours…", c: ["J'appuie plus fort sur le tourne-à-gauche", "Je reviens d'environ 1/4 de tour pour casser le copeau", "Je change de taraud"], r: 1, aide: "Le retour en arrière casse le copeau et évite de casser le taraud." },
+      { q: "Que met-on sur le taraud ?", c: ["De l'eau", "De l'huile de coupe", "Rien"], r: 1, aide: "L'huile de coupe facilite la coupe et protège le taraud." },
+      { q: "Comment vérifier que le taraud est bien perpendiculaire à la pièce ?", c: ["À l'œil seulement", "Avec une équerre, dans deux directions à 90°", "Avec le réglet posé à plat"], r: 1, aide: "On contrôle l'équerrage sur deux faces, après 2 ou 3 tours." },
+      { q: "C3 et C4 font déjà Ø6. Pour y passer une vis M5, je…", c: ["les reperce à Ø4,2", "les garde : Ø6 sert de trou de passage", "les taraude en M6"], r: 1, aide: "Une vis M5 passe dans un trou de 5,5 à 6 mm : le Ø6 existant convient, et il guide le pilote de la fraise." },
+      { q: "Quel outil pour le lamage Ø10 ?", c: ["Un foret Ø10", "Une fraise à lamer Ø10 avec pilote Ø6", "Une fraise conique à 90°"], r: 1, aide: "Le pilote se guide dans le trou Ø6 : le lamage est bien centré et à fond plat." },
+      { q: "Vitesse de rotation pour lamer Ø10 dans l'acier avec Vc = 20 m/min ? (N = 1000 × Vc ÷ (π × D))", c: ["64 tr/min", "637 tr/min", "1 273 tr/min", "2 000 tr/min"], r: 1, aide: "N = 1000 × 20 ÷ (3,14 × 10) ≈ 637 tr/min : on prend la vitesse la plus proche, en dessous." },
+      { q: "Pour tracer un chanfrein 5 × 45°, j'utilise :", c: ["Le trusquin seul", "Le réglet (2 repères à 5 mm) puis la pointe à tracer, ou le rapporteur d'angle réglé à 45°", "Le compas"], r: 1, aide: "On reporte 5 mm sur chaque bord depuis le coin, puis on relie (contrôle au rapporteur à 45°)." },
+      { q: "Où passe le trait de scie ?", c: ["Exactement sur le trait", "À 0,5–1 mm du trait, côté chute", "Côté pièce"], r: 1, aide: "On garde de la matière pour finir à la lime jusqu'au trait." }
+    ]
+  },
+  secu: {
+    titre: "Sécurité au poste", pts: 2, C: ["C1.7"],
+    questions: [
+      { q: "Je porte des gants pour tenir la pièce pendant le perçage.", c: ["Vrai", "Faux"], r: 1, aide: "Faux : un gant peut être happé par le foret. La pièce est bridée." },
+      { q: "La pièce est serrée dans l'étau de la perceuse, jamais tenue à la main.", c: ["Vrai", "Faux"], r: 0, aide: "Vrai : si le foret accroche, la pièce tourne et coupe." },
+      { q: "J'enlève les copeaux à la main ou en soufflant.", c: ["Vrai", "Faux"], r: 1, aide: "Faux : pinceau ou crochet, machine arrêtée." },
+      { q: "Je peux utiliser une lime sans manche si je fais attention.", c: ["Vrai", "Faux"], r: 1, aide: "Faux : la soie de la lime peut entrer dans la main." },
+      { q: "Lunettes, cheveux attachés, manches serrées, pas de bijou pendant le perçage.", c: ["Vrai", "Faux"], r: 0, aide: "Vrai : ce sont les règles d'or du poste de perçage." }
+    ]
+  }
+};
+
+const OPS = [
+  { id: "tar", titre: "5a · Perçage Ø6,8 et taraudage M8 de C1 et C2", C: ["C3.2"], pts: 2,
+    etapes: ["Vérifier le Ø des trous C1 et C2 (5 mm) au pied à coulisse.", "Faire un léger chanfrein d'entrée (fraise conique ou foret Ø10, 1 tour à la main).", "Serrer la pièce dans l'étau, bien à plat.", "Taraud n°1 + huile : 2 tours, contrôler l'équerrage dans deux directions.", "Avancer : 1/2 tour en avant, 1/4 de tour en arrière.", "Passer les tarauds n°2 puis n°3.", "Contrôler : une vis M8 entre à la main, sans jeu ni point dur."],
+    critere: "Vis M8 qui entre à la main, perpendiculaire, filet propre" },
+  { id: "lam", titre: "5b · Lamage Ø10 de C3 et C4", C: ["C3.2"], pts: 2,
+    etapes: ["Vérifier C3 et C4 (Ø6, passage de vis M5), pièce bridée sur cales.", "Monter la fraise à lamer Ø10 – pilote Ø6, régler ≈ 630 tr/min.", "Régler la butée de profondeur à 3,5 mm.", "Lamer avec huile, avance douce, remonter souvent.", "Contrôler la profondeur à la jauge du pied à coulisse (3,5 ± 0,2 mm).", "Contrôler avec une vis M5 tête cylindrique : la tête ne dépasse pas."],
+    critere: "Profondeur 3,5 ± 0,2 mm, fond plat, centré sur le trou" },
+  { id: "cha", titre: "5c · Quatre chanfreins 5 × 45° (sciage + limage)", C: ["C3.2"], pts: 2,
+    etapes: ["Tracer les 4 chanfreins : repères à 5 mm de chaque coin sur les deux bords, relier à la pointe à tracer.", "Serrer la pièce dans l'étau, trait vertical, près des mordaches.", "Scier à 0,5–1 mm du trait côté chute, lame bien tendue, toute la longueur de la lame.", "Limer au trait : lime bâtarde puis lime douce, mouvements croisés.", "Contrôler au rapporteur d'angle (45°) et au réglet (5 mm).", "Ébavurer toutes les arêtes et les trous."],
+    critere: "Chanfreins au trait (5 ± 0,5 mm), 45°, arêtes ébavurées" }
+];
+
+const NIV = [ // niveaux de la grille professeur
+  { v: "", lab: "— à évaluer —" },
+  { v: "0", lab: "Non fait", k: 0 },
+  { v: "1", lab: "À reprendre", k: 1 / 3 },
+  { v: "2", lab: "Acceptable", k: 2 / 3 },
+  { v: "3", lab: "Conforme", k: 1 }
+];
+const AUTOS = [["ok", "😀 Réussi"], ["moyen", "😐 Moyen"], ["rate", "😟 À reprendre"]];
+
+/* ---------------- État ---------------- */
+function vierge() {
+  return {
+    onglet: 0,
+    photo: null, dim: { L: 100, H: 100 }, pts: {}, decl: {},
+    pac: { e: "", d: "", c12: "", c34: "", c13: "", c24: "" }, pacDecl: {},
+    quiz: { prep: { rep: {}, essais: 0, corrige: false, ok: false }, secu: { rep: {}, essais: 0, corrige: false, ok: false } },
+    ops: { tar: { fait: false, auto: "", rq: "", et: [] }, lam: { fait: false, auto: "", rq: "", prof: "", et: [] }, cha: { fait: false, auto: "", rq: "", cote: "", et: [] } },
+    simPAC: { ok: 0, essais: 0 },
+    epi: { lun: false, cheveux: false, poste: false },
+    fin: { photo: null, bilan: "" },
+    prof: { tar: "", lam: "", cha: "", sec: "", bilan: "", appr: "", date: "" }
+  };
+}
+let st = vierge();
+function maj() { Eleve.modifie(); }
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => { const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : null; };
+const f1 = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
+const r2 = x => Math.round(x * 100) / 100;
+
+/* ---------------- Géométrie : homographie photo → mm ---------------- */
+function homographie(src, dst) { // 4 points → matrice 3x3 (src → dst)
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  for (let c = 0; c < 8; c++) { // Gauss avec pivot
+    let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+    if (Math.abs(A[c][c]) < 1e-12) return null;
+    for (let r = 0; r < 8; r++) if (r !== c) { const k = A[r][c] / A[c][c]; for (let j = c; j < 8; j++) A[r][j] -= k * A[c][j]; b[r] -= k * b[c]; }
+  }
+  const h = b.map((v, i) => v / A[i][i]);
+  return [[h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1]];
+}
+function appH(H, [x, y]) { const w = H[2][0] * x + H[2][1] * y + 1; return [(H[0][0] * x + H[0][1] * y + H[0][2]) / w, (H[1][0] * x + H[1][1] * y + H[1][2]) / w]; }
+function coinsMm() { const L = num(st.dim.L) || CONFIG.plaque, Hh = num(st.dim.H) || CONFIG.plaque; return [[0, 0], [L, 0], [L, Hh], [0, Hh]]; }
+function matrices() {
+  if (!CONFIG.coins.every(c => st.pts[c.id])) return null;
+  const src = CONFIG.coins.map(c => st.pts[c.id]), dst = coinsMm();
+  const H = homographie(src, dst), Hi = homographie(dst, src);
+  return H && Hi ? { H, Hi } : null;
+}
+function resultatsPhoto() { // position mesurée de chaque trou
+  const M = matrices(); if (!M) return null;
+  return CONFIG.trous.map(t => {
+    const p = st.pts[t.id]; if (!p) return { t, ok: null };
+    const [x, y] = appH(M.H, p), dx = x - t.x, dy = y - t.y, ecart = Math.hypot(dx, dy);
+    return { t, x, y, dx, dy, ecart, ok: Math.abs(dx) <= CONFIG.tolPhoto && Math.abs(dy) <= CONFIG.tolPhoto };
+  });
+}
+
+/* ---------------- Photo : chargement compressé ---------------- */
+function chargerImage(file, max, cb) {
+  const fr = new FileReader();
+  fr.onload = () => { const im = new Image(); im.onload = () => {
+    const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    cb(c.toDataURL("image/jpeg", 0.72), c.width, c.height);
+  }; im.src = fr.result; };
+  fr.readAsDataURL(file);
+}
+let IMG = null, IMGsrc = null, actif = "O";
+function imgPrete(cb) {
+  if (!st.photo) { IMG = null; return; }
+  if (IMG && IMGsrc === st.photo.data && IMG.complete) return cb && cb();
+  IMG = new Image(); IMGsrc = st.photo.data; IMG.onload = () => cb && cb(); IMG.src = st.photo.data;
+}
+const ORDRE = () => [...CONFIG.coins.map(c => c.id), ...CONFIG.trous.map(t => t.id)];
+
+function dessiner(cv, opts = {}) {
+  if (!IMG || !IMG.complete || !st.photo) return;
+  cv.width = st.photo.w; cv.height = st.photo.h;
+  const g = cv.getContext("2d"), s = Math.max(1.5, st.photo.w / 500);
+  g.drawImage(IMG, 0, 0);
+  const M = matrices();
+  if (M) { // gabarit théorique
+    g.lineWidth = s; g.strokeStyle = "rgba(0,190,90,.9)";
+    const poly = coinsMm().map(p => appH(M.Hi, p)); g.beginPath(); poly.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.stroke();
+    CONFIG.trous.forEach(t => {
+      g.setLineDash([4 * s, 3 * s]);
+      const ring = []; for (let a = 0; a <= 32; a++) ring.push(appH(M.Hi, [t.x + CONFIG.tolPhoto * Math.cos(a / 16 * Math.PI), t.y + CONFIG.tolPhoto * Math.sin(a / 16 * Math.PI)]));
+      [[t.x - 6, t.y, t.x + 6, t.y], [t.x, t.y - 6, t.x, t.y + 6]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(...appH(M.Hi, [a, b])); g.lineTo(...appH(M.Hi, [c, d])); g.stroke(); });
+      g.setLineDash([]); g.beginPath(); ring.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
+    });
+  }
+  ORDRE().forEach(id => {
+    const p = st.pts[id]; if (!p) return;
+    const on = !opts.fiche && id === actif;
+    g.strokeStyle = on ? "#ff2a1a" : "#ffd400"; g.fillStyle = g.strokeStyle; g.lineWidth = 1.6 * s;
+    g.beginPath(); g.arc(p[0], p[1], 5 * s, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(p[0] - 9 * s, p[1]); g.lineTo(p[0] + 9 * s, p[1]); g.moveTo(p[0], p[1] - 9 * s); g.lineTo(p[0], p[1] + 9 * s); g.stroke();
+    g.font = `bold ${Math.round(11 * s)}px sans-serif`; g.lineWidth = 3 * s; g.strokeStyle = "rgba(0,0,0,.7)";
+    g.strokeText(id, p[0] + 7 * s, p[1] - 7 * s); g.fillText(id, p[0] + 7 * s, p[1] - 7 * s);
+  });
+}
+function loupe() {
+  const L = $("#loupe"); if (!L || !IMG || !st.photo) return;
+  const g = L.getContext("2d"); L.width = L.height = 150; g.fillStyle = "#000"; g.fillRect(0, 0, 150, 150);
+  const p = st.pts[actif]; if (!p) return;
+  const z = 2, r = 75 / z; g.imageSmoothingEnabled = false;
+  g.drawImage(IMG, p[0] - r, p[1] - r, 2 * r, 2 * r, 0, 0, 150, 150);
+  g.strokeStyle = "#ff2a1a"; g.lineWidth = 1; g.beginPath(); g.moveTo(75, 40); g.lineTo(75, 110); g.moveTo(40, 75); g.lineTo(110, 75); g.stroke();
+  g.beginPath(); g.arc(75, 75, 12, 0, 7); g.stroke();
+}
+
+/* =====================================================================
+   AIDES VISUELLES : plan coté, guides animés pas à pas, simulateur de pied à coulisse
+   ===================================================================== */
+
+/* Vidéos : id = identifiant YouTube vérifié ; sinon "recherche" ouvre une recherche YouTube.
+   Le professeur peut remplacer une recherche par l'id d'une vidéo de son choix. */
+const VIDEOS = {
+  pac:   { id: "J0bYD3_n1Z4", titre: "Lire un pied à coulisse (ressource Éduscol)" },
+  photo: null,
+  tar:   { recherche: "tarauder à la main jeu de 3 tarauds tourne à gauche", titre: "Tarauder à la main" },
+  lam:   { recherche: "lamage fraise à lamer pilote perceuse", titre: "Lamer avec une fraise à pilote" },
+  cha:   { recherche: "sciage à la main métal scie à métaux étau limage ajustage", titre: "Scier et limer à la main" }
+};
+
+/* ---------- Briques de dessin ---------- */
+const DEFS = `<defs>
+ <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2230"/></marker>
+ <marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d62b1f"/></marker>
+ <marker id="flv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b4bb5"/></marker>
+ <linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e7ec"/><stop offset=".5" stop-color="#b9c0c9"/><stop offset="1" stop-color="#d5dae0"/></linearGradient>
+ <linearGradient id="acier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d98a5"/><stop offset=".5" stop-color="#cfd6de"/><stop offset="1" stop-color="#7d8894"/></linearGradient>
+ <pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d9dde3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#6b7480" stroke-width="1.2"/></pattern>
+</defs>`;
+const SC = (body, vb = "0 0 320 200") => `<svg viewBox="${vb}" class="scene" xmlns="http://www.w3.org/2000/svg">${DEFS}${body}</svg>`;
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 11}" ${o.a ? `text-anchor="${o.a}"` : ""} fill="${o.c || "#1d2230"}" font-weight="${o.b ? 700 : 400}" font-family="system-ui,Arial,sans-serif">${s}</text>`;
+const OK = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="#1f8a4c"/><path d="M${x - 5},${y} l4,4 l7,-8" stroke="#fff" stroke-width="2.5" fill="none"/>`;
+const KO = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="#d62b1f"/><path d="M${x - 4},${y - 4} l8,8 M${x + 4},${y - 4} l-8,8" stroke="#fff" stroke-width="2.5"/>`;
+const ANIM_DASH = (len, dur = "2s", rep = "indefinite") => `stroke-dasharray="${len}" stroke-dashoffset="${len}"><animate attributeName="stroke-dashoffset" from="${len}" to="0" dur="${dur}" repeatCount="${rep}" fill="freeze"/`;
+function etau(x, y, w = 140) { // étau vu de face, mâchoires en haut à y
+  return `<g><rect x="${x}" y="${y}" width="22" height="46" fill="#4a5a6a"/><rect x="${x + w - 22}" y="${y}" width="22" height="46" fill="#4a5a6a"/>
+  <rect x="${x + 18}" y="${y}" width="6" height="28" fill="#b08d57"/><rect x="${x + w - 24}" y="${y}" width="6" height="28" fill="#b08d57"/>
+  <rect x="${x - 6}" y="${y + 46}" width="${w + 12}" height="16" rx="3" fill="#3b4856"/>
+  ${T(x + w / 2, y + 74, "étau (mordaches en alu)", { a: "middle", fs: 10, c: "#5a6878" })}</g>`;
+}
+/* pied à coulisse schématique : x0 = bec fixe, o = ouverture (px), y = règle */
+function caliper(x0, y, o, opts = {}) {
+  const L = opts.L || 250, gr = [];
+  for (let i = 0; i <= L - 30; i += 6) gr.push(`<line x1="${x0 + 8 + i}" y1="${y}" x2="${x0 + 8 + i}" y2="${y + (i % 30 ? 4 : 7)}" stroke="#333" stroke-width=".7"/>`);
+  const xs = x0 + o;
+  return `<g>
+   <rect x="${x0}" y="${y - 2}" width="${L}" height="16" fill="url(#acier)" stroke="#555" stroke-width=".8"/>${gr.join("")}
+   <path d="M${x0},${y + 14} h12 v${opts.bas || 46} l-6,8 h-6 z" fill="url(#acier)" stroke="#555" stroke-width=".8"/>
+   <path d="M${x0 + 2},${y - 2} v-18 l5,-6 v24 z" fill="url(#acier)" stroke="#555" stroke-width=".8"/>
+   <g ${opts.anim || ""}>
+    <rect x="${xs}" y="${y - 6}" width="44" height="26" rx="2" fill="#9aa6b3" stroke="#555" stroke-width=".8"/>
+    <rect x="${xs + 4}" y="${y + 12}" width="36" height="6" fill="#e8ecf0" stroke="#777" stroke-width=".5"/>
+    <path d="M${xs},${y + 20} h-12 v${(opts.bas || 46) - 6} l6,8 h6 z" fill="url(#acier)" stroke="#555" stroke-width=".8"/>
+    <path d="M${xs},${y - 6} v-14 l-5,-6 v20 z" fill="url(#acier)" stroke="#555" stroke-width=".8"/>
+    <rect x="${xs + 16}" y="${y - 13}" width="8" height="7" fill="#555"/>
+    ${opts.jauge ? `<rect x="${xs + 44}" y="${y + 4}" width="${opts.jauge}" height="3" fill="#777"/>` : ""}
+   </g></g>`;
+}
+
+/* ---------- Plan coté de la pièce ---------- */
+function planSVG(hl = []) {
+  const k = 2.4, X0 = 78, Y0 = 300, px = x => X0 + x * k, py = y => Y0 - y * k, c = 5 * k;
+  const on = key => !hl.length || hl.includes(key) ? " on" : "";
+  const dimH = (x1, x2, y, t, yref) => `<line class="c" x1="${x1}" y1="${yref}" x2="${x1}" y2="${y + 4}" stroke-width=".6"/><line class="c" x1="${x2}" y1="${yref}" x2="${x2}" y2="${y + 4}" stroke-width=".6"/>
+     <line class="c" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" marker-start="url(#fl)" marker-end="url(#fl)" stroke-width=".9"/>${T((x1 + x2) / 2, y - 3, t, { a: "middle", fs: 11 })}`;
+  const dimV = (y1, y2, x, t, xref) => `<line class="c" x1="${xref}" y1="${y1}" x2="${x - 4}" y2="${y1}" stroke-width=".6"/><line class="c" x1="${xref}" y1="${y2}" x2="${x - 4}" y2="${y2}" stroke-width=".6"/>
+     <line class="c" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" marker-start="url(#fl)" marker-end="url(#fl)" stroke-width=".9"/><text x="${x - 4}" y="${(y1 + y2) / 2}" font-size="11" text-anchor="middle" transform="rotate(-90 ${x - 4} ${(y1 + y2) / 2})" font-family="system-ui,Arial">${t}</text>`;
+  const axe = (x, y) => `<line x1="${px(x) - 14}" y1="${py(y)}" x2="${px(x) + 14}" y2="${py(y)}" stroke="#5b4bb5" stroke-width=".6" stroke-dasharray="6 2 1 2"/><line x1="${px(x)}" y1="${py(y) - 14}" x2="${px(x)}" y2="${py(y) + 14}" stroke="#5b4bb5" stroke-width=".6" stroke-dasharray="6 2 1 2"/>`;
+  const contour = `M${px(0) + c},${py(0)} L${px(100) - c},${py(0)} L${px(100)},${py(0) - c} L${px(100)},${py(100) + c} L${px(100) - c},${py(100)} L${px(0) + c},${py(100)} L${px(0)},${py(100) + c} L${px(0)},${py(0) - c} Z`;
+  const tar = (x, y) => `<circle class="c" cx="${px(x)}" cy="${py(y)}" r="${3.4 * k}" fill="#fff" stroke-width="1.6"/><path class="c" d="M${px(x) + 4 * k},${py(y)} A${4 * k},${4 * k} 0 1 0 ${px(x)},${py(y) + 4 * k}" fill="none" stroke-width=".7"/>`;
+  const lam = (x, y) => `<circle class="c" cx="${px(x)}" cy="${py(y)}" r="${5 * k}" fill="#fff" stroke-width="1.4"/><circle class="c" cx="${px(x)}" cy="${py(y)}" r="${3 * k}" fill="#fff" stroke-width="1.4"/>`;
+  return `<svg viewBox="0 0 400 392" class="plan" xmlns="http://www.w3.org/2000/svg">${DEFS}
+   <style>.plan .c{stroke:#1d2230}.plan g.k{opacity:.28}.plan g.k.on{opacity:1}.plan g.k.on .c{stroke:#d62b1f}.plan g.k.on text{fill:#d62b1f;font-weight:700}</style>
+   <path d="${contour}" fill="#f1f3f6" stroke="#1d2230" stroke-width="1.8"/>
+   <g class="k${on("cha")}"><path class="c" d="M${px(100) - c},${py(100)} L${px(100)},${py(100) + c}" stroke-width="2.4"/>
+     <line class="c" x1="${px(100) - c / 2}" y1="${py(100) + c / 2}" x2="${px(100) + 30}" y2="18" stroke-width=".7"/>${T(396, 14, "4 chanfreins 5 × 45°", { fs: 11, a: "end" })}</g>
+   ${[[20, 20], [80, 20], [20, 80], [80, 80], [50, 50]].map(([x, y]) => axe(x, y)).join("")}
+   <g class="k${on("tar")}">${tar(20, 20)}${tar(80, 20)}<line class="c" x1="${px(80) + 6}" y1="${py(20) + 6}" x2="${px(100) + 10}" y2="${py(0) + 14}" stroke-width=".7"/>${T(px(100) + 10, py(0) + 26, "2 × M8", { fs: 11 })}</g>
+   <g class="k${on("lam")}">${lam(20, 80)}${lam(80, 80)}<line class="c" x1="${px(80) + 9}" y1="${py(80) - 9}" x2="${px(100) + 8}" y2="80" stroke-width=".7"/>${T(px(100) + 10, 62, "2 × Ø6", { fs: 11 })}${T(px(100) + 10, 75, "lamage Ø10", { fs: 11 })}${T(px(100) + 10, 88, "prof. 3,5", { fs: 11 })}</g>
+   <g class="k${on("c0")}"><circle class="c" cx="${px(50)}" cy="${py(50)}" r="${3 * k}" fill="#fff" stroke-width="1.6"/>${T(px(50) + 10, py(50) + 19, "Ø6", { fs: 10 })}</g>
+   ${["C1:20:20", "C2:80:20", "C3:20:80", "C4:80:80", "C0:50:50"].map(s => { const [n, x, y] = s.split(":"); return T(px(+x) - 22, py(+y) - 9, n, { fs: 10, c: "#5b4bb5", b: 1 }); }).join("")}
+   <g class="k${on("pos")}">
+     ${dimH(px(0), px(20), Y0 + 24, "20", Y0 + 2)}${dimH(px(0), px(80), Y0 + 44, "80", Y0 + 2)}
+     ${dimV(py(0), py(20), X0 - 22, "20", X0 - 2)}${dimV(py(0), py(80), X0 - 42, "80", X0 - 2)}
+     ${dimH(px(0), px(50), Y0 + 64, "50", Y0 + 2)}
+   </g>
+   <g class="k${on("ent")}">${dimH(px(20), px(80), py(100) - 24, "60", py(80) - 14)}${dimV(py(20), py(80), px(100) + 52, "60", px(80) + 14)}</g>
+   <g class="k${on("dim")}">${dimV(py(0), py(100), X0 - 62, "100", X0 - 2)}</g>
+   <g class="k${on("ep")}">${T(16, 384, "Tôle acier ép. 5 – Ref X : bord bas – Ref Y : bord gauche", { fs: 10.5 })}</g>
+   <path d="M${px(0) - 8},${py(0) + 2} l8,8 l8,-8" fill="none" stroke="#5b4bb5" stroke-width="1.2"/>${T(px(0) + 14, Y0 + 13, "Ref X", { fs: 9, c: "#5b4bb5", b: 1 })}
+   ${T(X0 - 74, py(100) - 6, "Ref Y", { fs: 9, c: "#5b4bb5", b: 1 })}
+  </svg>`;
+}
+
+/* ---------- Scènes des guides ---------- */
+const piecePhoto = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="url(#met)" stroke="#555"/>` +
+  [[.2, .2], [.8, .2], [.2, .8], [.8, .8], [.5, .5]].map(([a, b]) => `<circle cx="${x + a * s}" cy="${y + s - b * s}" r="${s * .028}" fill="#1d2230"/>`).join("");
+
+const GUIDES = {
+ photo: { titre: "Photographier et pointer ma pièce", video: "photo", etapes: [
+  { t: "Pose ta pièce sur un fond sombre, <b>face tracée à plat vers le haut</b>. Tourne-la pour avoir <b>Ref X en bas</b> et <b>Ref Y à gauche</b>.",
+    svg: () => SC(`<rect x="60" y="10" width="200" height="180" rx="6" fill="#2b2f36"/>${piecePhoto(100, 30, 130)}
+     <path d="M100,172 h130" stroke="#d62b1f" stroke-width="4"/>${T(165, 188, "Ref X (bas)", { a: "middle", c: "#fff", b: 1 })}
+     <path d="M96,30 v130" stroke="#d62b1f" stroke-width="4"/><text x="86" y="95" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" transform="rotate(-90 86 95)">Ref Y (gauche)</text>
+     <circle cx="100" cy="160" r="5" fill="#ffd400"/>${T(108, 154, "O", { c: "#ffd400", b: 1 })}`) },
+  { t: "Tiens le téléphone <b>bien au-dessus</b> et <b>parallèle</b> à la pièce. Toute la pièce doit être dans l'image, sans ombre ni reflet.",
+    svg: () => SC(`<g><rect x="20" y="150" width="120" height="8" fill="url(#met)" stroke="#555"/><rect x="45" y="40" width="70" height="10" rx="3" fill="#1d2230"/>
+     <path d="M80,52 L28,148 M80,52 L132,148" stroke="#5b4bb5" stroke-dasharray="4 3"/>${OK(80, 20)}${T(80, 185, "parallèle : bon", { a: "middle", b: 1, c: "#1f8a4c" })}</g>
+     <g><rect x="180" y="150" width="120" height="8" fill="url(#met)" stroke="#555"/><rect x="215" y="55" width="70" height="10" rx="3" fill="#1d2230" transform="rotate(-28 250 60)"/>
+     <path d="M250,64 L182,148 M250,64 L300,140" stroke="#d62b1f" stroke-dasharray="4 3"/>${KO(250, 20)}${T(240, 185, "penché : la pièce est déformée", { a: "middle", b: 1, c: "#d62b1f" })}</g>`) },
+  { t: "Touche les points <b>dans l'ordre</b> : les 4 coins (O, A, B, D) puis le centre des trous (C1, C2, C3, C4, C0). L'appli passe toute seule au point suivant.",
+    svg: () => { const s = 150, x = 85, y = 25, P = [["O", 0, 0], ["A", 1, 0], ["B", 1, 1], ["D", 0, 1], ["C1", .2, .2], ["C2", .8, .2], ["C3", .2, .8], ["C4", .8, .8], ["C0", .5, .5]];
+      return SC(`${piecePhoto(x, y, s)}` + P.map(([n, a, b], i) => { const cx = x + a * s, cy = y + s - b * s;
+        return `<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${(i / 10).toFixed(2)};${((i + .5) / 10).toFixed(2)};1" dur="9s" repeatCount="indefinite"/>
+        <circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="#ff2a1a" stroke-width="2"/><path d="M${cx - 10},${cy} h20 M${cx},${cy - 10} v20" stroke="#ff2a1a" stroke-width="1.4"/>
+        ${T(cx + (a === 1 ? 9 : -9), cy + (b === 0 ? 16 : -9), (i + 1) + "·" + n, { a: a === 1 ? "start" : "end", fs: 10, b: 1, c: "#5b4bb5" })}</g>`; }).join("")); } },
+  { t: "Règle le point avec les <b>flèches</b> en regardant la <b>loupe</b> : la croix rouge doit être <b>au centre du trou</b> (ou pile dans le coin).",
+    svg: () => SC(`<circle cx="100" cy="100" r="75" fill="#b9c0c9" stroke="#5b4bb5" stroke-width="3"/><circle cx="100" cy="100" r="30" fill="#1d2230"/>
+     <g><animateTransform attributeName="transform" type="translate" values="18,-12;18,-12;0,0;0,0" keyTimes="0;.3;.7;1" dur="3s" repeatCount="indefinite"/>
+     <path d="M100,65 v70 M65,100 h70" stroke="#ff2a1a" stroke-width="1.5"/><circle cx="100" cy="100" r="12" fill="none" stroke="#ff2a1a" stroke-width="1.5"/></g>
+     <g transform="translate(210,55)">${["0,-1:↑:40,0", "-1,0:←:0,40", "1,0:→:80,40", "0,1:↓:40,80"].map(s => { const [, l, p] = s.split(":"); const [a, b] = p.split(","); return `<rect x="${a}" y="${b}" width="36" height="36" rx="6" fill="#fff" stroke="#bdb6de"/>${T(+a + 18, +b + 24, l, { a: "middle", fs: 16 })}`; }).join("")}</g>`) }
+ ]},
+
+ pac: { titre: "Utiliser le pied à coulisse", video: "pac", etapes: [
+  { t: "Les parties du pied à coulisse. Il mesure les <b>extérieurs</b>, les <b>intérieurs</b> et les <b>profondeurs</b> au 1/50 de mm (0,02 mm).",
+    svg: () => SC(`${caliper(20, 70, 110, { jauge: 120 })}
+     ${T(10, 160, "becs extérieurs", { fs: 10 })}<path d="M40,150 L28,132" stroke="#5b4bb5" marker-end="url(#flv)"/>
+     ${T(8, 28, "becs intérieurs", { fs: 10 })}<path d="M30,32 L26,48" stroke="#5b4bb5" marker-end="url(#flv)"/>
+     ${T(100, 28, "vis de blocage", { fs: 10 })}<path d="M150,32 L150,54" stroke="#5b4bb5" marker-end="url(#flv)"/>
+     ${T(150, 112, "vernier", { fs: 10 })}<path d="M170,104 L158,88" stroke="#5b4bb5" marker-end="url(#flv)"/>
+     ${T(210, 46, "règle graduée (mm)", { fs: 10 })}<path d="M245,50 L240,68" stroke="#5b4bb5" marker-end="url(#flv)"/>
+     ${T(220, 112, "jauge de profondeur", { fs: 10 })}<path d="M270,104 L270,80" stroke="#5b4bb5" marker-end="url(#flv)"/>`) },
+  { t: "<b>Avant de mesurer</b> : essuie les becs, ferme-les. Le <b>0 du vernier</b> doit être <b>en face du 0 de la règle</b>. Sinon, préviens le professeur.",
+    svg: () => { let g = ""; for (let i = 0; i <= 26; i++) g += `<line x1="${20 + i * 11}" y1="70" x2="${20 + i * 11}" y2="${70 + (i % 5 ? 12 : 22)}" stroke="#1d2230" stroke-width="1.2"/>`;
+      let v = ""; for (let i = 0; i <= 10; i++) v += `<line x1="${20 + i * 10.78}" y1="102" x2="${20 + i * 10.78}" y2="${102 + (i % 5 ? 10 : 18)}" stroke="#1d2230" stroke-width="1.2"/>`;
+      return SC(`<rect x="10" y="62" width="300" height="34" fill="#e7ebef" stroke="#888"/>${g}${T(20, 58, "0", { a: "middle", b: 1 })}${T(75, 58, "5", { a: "middle" })}${T(130, 58, "10", { a: "middle" })}
+       <rect x="10" y="98" width="140" height="34" fill="#cfd6de" stroke="#888"/>${v}${T(20, 148, "0", { a: "middle", b: 1, c: "#d62b1f" })}
+       <path d="M20,96 v6" stroke="#d62b1f" stroke-width="4"/>${OK(260, 130)}${T(200, 175, "les deux zéros alignés", { a: "middle", b: 1, c: "#1f8a4c" })}`); } },
+  { t: "<b>Épaisseur de la tôle</b> : place la tôle au fond des <b>becs extérieurs</b>, bien perpendiculaire. Ferme <b>sans forcer</b>, bloque la vis, puis lis.",
+    svg: () => SC(`${caliper(30, 40, 60, { bas: 80, anim: `><animateTransform attributeName="transform" type="translate" values="40,0;0,0;0,0;40,0" keyTimes="0;.4;.8;1" dur="3s" repeatCount="indefinite"/` })}
+     <rect x="42" y="100" width="38" height="70" fill="url(#hach)" stroke="#333"/>${T(150, 150, "tôle (vue sur la tranche)", { fs: 10 })}<path d="M148,146 L84,140" stroke="#5b4bb5" marker-end="url(#flv)"/>
+     ${T(160, 185, "mesure près de la règle, pas au bout des becs", { a: "middle", fs: 10, c: "#5a6878" })}`) },
+  { t: "<b>Diamètre d'un trou</b> : entre les <b>becs intérieurs</b> dans le trou et ouvre-les. Bouge un peu le pied : garde la <b>plus grande</b> valeur.",
+    svg: () => SC(`<rect x="20" y="120" width="280" height="40" fill="url(#hach)" stroke="#333"/><rect x="120" y="120" width="60" height="40" fill="#fff" stroke="#333"/>
+     ${T(150, 178, "trou coupé (Ø)", { a: "middle", fs: 10 })}
+     <path d="M126,112 v26 l4,4" fill="none" stroke="#555" stroke-width="5"/>
+     <g><animateTransform attributeName="transform" type="translate" values="-30,0;0,0;0,0;-30,0" keyTimes="0;.4;.8;1" dur="3s" repeatCount="indefinite"/><path d="M174,112 v26 l-4,4" fill="none" stroke="#555" stroke-width="5"/></g>
+     <rect x="110" y="80" width="150" height="14" fill="url(#acier)" stroke="#555"/><path d="M126,94 v18 M174,94 v18" stroke="#555" stroke-width="5"/>
+     <line x1="120" y1="58" x2="180" y2="58" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(150, 52, "Ø", { a: "middle", b: 1, c: "#d62b1f" })}`) },
+  { t: "<b>Entraxe</b> : mets les becs intérieurs dans <b>les deux trous</b> et écarte-les (cote L). Puis calcule : <b>entraxe = L − Ø</b>. Exemple : 66,02 − 6,02 = 60,00 mm.",
+    svg: () => SC(`<rect x="10" y="80" width="300" height="70" fill="url(#met)" stroke="#555"/><circle cx="90" cy="115" r="16" fill="#1d2230"/><circle cx="230" cy="115" r="16" fill="#1d2230"/>
+     <path d="M90,99 v32 M230,99 v32" stroke="#5b4bb5" stroke-dasharray="5 2 1 2"/>
+     <g><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.85;1" dur="4s" repeatCount="indefinite"/><rect x="75" y="108" width="5" height="14" fill="#d62b1f"/><rect x="240" y="108" width="5" height="14" fill="#d62b1f"/></g>
+     <line x1="74" y1="62" x2="246" y2="62" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(160, 56, "L (mesurée)", { a: "middle", b: 1, c: "#d62b1f" })}
+     <line x1="90" y1="172" x2="230" y2="172" stroke="#1d2230" marker-start="url(#fl)" marker-end="url(#fl)"/>${T(160, 190, "entraxe = L − Ø", { a: "middle", b: 1 })}
+     <path d="M74,80 v-22 M246,80 v-22 M90,131 v45 M230,131 v45" stroke="#888" stroke-width=".6"/>`) },
+  { t: "<b>Lire le vernier</b> : 1) les mm entiers = le trait de la règle <b>juste avant le 0</b> du vernier. 2) cherche le trait du vernier <b>parfaitement aligné</b> : chaque trait vaut 0,02 mm. Entraîne-toi avec le simulateur !",
+    svg: () => { let g = "", v = "", x0 = 14, p = 11, vz = x0 + 23.46 * p - 230;
+      for (let i = 0; i <= 28; i++) g += `<line x1="${x0 + i * p}" y1="60" x2="${x0 + i * p}" y2="${60 + (i % 5 ? 12 : 22)}" stroke="#1d2230"/>`;
+      for (let i = 0; i <= 25; i++) { const x = 14 + 3.46 * p + i * 0.98 * p; v += `<line x1="${x}" y1="94" x2="${x}" y2="${94 + (i % 5 ? 10 : 18)}" stroke="${i === 23 ? "#d62b1f" : "#1d2230"}" stroke-width="${i === 23 ? 2.2 : 1}"/>`; }
+      return SC(`<rect x="4" y="52" width="312" height="40" fill="#e7ebef" stroke="#888"/>${g}${T(14, 48, "20", { a: "middle" })}${T(69, 48, "25", { a: "middle" })}${T(124, 48, "30", { a: "middle" })}
+       <rect x="40" y="92" width="276" height="34" fill="#cfd6de" stroke="#888"/>${v}${T(52, 140, "0", { a: "middle", b: 1, c: "#d62b1f" })}
+       <path d="M47,76 v14" stroke="#d62b1f" stroke-width="3"/>${T(10, 162, "① avant le 0 : 23 mm", { b: 1 })}${T(10, 180, "② trait n°23 aligné : 23 × 0,02 = 0,46 mm", { b: 1 })}${T(10, 197, "③ lecture : 23 + 0,46 = 23,46 mm", { b: 1, c: "#d62b1f" })}`); } },
+  { t: "<b>Profondeur</b> (lamage) : pose l'extrémité de la règle <b>à plat sur la pièce</b>, descends la jauge jusqu'au fond, lis.",
+    svg: () => SC(`<path d="M20,110 h110 v40 h60 v-40 h110 v70 h-280 z" fill="url(#hach)" stroke="#333"/>
+     <rect x="130" y="20" width="24" height="90" fill="url(#acier)" stroke="#555"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,-36;0,0;0,0;0,-36" keyTimes="0;.4;.85;1" dur="3s" repeatCount="indefinite"/><rect x="156" y="70" width="4" height="80" fill="#555"/></g>
+     <line x1="210" y1="110" x2="210" y2="150" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(218, 134, "profondeur 3,5", { b: 1, c: "#d62b1f" })}`) }
+ ]},
+
+ tar: { titre: "Taraudage M8 de C1 et C2", video: "tar", etapes: [
+  { t: "Tes trous font Ø6 : trop petit pour un M8. <b>Repercer C1 et C2 à Ø6,8</b> (8 − pas 1,25 = 6,75). Pièce bridée dans l'étau de perceuse, huile, environ 900 tr/min.",
+    svg: () => SC(`<rect x="40" y="90" width="240" height="50" fill="url(#hach)" stroke="#333"/><rect x="140" y="90" width="40" height="50" fill="#fff" stroke="#333"/>
+     <line x1="140" y1="70" x2="180" y2="70" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(160, 62, "Ø6 → Ø6,8", { a: "middle", b: 1, c: "#d62b1f", fs: 14 })}
+     ${T(160, 170, "M8 → Ø avant-trou = 8 − 1,25 ≈ 6,8 mm", { a: "middle", b: 1 })}`) },
+  { t: "Fais un petit <b>chanfrein d'entrée</b> : foret Ø10 tourné à la main (1 tour). Le taraud s'engagera droit.",
+    svg: () => SC(`<path d="M40,90 h96 l8,10 v40 h-104 z M184,90 h96 v50 h-104 v-40 z" fill="url(#hach)" stroke="#333"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,-20;0,0;0,0;0,-20" keyTimes="0;.4;.8;1" dur="3s" repeatCount="indefinite"/>
+     <path d="M126,30 h68 v40 l-34,26 l-34,-26 z" fill="url(#acier)" stroke="#555"/>${T(205, 50, "foret Ø10", { fs: 10 })}</g>
+     ${T(160, 170, "chanfrein léger, juste pour casser l'arête", { a: "middle", fs: 10.5 })}`) },
+  { t: "Serre la pièce dans l'<b>étau</b>, bien à plat et horizontale (cales parallèles dessous si besoin).",
+    svg: () => SC(`${etau(90, 90, 140)}<rect x="114" y="78" width="92" height="12" fill="url(#met)" stroke="#555"/>
+     <path d="M160,40 v30" stroke="#5b4bb5" marker-end="url(#flv)"/>${T(160, 34, "pièce horizontale", { a: "middle", b: 1, c: "#5b4bb5" })}`) },
+  { t: "Le <b>jeu de 3 tarauds</b> : n°1 ébaucheur (1 bague, très conique), n°2 intermédiaire (2 bagues), n°3 finisseur (3 bagues). Toujours dans l'ordre 1 → 2 → 3.",
+    svg: () => SC([1, 2, 3].map((n, i) => { const x = 50 + i * 90, cone = [34, 16, 6][i];
+      return `<rect x="${x}" y="20" width="22" height="40" fill="url(#acier)" stroke="#555"/><rect x="${x + 3}" y="14" width="16" height="10" fill="#666"/>
+       ${Array.from({ length: n }, (_, j) => `<rect x="${x}" y="${30 + j * 7}" width="22" height="3" fill="#d62b1f"/>`).join("")}
+       <path d="M${x},60 h22 v${100 - cone} l-${(22 - 8) / 2},${cone} h-8 l-${(22 - 8) / 2},-${cone} z" fill="url(#acier)" stroke="#555"/>
+       ${Array.from({ length: 12 }, (_, j) => `<line x1="${x}" y1="${66 + j * 8}" x2="${x + 22}" y2="${62 + j * 8}" stroke="#555" stroke-width=".7"/>`).join("")}
+       ${T(x + 11, 180, "n°" + n, { a: "middle", b: 1 })}${T(x + 11, 195, ["ébaucheur", "intermédiaire", "finisseur"][i], { a: "middle", fs: 10 })}`; }).join("")) },
+  { t: "Monte le n°1 dans le <b>tourne-à-gauche</b>, mets de l'<b>huile de coupe</b>. Engage 2 tours en appuyant légèrement, bien droit.",
+    svg: () => SC(`<rect x="60" y="130" width="200" height="30" fill="url(#hach)" stroke="#333"/><rect x="150" y="130" width="20" height="30" fill="#fff" stroke="#333"/>
+     <rect x="152" y="60" width="16" height="78" fill="url(#acier)" stroke="#555"/><rect x="70" y="52" width="180" height="10" rx="5" fill="#4a5a6a"/><rect x="150" y="46" width="20" height="22" fill="#3b4856"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,0;0,14;0,14" keyTimes="0;.5;1" dur="2s" repeatCount="indefinite"/><path d="M196,90 q4,10 0,14 q-4,-4 0,-14" fill="#e0b000"/></g>${T(206, 102, "huile", { fs: 10, c: "#b7791f", b: 1 })}
+     ${T(160, 190, "tourne-à-gauche : 2 mains, de chaque côté", { a: "middle", fs: 10.5 })}`) },
+  { t: "Après 2 tours, <b>contrôle l'équerrage</b> avec une équerre dans <b>deux directions à 90°</b>. Corrige tout de suite si le taraud penche.",
+    svg: () => SC(`<g><rect x="30" y="140" width="120" height="16" fill="url(#hach)" stroke="#333"/><rect x="84" y="60" width="12" height="82" fill="url(#acier)" stroke="#555"/>
+     <path d="M100,140 v-70 h6 v64 h40 v6 z" fill="#5b4bb5"/>${T(90, 180, "vue de face", { a: "middle", fs: 10 })}</g>
+     <g><rect x="170" y="140" width="120" height="16" fill="url(#hach)" stroke="#333"/><rect x="224" y="60" width="12" height="82" fill="url(#acier)" stroke="#555"/>
+     <path d="M220,140 v-70 h-6 v64 h-40 v6 z" fill="#5b4bb5"/>${T(230, 180, "vue de côté (tourné de 90°)", { a: "middle", fs: 10 })}</g>
+     ${OK(160, 30)}`) },
+  { t: "Le bon rythme : <b>½ tour en avant</b>, puis <b>¼ de tour en arrière</b> pour casser le copeau. Ne force jamais : si ça bloque, recule et remets de l'huile.",
+    svg: () => SC(`<circle cx="110" cy="100" r="70" fill="none" stroke="#e3e0f3" stroke-width="2"/>
+     <g><animateTransform attributeName="transform" type="rotate" values="0 110 100;180 110 100;90 110 100;270 110 100;180 110 100;360 110 100" keyTimes="0;.2;.35;.55;.7;1" dur="6s" repeatCount="indefinite"/>
+      <rect x="40" y="94" width="140" height="12" rx="6" fill="#4a5a6a"/><rect x="100" y="90" width="20" height="20" fill="#3b4856"/><circle cx="46" cy="100" r="4" fill="#d62b1f"/></g>
+     <circle cx="110" cy="100" r="5" fill="#cfd6de"/>
+     <g font-family="system-ui,Arial" font-size="14" font-weight="700">
+      <text x="200" y="80" fill="#1f8a4c">½ tour avant ↻<animate attributeName="opacity" values="1;1;.15;.15;1;1;.15" keyTimes="0;.2;.21;.55;.56;.7;.71" dur="6s" repeatCount="indefinite"/></text>
+      <text x="200" y="120" fill="#d62b1f">¼ tour arrière ↺<animate attributeName="opacity" values=".15;.15;1;1;.15;.15;1;1" keyTimes="0;.2;.21;.35;.36;.7;.71;1" dur="6s" repeatCount="indefinite"/></text></g>
+     ${T(200, 160, "vue de dessus", { fs: 10, c: "#5a6878" })}`) },
+  { t: "Passe le taraud <b>jusqu'au bout</b> (il sort dessous), ressors-le en dévissant. Recommence avec le <b>n°2</b> puis le <b>n°3</b>.",
+    svg: () => SC(`<rect x="60" y="100" width="200" height="30" fill="url(#hach)" stroke="#333"/><rect x="150" y="100" width="20" height="30" fill="#fff" stroke="#333"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,-40;0,26;0,26;0,-40" keyTimes="0;.45;.6;1" dur="4s" repeatCount="indefinite"/>
+     <rect x="152" y="40" width="16" height="70" fill="url(#acier)" stroke="#555"/><rect x="100" y="34" width="120" height="8" rx="4" fill="#4a5a6a"/></g>
+     ${T(160, 180, "n°1 → n°2 → n°3", { a: "middle", b: 1, fs: 14, c: "#5b4bb5" })}`) },
+  { t: "<b>Nettoie</b> (pinceau, chiffon) et <b>contrôle</b> : une vis M8 doit entrer <b>à la main</b>, sans point dur, et rester droite.",
+    svg: () => SC(`<rect x="60" y="120" width="200" height="30" fill="url(#hach)" stroke="#333"/><rect x="150" y="120" width="20" height="30" fill="#fff" stroke="#333"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,-30;0,0;0,0;0,-30" keyTimes="0;.5;.8;1" dur="3s" repeatCount="indefinite"/>
+     <rect x="140" y="62" width="40" height="22" rx="3" fill="#4a5a6a"/><rect x="152" y="84" width="16" height="64" fill="url(#acier)" stroke="#555"/>
+     ${Array.from({ length: 8 }, (_, j) => `<line x1="152" y1="${90 + j * 7}" x2="168" y2="${86 + j * 7}" stroke="#555" stroke-width=".8"/>`).join("")}</g>
+     ${OK(240, 70)}${T(160, 185, "vis M8 à la main : taraudage conforme", { a: "middle", b: 1, c: "#1f8a4c" })}`) }
+ ]},
+
+ lam: { titre: "Lamage Ø10 de C3 et C4", video: "lam", etapes: [
+  { t: "Pièce <b>serrée dans l'étau de perceuse</b>, sur <b>cales parallèles</b> (le foret ne doit pas toucher l'étau). Lunettes, pas de gants, cheveux attachés.",
+    svg: () => SC(`<rect x="70" y="140" width="180" height="24" fill="#3b4856"/><rect x="80" y="104" width="22" height="36" fill="#4a5a6a"/><rect x="218" y="104" width="22" height="36" fill="#4a5a6a"/>
+     <rect x="102" y="124" width="26" height="12" fill="#b08d57"/><rect x="192" y="124" width="26" height="12" fill="#b08d57"/>${T(160, 182, "cales parallèles", { a: "middle", fs: 10, c: "#b7791f", b: 1 })}
+     <rect x="102" y="112" width="116" height="12" fill="url(#met)" stroke="#555"/><rect x="154" y="30" width="12" height="76" fill="url(#acier)" stroke="#555"/>${T(176, 60, "fraise à lamer", { fs: 10 })}
+     <text x="30" y="40" font-size="26">🥽</text><text x="270" y="40" font-size="26">🚫🧤</text>`) },
+  { t: "<b>Pas besoin de repercer C3 et C4</b> : le trou <b>Ø6</b> sert de passage à la vis M5 et de guide au pilote. Vérifie-le au pied à coulisse et ébavure-le.",
+    svg: () => SC(`<rect x="60" y="100" width="200" height="40" fill="url(#hach)" stroke="#333"/><rect x="145" y="100" width="30" height="40" fill="#fff" stroke="#333"/>
+     <line x1="145" y1="152" x2="175" y2="152" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(188, 157, "Ø6", { b: 1, c: "#d62b1f", fs: 14 })}
+     <rect x="153" y="20" width="14" height="40" fill="#4a5a6a"/><rect x="155" y="60" width="10" height="34" fill="url(#acier)" stroke="#555"/>${T(176, 46, "vis M5", { fs: 10 })}
+     ${OK(240, 60)}${T(160, 190, "Ø6 : on le garde (passage de la vis M5)", { a: "middle", b: 1, fs: 12, c: "#1f8a4c" })}`) },
+  { t: "La <b>fraise à lamer</b> Ø10 a un <b>pilote Ø6</b> : il entre dans le trou Ø6 et guide l'outil. Le lamage est centré et à fond plat.",
+    svg: () => SC(`<rect x="146" y="10" width="28" height="70" fill="url(#acier)" stroke="#555"/>${T(184, 40, "queue (dans le mandrin)", { fs: 10 })}
+     <rect x="128" y="80" width="64" height="40" fill="url(#acier)" stroke="#555"/>${[0, 1, 2, 3].map(i => `<line x1="${136 + i * 16}" y1="80" x2="${136 + i * 16}" y2="120" stroke="#555"/>`).join("")}
+     ${T(200, 104, "dents Ø10", { fs: 10, b: 1 })}<rect x="151" y="120" width="18" height="40" fill="#cfd6de" stroke="#555"/>${T(180, 150, "pilote Ø6", { fs: 10, b: 1, c: "#d62b1f" })}`) },
+  { t: "Règle la <b>vitesse</b> : N = 1000 × Vc ÷ (π × D) = 1000 × 20 ÷ (3,14 × 10) ≈ <b>637 tr/min</b>. Prends la vitesse de la perceuse <b>juste en dessous</b>.",
+    svg: () => SC(`<rect x="40" y="30" width="240" height="80" rx="10" fill="#fff" stroke="#5b4bb5" stroke-width="2"/>
+     ${T(160, 62, "N = 1000 × Vc", { a: "middle", fs: 18, b: 1 })}<line x1="90" y1="72" x2="230" y2="72" stroke="#1d2230" stroke-width="1.5"/>${T(160, 94, "π × D", { a: "middle", fs: 18, b: 1 })}
+     ${T(40, 140, "Vc = 20 m/min (acier, outil ARS)", { fs: 11 })}${T(40, 158, "D = 10 mm (Ø de la fraise)", { fs: 11 })}${T(40, 184, "N ≈ 637 tr/min → on prend 560 ou 630", { fs: 12, b: 1, c: "#d62b1f" })}`) },
+  { t: "Règle la <b>butée de profondeur</b> : descends la fraise jusqu'à toucher la pièce, puis règle la butée <b>3,5 mm plus bas</b>.",
+    svg: () => SC(`<rect x="50" y="30" width="20" height="150" fill="#4a5a6a"/>${Array.from({ length: 14 }, (_, j) => `<line x1="70" y1="${40 + j * 10}" x2="${j % 5 ? 76 : 82}" y2="${40 + j * 10}" stroke="#fff"/>`).join("")}
+     <rect x="40" y="90" width="40" height="10" fill="#d62b1f"/>${T(90, 99, "butée", { b: 1, c: "#d62b1f" })}
+     <rect x="160" y="140" width="120" height="30" fill="url(#hach)" stroke="#333"/><rect x="202" y="70" width="36" height="40" fill="url(#acier)" stroke="#555"/>
+     <line x1="290" y1="110" x2="290" y2="140" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(248, 130, "3,5", { b: 1, c: "#d62b1f" })}`) },
+  { t: "<b>Lamer</b> avec de l'huile, avance douce jusqu'à la butée. Remonte et enlève les copeaux <b>au pinceau</b>, machine arrêtée (jamais à la main, jamais en soufflant).",
+    svg: () => SC(`<path d="M30,110 h110 v40 h40 v-40 h110 v60 h-260 z" fill="url(#hach)" stroke="#333"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,-40;0,0;0,0;0,-40" keyTimes="0;.5;.75;1" dur="4s" repeatCount="indefinite"/>
+      <rect x="146" y="20" width="28" height="60" fill="url(#acier)" stroke="#555"/>
+      <rect x="128" y="80" width="64" height="20" fill="url(#acier)" stroke="#555"><animate attributeName="fill" values="url(#acier);#cfd6de;url(#acier)" dur=".4s" repeatCount="indefinite"/></rect>
+      <rect x="151" y="100" width="18" height="44" fill="#cfd6de" stroke="#555"/></g>
+     <g><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.45;.55;.75" dur="4s" repeatCount="indefinite"/><path d="M128,110 h64 v14 h-64 z" fill="#fff" stroke="#d62b1f" stroke-dasharray="3 2"/></g>
+     ${T(160, 192, "le pilote glisse dans le trou Ø6", { a: "middle", fs: 10.5 })}`) },
+  { t: "<b>Contrôle</b> : profondeur à la jauge du pied à coulisse (<b>3,5 ± 0,2</b>) et essai d'une vis M5 tête cylindrique : la tête <b>ne dépasse pas</b>.",
+    svg: () => SC(`<path d="M30,110 h110 v-0 h0 v14 h40 v-14 h110 v60 h-260 z" fill="url(#hach)" stroke="#333"/><path d="M128,110 h64 v14 h-64 z" fill="#fff" stroke="#333"/>
+     <rect x="151" y="124" width="18" height="46" fill="#fff" stroke="#333"/>
+     <g><animateTransform attributeName="transform" type="translate" values="0,-40;0,0;0,0;0,-40" keyTimes="0;.5;.8;1" dur="3.5s" repeatCount="indefinite"/>
+      <rect x="132" y="111" width="56" height="12" rx="2" fill="#4a5a6a"/><rect x="153" y="123" width="14" height="50" fill="url(#acier)" stroke="#555"/></g>
+     <line x1="30" y1="108" x2="290" y2="108" stroke="#1f8a4c" stroke-dasharray="5 3"/>${OK(250, 70)}${T(160, 60, "tête sous la surface", { a: "middle", b: 1, c: "#1f8a4c" })}`) }
+ ]},
+
+ cha: { titre: "Quatre chanfreins 5 × 45° : tracer, scier, limer", video: "cha", etapes: [
+  { t: "<b>Tracer</b> : depuis chaque coin, mets un repère à <b>5 mm</b> sur les deux bords (réglet). Relie les deux repères à la pointe à tracer, en <b>un seul passage</b>.",
+    svg: () => SC(`<path d="M40,180 V40 H280" fill="none" stroke="#555" stroke-width="2"/><rect x="40" y="40" width="240" height="140" fill="url(#met)" opacity=".7"/>
+     <path d="M40,40 m0,0" /><line x1="40" y1="110" x2="52" y2="110" stroke="#d62b1f" stroke-width="2"/><line x1="110" y1="40" x2="110" y2="52" stroke="#d62b1f" stroke-width="2"/>
+     ${T(20, 114, "5", { b: 1, c: "#d62b1f" })}${T(106, 34, "5", { b: 1, c: "#d62b1f" })}
+     <line x1="40" y1="110" x2="110" y2="40" stroke="#d62b1f" stroke-width="2" ${ANIM_DASH(100, "2.5s")}></line>
+     ${T(150, 140, "coin agrandi (×14)", { fs: 10, c: "#5a6878" })}`) },
+  { t: "<b>Vérifie à 45°</b> avec le rapporteur d'angle appuyé sur le bord de référence.",
+    svg: () => SC(`<path d="M70,185 V130 L140,60 H290 V185 Z" fill="url(#met)" stroke="#555" stroke-width="1.5"/><path d="M70,130 L140,60" stroke="#d62b1f" stroke-width="2.5"/>
+     <rect x="56" y="20" width="14" height="175" fill="#4a5a6a"/>${T(30, 196, "base du rapporteur sur Ref Y", { fs: 10 })}
+     <line x1="70" y1="130" x2="160" y2="40" stroke="#4a5a6a" stroke-width="9" opacity=".8"/>
+     <path d="M70,82 A48,48 0 0 1 104,96" fill="none" stroke="#5b4bb5" stroke-width="2.5"/>${T(92, 80, "45°", { b: 1, c: "#5b4bb5", fs: 16 })}
+     ${T(190, 120, "la règle du rapporteur", { fs: 10.5 })}${T(190, 134, "suit le chanfrein : 45° ✔", { fs: 10.5, b: 1, c: "#1f8a4c" })}`) },
+  { t: "<b>Serre</b> la pièce dans l'étau, <b>trait vertical</b>, le plus près possible des mordaches (moins de 10 mm) : sinon la tôle vibre.",
+    svg: () => SC(`${etau(90, 110, 140)}<rect x="114" y="40" width="92" height="72" fill="url(#met)" stroke="#555"/>
+     <path d="M206,58 L188,40" stroke="#d62b1f" stroke-width="2"/><path d="M114,58 L132,40" stroke="#d62b1f" stroke-width="2"/>
+     <line x1="240" y1="58" x2="240" y2="110" stroke="#5b4bb5" marker-start="url(#flv)" marker-end="url(#flv)"/>${T(246, 88, "< 10 mm", { b: 1, c: "#5b4bb5" })}`) },
+  { t: "La <b>scie à métaux</b> : la lame est <b>bien tendue</b>, les <b>dents tournées vers l'avant</b> (la scie coupe en poussant).",
+    svg: () => SC(`<path d="M40,60 h220 v50" fill="none" stroke="#4a5a6a" stroke-width="7"/><path d="M40,60 v50" stroke="#4a5a6a" stroke-width="7"/>
+     <rect x="20" y="104" width="40" height="60" rx="14" fill="#3b4856"/>
+     <rect x="40" y="108" width="220" height="10" fill="#cfd6de" stroke="#555"/>${Array.from({ length: 36 }, (_, j) => `<path d="M${44 + j * 6},118 l4,6 l2,-6" fill="#555"/>`).join("")}
+     <path d="M140,150 h70" stroke="#d62b1f" stroke-width="2.5" marker-end="url(#flr)"/>${T(176, 170, "sens de coupe", { a: "middle", b: 1, c: "#d62b1f" })}`) },
+  { t: "<b>Scie à 0,5 à 1 mm du trait, côté chute</b>. Utilise <b>toute la longueur</b> de la lame : on appuie à l'aller, on relâche au retour. Lent et régulier (≈ 1 aller-retour par seconde).",
+    svg: () => SC(`<rect x="60" y="40" width="200" height="140" fill="url(#met)" stroke="#555"/><path d="M60,40 m0,0" />
+     <path d="M60,120 L140,40" stroke="#d62b1f" stroke-width="2"/><path d="M60,104 L124,40 L60,40 z" fill="#ffe1dc"/>${T(70, 58, "chute", { fs: 10, c: "#d62b1f", b: 1 })}
+     <g transform="rotate(-45 100 80)"><g><animateTransform attributeName="transform" type="translate" values="-40,-6;40,-6;-40,-6" dur="1.6s" repeatCount="indefinite"/>
+      <rect x="20" y="70" width="160" height="6" fill="#cfd6de" stroke="#555"/><rect x="0" y="62" width="24" height="20" rx="6" fill="#3b4856"/></g></g>
+     ${T(160, 196, "trait de scie côté chute → on garde le trait", { a: "middle", fs: 10.5 })}`) },
+  { t: "<b>Lime</b> jusqu'au trait : lime <b>bâtarde</b> pour enlever, puis lime <b>douce</b> pour finir. Les 2 mains, on <b>appuie en poussant</b>, on change de direction (<b>mouvements croisés</b>).",
+    svg: () => SC(`<rect x="60" y="60" width="200" height="100" fill="url(#met)" stroke="#555"/><path d="M60,120 L120,60" stroke="#d62b1f" stroke-width="2"/>
+     <g><animateTransform attributeName="transform" type="rotate" values="-20 160 110;-20 160 110;20 160 110;20 160 110" keyTimes="0;.5;.51;1" dur="3s" repeatCount="indefinite"/>
+      <g><animateTransform attributeName="transform" type="translate" values="-40,0;30,0;-40,0" dur="1.5s" repeatCount="indefinite" additive="sum"/>
+      <rect x="110" y="104" width="120" height="12" fill="#6b7480"/>${Array.from({ length: 20 }, (_, j) => `<line x1="${112 + j * 6}" y1="104" x2="${116 + j * 6}" y2="116" stroke="#3b4856" stroke-width=".8"/>`).join("")}
+      <rect x="230" y="102" width="40" height="16" rx="7" fill="#b08d57"/></g></g>
+     ${T(160, 190, "mouvements croisés = surface plane", { a: "middle", fs: 10.5 })}<text x="20" y="40" font-size="22">⚠️</text>${T(48, 36, "jamais de lime sans manche", { fs: 10.5, b: 1, c: "#d62b1f" })}`) },
+  { t: "<b>Contrôle</b> : le trait doit être <b>à moitié visible</b> (on a limé au trait). Mesure 5 mm au réglet sur chaque bord et 45° au rapporteur.",
+    svg: () => SC(`<rect x="40" y="60" width="240" height="120" fill="url(#met)" stroke="#555"/><path d="M40,60 m0,0"/>
+     <path d="M40,130 L110,60 L40,60 z" fill="#fff"/><path d="M40,130 L110,60" stroke="#d62b1f" stroke-width="1.2" stroke-dasharray="3 3"/>
+     <line x1="20" y1="130" x2="20" y2="60" stroke="#5b4bb5" marker-start="url(#flv)" marker-end="url(#flv)"/>${T(24, 100, "5", { b: 1, c: "#5b4bb5" })}
+     <line x1="40" y1="44" x2="110" y2="44" stroke="#5b4bb5" marker-start="url(#flv)" marker-end="url(#flv)"/>${T(72, 40, "5", { b: 1, c: "#5b4bb5" })}${OK(240, 34)}`) },
+  { t: "<b>Ébavure</b> toutes les arêtes et les trous (lime douce, ébavureur). Passe le doigt… <b>avec précaution</b> : plus rien ne doit accrocher.",
+    svg: () => SC(`<rect x="40" y="80" width="240" height="70" fill="url(#hach)" stroke="#333"/><path d="M40,80 l10,-8 h220 l10,8" fill="none" stroke="#d62b1f" stroke-width="2"/>
+     ${T(160, 66, "bavures à enlever", { a: "middle", b: 1, c: "#d62b1f" })}
+     <g><animateTransform attributeName="transform" type="translate" values="0,0;160,0;0,0" dur="3s" repeatCount="indefinite"/><path d="M60,40 l20,40" stroke="#4a5a6a" stroke-width="6"/><rect x="48" y="20" width="20" height="26" rx="6" fill="#b08d57"/></g>`) }
+ ]}
+};
+
+/* ---------- Lecteur de guide (fenêtre) ---------- */
+let G = null; // {id, i}
+function ouvrirGuide(id, i = 0) { G = { id, i }; dessinGuide(); }
+function fermerGuide() { G = null; const o = $("#guide-ov"); if (o) o.remove(); rendu(); }
+function etapesFaites(id) { const o = st.ops[id]; if (!o) return null; o.et = o.et || []; return o.et; }
+function dessinGuide() {
+  let ov = $("#guide-ov"); if (!ov) { ov = document.createElement("div"); ov.id = "guide-ov"; ov.className = "g-ov"; document.body.appendChild(ov); }
+  const g = GUIDES[G.id], e = g.etapes[G.i], n = g.etapes.length, ef = etapesFaites(G.id), vid = VIDEOS[g.video];
+  ov.innerHTML = `<div class="g-card" role="dialog" aria-modal="true">
+   <div class="g-tete"><b>${esc(g.titre)}</b><button class="g-x" data-g="x" aria-label="Fermer">✕</button></div>
+   <div class="g-prog">${g.etapes.map((_, j) => `<button class="g-pt${j === G.i ? " on" : ""}${ef && ef[j] ? " ok" : ""}" data-g="go" data-j="${j}">${j + 1}</button>`).join("")}</div>
+   <div class="g-svg">${e.svg()}</div>
+   <div class="g-txt"><span class="g-num">Étape ${G.i + 1} / ${n}</span> ${e.t}</div>
+   ${ef ? `<label class="check g-fait"><input type="checkbox" data-g="fait" ${ef[G.i] ? "checked" : ""}> J'ai fait cette étape</label>` : ""}
+   <div class="g-nav"><button class="btn s" data-g="prec" ${G.i === 0 ? "disabled" : ""}>← Étape précédente</button>
+    ${G.i < n - 1 ? `<button class="btn" data-g="suiv">Étape suivante →</button>` : `<button class="btn" data-g="x">Terminé</button>`}</div>
+   ${vid ? `<details class="g-vid"><summary>🎬 Voir une vidéo</summary>${vid.id
+      ? `<div class="g-yt"><iframe src="https://www.youtube-nocookie.com/embed/${vid.id}" title="${esc(vid.titre)}" allowfullscreen loading="lazy"></iframe></div>`
+      : `<p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(vid.recherche)}" target="_blank" rel="noopener">Chercher « ${esc(vid.titre)} » sur YouTube</a> (si le site est autorisé au lycée).</p>`}</details>` : ""}
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b || !G) return;
+  const a = b.dataset.g, n = GUIDES[G.id].etapes.length;
+  if (a === "x") return fermerGuide();
+  if (a === "prec") G.i = Math.max(0, G.i - 1);
+  if (a === "suiv") G.i = Math.min(n - 1, G.i + 1);
+  if (a === "go") G.i = +b.dataset.j;
+  if (a === "fait") return;
+  dessinGuide();
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.g !== "fait" || !G) return;
+  const ef = etapesFaites(G.id); ef[G.i] = e.target.checked; maj();
+  if (e.target.checked && G.i < GUIDES[G.id].etapes.length - 1) setTimeout(() => { G.i++; dessinGuide(); }, 350); else dessinGuide();
+});
+document.addEventListener("keydown", e => { if (G && e.key === "Escape") fermerGuide(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-guide]"); if (b) ouvrirGuide(b.dataset.guide, +(b.dataset.etape || 0)); });
+
+/* ---------- Simulateur de pied à coulisse (vernier 1/50) ---------- */
+let SIM = null; // {val, mode, cible, rep, msg}
+const PXMM = 12, X0S = 20;
+function simSVG(v, montrer) {
+  const W = X0S * 2 + 120 * PXMM, vz = X0S + v * PXMM, ent = Math.floor(v + 1e-9), n = Math.round((v - ent) / 0.02);
+  let r = "", vn = "";
+  for (let i = 0; i <= 120; i++) { const x = X0S + i * PXMM; r += `<line x1="${x}" y1="40" x2="${x}" y2="${40 + (i % 10 ? (i % 5 ? 12 : 18) : 26)}" stroke="#1d2230" stroke-width="1"/>` + (i % 10 ? "" : `<text x="${x}" y="32" font-size="13" text-anchor="middle" font-family="system-ui,Arial">${i / 10}</text>`); }
+  for (let i = 0; i <= 50; i++) { const x = vz + i * 0.98 * PXMM, aligne = montrer && i === n;
+    vn += `<line x1="${x}" y1="84" x2="${x}" y2="${84 + (i % 5 ? 12 : 20)}" stroke="${aligne ? "#d62b1f" : "#1d2230"}" stroke-width="${aligne ? 2.4 : 1}"/>` + (i % 5 ? "" : `<text x="${x}" y="120" font-size="11" text-anchor="middle" font-family="system-ui,Arial" fill="${aligne ? "#d62b1f" : "#1d2230"}">${i / 5}</text>`); }
+  return `<svg viewBox="0 0 ${W} 150" width="${W}" height="150" xmlns="http://www.w3.org/2000/svg">
+   <rect x="0" y="22" width="${W}" height="62" fill="#e7ebef" stroke="#888"/>${T(X0S - 8, 16, "règle : 1 trait = 1 mm (chiffres = cm)", { fs: 11, c: "#5a6878" })}${r}
+   <rect x="${vz - 14}" y="82" width="${50 * 0.98 * PXMM + 28}" height="44" fill="#cfd6de" stroke="#888"/>${vn}
+   ${montrer ? `<line x1="${X0S + ent * PXMM}" y1="40" x2="${X0S + ent * PXMM}" y2="84" stroke="#1f8a4c" stroke-width="3"/>` : ""}
+   ${T(vz + 50 * 0.98 * PXMM + 20, 112, "vernier 1/50", { fs: 11, c: "#5a6878" })}</svg>`;
+}
+function ouvrirSim() { SIM = { val: 12.34, mode: "defi", cible: tirage(), rep: "", msg: "" }; dessinSim(); }
+function tirage() { return Math.round((1 + Math.random() * 64) * 50) / 50; }
+function dessinSim() {
+  let ov = $("#sim-ov"); if (!ov) { ov = document.createElement("div"); ov.id = "sim-ov"; ov.className = "g-ov"; document.body.appendChild(ov); }
+  const s = st.simPAC || (st.simPAC = { ok: 0, essais: 0 }), defi = SIM.mode === "defi", v = defi ? SIM.cible : SIM.val, corrige = defi && SIM.msg && SIM.vu;
+  ov.innerHTML = `<div class="g-card large"><div class="g-tete"><b>Simulateur : lire le pied à coulisse (1/50)</b><button class="g-x" data-s="x">✕</button></div>
+   <div class="rang"><button class="btn${defi ? "" : " s"}" data-s="defi">🎯 Défi</button><button class="btn${defi ? " s" : ""}" data-s="libre">🖐 Manipuler</button>
+    <span class="score">Lectures réussies : ${s.ok} ${s.ok >= 3 ? "✔ objectif atteint" : "/ 3 conseillées"}</span></div>
+   <div class="sim-zone" id="sim-zone">${simSVG(v, corrige || (!defi && SIM.voir))}</div>
+   ${defi ? `<div class="rang"><label style="flex:1">Ta lecture (mm)<input type="text" inputmode="decimal" id="sim-rep" value="${esc(SIM.rep)}" placeholder="ex. 23,46"></label>
+     <button class="btn" data-s="verif">Vérifier</button><button class="btn s" data-s="autre">Nouvelle mesure</button></div>
+     <div class="g-txt">${SIM.msg || "① Lis les mm entiers à gauche du 0 du vernier. ② Cherche le trait du vernier aligné avec un trait de la règle. ③ Ajoute : n° du trait × 0,02 (le chiffre 3 du vernier = 0,3 mm)."}</div>`
+     : `<input type="range" min="0" max="70" step="0.02" value="${SIM.val}" id="sim-r" style="width:100%">
+     <div class="rang"><label class="check" style="margin:0"><input type="checkbox" id="sim-voir" ${SIM.voir ? "checked" : ""}> Afficher la valeur</label>${SIM.voir ? `<span class="score" style="font-size:1.3rem">${SIM.val.toFixed(2).replace(".", ",")} mm</span>` : ""}</div>`}
+  </div>`;
+  const z = $("#sim-zone"); z.scrollLeft = Math.max(0, X0S + v * PXMM - 60);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-s]"); if (!b) { if (e.target.closest("[data-sim]")) ouvrirSim(); return; }
+  const a = b.dataset.s, s = st.simPAC || (st.simPAC = { ok: 0, essais: 0 });
+  if (a === "x") { SIM = null; $("#sim-ov").remove(); rendu(); return; }
+  if (a === "defi" || a === "libre") { SIM.mode = a; SIM.msg = ""; SIM.vu = false; }
+  if (a === "autre") { SIM.cible = tirage(); SIM.rep = ""; SIM.msg = ""; SIM.vu = false; }
+  if (a === "verif") {
+    const r = num(SIM.rep); if (r == null) { SIM.msg = "Écris ta lecture, par exemple 23,46."; dessinSim(); return; }
+    s.essais++; const ent = Math.floor(SIM.cible + 1e-9), n = Math.round((SIM.cible - ent) / .02);
+    if (Math.abs(r - SIM.cible) < 0.011) { s.ok++; SIM.msg = `<span class="vert">Bravo : ${SIM.cible.toFixed(2).replace(".", ",")} mm.</span>`; }
+    else SIM.msg = `<span class="rouge">Non : la bonne lecture est ${SIM.cible.toFixed(2).replace(".", ",")} mm.</span> En vert : ${ent} mm entiers. En rouge : le trait n°${n} du vernier est aligné → ${n} × 0,02 = ${(n * .02).toFixed(2).replace(".", ",")} mm.`;
+    SIM.vu = true; maj();
+  }
+  dessinSim();
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "sim-rep") SIM.rep = e.target.value;
+  if (e.target.id === "sim-r") { SIM.val = +e.target.value; const z = $("#sim-zone"); z.innerHTML = simSVG(SIM.val, SIM.voir); z.scrollLeft = Math.max(0, X0S + SIM.val * PXMM - 60); const sc = document.querySelector("#sim-ov .rang .score:last-child"); if (SIM.voir && sc) sc.textContent = SIM.val.toFixed(2).replace(".", ",") + " mm"; }
+});
+document.addEventListener("change", e => { if (e.target.id === "sim-voir") { SIM.voir = e.target.checked; dessinSim(); } });
+
+/* bloc « plan » réutilisable dans les onglets */
+function blocPlan(hl, titre, ferme) {
+  return `<details class="plan-d"${ferme ? "" : " open"}><summary>📐 ${titre || "Plan de la pièce"}</summary><div class="plan-z">${planSVG(hl)}</div>
+   <p class="sous">En rouge : les cotes à regarder maintenant. En gris : le reste de la pièce.</p></details>`;
+}
+
+/* =====================================================================
+   FICHES RESSOURCES (aide pour répondre à « Préparation » et « Sécurité »)
+   ===================================================================== */
+const tab = (tete, lignes, hl = -1) => `<div class="tbl"><table><tr>${tete.map(h => `<th>${h}</th>`).join("")}</tr>${lignes.map((l, i) => `<tr${i === hl ? ' style="background:#fff4e0"' : ""}>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const voirAnim = (g, e, lab) => `<button class="btn aid" data-guide="${g}" data-etape="${e}">▶ ${lab}</button>`;
+
+const RES = {
+  avant: { titre: "Taraudage : quel Ø pour l'avant-trou ?", html: () => `
+    <p>Une vis métrique se note <b>M + Ø nominal</b>, par exemple M8 = vis de Ø8 mm. Le <b>pas</b> est la distance entre deux filets.</p>
+    ${SC(`<rect x="40" y="60" width="240" height="70" fill="url(#acier)" stroke="#555"/>
+      ${Array.from({ length: 12 }, (_, j) => `<path d="M${50 + j * 20},60 l10,-10 l10,10 M${50 + j * 20},130 l10,10 l10,-10" fill="#cfd6de" stroke="#555"/>`).join("")}
+      <line x1="300" y1="50" x2="300" y2="140" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(306, 100, "Ø", { b: 1, c: "#d62b1f" })}
+      <line x1="60" y1="36" x2="80" y2="36" stroke="#5b4bb5" marker-start="url(#flv)" marker-end="url(#flv)"/>${T(70, 28, "pas", { a: "middle", b: 1, c: "#5b4bb5" })}
+      ${T(160, 175, "M8 : Ø nominal 8 mm, pas 1,25 mm", { a: "middle", b: 1 })}`, "0 0 330 190")}
+    <div class="info" style="font-size:1.1rem"><b>Ø avant-trou = Ø nominal − pas</b></div>
+    ${tab(["Taraudage", "Pas (mm)", "Calcul", "Foret"], [["M5", "0,8", "5 − 0,8 = 4,2", "Ø4,2"], ["M6", "1", "6 − 1 = 5", "Ø5"], ["M8", "1,25", "à toi de calculer", "?"], ["M10", "1,5", "10 − 1,5 = 8,5", "Ø8,5"]], 2)}
+    <p class="sous">Si le trou est trop petit, le taraud casse. S'il est trop grand, le filet n'a pas de tenue.</p>
+    <div class="aide">${voirAnim("tar", 0, "Animation : repercer avant de tarauder")}</div>` },
+
+  taraud: { titre: "Tarauder à la main : la méthode", html: () => `
+    <h3>Le jeu de 3 tarauds</h3>${GUIDES.tar.etapes[3].svg()}
+    <p>On les reconnaît aux <b>bagues</b> sur la queue : n°1 <b>ébaucheur</b> (1 bague, bout très conique), n°2 <b>intermédiaire</b> (2 bagues), n°3 <b>finisseur</b> (3 bagues). On les passe toujours dans l'ordre.</p>
+    <h3>Les 4 règles du geste</h3>
+    <ol><li><b>Huile de coupe</b> sur le taraud : la coupe est plus facile et le taraud ne chauffe pas.</li>
+    <li><b>Équerrage</b> : après 2 tours, on contrôle à l'équerre dans <b>deux directions à 90°</b>.</li>
+    <li><b>Rythme</b> : ½ tour en avant, ¼ de tour en arrière pour <b>casser le copeau</b>.</li>
+    <li>On <b>ne force jamais</b> : si ça bloque, on recule et on remet de l'huile. Un taraud cassé dans la pièce est très difficile à retirer.</li></ol>
+    <div class="aide">${voirAnim("tar", 3, "Les tarauds")}${voirAnim("tar", 5, "L'équerrage")}${voirAnim("tar", 6, "Le rythme")}</div>` },
+
+  passage: { titre: "Le trou de passage d'une vis", html: () => `
+    <p>Une vis qui <b>traverse</b> une pièce sans s'y visser passe dans un <b>trou de passage</b>, un peu plus grand que la vis. Il laisse un petit <b>jeu</b> pour le montage.</p>
+    ${SC(`<rect x="40" y="90" width="240" height="40" fill="url(#hach)" stroke="#333"/><rect x="142" y="90" width="36" height="40" fill="#fff" stroke="#333"/>
+      <rect x="132" y="56" width="56" height="16" rx="2" fill="#4a5a6a"/><rect x="148" y="72" width="24" height="90" fill="url(#acier)" stroke="#555"/>
+      <line x1="142" y1="180" x2="178" y2="180" stroke="#d62b1f" marker-start="url(#flr)" marker-end="url(#flr)"/>${T(186, 184, "Ø du trou", { b: 1, c: "#d62b1f" })}
+      <line x1="148" y1="40" x2="172" y2="40" stroke="#5b4bb5" marker-start="url(#flv)" marker-end="url(#flv)"/>${T(180, 44, "Ø de la vis", { b: 1, c: "#5b4bb5" })}
+      ${T(30, 110, "jeu", { fs: 10, c: "#5a6878" })}`, "0 0 320 200")}
+    ${tab(["Vis", "Passage fin", "Passage moyen", "Passage large"], [["M4", "Ø4,3", "Ø4,5", "Ø4,8"], ["M5", "Ø5,3", "Ø5,5", "Ø5,8"], ["M6", "Ø6,4", "Ø6,6", "Ø7"], ["M8", "Ø8,4", "Ø9", "Ø10"]], 1)}
+    <p class="sous">Question à te poser : le trou que j'ai déjà est-il plus grand que la vis, avec un petit jeu ?</p>` },
+
+  lamage: { titre: "Le lamage et ses outils", html: () => `
+    <p>Un <b>lamage</b> est un logement <b>cylindrique à fond plat</b> autour d'un trou : la <b>tête de la vis</b> rentre dedans et ne dépasse plus.</p>
+    ${SC(`<g><path d="M10,80 h40 v14 h40 v-14 h40 v50 h-120 z" fill="url(#hach)" stroke="#333"/><rect x="62" y="94" width="16" height="36" fill="#fff" stroke="#333"/>${T(70, 150, "lamage : fond plat", { a: "middle", b: 1, fs: 10, c: "#1f8a4c" })}${T(70, 165, "(vis tête cylindrique)", { a: "middle", fs: 9.5 })}</g>
+      <g><path d="M190,80 h40 l14,14 l14,-14 h40 v50 h-108 z" fill="url(#hach)" stroke="#333"/><rect x="238" y="94" width="12" height="36" fill="#fff" stroke="#333"/>${T(244, 150, "fraisurage : conique", { a: "middle", b: 1, fs: 10, c: "#b7791f" })}${T(244, 165, "(vis tête fraisée)", { a: "middle", fs: 9.5 })}</g>`, "0 0 320 180")}
+    <h3>Trois outils à ne pas confondre</h3>
+    ${tab(["Outil", "Ce qu'il fait"], [["Foret", "perce un trou ; son bout est <b>conique</b> (118°) : il ne fait pas de fond plat"], ["Fraise à lamer à pilote", "le <b>pilote</b> entre dans le trou existant et guide l'outil ; les dents font un fond <b>plat</b> et centré"], ["Fraise conique 90°", "fait un <b>fraisurage</b> (cône) pour vis à tête fraisée, ou un chanfrein"]])}
+    <p class="sous">Le pilote doit avoir le <b>même Ø que le trou</b> où il entre.</p>
+    <div class="aide">${voirAnim("lam", 2, "La fraise à lamer")}</div>` },
+
+  vitesse: { titre: "Calculer la vitesse de rotation N", html: () => `
+    ${SC(`<rect x="40" y="20" width="240" height="80" rx="10" fill="#fff" stroke="#5b4bb5" stroke-width="2"/>${T(160, 52, "N = 1000 × Vc", { a: "middle", fs: 18, b: 1 })}<line x1="90" y1="62" x2="230" y2="62" stroke="#1d2230" stroke-width="1.5"/>${T(160, 86, "π × D", { a: "middle", fs: 18, b: 1 })}`, "0 0 320 115")}
+    ${tab(["Lettre", "Signification", "Unité"], [["N", "vitesse de rotation de l'outil", "tr/min"], ["Vc", "vitesse de coupe (donnée par le tableau)", "m/min"], ["D", "Ø de l'outil (foret, fraise)", "mm"], ["π", "≈ 3,14", ""]])}
+    ${tab(["Opération (acier doux, outil ARS)", "Vc conseillée"], [["Perçage", "20 à 25 m/min"], ["Lamage", "≈ 20 m/min"], ["Taraudage", "à la main"]])}
+    <h3>🧮 Calculette</h3>
+    <div class="rang"><label>Vc (m/min)<input type="number" data-calc="vc" value="" placeholder="ex. 20" style="width:110px"></label><label>D (mm)<input type="number" data-calc="d" value="" placeholder="ex. 6,8" style="width:110px"></label></div>
+    <div class="info" id="calc-n">Remplis Vc et D.</div>
+    <p class="sous">Sur la perceuse, on choisit la vitesse <b>la plus proche en dessous</b> du résultat.</p>` },
+
+  tracage: { titre: "Tracer un chanfrein 5 × 45°", html: () => `
+    <p><b>5 × 45°</b> veut dire : on enlève le coin sur <b>5 mm</b> de chaque côté, et le bord obtenu fait <b>45°</b>.</p>
+    ${GUIDES.cha.etapes[0].svg()}
+    <ol><li>Au <b>réglet</b>, depuis le coin, un repère à 5 mm sur chaque bord.</li><li>On relie les 2 repères avec la <b>pointe à tracer</b> qui s'appuie sur le réglet, en <b>un seul passage</b>.</li><li>On contrôle l'angle au <b>rapporteur d'angle</b> réglé à 45°.</li></ol>
+    <p class="sous">Rappel du cours : le trusquin trace des lignes horizontales (traçage en l'air) et le compas trace des cercles.</p>
+    <div class="aide">${voirAnim("cha", 0, "Le traçage")}${voirAnim("cha", 1, "Le contrôle à 45°")}</div>` },
+
+  sciage: { titre: "Scier puis limer au trait", html: () => `
+    ${GUIDES.cha.etapes[4].svg()}
+    <p>Le trait de traçage est la <b>limite de la pièce</b>. Si on scie dessus, on risque de mordre dans la pièce et le trait disparaît.</p>
+    <ol><li>On scie <b>à côté du trait, dans la chute</b>, en laissant un peu de matière.</li><li>On enlève cette matière à la <b>lime</b> jusqu'au trait : il doit rester <b>à moitié visible</b>.</li></ol>
+    <p>La scie coupe <b>en poussant</b> : dents vers l'avant, on appuie à l'aller et on relâche au retour.</p>
+    <div class="aide">${voirAnim("cha", 3, "La scie")}${voirAnim("cha", 4, "Le sciage")}${voirAnim("cha", 5, "Le limage")}</div>` },
+
+  secu: { titre: "Sécurité au poste de perçage et d'ajustage", html: () => `
+    ${tab(["Règle", "Pourquoi"], [
+      ["🥽 Lunettes, cheveux attachés, manches serrées, pas de bijou", "les copeaux sont projetés ; ce qui pend peut être happé par le foret"],
+      ["🚫🧤 Pas de gants à la perceuse", "un gant peut être pris par le foret et entraîner la main"],
+      ["🗜️ Pièce serrée dans l'étau, jamais tenue à la main", "si le foret accroche, la pièce tourne et coupe"],
+      ["🖌️ Copeaux enlevés au pinceau ou au crochet, machine arrêtée", "les copeaux coupent ; souffler les envoie dans les yeux"],
+      ["🪚 Lime toujours avec un manche", "la soie (bout pointu de la lime) peut entrer dans la main"]])}
+    <div class="aide">${voirAnim("lam", 0, "Le poste de perçage")}</div>` }
+};
+const RES_Q = { prep: ["avant", "taraud", "taraud", "taraud", "taraud", "passage", "lamage", "vitesse", "tracage", "sciage"], secu: ["secu", "secu", "secu", "secu", "secu"] };
+
+function ouvrirRes(id) {
+  let ov = $("#res-ov"); if (!ov) { ov = document.createElement("div"); ov.id = "res-ov"; ov.className = "g-ov"; document.body.appendChild(ov); }
+  const r = RES[id];
+  ov.innerHTML = `<div class="g-card"><div class="g-tete"><b>📘 ${esc(r.titre)}</b><button class="g-x" data-res-x="1" aria-label="Fermer">✕</button></div><div class="res-c">${r.html()}</div>
+    <div class="g-nav"><span></span><button class="btn" data-res-x="1">J'ai compris, je retourne aux questions</button></div></div>`;
+  st.resVues = st.resVues || {}; st.resVues[id] = true; maj();
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-res]"); if (o) { ouvrirRes(o.dataset.res); return; }
+  if (e.target.closest("[data-res-x]")) { const ov = $("#res-ov"); if (ov) ov.remove(); }
+});
+document.addEventListener("input", e => {
+  if (!e.target.dataset.calc) return;
+  const vc = num($('[data-calc="vc"]').value), d = num($('[data-calc="d"]').value), o = $("#calc-n");
+  o.innerHTML = vc && d ? `N = 1000 × ${f1(vc)} ÷ (3,14 × ${f1(d)}) = <b>${Math.round(1000 * vc / (Math.PI * d))} tr/min</b>` : "Remplis Vc et D.";
+});
+function barreRes(k) {
+  const ids = [...new Set(RES_Q[k])];
+  return `<div class="res-bar"><b>📘 Fiches ressources</b> : lis-les pour trouver les réponses.<div class="aide">${ids.map(id => `<button class="btn aid" data-res="${id}">${esc(RES[id].titre)}${st.resVues && st.resVues[id] ? " ✔" : ""}</button>`).join("")}</div></div>`;
+}
+
+/* ---------------- Notation ---------------- */
+function noteQuiz(k) {
+  const Q = QUIZ[k], s = st.quiz[k]; let bons = 0;
+  Q.questions.forEach((q, i) => { if (s.rep[i] === q.r) bons++; });
+  let n = Q.pts * bons / Q.questions.length;
+  if (s.corrige) n = n / 2;
+  return { n: r2(n), bons, total: Q.questions.length };
+}
+function notePhoto() {
+  const R = resultatsPhoto(), nb = ORDRE().filter(id => st.pts[id]).length;
+  let n = nb === ORDRE().length ? 0.5 : 0, justes = 0;
+  if (R) R.forEach(r => { if (r.ok != null && st.decl[r.t.id] === (r.ok ? "oui" : "non")) justes++; });
+  n += 1.5 * justes / CONFIG.trous.length;
+  return { n: r2(n), justes, nb, R };
+}
+const ENTRAXES = [["c12", "C1 – C2 (bas)"], ["c34", "C3 – C4 (haut)"], ["c13", "C1 – C3 (gauche)"], ["c24", "C2 – C4 (droite)"]];
+function notePAC() {
+  const p = st.pac, e = num(p.e), d = num(p.d);
+  const remplis = e != null && d != null && ENTRAXES.every(([k]) => num(p[k]) != null);
+  const plausible = remplis && e > 1 && e < 10 && d > 2 && d < 10 && ENTRAXES.every(([k]) => Math.abs(num(p[k]) - CONFIG.entraxe) < 6);
+  let justes = 0;
+  ENTRAXES.forEach(([k]) => { const v = num(p[k]); if (v == null) return; const ok = Math.abs(v - CONFIG.entraxe) <= CONFIG.tolPAC + 1e-9; if (st.pacDecl[k] === (ok ? "oui" : "non")) justes++; });
+  return { n: r2((plausible ? 1 : 0) + 2 * justes / ENTRAXES.length), justes, plausible };
+}
+function noteProf(k, max) { const v = st.prof[k]; if (!st.prof.date || v === "") return null; const nv = NIV.find(x => x.v === v); return r2(max * nv.k); }
+
+/* ---------------- Interface ---------------- */
+const ONGLETS = [
+  { lab: "Séance", fait: () => st.epi.lun && st.epi.cheveux && st.epi.poste },
+  { lab: "1 · Photo", fait: () => !!st.photo && ORDRE().every(id => st.pts[id]) && CONFIG.trous.every(t => st.decl[t.id]) },
+  { lab: "2 · Mesures", fait: () => notePAC().plausible && ENTRAXES.every(([k]) => st.pacDecl[k]) },
+  { lab: "3 · Préparation", fait: () => st.quiz.prep.ok || st.quiz.prep.corrige },
+  { lab: "4 · Sécurité", fait: () => st.quiz.secu.ok || st.quiz.secu.corrige },
+  { lab: "5 · Atelier", fait: () => OPS.every(o => st.ops[o.id].fait) },
+  { lab: "6 · Bilan", fait: () => !!st.fin.photo && st.fin.bilan.trim().length > 20 },
+  { lab: "Professeur", fait: () => !!st.prof.date }
+];
+function rendu_tabs() { $("#tabs").innerHTML = ONGLETS.map((o, i) => `<button class="tab${i === st.onglet ? " on" : ""}" data-tab="${i}">${o.lab}${o.fait() ? ' <span class="ok">✔</span>' : ""}</button>`).join(""); }
+function rendu() {
+  $("#tabs").innerHTML = ONGLETS.map((o, i) => `<button class="tab${i === st.onglet ? " on" : ""}" data-tab="${i}">${o.lab}${o.fait() ? ' <span class="ok">✔</span>' : ""}</button>`).join("");
+  $("#vue").innerHTML = [vSeance, vPhoto, vPAC, () => vQuiz("prep"), () => vQuiz("secu"), vAtelier, vBilan, vProf][st.onglet]();
+  if (st.onglet === 1) imgPrete(() => { dessiner($("#cv")); loupe(); });
+  const n = $("#nav-suiv"); if (n && st.onglet === ONGLETS.length - 2) n.textContent = "Rendre mon travail";
+}
+function pied() {
+  return `<div class="pied"><button class="btn s" data-nav="-1" ${st.onglet === 0 ? "disabled" : ""}>← Précédent</button>
+  ${st.onglet < ONGLETS.length - 1 ? `<button class="btn" id="nav-suiv" data-nav="1">Suivant →</button>` : ""}</div>`;
+}
+
+function vSeance() {
+  return `<div class="carte"><h2>Ce que tu vas faire aujourd'hui</h2>
+  <p>Ta platine 100 × 100 est tracée (à plat et en l'air) et les 5 trous sont percés. Aujourd'hui tu la termines :</p>
+  <ul><li><b>C1 et C2</b> : perçage Ø6,8 puis taraudage <b>M8</b> (pour visser la platine).</li><li><b>C3 et C4</b> : on garde le Ø6 et on fait un <b>lamage Ø10</b> (la tête de vis M5 rentre dans la pièce).</li><li><b>Les 4 coins</b> : chanfreins 5 × 45° par <b>sciage</b> puis <b>limage</b>.</li></ul>
+  <p>Tu pars de <b>ta</b> pièce : on commence par la photographier et la contrôler.</p>
+  ${blocPlan([], "Plan de la pièce terminée")}
+  <div class="info">À chaque étape, les boutons <b>🎬 Guide animé</b> te montrent comment faire, pas à pas. Tu dois pouvoir avancer <b>seul</b> : appelle le professeur seulement pour les validations ou si tu bloques.</div>
+  <div class="tbl"><table class="deroule"><tr><th>Heure</th><th>Activité</th><th>Durée</th></tr>${DEROULE.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td></tr>`).join("")}</table></div></div>
+  <div class="carte"><span class="badge">C1.7</span><h2>Avant d'entrer à l'atelier</h2>
+  ${[["lun", "J'ai mes lunettes et ma blouse fermée."], ["cheveux", "Cheveux attachés, pas de bijou, manches serrées."], ["poste", "Mon poste est propre, ma pièce est ébavurée et repérée (Ref X, Ref Y)."]].map(([k, t]) => `<label class="check"><input type="checkbox" data-epi="${k}" ${st.epi[k] ? "checked" : ""}> ${t}</label>`).join("")}
+  </div>${pied()}`;
+}
+
+function vPhoto() {
+  const placé = id => !!st.pts[id], R = resultatsPhoto(), np = notePhoto();
+  const lab = id => (CONFIG.coins.find(c => c.id === id) || {}).lab || ("Centre du trou " + id);
+  return `<div class="carte"><span class="badge">C2.1</span><h2>1 · Contrôle de ma pièce sur la photo</h2>
+  <div class="aide"><button class="btn aid" data-guide="photo">🎬 Guide animé : photographier et pointer</button></div>
+  ${blocPlan(["pos", "dim"], "Cotes à vérifier : position des trous depuis Ref X et Ref Y")}
+  <div class="info">Pose ta pièce <b>face tracée à plat vers le haut</b>, sur un fond sombre, <b>Ref X en bas</b> et <b>Ref Y à gauche</b>. Photographie-la bien <b>de face</b> (téléphone parallèle à la pièce), toute la pièce dans l'image.</div>
+  <div class="zone-photo">
+    ${st.photo ? `<canvas id="cv"></canvas>` : `<p>Aucune photo pour l'instant.</p>`}
+    <div class="rang" style="justify-content:center"><label class="btn">📷 ${st.photo ? "Changer la photo" : "Prendre / choisir la photo"}<input type="file" accept="image/*" capture="environment" id="in-photo" hidden></label></div>
+  </div>
+  ${st.photo ? `
+  <h3>Pointe les 4 coins puis le centre des 5 trous</h3>
+  <p class="sous">Touche un repère ci-dessous puis touche la photo. Ajuste avec les flèches en regardant la loupe.</p>
+  <div class="pts">${ORDRE().map(id => `<button class="pt${placé(id) ? " fait" : ""}${id === actif ? " actif" : ""}" data-pt="${id}">${id}</button>`).join("")}</div>
+  <div class="reglage"><canvas id="loupe" width="150" height="150"></canvas>
+   <div><div style="font-weight:600;margin-bottom:4px">Point actif : ${esc(lab(actif))}</div>
+   <div class="croix"><span></span><button data-nud="0,-1">↑</button><span></span><button data-nud="-1,0">←</button><button data-nud="0,0" title="effacer" style="font-size:14px">✖</button><button data-nud="1,0">→</button><span></span><button data-nud="0,1">↓</button><span></span></div></div></div>
+  <h3>Dimensions réelles de ta plaque (mesurées au réglet)</h3>
+  <div class="rang"><label>Largeur (mm) <input type="number" step="0.1" data-dim="L" value="${esc(st.dim.L)}" style="width:110px"></label><label>Hauteur (mm) <input type="number" step="0.1" data-dim="H" value="${esc(st.dim.H)}" style="width:110px"></label></div>
+  <div id="photo-res">${photoRes()}</div>
+  ` : ""}</div>${pied()}`;
+}
+
+function photoRes() { const R = resultatsPhoto(), np = notePhoto();
+  return R ? `<h3>Résultat : position de tes trous</h3>
+  <p class="sous">En vert sur la photo : la position théorique et la zone de tolérance ± ${f1(CONFIG.tolPhoto)} mm. À toi de dire si chaque trou est conforme.</p>
+  <div class="tbl"><table><tr><th>Trou</th><th>X (mm)<br><span class="sous">visé → mesuré</span></th><th>Y (mm)<br><span class="sous">visé → mesuré</span></th><th>Conforme ?</th></tr>
+  ${R.map(r => `<tr><td><b>${r.t.id}</b></td><td>${r.t.x} → <b>${r.ok == null ? "—" : f1(r.x)}</b></td><td>${r.t.y} → <b>${r.ok == null ? "—" : f1(r.y)}</b></td>
+  <td style="min-width:120px"><div class="auto">${["oui", "non"].map(v => `<label><input type="radio" name="d-${r.t.id}" data-decl="${r.t.id}" value="${v}" ${st.decl[r.t.id] === v ? "checked" : ""} ${r.ok == null ? "disabled" : ""}>${v === "oui" ? "Oui" : "Non"}</label>`).join("")}</div></td></tr>`).join("")}</table></div>
+  ${CONFIG.trous.every(t => st.decl[t.id]) ? `<div class="info">Tu as bien jugé <b>${np.justes} trou(s) sur ${CONFIG.trous.length}</b>. ${np.justes < CONFIG.trous.length ? "Relis les écarts : conforme si l'écart en X <b>et</b> en Y est au plus de " + f1(CONFIG.tolPhoto) + " mm." : "Bravo."}</div>` : ""}
+  ${R.some(r => r.ok === false) ? `<div class="alerte">Un trou est décalé : note-le, il faudra en tenir compte (taraudage bien perpendiculaire, lamage centré sur le trou réel et pas sur le tracé).</div>` : ""}` : ""; }
+
+function vPAC() {
+  const p = st.pac, n = notePAC();
+  return `<div class="carte"><span class="badge">C2.1</span><h2>2 · Mesures au pied à coulisse</h2>
+  <div class="aide"><button class="btn aid" data-guide="pac">🎬 Guide animé : le pied à coulisse</button><button class="btn aid" data-sim="1">🎯 Simulateur : lire le vernier ${st.simPAC && st.simPAC.ok >= 3 ? "✔" : ""}</button></div>
+  ${st.simPAC && st.simPAC.ok >= 3 ? "" : `<div class="alerte">Avant de mesurer ta pièce, réussis <b>3 lectures</b> sur le simulateur (${(st.simPAC && st.simPAC.ok) || 0} / 3).</div>`}
+  ${blocPlan(["ent", "c0"], "Cotes à mesurer : les 4 entraxes de 60 et le Ø des trous")}
+  <div class="info"><b>Mesurer un entraxe</b> : mesure la distance <b>bord à bord extérieure</b> des deux trous, puis enlève un diamètre : <b>entraxe = cote extérieure − Ø du trou</b>. <a href="#" data-guide="pac" data-etape="4">Voir l'animation</a></div>
+  <div class="rang"><label>Épaisseur de la tôle (mm)<input type="number" step="0.01" data-pac="e" value="${esc(p.e)}"></label><label>Ø des trous percés (mm)<input type="number" step="0.01" data-pac="d" value="${esc(p.d)}"></label></div>
+  <div id="pac-d">${pacDiam()}</div>
+  <div class="tbl"><table><tr><th>Entraxe</th><th>Attendu</th><th>Mesuré (mm)</th><th>Conforme (± ${f1(CONFIG.tolPAC)}) ?</th></tr>
+  ${ENTRAXES.map(([k, l]) => `<tr><td>${l}</td><td>${CONFIG.entraxe}</td><td><input type="number" step="0.01" data-pac="${k}" value="${esc(p[k])}"></td>
+  <td><div class="auto">${["oui", "non"].map(v => `<label><input type="radio" name="pd-${k}" data-pdecl="${k}" value="${v}" ${st.pacDecl[k] === v ? "checked" : ""}>${v === "oui" ? "Oui" : "Non"}</label>`).join("")}</div></td></tr>`).join("")}</table></div>
+  <div id="pac-fb">${pacFb()}</div>
+  ${resultatsPhoto() ? `<p class="sous">Compare avec la photo : la photo donne une idée, le pied à coulisse est 20 fois plus précis.</p>` : ""}
+  </div>${pied()}`;
+}
+
+function pacDiam() { const p = st.pac; return num(p.d) != null ? (Math.abs(num(p.d) - 6) <= 0.1 ? `<p class="vert">Ø ${f1(num(p.d))} : conforme. C1 et C2 seront repercés à Ø6,8 pour le M8 ; C3 et C4 gardent le Ø6 (passage vis M5).</p>` : `<div class="alerte">Ø ${esc(p.d)} mm : les trous devraient faire Ø6. Montre ta pièce au professeur avant d'usiner.</div>`) : ""; }
+function pacFb() { const n = notePAC(); return ENTRAXES.every(([k]) => st.pacDecl[k]) && n.plausible ? `<div class="info">Décisions justes : <b>${n.justes} / 4</b>.</div>` : ""; }
+
+function vQuiz(k) {
+  const Q = QUIZ[k], s = st.quiz[k], voir = s.corrige || s.ok, n = noteQuiz(k);
+  return `<div class="carte">${Q.C.map(c => `<span class="badge">${c}</span>`).join("")}<h2>${k === "prep" ? "3" : "4"} · ${Q.titre}</h2>
+  ${barreRes(k)}
+  ${Q.questions.map((q, i) => `<div class="q"><div class="q-t"><p>${i + 1}. ${esc(q.q)}</p><button class="btn-aide" data-res="${RES_Q[k][i]}" aria-label="Fiche d'aide">📘 Aide</button></div><div class="choix">${q.c.map((c, j) => {
+    const cl = voir ? (j === q.r ? " bon" : (s.rep[i] === j ? " faux" : "")) : "";
+    return `<label class="${cl}"><input type="radio" name="${k}-${i}" data-quiz="${k}" data-q="${i}" value="${j}" ${s.rep[i] === j ? "checked" : ""} ${voir ? "disabled" : ""}> ${esc(c)}</label>`; }).join("")}</div>
+    ${voir ? `<p class="sous" style="font-weight:400;margin-top:4px">💡 ${esc(q.aide)}</p>` : ""}</div>`).join("")}
+  <div class="rang">
+  ${voir ? `<span class="score">${s.ok ? "Tout est juste ✔" : "Corrigé affiché"} · ${f1(n.n)} / ${Q.pts} pts</span>` :
+    `<button class="btn" data-verif="${k}">Vérifier (essai ${Math.min(s.essais + 1, 3)} / 3)</button>
+     ${s.essais > 0 ? `<span class="score">${s.dernier} / ${Q.questions.length} réponses justes</span>` : ""}
+     ${s.essais >= 3 ? `<button class="btn s" data-corrige="${k}">Voir le corrigé (la note de cette partie est divisée par 2)</button>` : ""}`}
+  </div></div>${pied()}`;
+}
+
+function vAtelier() {
+  return `<div class="carte"><h2>5 · Réalisation à l'atelier</h2>
+  <p>Pour chaque opération : ouvre le <b>guide animé</b>, fais l'étape, coche « J'ai fait cette étape », passe à la suivante. Puis <b>évalue-toi</b>. Le professeur passe à ton poste et valide.</p>
+  <div class="alerte">Perceuse : pièce dans l'étau, jamais de gants, lunettes. Taraud et fraise : huile de coupe.</div>
+  ${OPS.map(o => { const s = st.ops[o.id], E = GUIDES[o.id].etapes, et = s.et || [], nf = E.filter((_, j) => et[j]).length, tout = nf === E.length;
+    return `<div class="op">${o.C.map(c => `<span class="badge">${c}</span>`).join("")}<h3>${o.titre}</h3>
+    ${blocPlan([o.id], "Voir sur le plan ce que tu dois réaliser", true)}
+    <div class="aide"><button class="btn aid" data-guide="${o.id}" data-etape="${Math.min(nf, E.length - 1)}">🎬 ${nf ? "Continuer le guide animé" : "Ouvrir le guide animé"} (${nf} / ${E.length})</button></div>
+    <ul class="etl">${E.map((e, j) => `<li class="${et[j] ? "ok" : ""}" data-guide="${o.id}" data-etape="${j}"><span class="n">${et[j] ? "✔" : j + 1}</span><span>${e.t.replace(/<[^>]+>/g, "").split(/[.:]/)[0]}</span><span class="v">▶ voir</span></li>`).join("")}</ul>
+    <p class="sous"><b>Critère de réussite :</b> ${esc(o.critere)}</p>
+    ${o.id === "lam" ? `<label>Profondeur de lamage mesurée (mm)<input type="number" step="0.01" data-opv="lam.prof" value="${esc(s.prof)}"></label>` : ""}
+    ${o.id === "cha" ? `<label>Longueur d'un chanfrein mesurée (mm)<input type="number" step="0.1" data-opv="cha.cote" value="${esc(s.cote)}"></label>` : ""}
+    <label class="check"><input type="checkbox" data-opf="${o.id}" ${s.fait ? "checked" : ""} ${tout || s.fait ? "" : "disabled"}> J'ai terminé cette opération ${tout ? "" : `<span class="sous">(coche d'abord les ${E.length} étapes du guide)</span>`}</label>
+    <div class="auto" style="margin:6px 0">${AUTOS.map(([v, l]) => `<label><input type="radio" name="au-${o.id}" data-auto="${o.id}" value="${v}" ${s.auto === v ? "checked" : ""}>${l}</label>`).join("")}</div>
+    <label>Ce qui a été difficile / ce que je ferais autrement<textarea data-opv="${o.id}.rq">${esc(s.rq)}</textarea></label>
+    ${st.prof.date && st.prof[o.id] ? `<p class="score">Professeur : ${esc(NIV.find(x => x.v === st.prof[o.id]).lab)}</p>` : ""}
+  </div>`; }).join("")}</div>${pied()}`;
+}
+
+function vBilan() {
+  return `<div class="carte"><span class="badge">C3.3</span><h2>6 · Contrôle final et bilan</h2>
+  ${blocPlan(["tar", "lam", "cha"], "Cotes à contrôler sur ta pièce finie")}
+  <div class="tbl"><table><tr><th>Contrôle</th><th>Comment</th><th>Aide</th></tr>
+   <tr><td>Taraudage C1, C2</td><td>une vis M8 entre à la main, droite</td><td><a href="#" data-guide="tar" data-etape="8">▶</a></td></tr>
+   <tr><td>Lamage C3, C4</td><td>profondeur 3,5 ± 0,2 à la jauge ; tête de vis M5 sous la surface</td><td><a href="#" data-guide="pac" data-etape="6">▶</a></td></tr>
+   <tr><td>Chanfreins</td><td>5 ± 0,5 au réglet, 45° au rapporteur, trait à moitié visible</td><td><a href="#" data-guide="cha" data-etape="6">▶</a></td></tr>
+   <tr><td>Arêtes</td><td>aucune bavure sur les bords et les trous</td><td><a href="#" data-guide="cha" data-etape="7">▶</a></td></tr></table></div>
+  <p>Photographie ta platine terminée (face lamée vers toi).</p>
+  <div class="zone-photo">${st.fin.photo ? `<img class="mini" src="${st.fin.photo}" alt="Pièce terminée">` : "<p>Aucune photo.</p>"}
+  <div class="rang" style="justify-content:center"><label class="btn">📷 ${st.fin.photo ? "Changer" : "Photo de ma pièce terminée"}<input type="file" accept="image/*" capture="environment" id="in-fin" hidden></label></div></div>
+  <h3>Mon bilan</h3>
+  <label>Explique en quelques phrases ce que tu as réussi, ce qui a été difficile et ce que tu dois encore travailler.<textarea data-bilan="1" style="min-height:120px">${esc(st.fin.bilan)}</textarea></label>
+  <div class="info">Quand tout est fait, clique sur <b>Rendre mon travail</b> dans le bandeau du haut. Tu peux rendre à nouveau après la validation du professeur : la fiche est remplacée.</div>
+  </div>${pied()}`;
+}
+
+function vProf() {
+  if (!Eleve.prof.actif()) return `<div class="carte prof"><h2>Validation du professeur</h2><p>Partie réservée au professeur (code demandé).</p><button class="btn" data-prof-ouvrir="1">Déverrouiller</button></div>${pied()}`;
+  const sel = k => `<select data-prof="${k}">${NIV.map(n => `<option value="${n.v}" ${st.prof[k] === n.v ? "selected" : ""}>${n.lab}</option>`).join("")}</select>`;
+  const auto = id => { const a = AUTOS.find(x => x[0] === st.ops[id].auto); return a ? a[1] : "—"; };
+  return `<div class="carte prof"><h2>Validation du professeur</h2>
+  <div class="tbl"><table><tr><th>Critère</th><th>Auto-éval. élève</th><th>Niveau observé</th></tr>
+  ${OPS.map(o => `<tr><td>${esc(o.titre)}<br><span class="sous">${esc(o.critere)}${o.id === "lam" && st.ops.lam.prof ? " · mesuré : " + esc(st.ops.lam.prof) + " mm" : ""}${o.id === "cha" && st.ops.cha.cote ? " · mesuré : " + esc(st.ops.cha.cote) + " mm" : ""}</span></td><td>${auto(o.id)}</td><td>${sel(o.id)}</td></tr>`).join("")}
+  <tr><td>Sécurité et tenue de poste (EPI, bridage, rangement)</td><td>—</td><td>${sel("sec")}</td></tr>
+  <tr><td>Bilan écrit de l'élève</td><td>—</td><td>${sel("bilan")}</td></tr></table></div>
+  <label>Appréciation (apparaît sur la fiche)<textarea data-prof="appr">${esc(st.prof.appr)}</textarea></label>
+  <div class="rang"><button class="btn" data-signer="1">${st.prof.date ? "Mettre à jour la validation" : "Signer la validation"}</button>${st.prof.date ? `<span class="score">Signé le ${esc(st.prof.date)}</span>` : ""}</div>
+  </div>${pied()}`;
+}
+
+/* ---------------- Événements ---------------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button, canvas"); if (!t) return;
+  if (t.dataset.tab != null) { st.onglet = +t.dataset.tab; rendu(); scrollTo(0, 0); return; }
+  if (t.dataset.nav) {
+    const n = st.onglet + +t.dataset.nav;
+    if (n === ONGLETS.length - 1 && !Eleve.prof.actif()) { Eleve.rendre(); return; }
+    st.onglet = Math.max(0, Math.min(ONGLETS.length - 1, n)); rendu(); scrollTo(0, 0); maj(); return;
+  }
+  if (t.dataset.pt) { actif = t.dataset.pt; rendu(); return; }
+  if (t.dataset.nud) {
+    const [dx, dy] = t.dataset.nud.split(",").map(Number);
+    if (!dx && !dy) delete st.pts[actif]; else if (st.pts[actif]) { const k = Math.max(1, st.photo.w / 800); st.pts[actif] = [st.pts[actif][0] + dx * k, st.pts[actif][1] + dy * k]; }
+    maj(); rendu(); return;
+  }
+  if (t.id === "cv") {
+    const r = t.getBoundingClientRect(), x = (e.clientX - r.left) * t.width / r.width, y = (e.clientY - r.top) * t.height / r.height;
+    st.pts[actif] = [x, y];
+    const suiv = ORDRE().find(id => !st.pts[id]); if (suiv) actif = suiv;
+    maj(); rendu(); return;
+  }
+  if (t.dataset.verif) {
+    const k = t.dataset.verif, s = st.quiz[k], Q = QUIZ[k];
+    if (Object.keys(s.rep).length < Q.questions.length) { alerteDouce("Réponds à toutes les questions avant de vérifier."); return; }
+    s.essais++; const n = noteQuiz(k); s.dernier = n.bons; if (n.bons === n.total) s.ok = true;
+    maj(); rendu(); return;
+  }
+  if (t.dataset.corrige) { st.quiz[t.dataset.corrige].corrige = true; maj(); rendu(); return; }
+  if (t.dataset.profOuvrir) { if (await Eleve.prof.verifier()) rendu(); return; }
+  if (t.dataset.signer) {
+    if (!(await Eleve.prof.verifier())) return;
+    st.prof.date = new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }); maj(); rendu(); return;
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "in-photo" && t.files[0]) {
+    chargerImage(t.files[0], 1100, (data, w, h) => { st.photo = { data, w, h }; st.pts = {}; st.decl = {}; actif = "O"; maj(); rendu(); }); return;
+  }
+  if (t.id === "in-fin" && t.files[0]) { chargerImage(t.files[0], 700, data => { st.fin.photo = data; maj(); rendu(); }); return; }
+  if (t.dataset.epi) { st.epi[t.dataset.epi] = t.checked; maj(); rendu(); return; }
+  if (t.dataset.decl) { st.decl[t.dataset.decl] = t.value; maj(); rendu(); return; }
+  if (t.dataset.pdecl) { st.pacDecl[t.dataset.pdecl] = t.value; maj(); $("#pac-fb").innerHTML = pacFb(); rendu_tabs(); return; }
+  if (t.dataset.quiz) { st.quiz[t.dataset.quiz].rep[+t.dataset.q] = +t.value; maj(); return; }
+  if (t.dataset.opf) { st.ops[t.dataset.opf].fait = t.checked; maj(); rendu(); return; }
+  if (t.dataset.auto) { st.ops[t.dataset.auto].auto = t.value; maj(); return; }
+  if (t.dataset.prof && t.tagName === "SELECT") { st.prof[t.dataset.prof] = t.value; maj(); return; }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.dim) { st.dim[t.dataset.dim] = t.value; maj(); dessiner($("#cv")); loupe(); $("#photo-res").innerHTML = photoRes(); return; }
+  if (t.dataset.pac) { st.pac[t.dataset.pac] = t.value; maj(); $("#pac-d").innerHTML = pacDiam(); $("#pac-fb").innerHTML = pacFb(); return; }
+  if (t.dataset.opv) { const [o, k] = t.dataset.opv.split("."); st.ops[o][k] = t.value; maj(); return; }
+  if (t.dataset.bilan) { st.fin.bilan = t.value; maj(); return; }
+  if (t.dataset.prof === "appr") { st.prof.appr = t.value; maj(); return; }
+});
+function alerteDouce(m) { const d = document.createElement("div"); d.className = "alerte"; d.textContent = m; d.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;max-width:90vw"; document.body.appendChild(d); setTimeout(() => d.remove(), 3000); }
+
+/* ---------------- Fiche ---------------- */
+function imagePhoto() { // photo annotée réduite pour la fiche
+  if (!st.photo || !IMG || !IMG.complete) return "";
+  const c = document.createElement("canvas"); dessiner(c, { fiche: true });
+  const k = Math.min(1, 520 / c.width), d = document.createElement("canvas"); d.width = c.width * k; d.height = c.height * k;
+  d.getContext("2d").drawImage(c, 0, 0, d.width, d.height); return d.toDataURL("image/jpeg", 0.7);
+}
+function fiche() {
+  const np = notePhoto(), nP = notePAC(), qp = noteQuiz("prep"), qs = noteQuiz("secu"), R = np.R;
+  const autoLab = id => (AUTOS.find(x => x[0] === st.ops[id].auto) || [, "non renseignée"])[1];
+  const profLab = k => st.prof.date && st.prof[k] ? NIV.find(x => x.v === st.prof[k]).lab : "à évaluer";
+  const parties = [
+    { lab: "Contrôle de ma pièce sur photo", note: np.n, max: 2, C: ["C2.1"], detail: [`${np.nb} / ${ORDRE().length} points placés`, `${np.justes} / ${CONFIG.trous.length} trous bien jugés (tolérance ± ${f1(CONFIG.tolPhoto)} mm)`] },
+    { lab: "Mesures au pied à coulisse", note: nP.n, max: 3, C: ["C2.1"], detail: [nP.plausible ? "Mesures complètes et cohérentes" : "Mesures incomplètes ou incohérentes", `${nP.justes} / 4 décisions de conformité justes`, `Simulateur vernier : ${(st.simPAC || {}).ok || 0} lecture(s) réussie(s) sur ${(st.simPAC || {}).essais || 0}`] },
+    { lab: QUIZ.prep.titre, note: qp.n, max: 4, C: QUIZ.prep.C, detail: [`${qp.bons} / ${qp.total} réponses justes`, `${st.quiz.prep.essais} essai(s)` + (st.quiz.prep.corrige ? " · corrigé consulté (note ÷ 2)" : "")] },
+    { lab: QUIZ.secu.titre, note: qs.n, max: 2, C: QUIZ.secu.C, detail: [`${qs.bons} / ${qs.total} réponses justes`, st.quiz.secu.corrige ? "corrigé consulté (note ÷ 2)" : `${st.quiz.secu.essais} essai(s)`] },
+    ...OPS.map(o => ({ lab: o.titre.replace(/^5\w · /, ""), note: noteProf(o.id, o.pts), max: o.pts, C: o.C, detail: [`Guide suivi : ${(st.ops[o.id].et || []).filter(Boolean).length} / ${GUIDES[o.id].etapes.length} étapes`, `Auto-évaluation : ${autoLab(o.id)}`, `Professeur : ${profLab(o.id)}`].concat(o.id === "lam" && st.ops.lam.prof ? [`Profondeur mesurée : ${st.ops.lam.prof} mm`] : [], o.id === "cha" && st.ops.cha.cote ? [`Chanfrein mesuré : ${st.ops.cha.cote} mm`] : []) })),
+    { lab: "Sécurité et tenue de poste (atelier)", note: noteProf("sec", 1), max: 1, C: ["C1.7"], detail: [`Professeur : ${profLab("sec")}`] },
+    { lab: "Bilan et compte rendu", note: st.prof.date && st.prof.bilan !== "" ? r2((st.fin.photo ? 1 : 0) + noteProf("bilan", 1)) : null, max: 2, C: ["C3.3"], detail: [st.fin.photo ? "Photo finale fournie" : "Pas de photo finale", `Bilan écrit : ${profLab("bilan")}`] }
+  ];
+  const img = imagePhoto();
+  let html = `<h2>Ma pièce au départ (contrôle photo)</h2><div style="display:flex;gap:8px;align-items:flex-start">`;
+  if (img) html += `<img src="${img}" style="width:62mm;border:1px solid #cdd6de">`;
+  if (R) html += `<table style="width:auto;flex:1"><tr><th>Trou</th><th>X</th><th>Y</th><th>Écart</th><th>Photo</th><th>Élève</th></tr>${R.map(r => `<tr><td><b>${r.t.id}</b></td><td>${r.ok == null ? "—" : f1(r.x)}</td><td>${r.ok == null ? "—" : f1(r.y)}</td><td>${r.ok == null ? "—" : f1(r.ecart) + " mm"}</td><td>${r.ok == null ? "—" : r.ok ? "conforme" : "hors tol."}</td><td>${esc(st.decl[r.t.id] || "—")}</td></tr>`).join("")}</table>`;
+  html += `</div><table style="margin-top:4px"><tr><th>Épaisseur</th><th>Ø trous</th>${ENTRAXES.map(([, l]) => `<th>${l}</th>`).join("")}</tr><tr><td>${esc(st.pac.e)}</td><td>${esc(st.pac.d)}</td>${ENTRAXES.map(([k]) => `<td>${esc(st.pac[k])}</td>`).join("")}</tr></table>`;
+  if (st.fin.photo || st.fin.bilan) html += `<h2>Pièce terminée et bilan de l'élève</h2><div style="display:flex;gap:8px">${st.fin.photo ? `<img src="${st.fin.photo}" style="width:45mm;border:1px solid #cdd6de">` : ""}<div style="flex:1;font-size:10px">${esc(st.fin.bilan)}${OPS.filter(o => st.ops[o.id].rq).map(o => `<br><b>${esc(o.titre.replace(/^5\w · /, ""))} :</b> ${esc(st.ops[o.id].rq)}`).join("")}</div></div>`;
+  return { parties, appreciation: st.prof.appr, html, donnees: { pts: st.pts, pac: st.pac, decl: st.decl } };
+}
+
+/* ---------------- Lancement ---------------- */
+Eleve.init({
+  activite: "Fab-Platine-S2",
+  titre: "Platine 100×100 – Séance 2 : taraudage, lamage, sciage, limage",
+  sur20: true,
+  etat: () => st,
+  restaurer: e => { st = e ? Object.assign(vierge(), e) : vierge(); ["tar", "lam", "cha"].forEach(k => { st.ops[k].et = st.ops[k].et || []; }); st.simPAC = st.simPAC || { ok: 0, essais: 0 }; actif = ORDRE().find(id => !st.pts[id]) || "O"; IMG = null; IMGsrc = null; imgPrete(); rendu(); },
+  peutRendre: () => st.photo ? "" : "Commence par la photo de ta pièce (étape 1).",
+  fiche: () => fiche(),
+  identiteChange: () => rendu()
+});
+rendu();
+</script>
+</body>
+</html>
