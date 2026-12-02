@@ -70,6 +70,15 @@ const ACTIVITES = [
   },
 
   {
+    titre: "Perçage à colonne — Fréquence de rotation",
+    categorie: "mecanique",
+    fichier: "mecanique/Percage_Frequence_Rotation.html",
+    description: "Vitesse de coupe, calcul de N, choix de la vitesse machine et réglage de la courroie. 2 h, notée sur 20, fiche rendue dans le Drive.",
+    classes: ["2MSPC3", "2MSPCAP"],
+    nouveau: true,
+  },
+
+  {
     titre: "Démontage / remontage du moteur asynchrone",
     categorie: "mecanique",
     fichier: "mecanique/Dem_Rem_Moteur.html",
