@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
 
   // Date affichée en bas de la page.
-  miseAJour: "01/12/2026",
+  miseAJour: "02/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -50,6 +50,15 @@ const CATEGORIES = [
 // ---------------------------------------------------------------------
 
 const ACTIVITES = [
+
+  {
+    titre: "Exercices de câblage — Simulateur Langlois",
+    categorie: "electrotechnique",
+    fichier: "electrotechnique/simulateur-2nde-exercices.html",
+    description: "7 niveaux progressifs sur simulateur des modules Langlois : symboles, câblage, multimètre, chronogrammes, sécurité et consignation, démarrage moteur, dépannage. Auto-corrigé, compétences PMIA, fiche rendue dans le Drive.",
+    classes: ["2MSPC3", "2MSPCAP"],
+    nouveau: true,
+  },
 
   {
     titre: "Atelier pneumatique — TP101",
