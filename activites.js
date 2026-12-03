@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
 
   // Date affichée en bas de la page.
-  miseAJour: "02/12/2026",
+  miseAJour: "03/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -101,6 +101,15 @@ const ACTIVITES = [
     categorie: "mecanique",
     fichier: "mecanique/Dem_Rem_Verin.html",
     description: "Simulateur 3D d’un vérin ISO 15552, puis fiche de démontage-remontage en binôme ou trinôme, avec photos, rendue dans le Drive.",
+    classes: [],
+    nouveau: true,
+  },
+
+  {
+    titre: "Gammes et filogrammes de démontage / remontage",
+    categorie: "mecanique",
+    fichier: "mecanique/Gammes_Filogrammes.html",
+    description: "Cours en 6 chapitres et évaluation sur 20 : lire une vue éclatée, un plan et une nomenclature pour organiser gammes et filogrammes. Fiche rendue dans le Drive ; exercices par niveaux à venir.",
     classes: [],
     nouveau: true,
   },
