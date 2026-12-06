@@ -109,7 +109,7 @@ const ACTIVITES = [
     titre: "Gammes et filogrammes de démontage / remontage",
     categorie: "mecanique",
     fichier: "mecanique/Gammes_Filogrammes.html",
-    description: "Cours en 6 chapitres et évaluation sur 20 : lire une vue éclatée, un plan et une nomenclature pour organiser gammes et filogrammes. Fiche rendue dans le Drive ; exercices par niveaux à venir.",
+    description: "Cours en 6 chapitres, évaluation sur 20 et exercices de niveau 1 (palier UCP, accouplement, courroie) avec démontage en 3D interactive. Fiche rendue dans le Drive.",
     classes: [],
     nouveau: true,
   },

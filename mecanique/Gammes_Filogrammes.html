@@ -138,6 +138,37 @@ h3{font-size:18px;margin:22px 0 6px;color:var(--bordeaux)}
 .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--c-100);color:var(--c-900);border-radius:20px;padding:2px 10px}
 @media(max-width:620px){.fiche-outil{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.anim .pc{transition:none}.presse .desc{animation:none}}
+.etapes-ex{list-style:none;padding:0;margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.ee{display:flex;align-items:center;gap:6px;font:600 14px system-ui,Arial,sans-serif;min-height:40px;padding:6px 12px 6px 6px;border-radius:22px;border:1px solid var(--c-300);background:#fff;cursor:pointer;color:var(--c-900)}
+.ee span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c-100)}
+.ee.vu span{background:var(--jaune)}.ee.on{background:var(--c-700);color:#fff;border-color:var(--c-700)}.ee.on span{background:#fff;color:var(--c-900)}
+.dossier{background:#fff;border:1px solid var(--c-300);border-radius:12px;padding:6px 14px 12px;margin-bottom:12px}
+.dossier summary{cursor:pointer;font-weight:700;color:var(--c-900);min-height:40px;display:flex;align-items:center}
+.dos-onglets{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.v3d{position:relative;border-radius:10px;overflow:hidden;border:1px solid #d9dde3}
+.v3d canvas{display:block;width:100%!important;height:auto!important;cursor:grab}
+.v3d-info{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px;font-size:13px;color:var(--c-900);pointer-events:none}
+.v3d-labels{position:absolute;inset:0;pointer-events:none}
+.v3d-rep{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1.5px solid #18222d;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font:700 12px Arial,sans-serif;color:#18222d}
+.v3d-rep.sel{background:#5b4bb5;color:#fff;border-color:#5b4bb5;transform:translate(-50%,-50%) scale(1.25)}
+.td-cadre{position:relative;width:100%;height:min(640px,78vh);border-radius:12px;overflow:hidden;background:#eef0f3}.td-cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v3-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}.v3-ctl input[type=range]{vertical-align:middle;width:160px}
+.v2d{max-width:900px}
+.liste-pieces{columns:2 220px;margin:6px 0}
+.bon{background:#fffdf2;border:2px solid var(--encre);border-radius:6px;max-width:720px;margin:10px 0}
+.bon-tete{background:var(--encre);color:#fff;font-weight:800;letter-spacing:.12em;padding:6px 12px}
+.bon dl{display:grid;grid-template-columns:150px 1fr;margin:0}.bon dt,.bon dd{margin:0;padding:7px 12px;border-bottom:1px solid #e6e0c4}.bon dt{color:var(--gris);font-weight:600}
+@media(max-width:560px){.bon dl{grid-template-columns:1fr}.bon dt{border-bottom:0;padding-bottom:0}}
+.etape-ex{background:#fff;border:1px solid var(--c-300);border-radius:12px;padding:6px 18px 16px}
+.verif{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid #eee}
+.indice{background:#fffbe6;border:1px solid #efe08a;border-radius:8px;padding:8px 12px}
+.secu{display:grid;gap:8px}
+.sc{display:flex;gap:10px;align-items:center;border:2px solid var(--c-300);border-radius:10px;padding:8px 12px;min-height:48px;background:#fff;cursor:pointer}
+.sc input{width:22px;height:22px;flex:none}.sc.bon{border-color:var(--vert);background:#e5f4ea}.sc.faux{border-color:var(--rouge);background:#fbe9e8}
+.exo.actif{text-align:left;font:inherit;background:#fff;cursor:pointer;color:var(--encre)}.exo.actif:hover{border-color:var(--c-700);background:var(--c-100)}
+.exo .ok{color:var(--vert)}
+.filo{max-width:620px}
+tr.tot td{background:var(--c-100)}
 footer{text-align:center;color:var(--gris);font-size:13px;padding:16px}
 /* fenêtres de confirmation (mêmes classes que le module élève) */
 .ev-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -1156,6 +1187,291 @@ var NIVEAUX = [
   { n: 2, titre: "Niveau 2 — Compléter", condition: "Ouvert après 2 exercices réussis au niveau 1.", exos: [["Vérin pneumatique ISO 15552", "Changer le jeu de joints"], ["Pompe centrifuge monobloc", "Changer la garniture mécanique"], ["Vanne à boisseau sphérique", "Changer les sièges et les joints"]] },
   { n: 3, titre: "Niveau 3 — Rédiger", condition: "Ouvert après 2 exercices réussis au niveau 2.", exos: [["Moteur asynchrone", "Changer les deux roulements"], ["Palier à deux roulements", "Changer les roulements et les joints à lèvres"], ["Réducteur roue et vis sans fin", "Changer les roulements et les joints"]] }
 ];
+/* ===== Exercices — niveau 1 =====
+   Géométrie (mm) : x = axe des arbres, y = vertical, z = profondeur.
+   cyl : {t:"cyl", ax:"x|y|z", c:[x,y,z], len, r, ri}  · box : {t:"box", c, s:[sx,sy,sz]} · sph : {t:"sph", c, r}
+   belt : {t:"belt", x, w, e, p1:[z,y,r], p2:[z,y,r]}
+   ex : décalage de la vue éclatée (3D), ex2d : décalage propre à la vue 2D si différent */
+var ACIER = "#b9c2cc", FONTE = "#5f7f99", BLEU = "#2a6fb5", NOIR = "#3a4450", VERT = "#3f8f5a", GRIS = "#8a96a3";
+var EXOS = [
+  {
+    id: "N1_UCP", niveau: 1, titre: "Palier à semelle UCP", court: "Palier UCP",
+    vue2d: "xy",
+    bon: { machine: "Convoyeur à bande C2 — palier côté tambour de renvoi", constat: "Le palier chauffe et grince. Au contrôle, l'arbre a du jeu dans le palier.", type: "Maintenance corrective", travail: "Remplacer le roulement-insert UC205. Le tambour est déjà déposé : l'extrémité de l'arbre est libre.", pieces: "1 roulement-insert UC205" },
+    pieces: [
+      { rep: 1, pt: [-130, 12.5], cote: "h", nb: 1, des: "Arbre Ø25", col: ACIER, reste: true, ex: [0, 0, 0], geo: [{ t: "cyl", ax: "x", c: [0, 0, 0], len: 300, r: 12.5 }] },
+      { rep: 2, pt: [-17, 30], cote: "h", nb: 1, des: "Corps de palier à semelle (fonte)", col: FONTE, ex: [0, 0, 0], geo: [{ t: "box", c: [0, -40.5, 0], s: [34, 15, 150] }, { t: "box", c: [0, -24, 0], s: [30, 24, 60] }, { t: "cyl", ax: "x", c: [0, 0, 0], len: 34, r: 38, ri: 27 }] },
+      { rep: 3, pt: [0, 27], cote: "h", nb: 1, des: "Roulement-insert UC205", col: "#f28c00", usure: true, ex: [130, 0, 0], geo: [{ t: "cyl", ax: "x", c: [0, 0, 0], len: 24, r: 27, ri: 17 }, { t: "cyl", ax: "x", c: [0, 0, 0], len: 44, r: 17, ri: 12.5 }] },
+      { rep: 4, pt: [17, 26], cote: "h", nb: 2, des: "Vis de pression sans tête", col: NOIR, ex: [130, 30, 0], geo: [{ t: "cyl", ax: "y", c: [-17, 21, 0], len: 10, r: 3 }, { t: "cyl", ax: "y", c: [17, 21, 0], len: 10, r: 3 }] },
+      { rep: 5, pt: [0, 54], cote: "h", nb: 1, des: "Graisseur", col: "#c9a227", ex: [0, 45, 0], geo: [{ t: "cyl", ax: "y", c: [0, 43, 0], len: 10, r: 3 }, { t: "sph", c: [0, 50, 0], r: 4.5 }] },
+      { rep: 6, pt: [-9, -25], cote: "h", nb: 2, des: "Vis à tête hexagonale M12", col: ACIER, ex: [0, 75, 0], geo: [{ t: "cyl", ax: "y", c: [0, -57, 60], len: 50, r: 5.5 }, { t: "box", c: [0, -29, 60], s: [18, 8, 18] }, { t: "cyl", ax: "y", c: [0, -57, -60], len: 50, r: 5.5 }, { t: "box", c: [0, -29, -60], s: [18, 8, 18] }] },
+      { rep: 7, pt: [10, -71], cote: "b", nb: 2, des: "Rondelle plate M12", col: ACIER, ex: [0, -28, 0], geo: [{ t: "cyl", ax: "y", c: [0, -69.5, 60], len: 3, r: 11, ri: 6.5 }, { t: "cyl", ax: "y", c: [0, -69.5, -60], len: 3, r: 11, ri: 6.5 }] },
+      { rep: 8, pt: [0, -81], cote: "b", nb: 2, des: "Écrou hexagonal M12", col: ACIER, ex: [0, -50, 0], geo: [{ t: "box", c: [0, -76, 60], s: [18, 10, 18] }, { t: "box", c: [0, -76, -60], s: [18, 10, 18] }] },
+      { rep: 9, pt: [50, -68], cote: "b", nb: 1, des: "Bâti du convoyeur", col: VERT, reste: true, ex: [0, 0, 0], geo: [{ t: "box", c: [0, -58, 0], s: [110, 20, 220] }] }
+    ],
+    assoc: [2, 3, 4, 5, 6, 8], leurres: ["Clavette", "Entretoise"],
+    usureQ: { q: "Quelle pièce faut-il remplacer, et avec quelle référence ?", r: ["Le roulement-insert 3 — UC205", "Le corps de palier 2", "Le graisseur 5", "L'arbre 1"] },
+    secu: [["Consigner le convoyeur : sectionneur ouvert + cadenas personnel", 1], ["Vérifier l'absence d'énergie avant d'intervenir", 1], ["Soutenir l'arbre pour qu'il ne tombe pas quand le palier est déposé", 1], ["Porter des gants : bavures et arêtes vives sur l'arbre", 1], ["Laisser tourner le convoyeur au ralenti pour mieux voir le jeu", 0], ["Retirer le cadenas pour faire tourner l'arbre à la main", 0], ["Taper sur l'insert au marteau pour le sortir plus vite", 0]],
+    demontage: ["Consigner le convoyeur et vérifier l'absence d'énergie", "Nettoyer l'arbre 1 côté sortie (rouille, bavures)", "Desserrer les vis de pression 4 — clé BTR de 3", "Desserrer et déposer les écrous 8 et les rondelles 7 — clé plate de 19", "Déposer les vis 6", "Dégager le palier équipé le long de l'arbre 1", "Pivoter l'insert 3 de 90° et le sortir du corps 2"],
+    filo: { titre: ["Palier UCP monté", "sur le convoyeur"], tronc: [{ n: ["8", "7"], lab: "Écrous + rondelles (×2)" }, { n: ["6"], lab: "Vis (×2)" }, { se: { titre: "Palier équipé", sous: "2 + 3 + 4 + 5", noeuds: [{ n: ["3"], lab: "Insert (avec vis 4)" }], base: { rep: "2", lab: "Corps + graisseur 5" } } }], base: ["Reste en place", "Arbre 1 · Bâti 9"], trous: ["8", "6", "3", "2"] },
+    remontage: ["Nettoyer et contrôler la portée de l'arbre 1", "Pivoter l'insert neuf 3 et l'introduire dans le corps 2", "Engager le palier équipé sur l'arbre 1", "Poser les vis 6, les rondelles 7 et les écrous 8 sans serrer", "Aligner le palier, puis serrer les écrous 8 au couple — clé dynamométrique", "Serrer les vis de pression 4 sur l'arbre", "Graisser par le graisseur 5", "Vérifier la rotation, déconsigner et faire un essai"],
+    astuces: { p1: "Cliquez sur une pièce dans la 3D : son repère s'affiche.", p3: "Les vis de pression 4 sont seulement desserrées : elles restent sur l'insert.", dem: "Avant de dégager le palier, rien ne doit le retenir : ni sur l'arbre, ni sur le bâti.", rem: "On aligne le palier AVANT de bloquer l'insert sur l'arbre." }
+  },
+  {
+    id: "N1_ACC", niveau: 1, titre: "Accouplement élastique à mâchoires", court: "Accouplement",
+    vue2d: "xy",
+    bon: { machine: "Malaxeur M4 — accouplement entre le moteur et le réducteur", constat: "Claquements au démarrage. De la poussière de caoutchouc sous le carter.", type: "Maintenance corrective", travail: "Remplacer l'étoile élastomère de l'accouplement. Les moyeux restent sur les arbres.", pieces: "1 étoile élastomère 92 Shore A" },
+    pieces: [
+      { rep: 1, pt: [-230, 62], cote: "h", nb: 1, des: "Moteur électrique", col: BLEU, ex: [-80, 0, 0], geo: [{ t: "cyl", ax: "x", c: [-205, 0, 0], len: 150, r: 62 }, { t: "box", c: [-205, -68, 0], s: [120, 10, 150] }, { t: "cyl", ax: "x", c: [-105, 0, 0], len: 50, r: 12 }] },
+      { rep: 2, pt: [-62, 30], cote: "h", nb: 1, des: "Moyeu à mâchoires côté moteur", col: ACIER, ex: [-80, 0, 0], geo: [{ t: "cyl", ax: "x", c: [-62, 0, 0], len: 36, r: 30, ri: 12 }, { t: "cyl", ax: "x", c: [-38, 0, 0], len: 12, r: 34, ri: 20 }] },
+      { rep: 3, pt: [-26, 33], cote: "h", nb: 1, des: "Étoile élastomère", col: "#f28c00", usure: true, ex: [-40, 95, 0], geo: [{ t: "cyl", ax: "x", c: [-26, 0, 0], len: 12, r: 33, ri: 14 }] },
+      { rep: 4, pt: [10, -30], cote: "b", nb: 1, des: "Moyeu à mâchoires côté réducteur", col: ACIER, ex: [0, 0, 0], geo: [{ t: "cyl", ax: "x", c: [-14, 0, 0], len: 12, r: 34, ri: 20 }, { t: "cyl", ax: "x", c: [10, 0, 0], len: 36, r: 30, ri: 12 }] },
+      { rep: 5, pt: [10, 39], cote: "h", nb: 2, des: "Vis de pression des moyeux", col: NOIR, ex: [0, 0, 0], geo: [{ t: "cyl", ax: "y", c: [10, 34, 0], len: 10, r: 3 }] },
+      { rep: 6, pt: [-30, 58], cote: "h", nb: 1, des: "Carter de protection", col: "#e0b040", transp: true, ex: [0, 175, 0], geo: [{ t: "box", c: [-30, 8, 0], s: [140, 100, 100] }] },
+      { rep: 7, pt: [25, 69], cote: "h", nb: 2, des: "Vis du carter (CHC M8)", col: NOIR, ex: [0, 240, 0], geo: [{ t: "cyl", ax: "y", c: [-85, 63, 0], len: 12, r: 4 }, { t: "cyl", ax: "y", c: [25, 63, 0], len: 12, r: 4 }] },
+      { rep: 8, pt: [-165, -81], cote: "b", nb: 4, des: "Vis de fixation du moteur (H M10)", col: ACIER, ex: [-80, -45, 0], geo: [{ t: "cyl", ax: "y", c: [-245, -66, 55], len: 30, r: 5 }, { t: "cyl", ax: "y", c: [-165, -66, 55], len: 30, r: 5 }, { t: "cyl", ax: "y", c: [-245, -66, -55], len: 30, r: 5 }, { t: "cyl", ax: "y", c: [-165, -66, -55], len: 30, r: 5 }] },
+      { rep: 9, pt: [150, -75], cote: "b", nb: 1, des: "Réducteur", col: VERT, reste: true, ex: [0, 0, 0], geo: [{ t: "box", c: [150, 0, 0], s: [200, 150, 140] }, { t: "cyl", ax: "x", c: [27, 0, 0], len: 50, r: 12 }] }
+    ],
+    assoc: [2, 3, 4, 5, 6, 8], leurres: ["Clavette", "Graisseur"],
+    usureQ: { q: "Quelle pièce s'use en absorbant les chocs entre les deux moyeux ?", r: ["L'étoile élastomère 3", "Le moyeu 2", "Le carter de protection 6", "La vis de pression 5"] },
+    secu: [["Consigner le moteur : séparer, condamner (cadenas), identifier", 1], ["Vérifier l'absence de tension avant d'intervenir", 1], ["Reposer le carter de protection avant l'essai", 1], ["Porter des chaussures de sécurité : le moteur est lourd", 1], ["Faire un essai carter déposé pour vérifier l'alignement", 0], ["Arrêter seulement le malaxeur au bouton, sans cadenas", 0], ["Approcher la main de l'accouplement pendant l'essai pour sentir les vibrations", 0]],
+    demontage: ["Consigner le moteur et vérifier l'absence de tension", "Déposer les vis 7 du carter — clé BTR de 6", "Déposer le carter de protection 6", "Desserrer les vis de fixation 8 du moteur — clé plate de 17", "Reculer le moteur 1 avec son moyeu 2 pour écarter les moyeux", "Déposer l'étoile 3"],
+    filo: { titre: ["Accouplement monté", "(moteur + réducteur)"], tronc: [{ n: ["7"], lab: "Vis du carter (×2)" }, { n: ["6"], lab: "Carter de protection" }, { n: ["3"], lab: "Étoile élastomère" }], base: ["Restent en place", "Moteur 1 reculé · moyeux 2 et 4 · réducteur 9"], trous: ["7", "6", "3"] },
+    remontage: ["Contrôler les mâchoires des moyeux 2 et 4 (usure, fissures)", "Mettre en place l'étoile neuve 3 sur le moyeu 4", "Rapprocher le moteur 1 en respectant l'écart entre moyeux (notice)", "Aligner les moyeux 2 et 4 à la règle", "Serrer les vis de fixation 8 du moteur au couple", "Reposer le carter 6 et ses vis 7", "Déconsigner et faire un essai"],
+    astuces: { p1: "Le carter est transparent dans la 3D : cliquez dessus pour voir son repère.", p3: "Les vis 8 sont seulement desserrées : le moteur recule, il n'est pas déposé.", dem: "Le carter protège l'accouplement : c'est la première chose qui gêne.", rem: "L'alignement se fait avant de bloquer le moteur." }
+  },
+  {
+    id: "N1_COU", niveau: 1, titre: "Transmission poulies-courroie", court: "Courroie", cam: [1.25, 1.2],
+    vue2d: "zy",
+    bon: { machine: "Ventilateur d'extraction V1 de l'atelier", constat: "La courroie patine et siffle au démarrage. Ses flancs sont lisses et craquelés.", type: "Maintenance corrective", travail: "Remplacer la courroie trapézoïdale et la retendre.", pieces: "1 courroie trapézoïdale SPZ 1250" },
+    pieces: [
+      { rep: 1, pt: [-119, 41], cote: "h", nb: 1, des: "Moteur électrique", col: BLEU, ex: [0, 0, 0], geo: [{ t: "cyl", ax: "x", c: [-95, 0, -160], len: 160, r: 58 }, { t: "box", c: [-95, -63, -160], s: [120, 10, 130] }] },
+      { rep: 2, pt: [-160, -40], cote: "b", nb: 1, des: "Poulie motrice", col: ACIER, ex: [0, 0, 0], geo: [{ t: "cyl", ax: "x", c: [12, 0, -160], len: 28, r: 40, ri: 12 }] },
+      { rep: 3, pt: [170, 85], cote: "h", nb: 1, des: "Poulie réceptrice (ventilateur)", col: ACIER, reste: true, ex: [0, 0, 0], geo: [{ t: "cyl", ax: "x", c: [12, 0, 170], len: 28, r: 85, ri: 15 }, { t: "cyl", ax: "x", c: [-30, 0, 170], len: 60, r: 15 }] },
+      { rep: 4, pt: [0, -72], cote: "b", nb: 1, des: "Courroie trapézoïdale SPZ", col: "#f28c00", usure: true, ex: [70, 0, 0], ex2d: [0, 0], geo: [{ t: "belt", x: 12, w: 14, e: 9, p1: [-160, 0, 40], p2: [170, 0, 85] }] },
+      { rep: 5, pt: [-280, 110], cote: "h", nb: 1, des: "Carter de protection", col: "#e0b040", transp: true, ex: [0, 260, 0], geo: [{ t: "box", c: [40, 0, 5], s: [16, 220, 560] }] },
+      { rep: 6, pt: [-255, 100], cote: "h", nb: 4, des: "Vis du carter (H M6)", col: NOIR, ex: [0, 300, 0], geo: [{ t: "cyl", ax: "x", c: [52, 95, -255], len: 10, r: 5 }, { t: "cyl", ax: "x", c: [52, -95, -255], len: 10, r: 5 }, { t: "cyl", ax: "x", c: [52, 95, 265], len: 10, r: 5 }, { t: "cyl", ax: "x", c: [52, -95, 265], len: 10, r: 5 }] },
+      { rep: 7, pt: [-105, -76], cote: "b", nb: 4, des: "Vis de fixation du moteur (H M8)", col: ACIER, ex: [0, 35, 0], ex2d: [0, 0], geo: [{ t: "cyl", ax: "y", c: [-140, -63, -215], len: 26, r: 5 }, { t: "cyl", ax: "y", c: [-50, -63, -215], len: 26, r: 5 }, { t: "cyl", ax: "y", c: [-140, -63, -105], len: 26, r: 5 }, { t: "cyl", ax: "y", c: [-50, -63, -105], len: 26, r: 5 }] },
+      { rep: 8, pt: [-300, -63], cote: "b", nb: 1, des: "Vis de tension", col: NOIR, ex: [0, 0, -40], ex2d: [-40, 0], geo: [{ t: "cyl", ax: "z", c: [-95, -63, -282], len: 60, r: 5 }, { t: "box", c: [-95, -63, -316], s: [14, 14, 10] }] },
+      { rep: 9, pt: [-60, -80], cote: "b", nb: 1, des: "Glissière (support du moteur)", col: VERT, reste: true, ex: [0, 0, 0], geo: [{ t: "box", c: [-95, -74, -160], s: [150, 12, 240] }, { t: "box", c: [-95, -63, -276], s: [60, 10, 8] }] }
+    ],
+    assoc: [2, 3, 4, 5, 7, 8], leurres: ["Clavette", "Galet tendeur"],
+    usureQ: { q: "Quelle est la pièce d'usure à remplacer ?", r: ["La courroie trapézoïdale 4", "La poulie motrice 2", "La glissière 9", "Le carter 5"] },
+    secu: [["Consigner le moteur : séparer, condamner (cadenas), identifier", 1], ["Vérifier l'absence de tension", 1], ["Monter la courroie à la main, sans levier ni tournevis", 1], ["Reposer le carter avant l'essai : risque d'entraînement des mains", 1], ["Lancer le moteur pour « enrouler » la courroie sur la poulie", 0], ["Faire l'essai carter ouvert pour voir si la courroie patine", 0], ["Se contenter d'arrêter le ventilateur au pupitre", 0]],
+    demontage: ["Consigner le moteur et vérifier l'absence de tension", "Déposer les vis 6 du carter — clé plate de 10", "Déposer le carter de protection 5", "Desserrer les vis de fixation 7 du moteur — clé plate de 13", "Détendre la courroie avec la vis de tension 8 (rapprocher le moteur)", "Déposer la courroie 4, à la main"],
+    filo: { titre: ["Transmission montée", "sur le ventilateur"], tronc: [{ n: ["6"], lab: "Vis du carter (×4)" }, { n: ["5"], lab: "Carter de protection" }, { n: ["4"], lab: "Courroie" }], base: ["Restent en place", "Moteur 1 · poulies 2 et 3 · glissière 9"], trous: ["6", "5", "4"] },
+    remontage: ["Contrôler l'état des gorges des poulies 2 et 3", "Poser la courroie neuve 4 à la main, sans levier", "Tendre la courroie avec la vis de tension 8", "Contrôler l'alignement des poulies 2 et 3 à la règle", "Serrer les vis de fixation 7 du moteur", "Contrôler la tension de la courroie (flèche)", "Reposer le carter 5 et ses vis 6", "Déconsigner et faire un essai"],
+    astuces: { p1: "La vue 2D montre la transmission de face : on voit les deux poulies et la courroie.", p3: "Le moteur n'est pas déposé : on le rapproche pour détendre la courroie.", dem: "Pour détendre, il faut d'abord desserrer ce qui bloque le moteur sur la glissière.", rem: "On tend la courroie, puis on vérifie l'alignement AVANT de bloquer le moteur." }
+  }
+];
+/* ===== Vues des exercices : 2D éclatée, 3D, filogramme ===== */
+var VUES = (function () {
+  "use strict";
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* --- Courroie : chemin fermé autour de deux poulies (coordonnées z,y) --- */
+  function cheminCourroie(p1, p2, e, n) {
+    var r1 = p1[2] + e / 2, r2 = p2[2] + e / 2, d = p2[0] - p1[0], phi = Math.acos((r1 - r2) / d), pts = [], i, a;
+    n = n || 24;
+    for (i = 0; i <= n; i++) { a = phi - (2 * phi) * i / n; pts.push([p2[0] + r2 * Math.cos(a), p2[1] + r2 * Math.sin(a)]); }
+    for (i = 0; i <= n; i++) { a = (2 * Math.PI - phi) - (2 * Math.PI - 2 * phi) * i / n; pts.push([p1[0] + r1 * Math.cos(a), p1[1] + r1 * Math.sin(a)]); }
+    return pts;
+  }
+
+  /* --- Vue 2D éclatée, générée à partir de la géométrie --- */
+  function formes(prim, plan, off) {
+    var H = plan === "xy" ? 0 : 2, c = prim.c ? [prim.c[0] + off[0], prim.c[1] + off[1], prim.c[2] + off[2]] : null, out = [];
+    function rect(h0, h1, v0, v1) { out.push({ k: "r", h0: h0, h1: h1, v0: v0, v1: v1 }); }
+    function cercle(h, v, r) { out.push({ k: "c", h: h, v: v, r: r }); }
+    if (prim.t === "cyl") {
+      var axH = (plan === "xy" ? "x" : "z");
+      if (prim.ax === axH) { rect(c[H] - prim.len / 2, c[H] + prim.len / 2, c[1] - prim.r, c[1] + prim.r); if (prim.ri) out.push({ k: "l", h0: c[H] - prim.len / 2, h1: c[H] + prim.len / 2, v: [c[1] - prim.ri, c[1] + prim.ri] }); }
+      else if (prim.ax === "y") rect(c[H] - prim.r, c[H] + prim.r, c[1] - prim.len / 2, c[1] + prim.len / 2);
+      else { cercle(c[H], c[1], prim.r); if (prim.ri) cercle(c[H], c[1], prim.ri); }
+    } else if (prim.t === "box") rect(c[H] - prim.s[H] / 2, c[H] + prim.s[H] / 2, c[1] - prim.s[1] / 2, c[1] + prim.s[1] / 2);
+    else if (prim.t === "sph") cercle(c[H], c[1], prim.r);
+    else if (prim.t === "belt") {
+      if (plan === "xy") rect(prim.x + off[0] - prim.w / 2, prim.x + off[0] + prim.w / 2, Math.min(prim.p1[1] - prim.p1[2], prim.p2[1] - prim.p2[2]) + off[1], Math.max(prim.p1[1] + prim.p1[2], prim.p2[1] + prim.p2[2]) + off[1]);
+      else out.push({ k: "p", pts: cheminCourroie(prim.p1, prim.p2, prim.e).map(function (p) { return [p[0] + off[2], p[1] + off[1]]; }), e: prim.e });
+    }
+    return out;
+  }
+  function vue2D(ex, o) {
+    o = o || {}; var plan = ex.vue2d || "xy", k = o.eclate === false ? 0 : 1, usure = o.usure !== false, items = [];
+    ex.pieces.forEach(function (p) {
+      var off = p.ex2d ? (plan === "xy" ? [p.ex2d[0], p.ex2d[1], 0] : [0, p.ex2d[1], p.ex2d[0]]) : p.ex;
+      off = [off[0] * k, off[1] * k, off[2] * k];
+      var f = []; p.geo.forEach(function (g) { f = f.concat(formes(g, plan, off)); });
+      var bb = { h0: 1e9, h1: -1e9, v0: 1e9, v1: -1e9 };
+      f.forEach(function (s) {
+        var pts = s.k === "r" ? [[s.h0, s.v0], [s.h1, s.v1]] : s.k === "c" ? [[s.h - s.r, s.v - s.r], [s.h + s.r, s.v + s.r]] : s.k === "p" ? s.pts : [[s.h0, s.v[0]], [s.h1, s.v[1]]];
+        pts.forEach(function (q) { bb.h0 = Math.min(bb.h0, q[0]); bb.h1 = Math.max(bb.h1, q[0]); bb.v0 = Math.min(bb.v0, q[1]); bb.v1 = Math.max(bb.v1, q[1]); });
+      });
+      items.push({ p: p, f: f, bb: bb, aire: (bb.h1 - bb.h0) * (bb.v1 - bb.v0), off: { h: plan === "xy" ? off[0] : off[2], v: off[1] } });
+    });
+    var B = { h0: 1e9, h1: -1e9, v0: 1e9, v1: -1e9 };
+    items.forEach(function (it) { B.h0 = Math.min(B.h0, it.bb.h0); B.h1 = Math.max(B.h1, it.bb.h1); B.v0 = Math.min(B.v0, it.bb.v0); B.v1 = Math.max(B.v1, it.bb.v1); });
+    // repères : au-dessus (ou au-dessous) de chaque pièce, sans chevauchement
+    var bulles = [], haut = B.v1 + 34, bas = B.v0 - 34;
+    items.slice().sort(function (a, b) { return a.p.rep - b.p.rep; }).forEach(function (it) {
+      var p = it.p, off = it.off, cible, enHaut;
+      if (p.pt) { cible = [p.pt[0] + off.h, p.pt[1] + off.v]; enHaut = p.cote !== "b"; }
+      else { enHaut = it.bb.v1 > (B.v0 + B.v1) / 2; cible = [(it.bb.h0 + it.bb.h1) / 2, enHaut ? it.bb.v1 : it.bb.v0]; }
+      var v = enHaut ? haut : bas, h = cible[0], pas = [0, 28, -28, 56, -56, 84, -84, 112, -112, 140, -140];
+      for (var t = 0; t < pas.length; t++) { var hh = cible[0] + pas[t]; if (!bulles.some(function (b) { return Math.abs(b.h - hh) < 27 && b.v === v; })) { h = hh; break; } }
+      bulles.push({ h: h, v: v, n: p.rep, cible: cible });
+    });
+    var mx = 18, h0 = Math.min(B.h0, Math.min.apply(null, bulles.map(function (b) { return b.h; })) - 16) - mx, h1 = Math.max(B.h1, Math.max.apply(null, bulles.map(function (b) { return b.h; })) + 16) + mx;
+    var v0 = bas - 18, v1 = haut + 18, W = h1 - h0, Hh = v1 - v0;
+    function X(h) { return (h - h0).toFixed(1); } function Y(v) { return (v1 - v).toFixed(1); }
+    var s = '<svg class="fig v2d" style="max-width:' + Math.round(W * 1.45) + 'px" viewBox="0 0 ' + W.toFixed(0) + " " + Hh.toFixed(0) + '" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Vue éclatée : ' + esc(ex.titre) + '"><rect width="100%" height="100%" fill="#fff"/>';
+    items.slice().sort(function (a, b) { return (a.p.transp ? 1 : 0) - (b.p.transp ? 1 : 0) || b.aire - a.aire; }).forEach(function (it) {
+      var fill = it.p.transp ? "none" : (usure && it.p.usure ? "#f28c00" : "#fff"), st = 'stroke="#18222d" stroke-width="1.4"' + (it.p.transp ? ' stroke-dasharray="6 4"' : "");
+      s += '<g data-rep="' + it.p.rep + '">';
+      it.f.forEach(function (f) {
+        if (f.k === "r") s += '<rect x="' + X(f.h0) + '" y="' + Y(f.v1) + '" width="' + (f.h1 - f.h0).toFixed(1) + '" height="' + (f.v1 - f.v0).toFixed(1) + '" fill="' + fill + '" ' + st + "/>";
+        else if (f.k === "c") s += '<circle cx="' + X(f.h) + '" cy="' + Y(f.v) + '" r="' + f.r + '" fill="' + fill + '" ' + st + "/>";
+        else if (f.k === "l") f.v.forEach(function (vv) { s += '<line x1="' + X(f.h0) + '" y1="' + Y(vv) + '" x2="' + X(f.h1) + '" y2="' + Y(vv) + '" stroke="#18222d" stroke-width=".8" stroke-dasharray="4 3"/>'; });
+        else if (f.k === "p") s += '<path d="M' + f.pts.map(function (q) { return X(q[0]) + " " + Y(q[1]); }).join(" L") + ' Z" fill="none" stroke="' + (usure && it.p.usure ? "#f28c00" : "#18222d") + '" stroke-width="' + f.e + '" stroke-linejoin="round"/>';
+      });
+      s += "</g>";
+    });
+    if (o.reperes !== false) bulles.forEach(function (b) {
+      s += '<line x1="' + X(b.h) + '" y1="' + Y(b.v) + '" x2="' + X(b.cible[0]) + '" y2="' + Y(b.cible[1]) + '" stroke="#18222d" stroke-width=".9"/><circle cx="' + X(b.cible[0]) + '" cy="' + Y(b.cible[1]) + '" r="2.2" fill="#18222d"/>' +
+        '<circle cx="' + X(b.h) + '" cy="' + Y(b.v) + '" r="12" fill="#fff" stroke="#18222d" stroke-width="1.4"/><text x="' + X(b.h) + '" y="' + (+Y(b.v) + 5) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#18222d">' + b.n + "</text>";
+    });
+    return s + "</svg>";
+  }
+
+  /* --- Filogramme générique --- */
+  function filo(spec, o) {
+    o = o || {}; var trous = o.trous ? spec.trous.slice() : [], lettres = {}, cases = [], L = "ABCDEFGH", s = "";
+    function trou(v) { var i = trous.indexOf(v); if (i < 0) return null; trous.splice(i, 1); var l = L[cases.length]; cases.push({ lettre: l, valeur: v }); return l; }
+    function rond(x, y, v) {
+      var l = trou(v), vide = !!l, t = vide ? (o.rep && o.rep[cases.length - 1] != null && o.rep[cases.length - 1] !== "" ? o.rep[cases.length - 1] : l) : v;
+      return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="' + (vide ? "#fff6d6" : "#fff") + '" stroke="' + (vide ? "#7d2a3c" : "#18222d") + '" stroke-width="1.6"/>' +
+        '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + (vide ? "#7d2a3c" : "#18222d") + '">' + esc(t) + "</text>";
+    }
+    function boite(x, y, w, h, lignes, fond) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + (fond || "#eef2f5") + '" stroke="#18222d" stroke-width="1.6"/>' +
+        lignes.map(function (t, i) { return '<text x="' + (x + w / 2) + '" y="' + (y + 17 + i * 15) + '" text-anchor="middle" font-size="12.5" font-weight="' + (i ? 400 : 700) + '" fill="#18222d">' + esc(t) + "</text>"; }).join("");
+    }
+    var TX = 250, y = 92, fin = 0;
+    s += boite(TX - 115, 8, 230, 42, spec.titre);
+    spec.tronc.forEach(function (nd) {
+      if (nd.se) {
+        var se = nd.se, bx = 330;
+        s += '<line x1="' + TX + '" y1="' + y + '" x2="' + (bx + 20) + '" y2="' + y + '" stroke="#18222d" stroke-width="1.6"/>' + boite(bx, y, 170, 40, [se.titre, se.sous], "#efecf9");
+        var sx = bx + 85, sy = y + 40, yy = sy + 34;
+        se.noeuds.forEach(function (m) {
+          s += '<line x1="' + sx + '" y1="' + yy + '" x2="' + (sx + 30) + '" y2="' + yy + '" stroke="#18222d" stroke-width="1.6"/>';
+          m.n.forEach(function (v, j) { s += rond(sx + 45 + j * 34, yy, v); });
+          s += '<text x="' + (sx + 66 + (m.n.length - 1) * 34) + '" y="' + (yy + 5) + '" font-size="12" fill="#3c4a57">' + esc(m.lab) + "</text>";
+          yy += 44;
+        });
+        var bl = trou(se.base.rep), bt = bl ? (o.rep && o.rep[cases.length - 1] ? o.rep[cases.length - 1] : "Case " + bl) : se.base.rep;
+        s += '<line x1="' + sx + '" y1="' + sy + '" x2="' + sx + '" y2="' + yy + '" stroke="#18222d" stroke-width="3"/>' + boite(sx - 80, yy, 160, 40, [bt + "  " + se.base.lab.split(" + ")[0], se.base.lab.indexOf(" + ") > 0 ? "+ " + se.base.lab.split(" + ").slice(1).join(" + ") : ""], bl ? "#fff6d6" : "#efecf9");
+        fin = Math.max(fin, yy + 40); y += 56;
+      } else {
+        s += '<line x1="' + TX + '" y1="' + y + '" x2="' + (TX - 30) + '" y2="' + y + '" stroke="#18222d" stroke-width="1.6"/>';
+        nd.n.forEach(function (v, j) { s += rond(TX - 45 - j * 34, y, v); });
+        s += '<text x="' + (TX - 66 - (nd.n.length - 1) * 34) + '" y="' + (y + 5) + '" text-anchor="end" font-size="12" fill="#3c4a57">' + esc(nd.lab) + "</text>";
+        y += 50;
+      }
+    });
+    var yb = Math.max(y + 6, fin + 20);
+    s += '<line x1="' + TX + '" y1="50" x2="' + TX + '" y2="' + yb + '" stroke="#18222d" stroke-width="3"/>' + boite(TX - 125, yb, 250, 40, spec.base);
+    s += '<g font-size="11.5" fill="#5b4bb5"><text x="8" y="' + (yb + 14) + '">Démontage ↓</text><text x="8" y="' + (yb + 30) + '">Remontage ↑</text></g>';
+    var H = yb + 48;
+    return { svg: '<svg class="fig filo" viewBox="0 0 610 ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Filogramme"><rect width="100%" height="100%" fill="#fff"/>' + s + "</svg>", cases: cases };
+  }
+
+  /* --- Visionneuse 3D (Three.js) --- */
+  var actif = null;
+  function arreter() { if (actif) { actif.stop(); actif = null; } }
+  function vue3D(zone, ex, o) {
+    arreter(); o = o || {};
+    if (!window.THREE) { zone.innerHTML = '<p class="info">La vue 3D n\'a pas pu se charger sur ce poste. Utilisez la vue 2D éclatée.</p>'; return; }
+    var T = window.THREE, W = zone.clientWidth || 600, H = Math.max(260, Math.min(460, Math.round(W * 0.62)));
+    var rend;
+    try { rend = new T.WebGLRenderer({ antialias: true }); } catch (e) { zone.innerHTML = '<p class="info">La 3D n\'est pas disponible sur ce poste (WebGL). Utilisez la vue 2D éclatée.</p>'; return; }
+    rend.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); rend.setSize(W, H); rend.setClearColor(0xf4f6f9);
+    zone.innerHTML = ""; var cadre = document.createElement("div"); cadre.className = "v3d"; cadre.appendChild(rend.domElement); zone.appendChild(cadre);
+    var info = document.createElement("div"); info.className = "v3d-info"; info.textContent = "Faites tourner avec la souris ou le doigt · molette : zoom · cliquez sur une pièce"; cadre.appendChild(info);
+    var calque = document.createElement("div"); calque.className = "v3d-labels"; cadre.appendChild(calque);
+    var scene = new T.Scene(), cam = new T.PerspectiveCamera(38, W / H, 1, 5000);
+    scene.add(new T.AmbientLight(0xffffff, 0.55)); var d1 = new T.DirectionalLight(0xffffff, 0.75); d1.position.set(300, 500, 400); scene.add(d1); var d2 = new T.DirectionalLight(0xffffff, 0.35); d2.position.set(-400, 200, -300); scene.add(d2);
+    var groupes = [], tous = new T.Group(); scene.add(tous);
+    ex.pieces.forEach(function (p) {
+      var g = new T.Group(), col = new T.Color(o.usure !== false || !p.usure ? p.col : "#b9c2cc");
+      var mat = new T.MeshStandardMaterial({ color: col, metalness: 0.25, roughness: 0.55, transparent: !!p.transp, opacity: p.transp ? 0.28 : 1, depthWrite: !p.transp, side: p.transp ? T.DoubleSide : T.FrontSide });
+      p.geo.forEach(function (q) {
+        var geo, m;
+        if (q.t === "cyl") {
+          if (q.ri) { var sh = new T.Shape(); sh.absarc(0, 0, q.r, 0, Math.PI * 2, false); var ho = new T.Path(); ho.absarc(0, 0, q.ri, 0, Math.PI * 2, true); sh.holes.push(ho); geo = new T.ExtrudeGeometry(sh, { depth: q.len, bevelEnabled: false, curveSegments: 40 }); geo.translate(0, 0, -q.len / 2); }
+          else { geo = new T.CylinderGeometry(q.r, q.r, q.len, 40); geo.rotateX(Math.PI / 2); }
+          m = new T.Mesh(geo, mat);
+          if (q.ax === "x") m.rotation.y = Math.PI / 2; else if (q.ax === "y") m.rotation.x = Math.PI / 2;
+          m.position.set(q.c[0], q.c[1], q.c[2]);
+        } else if (q.t === "box") { m = new T.Mesh(new T.BoxGeometry(q.s[0], q.s[1], q.s[2]), mat); m.position.set(q.c[0], q.c[1], q.c[2]); }
+        else if (q.t === "sph") { m = new T.Mesh(new T.SphereGeometry(q.r, 20, 14), mat); m.position.set(q.c[0], q.c[1], q.c[2]); }
+        else if (q.t === "belt") {
+          var pts = cheminCourroie(q.p1, q.p2, q.e, 30).map(function (a) { return new T.Vector3(q.x, a[1], a[0]); });
+          m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, true), 160, q.e / 2, 8, true), mat);
+        }
+        if (m) { m.userData.p = p; g.add(m); }
+      });
+      g.userData.p = p; tous.add(g); groupes.push(g);
+      if (p.transp) { g.renderOrder = 2; }
+    });
+    var box = new T.Box3().setFromObject(tous), centre = box.getCenter(new T.Vector3()), rayon = box.getSize(new T.Vector3()).length() * 0.62;
+    var th0 = ex.cam ? ex.cam[0] : 0.75, ph0 = ex.cam ? ex.cam[1] : 1.05, th = th0, ph = ph0, dist = rayon * 1.55, k = o.eclate || 0, kCible = o.eclate || 0, sel = null;
+    function poseCam() { cam.position.set(centre.x + dist * Math.sin(ph) * Math.sin(th), centre.y + dist * Math.cos(ph), centre.z + dist * Math.sin(ph) * Math.cos(th)); cam.lookAt(centre); }
+    var bas = null, bouge = 0, el = rend.domElement;
+    el.style.touchAction = "none";
+    el.addEventListener("pointerdown", function (e) { bas = [e.clientX, e.clientY]; bouge = 0; el.setPointerCapture(e.pointerId); });
+    el.addEventListener("pointermove", function (e) { if (!bas) return; var dx = e.clientX - bas[0], dy = e.clientY - bas[1]; bouge += Math.abs(dx) + Math.abs(dy); th -= dx * 0.008; ph = Math.max(0.15, Math.min(Math.PI - 0.15, ph - dy * 0.008)); bas = [e.clientX, e.clientY]; poseCam(); });
+    el.addEventListener("pointerup", function (e) {
+      var clic = bouge < 5; bas = null; if (!clic) return;
+      var r = el.getBoundingClientRect(), v = new T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), rc = new T.Raycaster(); rc.setFromCamera(v, cam);
+      var hit = rc.intersectObjects(tous.children, true).filter(function (h) { return !h.object.userData.p.transp; })[0] || rc.intersectObjects(tous.children, true)[0];
+      choisir(hit ? hit.object.userData.p.rep : null);
+    });
+    el.addEventListener("wheel", function (e) { e.preventDefault(); dist = Math.max(rayon * 0.8, Math.min(rayon * 5, dist * (e.deltaY > 0 ? 1.1 : 0.9))); poseCam(); }, { passive: false });
+    function choisir(rep) {
+      sel = rep;
+      groupes.forEach(function (g) { g.children.forEach(function (m) { m.material.emissive && m.material.emissive.setHex(g.userData.p.rep === rep ? 0x5b4bb5 : 0x000000); }); });
+      info.textContent = rep ? "Pièce sélectionnée : repère " + rep : "Faites tourner avec la souris ou le doigt · molette : zoom · cliquez sur une pièce";
+      if (o.onSelect) o.onSelect(rep);
+    }
+    // les pièces d'une même couleur partagent un matériau : on donne à chaque pièce le sien pour la sélection
+    groupes.forEach(function (g) { var mm = g.children[0] && g.children[0].material.clone(); g.children.forEach(function (m) { m.material = mm; }); });
+    var etiquettes = groupes.map(function (g) { var d = document.createElement("span"); d.className = "v3d-rep"; d.textContent = g.userData.p.rep; calque.appendChild(d); return d; });
+    var montrer = true, run = true, raf = 0;
+    function boucle() {
+      if (!run) return; raf = requestAnimationFrame(boucle);
+      k += (kCible - k) * 0.12;
+      groupes.forEach(function (g, i) {
+        var p = g.userData.p; g.position.set(p.ex[0] * k, p.ex[1] * k, p.ex[2] * k);
+        var b = new T.Box3().setFromObject(g), c = b.getCenter(new T.Vector3()); c.project(cam);
+        var d = etiquettes[i]; if (!montrer || c.z > 1) { d.style.display = "none"; return; }
+        d.style.display = ""; d.style.left = ((c.x + 1) / 2 * 100) + "%"; d.style.top = ((1 - c.y) / 2 * 100) + "%"; d.classList.toggle("sel", p.rep === sel);
+      });
+      rend.render(scene, cam);
+    }
+    poseCam(); boucle();
+    function redim() { var w = zone.clientWidth; if (!w) return; var h = Math.max(260, Math.min(460, Math.round(w * 0.62))); rend.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    window.addEventListener("resize", redim);
+    actif = {
+      stop: function () { run = false; cancelAnimationFrame(raf); window.removeEventListener("resize", redim); rend.dispose(); },
+      eclater: function (v) { kCible = v; }, reperes: function (v) { montrer = v; }, choisir: choisir,
+      vue: function (n) { if (n === "face") { th = ex.vue2d === "zy" ? Math.PI / 2 : 0; ph = Math.PI / 2; } else if (n === "dessus") { th = 0; ph = 0.16; } else if (n === "cote") { th = Math.PI / 2; ph = Math.PI / 2; } else { th = th0; ph = ph0; dist = rayon * 1.55; } poseCam(); }
+    };
+    return actif;
+  }
+
+  return { vue2D: vue2D, filo: filo, vue3D: vue3D, arreter: arreter, courant: function () { return actif; } };
+})();
 /* ===== Plateforme Gammes & filogrammes — livraison 1 ===== */
 (function () {
   "use strict";
@@ -1170,7 +1486,7 @@ var NIVEAUX = [
   function idx(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
 
   /* ---------- État de l'élève (sauvegardé dans le Drive) ---------- */
-  function vierge() { return { v: 1, chap: {}, ev: { tent: [], en: null, bonus: 0 }, deb: { 1: false, 2: false, 3: false }, quiz: null }; }
+  function vierge() { return { v: 1, chap: {}, ev: { tent: [], en: null, bonus: 0 }, deb: { 1: false, 2: false, 3: false }, quiz: null, ex: {} }; }
   var st = vierge();
   var vue = { page: "accueil", chap: 1 };
   function modifie() { if (window.Eleve) Eleve.modifie(); }
@@ -1181,7 +1497,7 @@ var NIVEAUX = [
   function ouvert(n) {
     if (st.deb[n]) return true;
     if (n === 1) { var b = meilleure(); return !!b && b.note >= SEUIL; }
-    return false; // niveaux 2 et 3 : exercices réussis (livraisons suivantes)
+    return ouvert(n - 1) && nbReussis(n - 1) >= 2;
   }
   function chapLus() { return CHAPITRES.filter(function (c) { return st.chap[c.n] && st.chap[c.n].vu; }).length; }
 
@@ -1251,8 +1567,9 @@ var NIVEAUX = [
   var main;
   function aller(page, opt) { vue.page = page; if (opt) for (var k in opt) vue[k] = opt[k]; rendu(); window.scrollTo(0, 0); }
   function rendu() {
-    document.querySelectorAll(".nav [data-p]").forEach(function (b) { b.classList.toggle("on", b.dataset.p === vue.page || (vue.page === "chap" && b.dataset.p === "cours")); });
-    ({ accueil: pAccueil, cours: pCours, chap: pChap, outils: pOutils, eval: pEval, niveaux: pNiveaux, prof: pProf })[vue.page]();
+    document.querySelectorAll(".nav [data-p]").forEach(function (b) { b.classList.toggle("on", b.dataset.p === vue.page || (vue.page === "chap" && b.dataset.p === "cours") || (vue.page === "exo" && b.dataset.p === "niveaux")); });
+    if (vue.page !== "exo" && window.VUES) VUES.arreter();
+    ({ accueil: pAccueil, cours: pCours, chap: pChap, outils: pOutils, eval: pEval, niveaux: pNiveaux, exo: pExo, prof: pProf })[vue.page]();
   }
 
   function pAccueil() {
@@ -1262,7 +1579,7 @@ var NIVEAUX = [
       '<div class="parcours">' +
       carte(1, "Le cours", lus + " chapitre(s) validé(s) sur 6 (quiz fait)", lus === 6 ? "fait" : "", "cours", lus ? "Continuer" : "Commencer") +
       carte(2, "L'évaluation du cours", etatEval, b && b.note >= SEUIL ? "fait" : "", "eval", b ? "Voir" : "Passer l'évaluation") +
-      NIVEAUX.map(function (n, i) { return carte(3 + i, n.titre, ouvert(n.n) ? "Ouvert · exercices disponibles dans une prochaine version" : n.condition, ouvert(n.n) ? "ouvert" : "ferme", "niveaux", ouvert(n.n) ? "Voir les exercices" : "Voir"); }).join("") +
+      NIVEAUX.map(function (n, i) { var dispo = EXOS.filter(function (x) { return x.niveau === n.n; }).length, r = nbReussis(n.n); return carte(3 + i, n.titre, ouvert(n.n) ? (dispo ? r + " exercice(s) réussi(s) sur " + dispo : "Ouvert · exercices disponibles dans une prochaine version") : n.condition, ouvert(n.n) ? (dispo && r >= 2 ? "fait" : "ouvert") : "ferme", "niveaux", ouvert(n.n) ? "Voir les exercices" : "Voir"); }).join("") +
       "</div>";
     main.querySelectorAll("[data-go]").forEach(function (x) { x.onclick = function () { aller(x.dataset.go); }; });
   }
@@ -1479,14 +1796,198 @@ var NIVEAUX = [
     enregistrer(); if (vue.page === "eval") pEval();
   }
 
-  /* ---------- Niveaux (exercices : livraisons 2 à 4) ---------- */
+  /* ===================== EXERCICES ===================== */
+  var EX = {}; EXOS.forEach(function (e) { EX[e.id] = e; });
+  var ETAPES_EX = ["Bon de travail", "Décoder", "Sécurité", "Démontage", "Filogramme", "Remontage", "Bilan"];
+  var SEUIL_EXO = 12;
+  function stEx(id) {
+    st.ex = st.ex || {};
+    if (!st.ex[id]) {
+      var e = EX[id], f = VUES.filo(e.filo, { trous: true });
+      var opts = e.pieces.map(function (p) { return p.des; }).concat(e.leurres);
+      st.ex[id] = {
+        etape: 0, t0: Date.now(), rendu: null, reussi: false,
+        opts: opts, ord: { assoc: melange(idx(opts.length)), usure: melange(idx(e.usureQ.r.length)), secu: melange(idx(e.secu.length)) },
+        rep: { assoc: e.assoc.map(function () { return -1; }), usure: -1, secu: e.secu.map(function () { return false; }), dem: melangeVrai(e.demontage.length), filo: f.cases.map(function () { return ""; }), rem: melangeVrai(e.remontage.length) },
+        verif: { p1: 0, p2: 0, dem: 0, filo: 0, rem: 0 }, corr: { p1: false, p2: false, dem: false, filo: false, rem: false }, vu: {}
+      };
+    }
+    return st.ex[id];
+  }
+  function melangeVrai(n) { var o; do { o = melange(idx(n)); } while (n > 1 && o.every(function (v, i) { return v === i; })); return o; }
+  function nbReussis(n) { return EXOS.filter(function (e) { return e.niveau === n && st.ex && st.ex[e.id] && st.ex[e.id].reussi; }).length; }
+
+  /* --- notation --- */
+  function scoresEx(id) {
+    var e = EX[id], x = stEx(id), r = x.rep, f = VUES.filo(e.filo, { trous: true });
+    var okA = 0; e.assoc.forEach(function (rep, i) { var p = e.pieces.filter(function (pp) { return pp.rep === rep; })[0]; if (r.assoc[i] >= 0 && x.opts[r.assoc[i]] === p.des) okA++; });
+    var p1 = okA / e.assoc.length * 3 + (r.usure === 0 ? 1 : 0);
+    var bons = e.secu.filter(function (s) { return s[1]; }).length, b = 0, m = 0; e.secu.forEach(function (s, i) { if (r.secu[i]) { if (s[1]) b++; else m++; } });
+    var p2 = Math.max(0, (b - m) / bons) * 3;
+    function pos(o) { var k = 0; o.forEach(function (v, i) { if (v === i) k++; }); return k / o.length; }
+    var dem = pos(r.dem) * 4, rem = pos(r.rem) * 3, fk = 0;
+    f.cases.forEach(function (c, i) { if (String(r.filo[i]) === c.valeur) fk++; });
+    var fil = fk / f.cases.length * 3;
+    function cap(v, k) { return Math.round((x.corr[k] ? v * 0.5 : v) * 100) / 100; }
+    var s = { p1: cap(p1, "p1"), p2: cap(p2, "p2"), dem: cap(dem, "dem"), filo: cap(fil, "filo"), rem: cap(rem, "rem"), okA: okA, b: b, m: m, bons: bons, fk: fk, nf: f.cases.length };
+    s.p3 = Math.round((s.dem + s.filo + s.rem) * 100) / 100; s.total = s.p1 + s.p2 + s.p3; s.note = Math.round(s.total * 20 / 17 * 100) / 100;
+    return s;
+  }
+
+  /* --- page d'un exercice --- */
+  function pExo() {
+    var e = EX[vue.exo], x = stEx(vue.exo); VUES.arreter();
+    var n = x.etape;
+    main.innerHTML = '<nav class="fil"><button class="lien" data-r="1">← Les exercices</button><span>Niveau ' + e.niveau + "</span></nav><h1>" + esc(e.titre) + '</h1>' +
+      '<ol class="etapes-ex">' + ETAPES_EX.map(function (t, i) { return '<li><button class="ee' + (i === n ? " on" : "") + (x.vu[i] ? " vu" : "") + '" data-e="' + i + '"><span>' + (i + 1) + "</span>" + t + "</button></li>"; }).join("") + "</ol>" +
+      (n < 6 ? '<details class="dossier"' + (n === 0 || n === 1 ? " open" : "") + '><summary>Dossier technique : 3D, vue éclatée, liste des pièces</summary><div class="dos-onglets"><button class="btn p" data-d="3d">Vue 3D</button><button class="btn" data-d="2d">Vue éclatée 2D</button><button class="btn" data-d="liste">Liste des pièces</button></div><div id="dos"></div></details>' : "") +
+      '<section class="etape-ex" id="ee"></section>' +
+      '<nav class="pied-chap">' + (n > 0 ? '<button class="btn" data-go="' + (n - 1) + '">← ' + ETAPES_EX[n - 1] + "</button>" : "<span></span>") + (n < 6 ? '<button class="btn p" data-go="' + (n + 1) + '">' + ETAPES_EX[n + 1] + " →</button>" : "<span></span>") + "</nav>";
+    $("[data-r]", main).onclick = function () { aller("niveaux"); };
+    main.querySelectorAll("[data-e],[data-go]").forEach(function (b) { b.onclick = function () { x.vu[x.etape] = true; x.etape = +(b.dataset.e || b.dataset.go); modifie(); pExo(); window.scrollTo(0, 0); }; });
+    var dos = $("#dos");
+    if (dos) {
+      var montre = function (k) {
+        main.querySelectorAll("[data-d]").forEach(function (b) { b.classList.toggle("p", b.dataset.d === k); });
+        VUES.arreter();
+        if (k === "3d") {
+          dos.innerHTML = '<div class="td-cadre"><iframe src="Gammes_3D.html#' + e.id + '&exo" title="Vue 3D : ' + esc(e.titre) + '" allow="fullscreen"></iframe></div><p class="sous">Faites tourner la machine à la souris, zoomez avec la molette. Cliquez une pièce pour voir son repère. Les boutons démontent la machine étape par étape. <a href="Gammes_3D.html#' + e.id + '&exo" target="_blank" rel="noopener">Ouvrir en plein écran</a></p>';
+        } else if (k === "2d") dos.innerHTML = VUES.vue2D(e) + '<p class="sous">Vue éclatée générée à partir du modèle 3D' + (e.vue2d === "zy" ? " (vue de face)" : " (vue de côté)") + ". La pièce d'usure est en orange.</p>";
+        else dos.innerHTML = '<p class="sous">Les pièces du dossier, <b>dans le désordre</b> et sans leur repère. À vous de retrouver qui est qui.</p><ul class="liste-pieces">' + e.pieces.map(function (p) { return p.des; }).sort().map(function (d) { var p = e.pieces.filter(function (q) { return q.des === d; })[0]; return "<li>" + esc(d) + (p.nb > 1 ? " <i>(×" + p.nb + ")</i>" : "") + "</li>"; }).join("") + "</ul>";
+      };
+      main.querySelectorAll("[data-d]").forEach(function (b) { b.onclick = function () { montre(b.dataset.d); }; });
+      var det = $("details.dossier", main);
+      if (det.open) montre("3d"); else det.addEventListener("toggle", function () { if (det.open && !$("#dos").innerHTML) montre("3d"); }, { once: true });
+    }
+    [etBon, etDecoder, etSecu, etDem, etFilo, etRem, etBilan][n](e, x, $("#ee"));
+  }
+
+  function verifBloc(x, cle, onVerif, onCorr, astuce) {
+    var v = x.verif[cle], c = x.corr[cle];
+    return '<div class="verif"><button class="btn p" data-vf="' + cle + '"' + (c ? " disabled" : "") + '>Vérifier</button>' +
+      (v >= 3 && !c ? '<button class="btn" data-co="' + cle + '">Voir le corrigé (partie comptée sur 50 %)</button>' : "") +
+      '<span class="sous">' + (c ? "Corrigé affiché." : v ? v + " vérification(s)" + (v < 3 ? " · corrigé possible après 3" : "") : "Vous pouvez vérifier autant de fois que vous voulez.") + "</span></div>" +
+      (v >= 1 && astuce && !c ? '<p class="indice">💡 Indice : ' + esc(astuce) + "</p>" : "");
+  }
+  function brancheVerif(zone, x, cle, refaire) {
+    var b = zone.querySelector('[data-vf="' + cle + '"]'); if (b) b.onclick = function () { x.verif[cle]++; x.montre = cle; modifie(); refaire(); };
+    var c = zone.querySelector('[data-co="' + cle + '"]'); if (c) c.onclick = async function () { if (await demande("Afficher le corrigé ? Cette partie sera comptée sur 50 %.")) { x.corr[cle] = true; x.montre = cle; modifie(); refaire(); } };
+  }
+
+  function etBon(e, x, z) {
+    z.innerHTML = '<div class="bon"><div class="bon-tete">BON DE TRAVAIL</div><dl><dt>Machine</dt><dd>' + esc(e.bon.machine) + "</dd><dt>Constat</dt><dd>" + esc(e.bon.constat) + "</dd><dt>Type</dt><dd>" + esc(e.bon.type) + "</dd><dt>Travail demandé</dt><dd><b>" + esc(e.bon.travail) + "</b></dd><dt>Pièces fournies</dt><dd>" + esc(e.bon.pieces) + "</dd></dl></div>" +
+      '<div class="consigne"><h2>Votre mission</h2><ol><li><b>Décoder</b> le dossier technique : retrouver les pièces et la pièce d\'usure.</li><li>Choisir les mesures de <b>sécurité</b>.</li><li>Remettre la <b>gamme de démontage</b> dans l\'ordre.</li><li>Compléter le <b>filogramme</b>.</li><li>Remettre la <b>gamme de remontage</b> dans l\'ordre.</li></ol><p class="sous">Note sur 20. Exercice réussi à partir de ' + SEUIL_EXO + '/20. Le bouton « Vérifier » vous dit ce qui est juste, sans donner la réponse. Après 3 vérifications, vous pouvez afficher le corrigé, mais la partie ne compte plus que 50 %.</p><p class="astuce">💡 ' + esc(e.astuces.p1) + "</p></div>";
+  }
+
+  function etDecoder(e, x, z) {
+    var cor = x.corr.p1, mon = x.montre === "p1" || cor;
+    if (cor) { x.rep.assoc = e.assoc.map(function (rep) { var p = e.pieces.filter(function (q) { return q.rep === rep; })[0]; return x.opts.indexOf(p.des); }); x.rep.usure = 0; }
+    var s = scoresEx(e.id);
+    var h = "<h2>1. Décoder le dossier technique</h2><p>Ouvrez la <b>vue 3D</b> ou la <b>vue éclatée 2D</b> du dossier ci-dessus. Pour chaque repère, choisissez la bonne pièce.</p><div class=\"assoc\">";
+    e.assoc.forEach(function (rep, i) {
+      var p = e.pieces.filter(function (q) { return q.rep === rep; })[0], bonIdx = x.opts.indexOf(p.des), val = cor ? bonIdx : x.rep.assoc[i], ok = val === bonIdx;
+      h += '<label class="as' + (mon ? (ok ? " bon" : " faux") : "") + '"><span>Repère ' + rep + '</span><select data-a="' + i + '"' + (cor ? " disabled" : "") + '><option value="-1">Choisir…</option>' + x.ord.assoc.map(function (k) { return '<option value="' + k + '"' + (val === k ? " selected" : "") + ">" + esc(x.opts[k]) + "</option>"; }).join("") + "</select></label>";
+    });
+    h += '</div><h3>La pièce d\'usure</h3><p class="q-enonce">' + esc(e.usureQ.q) + '</p><div class="choix">' + x.ord.usure.map(function (k) {
+      var v = cor ? 0 : x.rep.usure; return '<button type="button" class="ch' + (v === k ? " sel" : "") + (mon ? (k === 0 && v === 0 ? " bon" : v === k ? " faux" : "") : "") + '" data-u="' + k + '"' + (cor ? " disabled" : "") + ">" + esc(e.usureQ.r[k]) + "</button>";
+    }).join("") + "</div>" + (mon ? '<p class="' + (s.okA === e.assoc.length && x.rep.usure === 0 ? "ok" : "avert") + '">' + s.okA + " repère(s) juste(s) sur " + e.assoc.length + (x.rep.usure === 0 ? " · pièce d'usure juste" : " · pièce d'usure à revoir") + "</p>" : "") + verifBloc(x, "p1", null, null, "Dans la 3D, cliquez sur une pièce : son repère s'affiche en bas de la vue. Comparez sa forme avec la liste des pièces.");
+    z.innerHTML = h;
+    z.onchange = function (ev) { var sl = ev.target.closest("[data-a]"); if (sl) { x.rep.assoc[+sl.dataset.a] = +sl.value; x.montre = null; modifie(); } };
+    z.onclick = function (ev) { var b = ev.target.closest("[data-u]"); if (b) { x.rep.usure = +b.dataset.u; x.montre = null; modifie(); etDecoder(e, x, z); } };
+    brancheVerif(z, x, "p1", function () { etDecoder(e, x, z); });
+  }
+
+  function etSecu(e, x, z) {
+    var cor = x.corr.p2, mon = x.montre === "p2" || cor;
+    if (cor) x.rep.secu = e.secu.map(function (s) { return !!s[1]; });
+    var s = scoresEx(e.id);
+    z.innerHTML = "<h2>2. Identifier et maîtriser les risques</h2><p>Cochez <b>toutes</b> les mesures à prendre pour cette intervention, et seulement celles-là. Une mauvaise mesure cochée retire des points.</p><div class=\"secu\">" +
+      x.ord.secu.map(function (k) { var it = e.secu[k], c = x.rep.secu[k]; return '<label class="sc' + (mon && c ? (it[1] ? " bon" : " faux") : "") + (mon && cor && it[1] ? " bon" : "") + '"><input type="checkbox" data-s="' + k + '"' + (c ? " checked" : "") + (cor ? " disabled" : "") + "> " + esc(it[0]) + "</label>"; }).join("") + "</div>" +
+      (mon ? '<p class="' + (s.b === s.bons && !s.m ? "ok" : "avert") + '">' + s.b + " bonne(s) mesure(s) cochée(s) sur " + s.bons + (s.m ? " · " + s.m + " mesure(s) dangereuse(s) ou inutile(s) cochée(s)" : "") + "</p>" : "") + verifBloc(x, "p2", null, null, "Relisez le chapitre 4 : la consignation se fait en 4 étapes, et le carter doit être en place pour tout essai.");
+    z.onchange = function (ev) { var c = ev.target.closest("[data-s]"); if (c) { x.rep.secu[+c.dataset.s] = c.checked; x.montre = null; modifie(); } };
+    brancheVerif(z, x, "p2", function () { etSecu(e, x, z); });
+  }
+
+  function etOrdre(e, x, z, cle, titre, items, intro, astuce, pts) {
+    var cor = x.corr[cle], mon = x.montre === cle || cor;
+    if (cor) x.rep[cle] = idx(items.length);
+    var o = x.rep[cle], bons = o.filter(function (v, i) { return v === i; }).length;
+    z.innerHTML = "<h2>" + titre + "</h2><p>" + intro + "</p><ol class=\"ordre\">" + o.map(function (v, p) {
+      return '<li class="' + (mon ? (v === p ? "bon" : "faux") : "") + '"><span class="txt">' + esc(items[v]) + "</span>" + (cor ? "" : '<span class="fl"><button type="button" data-m="' + p + '" data-d="-1" aria-label="Monter"' + (p === 0 ? " disabled" : "") + '>▲</button><button type="button" data-m="' + p + '" data-d="1" aria-label="Descendre"' + (p === o.length - 1 ? " disabled" : "") + ">▼</button></span>") + "</li>";
+    }).join("") + "</ol>" + (mon ? '<p class="' + (bons === o.length ? "ok" : "avert") + '">' + bons + " étiquette(s) à la bonne place sur " + o.length + "</p>" : "") + verifBloc(x, cle, null, null, astuce);
+    z.onclick = function (ev) {
+      var m = ev.target.closest("[data-m]"); if (!m) return;
+      var p = +m.dataset.m, d = +m.dataset.d, t = o[p]; o[p] = o[p + d]; o[p + d] = t; x.montre = null; modifie(); etOrdre(e, x, z, cle, titre, items, intro, astuce, pts);
+    };
+    brancheVerif(z, x, cle, function () { etOrdre(e, x, z, cle, titre, items, intro, astuce, pts); });
+  }
+  function etDem(e, x, z) { etOrdre(e, x, z, "dem", "3. La gamme de démontage", e.demontage, "Les opérations sont mélangées. Remettez-les dans l'ordre avec les flèches ▲ ▼. Aidez-vous du dossier technique.", e.astuces.dem); }
+  function etRem(e, x, z) { etOrdre(e, x, z, "rem", "5. La gamme de remontage", e.remontage, "Remettez le remontage dans l'ordre. Attention : ce n'est pas seulement le démontage à l'envers, il y a des contrôles en plus.", e.astuces.rem); }
+
+  function etFilo(e, x, z) {
+    var cor = x.corr.filo, mon = x.montre === "filo" || cor, f = VUES.filo(e.filo, { trous: true });
+    if (cor) x.rep.filo = f.cases.map(function (c) { return c.valeur; });
+    var reps = e.pieces.map(function (p) { return String(p.rep); }), s = scoresEx(e.id);
+    z.innerHTML = "<h2>4. Le filogramme</h2><p>Les cases jaunes sont vides. Pour chaque case, choisissez le repère de la pièce qui sort à cet endroit.</p>" + VUES.filo(e.filo, { trous: true, rep: x.rep.filo }).svg +
+      '<div class="assoc">' + f.cases.map(function (c, i) { var v = x.rep.filo[i], ok = String(v) === c.valeur; return '<label class="as' + (mon ? (ok ? " bon" : " faux") : "") + '"><span>Case ' + c.lettre + '</span><select data-f="' + i + '"' + (cor ? " disabled" : "") + '><option value="">Choisir…</option>' + reps.map(function (r) { return '<option value="' + r + '"' + (String(v) === r ? " selected" : "") + ">Repère " + r + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div>" +
+      (mon ? '<p class="' + (s.fk === s.nf ? "ok" : "avert") + '">' + s.fk + " case(s) juste(s) sur " + s.nf + "</p>" : "") + verifBloc(x, "filo", null, null, e.astuces.p3);
+    z.onchange = function (ev) { var sl = ev.target.closest("[data-f]"); if (sl) { x.rep.filo[+sl.dataset.f] = sl.value; x.montre = null; modifie(); etFilo(e, x, z); } };
+    brancheVerif(z, x, "filo", function () { etFilo(e, x, z); });
+  }
+
+  function etBilan(e, x, z) {
+    var s = scoresEx(e.id);
+    z.innerHTML = "<h2>Bilan</h2><table class=\"tab\"><thead><tr><th>Partie</th><th>Compétence</th><th>Points</th></tr></thead><tbody>" +
+      "<tr><td>Décoder le dossier technique</td><td>C1.4</td><td>" + fmt(s.p1) + " / 4</td></tr><tr><td>Identifier et maîtriser les risques</td><td>C1.7</td><td>" + fmt(s.p2) + " / 3</td></tr>" +
+      "<tr><td>Gamme de démontage</td><td>C3.2</td><td>" + fmt(s.dem) + " / 4</td></tr><tr><td>Filogramme</td><td>C3.2</td><td>" + fmt(s.filo) + " / 3</td></tr><tr><td>Gamme de remontage</td><td>C3.2</td><td>" + fmt(s.rem) + " / 3</td></tr>" +
+      '<tr class="tot"><td colspan="2"><b>Note</b> (sur 17, ramenée sur 20)</td><td><b>' + fmt(s.note) + " / 20</b></td></tr></tbody></table>" +
+      '<p class="' + (s.note >= SEUIL_EXO ? "ok" : "avert") + '">' + (s.note >= SEUIL_EXO ? "Exercice réussi : il compte pour ouvrir le niveau suivant (2 exercices réussis par niveau)." : "Il faut " + SEUIL_EXO + "/20 pour réussir l'exercice. Revenez sur les étapes et utilisez « Vérifier ».") + "</p>" +
+      (x.rendu ? '<p class="sous">Fiche déjà rendue le ' + new Date(x.rendu.date).toLocaleDateString("fr-FR") + " avec " + fmt(x.rendu.note) + "/20 · " + (x.rendu.depot === "ok" ? "✓ déposée dans votre dossier" : x.rendu.depot === "fichier" ? "téléchargée" : '<span class="avert">non déposée (' + esc(x.rendu.depot) + ")</span>") + "</p>" : "") +
+      '<button class="btn p" id="ex-rendre">' + (x.rendu ? "Rendre à nouveau ma fiche" : "Rendre ma fiche") + "</button>";
+    $("#ex-rendre").onclick = async function () {
+      var b = this; b.disabled = true; b.textContent = "Dépôt en cours…";
+      var sc = scoresEx(e.id), dep;
+      try { dep = await deposerFiche(ficheExo(e, x, sc)); } catch (err) { dep = err.message || "erreur"; }
+      x.rendu = { date: new Date().toISOString(), note: sc.note, depot: dep };
+      if (sc.note >= SEUIL_EXO) x.reussi = true;
+      enregistrer(); etBilan(e, x, z);
+    };
+  }
+
+  function ficheExo(e, x, s) {
+    var id = Eleve.identite(), f = VUES.filo(e.filo, { trous: true });
+    function ord(items, o) { return "<ol>" + o.map(function (v, p) { return '<li style="color:' + (v === p ? "#0a7a2f" : "#c3352d") + '">' + esc(items[v]) + (v === p ? "" : " <i>(attendu en " + (v + 1) + ")</i>") + "</li>"; }).join("") + "</ol>"; }
+    var dur = Math.round((Date.now() - x.t0) / 60000);
+    var parties = [
+      { lab: "Décoder le dossier technique (repères, pièce d'usure)", note: s.p1, max: 4, C: ["C1.4"], detail: [(s.okA === e.assoc.length ? "✓ " : "✗ ") + "Repères identifiés : " + s.okA + " / " + e.assoc.length, (x.rep.usure === 0 ? "✓ " : "✗ ") + "Pièce d'usure : " + e.usureQ.r[Math.max(0, x.rep.usure)] + (x.rep.usure < 0 ? " (pas de réponse)" : "")].concat(x.corr.p1 ? ["Corrigé consulté : partie sur 50 %"] : []) },
+      { lab: "Identifier et maîtriser les risques", note: s.p2, max: 3, C: ["C1.7"], detail: [(s.b === s.bons ? "✓ " : "✗ ") + "Mesures justes cochées : " + s.b + " / " + s.bons, (s.m ? "✗ " : "✓ ") + "Mesures fausses cochées : " + s.m].concat(x.corr.p2 ? ["Corrigé consulté : partie sur 50 %"] : []) },
+      { lab: "Gamme de démontage, filogramme, gamme de remontage", note: s.p3, max: 10, C: ["C3.2"], detail: ["Gamme de démontage : " + fmt(s.dem) + " / 4" + (x.corr.dem ? " (corrigé consulté)" : ""), "Filogramme : " + s.fk + " case(s) sur " + s.nf + " → " + fmt(s.filo) + " / 3" + (x.corr.filo ? " (corrigé consulté)" : ""), "Gamme de remontage : " + fmt(s.rem) + " / 3" + (x.corr.rem ? " (corrigé consulté)" : "")] }
+    ];
+    var html = '<h2>Intervention</h2><table><tr><th style="width:30mm">Machine</th><td>' + esc(e.bon.machine) + "</td></tr><tr><th>Travail</th><td>" + esc(e.bon.travail) + "</td></tr><tr><th>Durée</th><td>" + dur + " min · vérifications : " + (x.verif.p1 + x.verif.p2 + x.verif.dem + x.verif.filo + x.verif.rem) + "</td></tr></table>" +
+      '<h2>Mesures de sécurité cochées</h2><ul style="font-size:10px">' + e.secu.map(function (it, i) { return x.rep.secu[i] ? '<li style="color:' + (it[1] ? "#0a7a2f" : "#c3352d") + '">' + esc(it[0]) + "</li>" : ""; }).join("") + "</ul>" +
+      '<h2>Gamme de démontage de l\'élève</h2><div style="font-size:10px">' + ord(e.demontage, x.rep.dem) + "</div>" +
+      '<h2>Filogramme</h2><table><tr>' + f.cases.map(function (c, i) { var ok = String(x.rep.filo[i]) === c.valeur; return '<td style="color:' + (ok ? "#0a7a2f" : "#c3352d") + '">Case ' + c.lettre + " : " + esc(x.rep.filo[i] || "—") + (ok ? "" : " (attendu " + c.valeur + ")") + "</td>"; }).join("") + "</tr></table>" +
+      '<h2>Gamme de remontage de l\'élève</h2><div style="font-size:10px">' + ord(e.remontage, x.rep.rem) + "</div>";
+    return {
+      activite: "Gammes_" + e.id, titre: "Gamme et filogramme — " + e.titre + " (niveau " + e.niveau + ")", sur20: true,
+      eleve: { nom: id.nom, prenom: id.prenom, classe: id.classe }, parties: parties, appreciation: "", html: html,
+      donnees: { activite: "Gammes_" + e.id, date: new Date().toISOString().slice(0, 10), note: s.note, reussi: s.note >= SEUIL_EXO, niveau: e.niveau, parties: parties.map(function (p) { return { lab: p.lab, C: p.C, note: p.note, max: p.max }; }), corriges: x.corr, verifications: x.verif, dureeMin: dur, groupe: [id.prenom + " " + id.nom] }
+    };
+  }
+
+  /* ---------- Niveaux ---------- */
   function pNiveaux() {
     main.innerHTML = "<h1>Les exercices</h1><p class=\"sous\">Pour chaque composant, une pièce d'usure à changer : décoder la vue éclatée, le plan ou la 3D, puis compléter ou rédiger la gamme et le filogramme.</p>" +
       NIVEAUX.map(function (n) {
         var o = ouvert(n.n);
         return '<section class="niveau ' + (o ? "ouvert" : "ferme") + '"><h2>' + (o ? "" : "🔒 ") + esc(n.titre) + '</h2><p class="sous">' + esc(n.condition) + (st.deb[n.n] ? " · ouvert par le professeur" : "") + '</p><div class="exos">' +
-          n.exos.map(function (e) { return '<div class="exo"><b>' + esc(e[0]) + "</b><span>" + esc(e[1]) + '</span><em>Bientôt disponible</em></div>'; }).join("") + "</div></section>";
+          n.exos.map(function (e) {
+            var d = EXOS.filter(function (x) { return x.niveau === n.n && x.titre.indexOf(e[0].split(" ")[0]) === 0; })[0], xs = d && st.ex && st.ex[d.id];
+            var etat = !d ? "<em>Bientôt disponible</em>" : xs && xs.reussi ? '<em class="ok">✓ Réussi · ' + fmt(xs.rendu.note) + "/20</em>" : xs && xs.rendu ? "<em>Rendu · " + fmt(xs.rendu.note) + "/20</em>" : xs ? "<em>En cours</em>" : "<em>À faire</em>";
+            return '<' + (d && o ? 'button class="exo actif" data-x="' + d.id + '"' : 'div class="exo"') + "><b>" + esc(e[0]) + "</b><span>" + esc(e[1]) + "</span>" + etat + "</" + (d && o ? "button" : "div") + ">";
+          }).join("") + "</div></section>";
       }).join("");
+    main.querySelectorAll("[data-x]").forEach(function (b) { b.onclick = function () { aller("exo", { exo: b.dataset.x }); }; });
   }
 
   /* ---------- Espace professeur (code MSMA) ---------- */
@@ -1520,13 +2021,14 @@ var NIVEAUX = [
     Eleve.init({
       activite: ACT, titre: TITRE, sur20: true, barre: "#zone-eleve",
       etat: function () { return st; },
-      restaurer: function (e) { st = e && e.v ? e : vierge(); if (!st.deb) st.deb = { 1: false, 2: false, 3: false }; vue.page = vue.page === "prof" ? "prof" : "accueil"; rendu(); },
+      restaurer: function (e) { st = e && e.v ? e : vierge(); if (!st.deb) st.deb = { 1: false, 2: false, 3: false }; if (!st.ex) st.ex = {}; vue.page = vue.page === "prof" ? "prof" : "accueil"; rendu(); },
       peutRendre: function () { return st.ev.tent.length ? "" : "Passez d'abord l'évaluation du cours : votre bilan contiendra votre meilleure note."; },
       fiche: function () {
         var b = meilleure(), t = st.ev.tent[b.i], f = ficheEval(t, b.i);
         f.titre = "Bilan du parcours — Gammes et filogrammes";
         f.html = '<h2>Parcours</h2><table><tr><th>Cours</th><th>Évaluation</th><th>Niveau 1</th><th>Niveau 2</th><th>Niveau 3</th></tr><tr><td>' + chapLus() + " chapitre(s) sur 6</td><td>" + fmt(t.note) + "/20 (" + st.ev.tent.length + " tentative(s))</td>" +
-          [1, 2, 3].map(function (n) { return "<td>" + (ouvert(n) ? "ouvert" : "fermé") + "</td>"; }).join("") + "</tr></table>" + f.html;
+          [1, 2, 3].map(function (n) { return "<td>" + (ouvert(n) ? "ouvert" : "fermé") + "</td>"; }).join("") + "</tr></table>" +
+          '<h2>Exercices</h2><table><tr><th>Exercice</th><th>Niveau</th><th>Note</th><th>État</th></tr>' + EXOS.map(function (x) { var xs = st.ex && st.ex[x.id]; return "<tr><td>" + esc(x.titre) + "</td><td>" + x.niveau + "</td><td>" + (xs && xs.rendu ? fmt(xs.rendu.note) + "/20" : "—") + "</td><td>" + (xs ? (xs.reussi ? "réussi" : xs.rendu ? "rendu" : "en cours") : "non commencé") + "</td></tr>"; }).join("") + "</table>" + f.html;
         f.donnees.activite = ACT;
         return f;
       },
