@@ -1800,17 +1800,20 @@ var VUES = (function () {
   var EX = {}; EXOS.forEach(function (e) { EX[e.id] = e; });
   var ETAPES_EX = ["Bon de travail", "Décoder", "Sécurité", "Démontage", "Filogramme", "Remontage", "Bilan"];
   var SEUIL_EXO = 12;
-  function stEx(id) {
+  function stEx(id, neuf) {
     st.ex = st.ex || {};
-    if (!st.ex[id]) {
+    if (!st.ex[id] || neuf) {
+      var ancien = st.ex[id];
       var e = EX[id], f = VUES.filo(e.filo, { trous: true });
       var opts = e.pieces.map(function (p) { return p.des; }).concat(e.leurres);
       st.ex[id] = {
         etape: 0, t0: Date.now(), rendu: null, reussi: false,
         opts: opts, ord: { assoc: melange(idx(opts.length)), usure: melange(idx(e.usureQ.r.length)), secu: melange(idx(e.secu.length)) },
         rep: { assoc: e.assoc.map(function () { return -1; }), usure: -1, secu: e.secu.map(function () { return false; }), dem: melangeVrai(e.demontage.length), filo: f.cases.map(function () { return ""; }), rem: melangeVrai(e.remontage.length) },
-        verif: { p1: 0, p2: 0, dem: 0, filo: 0, rem: 0 }, corr: { p1: false, p2: false, dem: false, filo: false, rem: false }, vu: {}
+        verif: { p1: 0, p2: 0, dem: 0, filo: 0, rem: 0 }, corr: { p1: false, p2: false, dem: false, filo: false, rem: false }, vu: {},
+        essai: 1, meilleur: null
       };
+      if (ancien) { st.ex[id].essai = (ancien.essai || 1) + 1; st.ex[id].reussi = !!ancien.reussi; st.ex[id].meilleur = ancien.meilleur || (ancien.rendu ? { note: ancien.rendu.note, date: ancien.rendu.date } : null); }
     }
     return st.ex[id];
   }
@@ -1943,12 +1946,20 @@ var VUES = (function () {
       '<tr class="tot"><td colspan="2"><b>Note</b> (sur 17, ramenée sur 20)</td><td><b>' + fmt(s.note) + " / 20</b></td></tr></tbody></table>" +
       '<p class="' + (s.note >= SEUIL_EXO ? "ok" : "avert") + '">' + (s.note >= SEUIL_EXO ? "Exercice réussi : il compte pour ouvrir le niveau suivant (2 exercices réussis par niveau)." : "Il faut " + SEUIL_EXO + "/20 pour réussir l'exercice. Revenez sur les étapes et utilisez « Vérifier ».") + "</p>" +
       (x.rendu ? '<p class="sous">Fiche déjà rendue le ' + new Date(x.rendu.date).toLocaleDateString("fr-FR") + " avec " + fmt(x.rendu.note) + "/20 · " + (x.rendu.depot === "ok" ? "✓ déposée dans votre dossier" : x.rendu.depot === "fichier" ? "téléchargée" : '<span class="avert">non déposée (' + esc(x.rendu.depot) + ")</span>") + "</p>" : "") +
-      '<button class="btn p" id="ex-rendre">' + (x.rendu ? "Rendre à nouveau ma fiche" : "Rendre ma fiche") + "</button>";
+      (x.essai > 1 || x.meilleur ? '<p class="sous">Essai n° ' + (x.essai || 1) + (x.meilleur ? " · meilleure note : <b>" + fmt(x.meilleur.note) + "/20</b>" : "") + (x.reussi ? " · exercice déjà réussi" : "") + "</p>" : "") +
+      '<button class="btn p" id="ex-rendre">' + (x.rendu ? "Rendre à nouveau ma fiche" : "Rendre ma fiche") + "</button>" +
+      (x.rendu ? ' <button class="btn" id="ex-refaire">Recommencer l\'exercice</button>' : "");
+    var rf = $("#ex-refaire");
+    if (rf) rf.onclick = async function () {
+      if (!(await demande("Recommencer l'exercice à zéro ? Vos réponses seront effacées. Votre meilleure note est gardée" + (x.reussi ? " et l'exercice reste réussi." : ".")))) return;
+      stEx(e.id, true); modifie(); enregistrer(); pExo(); window.scrollTo(0, 0);
+    };
     $("#ex-rendre").onclick = async function () {
       var b = this; b.disabled = true; b.textContent = "Dépôt en cours…";
       var sc = scoresEx(e.id), dep;
       try { dep = await deposerFiche(ficheExo(e, x, sc)); } catch (err) { dep = err.message || "erreur"; }
       x.rendu = { date: new Date().toISOString(), note: sc.note, depot: dep };
+      if (!x.meilleur || sc.note > x.meilleur.note) x.meilleur = { note: sc.note, date: x.rendu.date };
       if (sc.note >= SEUIL_EXO) x.reussi = true;
       enregistrer(); etBilan(e, x, z);
     };
@@ -1970,8 +1981,8 @@ var VUES = (function () {
       '<h2>Gamme de remontage de l\'élève</h2><div style="font-size:10px">' + ord(e.remontage, x.rep.rem) + "</div>";
     return {
       activite: "Gammes_" + e.id, titre: "Gamme et filogramme — " + e.titre + " (niveau " + e.niveau + ")", sur20: true,
-      eleve: { nom: id.nom, prenom: id.prenom, classe: id.classe }, parties: parties, appreciation: "", html: html,
-      donnees: { activite: "Gammes_" + e.id, date: new Date().toISOString().slice(0, 10), note: s.note, reussi: s.note >= SEUIL_EXO, niveau: e.niveau, parties: parties.map(function (p) { return { lab: p.lab, C: p.C, note: p.note, max: p.max }; }), corriges: x.corr, verifications: x.verif, dureeMin: dur, groupe: [id.prenom + " " + id.nom] }
+      eleve: { nom: id.nom, prenom: id.prenom, classe: id.classe }, parties: parties, appreciation: (x.essai > 1 ? "Essai n° " + x.essai + ". " : "") + (x.meilleur && x.meilleur.note > s.note ? "Meilleure note obtenue auparavant : " + fmt(x.meilleur.note) + "/20. " : "") + (x.reussi && s.note < SEUIL_EXO ? "Exercice déjà réussi lors d'un essai précédent." : ""), html: html,
+      donnees: { activite: "Gammes_" + e.id, date: new Date().toISOString().slice(0, 10), note: s.note, reussi: s.note >= SEUIL_EXO, niveau: e.niveau, parties: parties.map(function (p) { return { lab: p.lab, C: p.C, note: p.note, max: p.max }; }), corriges: x.corr, verifications: x.verif, essai: x.essai || 1, dureeMin: dur, groupe: [id.prenom + " " + id.nom] }
     };
   }
 
@@ -1983,7 +1994,7 @@ var VUES = (function () {
         return '<section class="niveau ' + (o ? "ouvert" : "ferme") + '"><h2>' + (o ? "" : "🔒 ") + esc(n.titre) + '</h2><p class="sous">' + esc(n.condition) + (st.deb[n.n] ? " · ouvert par le professeur" : "") + '</p><div class="exos">' +
           n.exos.map(function (e) {
             var d = EXOS.filter(function (x) { return x.niveau === n.n && x.titre.indexOf(e[0].split(" ")[0]) === 0; })[0], xs = d && st.ex && st.ex[d.id];
-            var etat = !d ? "<em>Bientôt disponible</em>" : xs && xs.reussi ? '<em class="ok">✓ Réussi · ' + fmt(xs.rendu.note) + "/20</em>" : xs && xs.rendu ? "<em>Rendu · " + fmt(xs.rendu.note) + "/20</em>" : xs ? "<em>En cours</em>" : "<em>À faire</em>";
+            var etat = !d ? "<em>Bientôt disponible</em>" : xs && xs.reussi ? '<em class="ok">✓ Réussi · ' + fmt((xs.meilleur || xs.rendu).note) + "/20</em>" : xs && (xs.rendu || xs.meilleur) ? "<em>Rendu · " + fmt((xs.meilleur || xs.rendu).note) + "/20</em>" : xs ? "<em>En cours</em>" : "<em>À faire</em>";
             return '<' + (d && o ? 'button class="exo actif" data-x="' + d.id + '"' : 'div class="exo"') + "><b>" + esc(e[0]) + "</b><span>" + esc(e[1]) + "</span>" + etat + "</" + (d && o ? "button" : "div") + ">";
           }).join("") + "</div></section>";
       }).join("");
@@ -2028,7 +2039,7 @@ var VUES = (function () {
         f.titre = "Bilan du parcours — Gammes et filogrammes";
         f.html = '<h2>Parcours</h2><table><tr><th>Cours</th><th>Évaluation</th><th>Niveau 1</th><th>Niveau 2</th><th>Niveau 3</th></tr><tr><td>' + chapLus() + " chapitre(s) sur 6</td><td>" + fmt(t.note) + "/20 (" + st.ev.tent.length + " tentative(s))</td>" +
           [1, 2, 3].map(function (n) { return "<td>" + (ouvert(n) ? "ouvert" : "fermé") + "</td>"; }).join("") + "</tr></table>" +
-          '<h2>Exercices</h2><table><tr><th>Exercice</th><th>Niveau</th><th>Note</th><th>État</th></tr>' + EXOS.map(function (x) { var xs = st.ex && st.ex[x.id]; return "<tr><td>" + esc(x.titre) + "</td><td>" + x.niveau + "</td><td>" + (xs && xs.rendu ? fmt(xs.rendu.note) + "/20" : "—") + "</td><td>" + (xs ? (xs.reussi ? "réussi" : xs.rendu ? "rendu" : "en cours") : "non commencé") + "</td></tr>"; }).join("") + "</table>" + f.html;
+          '<h2>Exercices</h2><table><tr><th>Exercice</th><th>Niveau</th><th>Note</th><th>État</th></tr>' + EXOS.map(function (x) { var xs = st.ex && st.ex[x.id]; return "<tr><td>" + esc(x.titre) + "</td><td>" + x.niveau + "</td><td>" + (xs && (xs.meilleur || xs.rendu) ? fmt((xs.meilleur || xs.rendu).note) + "/20" + (xs.essai > 1 ? " (meilleure, " + xs.essai + " essais)" : "") : "—") + "</td><td>" + (xs ? (xs.reussi ? "réussi" : xs.rendu ? "rendu" : "en cours") : "non commencé") + "</td></tr>"; }).join("") + "</table>" + f.html;
         f.donnees.activite = ACT;
         return f;
       },
