@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier Pareto – Titre pro TMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout : poste de travail — sommaire des séances à gauche, fiche de travail à droite (format fiche GMAO) */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --sunk:#f6f8fa; --ink:#16232e; --muted:#566573; --line:#d3dbe2;
+  --accent:#0d5a78; --accent-ink:#ffffff; --mark:#f2b705; --mark-soft:#fdf1c7;
+  --ok:#1d7347; --ok-soft:#e3f3ea; --bad:#b0281f; --bad-soft:#fbe7e5;
+  --barA:#0d5a78; --barB:#6f9db1; --barC:#b8cdd7; --curve:#c2410c;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:5;background:var(--accent);color:var(--accent-ink);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.45rem;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:.72rem;letter-spacing:.08em;opacity:.85}
+.topbar .sp{flex:1}
+.chip{font-size:.85rem;font-weight:600;background:color-mix(in srgb,var(--accent-ink) 14%,transparent);border-radius:4px;padding:4px 10px;white-space:nowrap}
+.chip.note{background:var(--mark);color:#1d1600}
+.navbtn{display:none}
+#zone-eleve{max-width:1240px;margin:12px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+nav.side{align-self:start;position:sticky;top:74px}
+.seance{margin-bottom:18px}
+.seance h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between}
+.navlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.navlist button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;
+  padding:9px 10px;border-radius:6px;font-size:.95rem;color:var(--ink);min-height:40px}
+.navlist button:hover{background:var(--surface)}
+.navlist button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.navlist button[aria-current="page"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+.navlist .st{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700}
+.navlist .st.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.navlist .st.lock{border-style:dashed}
+.navlist .pts{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.sidebox{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:.85rem;color:var(--muted);background:var(--sunk)}
+main{min-width:0}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px clamp(16px,4vw,40px);}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 14px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,4.5vw,2.8rem);line-height:1.05;margin:.25em 0 .4em;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.55rem;margin:1.6em 0 .5em;text-wrap:balance;letter-spacing:.01em}
+h2.ex{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-top:3px solid var(--ink);padding-top:14px}
+h2.ex .tag{font-family:var(--f-mono);font-size:.78rem;font-weight:600;background:var(--mark);color:#1d1600;padding:2px 8px;border-radius:3px;letter-spacing:.03em}
+h2.ex .score{margin-left:auto;font-family:var(--f-mono);font-size:.95rem;color:var(--ok)}
+h3{font-size:1.1rem;margin:1.3em 0 .4em}
+p,li{max-width:70ch}
+.lead{font-size:1.12rem;color:var(--ink)}
+.mark{background:linear-gradient(transparent 55%,var(--mark-soft) 55%);font-weight:600}
+.note{border-left:4px solid var(--mark);background:var(--mark-soft);padding:10px 14px;border-radius:0 6px 6px 0;max-width:72ch}
+.note.info{border-color:var(--accent);background:var(--sunk)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px;max-width:72ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:1.2rem;width:30px;height:30px;border-radius:4px;background:var(--ink);color:var(--surface);display:grid;place-items:center}
+.formula{font-family:var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:inline-block;margin:4px 0;font-size:.95rem}
+.tbl-wrap{overflow-x:auto;margin:10px 0;max-width:100%}
+table{border-collapse:collapse;font-size:.92rem;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:middle}
+th{background:var(--sunk);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.88rem}
+tr.tot td{font-weight:700;background:var(--sunk)}
+.gmao td{font-size:.86rem}
+.gmao td:first-child{font-family:var(--f-mono);color:var(--muted)}
+.fld{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.in,select.in,textarea.in{font:inherit;font-family:var(--f-mono);font-size:.92rem;padding:7px 8px;border:1.5px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);max-width:100%;min-height:38px}
+select.in{font-family:var(--f-body)}
+textarea.in{width:100%;font-family:var(--f-body);min-height:120px;line-height:1.5}
+.in:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.in:disabled{opacity:1;background:var(--sunk);color:var(--ink)}
+.is-ok .in{border-color:var(--ok);background:var(--ok-soft)}
+.is-bad .in{border-color:var(--bad);background:var(--bad-soft)}
+.tick{color:var(--ok);font-weight:700}
+.exp{color:var(--bad);font-size:.8rem;font-weight:600;font-family:var(--f-body)}
+fieldset.q{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;max-width:74ch}
+fieldset.q legend{font-weight:700;padding:0 6px}
+fieldset.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-radius:5px;cursor:pointer}
+fieldset.q label:hover{background:var(--sunk)}
+fieldset.q input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px}
+fieldset.q.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+fieldset.q.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.qfb{font-size:.85rem;margin-top:4px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.warn{background:var(--mark);border-color:var(--mark);color:#1d1600}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.locked-msg{font-size:.9rem;color:var(--ok);font-weight:600}
+.hint{margin:10px 0;max-width:72ch}
+.hint summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+.hint div{padding:8px 12px;border-left:3px solid var(--accent);margin-top:6px;background:var(--sunk);border-radius:0 6px 6px 0}
+.chart{width:100%;max-width:680px;height:auto;display:block;margin:10px 0;color:var(--ink)}
+.chart text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+.chart .ax{stroke:var(--muted);stroke-width:1}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .bA{fill:var(--barA)} .chart .bB{fill:var(--barB)} .chart .bC{fill:var(--barC)}
+.chart .cv{fill:none;stroke:var(--curve);stroke-width:2.5}
+.chart .pt{fill:var(--curve)}
+.chart .ref{stroke:var(--mark);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .sm{font-size:11px;fill:var(--muted)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 18px;margin:10px 0}
+.sliders label{display:grid;gap:2px;font-size:.88rem}
+.sliders input[type=range]{width:100%;accent-color:var(--curve);min-height:32px}
+.sliders .v{font-family:var(--f-mono);font-weight:600}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--sunk)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bignote{font-family:var(--f-display);font-weight:700;font-size:3.4rem;line-height:1}
+.bignote small{font-size:1.4rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{position:static;display:none}
+  nav.side.open{display:block}
+  .navbtn{display:inline-block;font:inherit;font-weight:700;background:var(--accent-ink);color:var(--accent);border:0;border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Atelier Pareto<small>Titre pro TMI · CP 9 · Proposer des actions d'amélioration</small></div>
+  <button class="navbtn" id="navbtn" aria-controls="side" aria-expanded="false">Sommaire</button>
+  <span class="sp"></span>
+  <span class="chip note" id="noteChip" hidden></span>
+</header>
+<div id="zone-eleve"></div>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Sommaire"></nav>
+  <main id="main"></main>
+</div>
+
+<script src="https://reyjulien6-hash.github.io/activites/eleve.js"></script>  <!-- version GitHub (adresse complète : marche depuis tous les dossiers) -->
+<script>
+/* =====================================================================
+ *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
+ *  Version 1.1 (option entete : en-tête de la fiche, par défaut « Bac Pro MSPC · Fiche d'évaluation »)
+ *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
+ *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
+ *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
+ *  - travail en binôme / trinôme (option groupe)
+ *  - code professeur (MSMA) vérifié dans la page, jamais écrit en clair
+ *  - mode hors connexion : nom saisi à la main, sauvegarde et rendu par fichier
+ *  Utilisation : voir la compétence « activite-eleve-individuelle » ou « activite-eleve-groupe ».
+ * ===================================================================== */
+(function () {
+  "use strict";
+  if (window.Eleve) return;
+
+  /* ---------- Réglages communs à toutes les activités ---------- */
+  var DEPOT_URL = "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec";
+  var PROF = { salt: "3a293ecd13044548eec5e6ec059e148b", iter: 150000, hash: "fdf9dc3a2f7906cd8eca236796e3e128e5f9cf93589dcb8774862185195799b4" }; // MSMA
+  var PROF_MIN = 15; // minutes de déverrouillage
+  var REFERENTIEL = {
+    "C1.1": "Analyser l'organisation fonctionnelle, structurelle et temporelle d'un système",
+    "C1.2": "Identifier et caractériser la chaîne d'énergie",
+    "C1.3": "Identifier et caractériser la chaîne d'information",
+    "C1.4": "Préparer son intervention de maintenance",
+    "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
+    "C1.6": "Participer à la mise en œuvre d'un plan de prévention",
+    "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
+    "C2.1": "Exécuter des opérations de surveillance et d'inspection",
+    "C2.2": "Réaliser des opérations de maintenance préventive",
+    "C3.1": "Diagnostiquer les pannes",
+    "C3.2": "Réaliser des opérations de maintenance corrective",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral"
+  };
+  var NIVEAUX = [
+    { min: 0.8, code: "4", lab: "Très bonne maîtrise", col: "#0a7a2f" },
+    { min: 0.6, code: "3", lab: "Maîtrise satisfaisante", col: "#4cbb5a" },
+    { min: 0.4, code: "2", lab: "Maîtrise fragile", col: "#f5d000" },
+    { min: 0, code: "1", lab: "Maîtrise insuffisante", col: "#e53225" }
+  ];
+  var STATUTS = { A: { code: "A", lab: "Absent", col: "#1aa3e8" }, D: { code: "D", lab: "Dispensé", col: "#1aa3e8" } };
+  var AUCUNE = { code: "0", lab: "Aucune évaluation", col: "#cdd6de" };
+
+  /* ---------- Petits outils ---------- */
+  var SESS = "eleve-sess", PROFK = "eleve-prof";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function jget(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
+  function jset(st, k, v) { try { v == null ? st.removeItem(k) : st.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function fmt(x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function propre(s) { return String(s || "").trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-"); }
+  function nomFichier(e, act) { return [propre(String(e.nom).toUpperCase()), propre(e.prenom), propre(e.classe), propre(act)].join("_") + ".html"; }
+  /* « MBAPTE KOUAKOU Julien » → nom « MBAPTE KOUAKOU », prénom « Julien » */
+  function decoupe(full) {
+    var t = String(full || "").trim().split(/\s+/).filter(Boolean), i = 0;
+    while (i < t.length && t[i] === t[i].toUpperCase() && /\p{L}/u.test(t[i])) i++;
+    if (i === 0) i = 1; if (i >= t.length && t.length > 1) i = t.length - 1;
+    return { nom: t.slice(0, i).join(" "), prenom: t.slice(i).join(" ") };
+  }
+  function b64(str) { var u = new TextEncoder().encode(str), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+  function telecharger(nom, texte, type) {
+    try { var u = URL.createObjectURL(new Blob([texte], { type: type || "text/html" })), a = document.createElement("a");
+      a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return true; }
+    catch (e) { return false; }
+  }
+  async function appel(corps) {
+    var r;
+    try { r = await fetch(DEPOT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), redirect: "follow" }); }
+    catch (e) { throw new Error("Pas de connexion avec le Drive du professeur : vérifiez l'accès à Internet."); }
+    var j = null; try { j = await r.json(); } catch (e) { }
+    if (!j) throw new Error("Réponse illisible du dépôt : réessayez dans un instant.");
+    if (!j.ok) throw new Error(String(j.erreur || "Demande refusée."));
+    return j;
+  }
+  function niveauDe(taux) { if (taux == null) return AUCUNE; var p = Math.round(taux * 100); for (var i = 0; i < NIVEAUX.length; i++) if (p >= Math.round(NIVEAUX[i].min * 100)) return NIVEAUX[i]; return AUCUNE; }
+
+  /* ---------- Code professeur ---------- */
+  async function hashPw(pw) {
+    var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    var b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(PROF.salt), iterations: PROF.iter, hash: "SHA-256" }, k, 256);
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  }
+  function profActif() { var t = jget(sessionStorage, PROFK); return !!t && Date.now() - t < PROF_MIN * 60000; }
+
+  /* ---------- État du module ---------- */
+  var C = null;            // configuration de l'activité
+  var S = null;            // session : {code, nomComplet, classe, sousDossiers} | {horsLigne:true, ...}
+  var membres = [];        // groupe : [{nom, prenom, classe, nomComplet}] (élève connecté inclus, en premier)
+  var codes = {};          // nomComplet → code, en mémoire seulement (jamais enregistrés)
+  var sale = false, enCours = false, dernier = null, erreur = "", timer = null;
+
+  function cleLocale() { return "eleve:" + C.activite; }
+  function proprietaire() { return S ? (S.classe + "|" + S.nomComplet) : ""; }
+  function moi() { if (!S) return null; var d = decoupe(S.nomComplet); return { nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: S.nomComplet }; }
+  function paquet() { return { app: "eleve", v: 1, activite: C.activite, date: new Date().toISOString(), membres: membres.map(function (m) { return m.nomComplet; }), etat: C.etat() }; }
+  function ecrireLocal() { jset(localStorage, cleLocale(), { owner: proprietaire(), mtime: Date.now(), paquet: paquet() }); }
+  function appliquer(p) {
+    if (!p || !p.etat) return;
+    if (C.groupe && Array.isArray(p.membres) && S) {
+      membres = [moi()];
+      p.membres.forEach(function (n) { if (n !== S.nomComplet) { var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: n }); } });
+    }
+    try { C.restaurer(p.etat); } catch (e) { console.error(e); }
+  }
+  async function sauver(force) {
+    if (!S || S.horsLigne || enCours) return false;
+    if (!sale && !force) return true;
+    enCours = true; var avant = sale; sale = false; barre();
+    var contenu = JSON.stringify(paquet()), cibles = [S.code];
+    if (C.groupe) Object.keys(codes).forEach(function (n) { if (codes[n] !== S.code) cibles.push(codes[n]); });
+    try {
+      for (var i = 0; i < cibles.length; i++) await appel({ action: "sauver", code: cibles[i], fichier: C.activite, contenu: contenu });
+      dernier = new Date(); erreur = ""; enCours = false; barre(); return true;
+    } catch (e) { sale = sale || avant; erreur = e.message; enCours = false; barre(); return false; }
+  }
+
+  async function connexion(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    var j = await appel({ action: "connexion", code: code });
+    S = { code: code, nomComplet: String(j.nom || ""), classe: String(j.classe || ""), sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers.map(String) : [] };
+    codes = {}; codes[S.nomComplet] = code; membres = [moi()];
+    var cloud = null;
+    try { var r = await appel({ action: "charger", code: code, fichier: C.activite }); if (r.contenu) { var p = JSON.parse(r.contenu); if (p && p.etat) cloud = { p: p, t: Date.parse(p.date || r.date) || 0 }; } } catch (e) { }
+    var loc = jget(localStorage, cleLocale());
+    var garderLocal = loc && loc.owner === proprietaire() && (!cloud || loc.mtime > cloud.t);
+    if (garderLocal) { appliquer(loc.paquet); sale = !cloud || loc.mtime > cloud.t; }
+    else { if (loc) jset(localStorage, cleLocale(), null); if (cloud) appliquer(cloud.p); else { try { C.restaurer(null); } catch (e) { } } sale = false; }
+    dernier = cloud ? new Date(cloud.t) : null;
+    jset(sessionStorage, SESS, { code: code, nomComplet: S.nomComplet, classe: S.classe, sousDossiers: S.sousDossiers });
+    ecrireLocal(); barre(); notifier();
+    if (sale) sauver();
+    return { repris: !!cloud && !garderLocal };
+  }
+  async function deconnexion() {
+    if (S && !S.horsLigne) {
+      var ok = await sauver(true);
+      if (!ok && !(await confirmer("Le travail n'a pas pu être enregistré dans le Drive. Quitter quand même ? Il restera seulement sur ce poste."))) return;
+      jset(localStorage, cleLocale(), null);
+    }
+    jset(sessionStorage, SESS, null); jset(sessionStorage, PROFK, null);
+    S = null; membres = []; codes = {}; sale = false;
+    try { C.restaurer(null); } catch (e) { }
+    barre(); notifier(); fenetreConnexion();
+  }
+  function notifier() { try { if (C.identiteChange) C.identiteChange(api.identite()); } catch (e) { console.error(e); } }
+
+  /* ---------- Groupe ---------- */
+  async function ajouterMembre(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    if (Object.keys(codes).some(function (n) { return codes[n] === code; })) throw new Error("Cet élève fait déjà partie du groupe.");
+    var max = (C.groupe && C.groupe.max) || 3;
+    if (membres.length >= max) throw new Error("Le groupe est complet (" + max + " élèves au plus).");
+    var j = await appel({ action: "connexion", code: code });
+    var n = String(j.nom || ""), cl = String(j.classe || "");
+    if (cl !== S.classe) throw new Error("Ce coéquipier est en " + cl + " : les groupes se font dans la même classe (" + S.classe + ").");
+    codes[n] = code;
+    if (membres.some(function (m) { return m.nomComplet === n; })) { barre(); return; }
+    var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: cl, nomComplet: n });
+    // la sauvegarde va aussi dans l'espace du coéquipier (uniquement tant que la page est ouverte)
+    sale = true; ecrireLocal(); barre(); notifier(); sauver();
+  }
+
+  /* ---------- Fiche A4 ---------- */
+  function ficheHTML(d) {
+    // d : {activite, titre, eleve:{nom,prenom,classe}, groupe:[noms], parties:[{lab,note,max,detail,C}], sur20, appreciation, ajust:{note,motif}, html, provisoire}
+    var parts = d.parties || [], tot = 0, max = 0, encours = false;
+    parts.forEach(function (p) { if (p.note == null) encours = true; else tot += +p.note; max += +p.max; });
+    var note = d.sur20 && max ? r2(tot * 20 / max) : r2(tot), sur = d.sur20 ? 20 : max;
+    if (d.ajust && d.ajust.note != null && d.ajust.note !== "") note = r2(+d.ajust.note);
+    var codesC = []; parts.forEach(function (p) { (p.C || []).forEach(function (c) { if (codesC.indexOf(c) < 0) codesC.push(c); }); }); codesC.sort();
+    var comp = codesC.map(function (c) {
+      var ps = parts.filter(function (p) { return (p.C || []).indexOf(c) >= 0 && p.note != null; }), W = 0, N = 0;
+      ps.forEach(function (p) { W += +p.max; N += +p.note; });
+      var st = d.statuts && d.statuts[c] && STATUTS[d.statuts[c]], taux = W ? N / W : null;
+      return { c: c, lab: (C && C.referentiel && C.referentiel[c]) || REFERENTIEL[c] || "", taux: taux, niv: st || niveauDe(taux), statut: !!st };
+    });
+    var e = d.eleve || {}, grp = (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); });
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(nomFichier(e, d.activite).replace(/\.html$/, "")) + '</title><style>' +
+      '@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:10.5px/1.35 Arial,Helvetica,sans-serif;color:#18222d;margin:0;background:#e9eef2}' +
+      '.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:9mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}.bar{max-width:210mm;margin:12px auto 0;text-align:right}' +
+      '.bar button{font:600 14px Arial,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid #0b5cad;background:#0b5cad;color:#fff;cursor:pointer}' +
+      'header{display:flex;gap:10px;border-bottom:2px solid #18222d;padding-bottom:6px;margin-bottom:6px}header .id{flex:1}h1{font-size:16px;margin:0 0 2px}.k{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5a6878}' +
+      '.idt{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;margin-top:5px;font-size:11px}.idt b{font-weight:400;color:#5a6878}.idt span{font-weight:700;border-bottom:1px dotted #9aa8b5}' +
+      '.note{min-width:40mm;border:2.5px solid #0b5cad;border-radius:8px;text-align:center;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;color:#0b5cad}.note .l{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.note .v{font-size:34px;font-weight:800;line-height:1.05}.note .v small{font-size:15px}.note .s{font-size:8.5px;color:#5a6878}' +
+      'h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:7px 0 3px;color:#0b5cad}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd6de;padding:2.5px 5px;text-align:left;vertical-align:top}th{background:#eef2f5;font-size:9.5px}' +
+      'td.n{text-align:center;white-space:nowrap;font-weight:700;font-size:12px;width:16mm}td.c{font-size:9px;color:#3c4a57;width:22mm}ul{margin:0;padding-left:12px;font-size:9px;color:#3c4a57}tr.t td{background:#eef4fb;font-weight:800;font-size:12px}' +
+      '.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}.box{border:1px solid #cdd6de;border-radius:4px;padding:4px 6px;min-height:13mm}.foot{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}' +
+      '.leg{font-size:8px;color:#5a6878;margin-top:3px}.grp{background:#f3f0fb;border:1px solid #c9c0ea;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}.adj{background:#fff6d6;border:1px solid #e6c84a;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}img{max-width:100%}' +
+      '@media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}</style></head><body>' +
+      '<div class="bar"><button type="button" onclick="window.print()">Imprimer</button></div><div class="page" id="pg">' +
+      '<header><div class="id"><div class="k">' + esc((C && C.entete) || "Bac Pro MSPC · Fiche d'évaluation") + '</div><h1>' + esc(d.titre || d.activite) + '</h1><div class="idt"><b>Nom</b><span>' + esc(String(e.nom || "").toUpperCase()) + '</span><b>Prénom</b><span>' + esc(e.prenom) + '</span><b>Classe</b><span>' + esc(e.classe) + '</span><b>Date</b><span>' + new Date().toLocaleDateString("fr-FR") + '</span></div></div>' +
+      '<div class="note"><div class="l">Note</div><div class="v">' + (encours && !(d.ajust && d.ajust.note != null && d.ajust.note !== "") ? "…" : fmt(note)) + '<small>/' + sur + '</small></div>' + (encours ? '<div class="s">provisoire</div>' : "") + '</div></header>' +
+      (grp.length ? '<div class="grp">Travail réalisé en ' + (grp.length === 1 ? "binôme" : "trinôme") + ' avec ' + esc(grp.join(" et ")) + '.</div>' : "") +
+      (d.ajust && (d.ajust.note != null && d.ajust.note !== "" || d.ajust.motif) ? '<div class="adj">Ajustement du professeur' + (d.ajust.note != null && d.ajust.note !== "" ? " : note fixée à " + fmt(+d.ajust.note) + " / " + sur : "") + (d.ajust.motif ? " — " + esc(d.ajust.motif) : "") + '.</div>' : "") +
+      '<h2>Notes par partie</h2><table><tr><th>Partie</th><th>Note</th><th>Détail</th><th>Compétences</th></tr>' +
+      parts.map(function (p, i) { return '<tr><td><b>' + (i + 1) + ". " + esc(p.lab) + '</b></td><td class="n">' + (p.note == null ? "…" : fmt(+p.note)) + " / " + p.max + '</td><td><ul>' + (p.detail || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></td><td class="c">' + esc((p.C || []).join(", ")) + '</td></tr>'; }).join("") +
+      '<tr class="t"><td>Total</td><td class="n">' + fmt(r2(tot)) + " / " + max + '</td><td colspan="2">' + (d.sur20 && max !== 20 ? '<span style="font-weight:400;font-size:9.5px">ramené sur 20 : ' + fmt(r2(tot * 20 / (max || 1))) + '</span>' : "") + '</td></tr></table>' +
+      (comp.length ? '<h2>Évaluation des compétences</h2><table><tr><th style="width:12mm">Code</th><th>Compétence</th><th style="width:16mm">Réussite</th><th style="width:48mm">Niveau</th></tr>' +
+        comp.map(function (r) { return '<tr><td><b>' + r.c + '</b></td><td>' + esc(r.lab) + '</td><td class="n" style="font-size:10.5px">' + (r.taux == null || r.statut ? "—" : Math.round(r.taux * 100) + " %") + '</td><td><i class="dot" style="background:' + r.niv.col + '"></i><b>' + r.niv.code + " – " + r.niv.lab + '</b></td></tr>'; }).join("") +
+        '</table><div class="leg">4 Très bonne maîtrise (≥ 80 %) · 3 Maîtrise satisfaisante (60–79 %) · 2 Maîtrise fragile (40–59 %) · 1 Maîtrise insuffisante (&lt; 40 %) · A Absent · D Dispensé · 0 Aucune évaluation</div>' : "") +
+      (d.html || "") +
+      '<div class="foot"><div><h2>Appréciation</h2><div class="box">' + esc(d.appreciation || "") + '</div></div><div><h2>Visa de l\'enseignant</h2><div class="box"></div></div></div></div>' +
+      '<script>(function(){var p=document.getElementById("pg");addEventListener("beforeprint",function(){p.style.zoom="";var h=(297-18)*96/25.4,r=p.scrollHeight/h;if(r>1)p.style.zoom=String(Math.floor(100/r)/100);});addEventListener("afterprint",function(){p.style.zoom="";});})();<\/script>' +
+      (d.donnees ? '<script type="application/json" id="eleve-fiche">' + JSON.stringify(d.donnees).replace(/</g, "\\u003c") + '<\/script>' : "") +
+      '</body></html>';
+  }
+
+  /* ---------- Interface : styles ---------- */
+  function styles() {
+    if (document.getElementById("eleve-css")) return;
+    var s = document.createElement("style"); s.id = "eleve-css";
+    s.textContent = '.ev-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px max(2vw,12px);background:#f3f0fb;border-bottom:1px solid #c9c0ea;font:15px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-bar .ev-who{margin-right:auto}.ev-bar .ev-st{font-size:13px;color:#5a6878}.ev-bar .ev-st.ko{color:#c3352d;font-weight:600}' +
+      '.ev-b{font:600 14px system-ui,"Segoe UI",Arial,sans-serif;min-height:40px;padding:7px 13px;border-radius:7px;border:1px solid #b9b1dc;background:#fff;color:#18222d;cursor:pointer}.ev-b:disabled{opacity:.55;cursor:default}' +
+      '.ev-b.p{background:#5b4bb5;border-color:#5b4bb5;color:#fff}.ev-l{background:none;border:0;color:#5b4bb5;text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0}' +
+      '.ev-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-card{background:#fff;border-radius:12px;max-width:500px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}' +
+      '.ev-card h2{margin:0 0 8px;font-size:22px;line-height:1.15}.ev-card p{margin:0 0 10px}.ev-card label{display:block;font-weight:600;font-size:14px;margin-top:6px}' +
+      '.ev-row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}.ev-in{flex:1;min-width:0;font:18px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:2px solid #5b4bb5;border-radius:8px;min-height:44px}' +
+      '.ev-tx{width:100%;font:16px system-ui,Arial,sans-serif;padding:8px 10px;border:1px solid #b9b1dc;border-radius:8px;min-height:42px}' +
+      '.ev-msg{color:#c3352d;font-weight:600;min-height:1.3em;margin:6px 0 0;font-size:14px}.ev-ok{color:#23804f;font-weight:600}.ev-list{margin:6px 0;padding:0;list-style:none}.ev-list li{padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
+      '.ev-sm{font-size:13px;color:#5a6878}@media(prefers-color-scheme:dark){.ev-bar{background:#221d3a;border-color:#3d3566;color:#e6e2f5}.ev-bar .ev-st{color:#a9a3c4}.ev-b{background:#1a1730;color:#e6e2f5;border-color:#4a4180}.ev-card{background:#1a1d24;color:#e6e8ee}.ev-in,.ev-tx{background:#12141a;color:#e6e8ee}.ev-sm{color:#a0a6b3}}';
+    document.head.appendChild(s);
+  }
+  function fenetre(html) {
+    var ov = document.createElement("div"); ov.className = "ev-ov"; ov.innerHTML = '<div class="ev-card" role="dialog" aria-modal="true">' + html + "</div>";
+    document.body.appendChild(ov); return ov;
+  }
+  function confirmer(texte) {
+    return new Promise(function (res) {
+      var ov = fenetre("<p>" + esc(texte) + '</p><div class="ev-row"><button class="ev-b p" data-r="1">Oui</button><button class="ev-b" data-r="0">Non</button></div>');
+      ov.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) { ov.remove(); res(b.dataset.r === "1"); } });
+    });
+  }
+
+  /* ---------- Interface : bandeau ---------- */
+  var BAR = null;
+  function barre() {
+    if (!C) return;
+    if (!BAR) { BAR = document.createElement("div"); BAR.className = "ev-bar"; BAR.setAttribute("role", "region"); BAR.setAttribute("aria-label", "Élève");
+      var h = C.barre ? (typeof C.barre === "string" ? document.querySelector(C.barre) : C.barre) : null;
+      if (h) h.appendChild(BAR); else document.body.insertBefore(BAR, document.body.firstChild); }
+    if (!S) { BAR.innerHTML = '<span class="ev-who">' + esc(C.titre || C.activite) + '</span><button class="ev-b p" data-a="login">Se connecter avec mon code</button>'; return; }
+    var noms = membres.map(function (m) { return m.prenom + " " + m.nom; });
+    var who = S.horsLigne ? "Hors connexion · " + esc(noms.join(", ")) + " · " + esc(S.classe)
+      : (C.groupe && membres.length > 1 ? "Groupe : <b>" + esc(noms.join(" · ")) + "</b> · " + esc(S.classe) : "Bonjour <b>" + esc(noms[0]) + "</b> · " + esc(S.classe));
+    var st = S.horsLigne ? "Travail gardé sur ce poste" : enCours ? "Enregistrement…" : erreur ? "Non enregistré : " + esc(erreur) : sale ? "Modifications en attente d'enregistrement" : dernier ? "Enregistré dans le Drive à " + dernier.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "Connecté";
+    var max = (C.groupe && C.groupe.max) || 3;
+    BAR.innerHTML = '<span class="ev-who">' + who + '</span><span class="ev-st' + (erreur && !S.horsLigne ? " ko" : "") + '" role="status">' + st + "</span>" +
+      (C.groupe && !S.horsLigne && membres.length < max ? '<button class="ev-b" data-a="add">Ajouter un coéquipier</button>' : "") +
+      (C.groupe && membres.length > 1 ? '<button class="ev-b" data-a="adj">Ajuster (professeur)</button>' : "") +
+      (S.horsLigne ? '<button class="ev-b" data-a="file-save">Enregistrer dans un fichier</button><label class="ev-b" style="display:inline-flex;align-items:center">Reprendre un fichier<input type="file" accept=".json" data-a="file-load" hidden></label>'
+        : '<button class="ev-b" data-a="save"' + (enCours ? " disabled" : "") + ">Enregistrer maintenant</button>") +
+      '<button class="ev-b p" data-a="rendre">Rendre mon travail</button><button class="ev-b" data-a="out">' + (S.horsLigne ? "Quitter" : "Changer d'élève") + "</button>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ev-bar [data-a]"); if (!b || !C) return;
+    var a = b.dataset.a;
+    if (a === "login") fenetreConnexion(true);
+    else if (a === "save") sauver(true);
+    else if (a === "out") deconnexion();
+    else if (a === "add") fenetreAjout();
+    else if (a === "adj") fenetreAjust();
+    else if (a === "rendre") fenetreRendre();
+    else if (a === "file-save") { var n = membres[0] || {}; telecharger(propre(n.nom) + "_" + propre(n.prenom) + "_" + propre(C.activite) + "_sauvegarde.json", JSON.stringify(paquet()), "application/json"); }
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches('.ev-bar [data-a="file-load"]')) return;
+    var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    var fr = new FileReader(); fr.onload = function () { try { var p = JSON.parse(fr.result); if (p.activite !== C.activite) throw 0; appliquer(p); ecrireLocal(); barre(); } catch (x) { fenetre('<p>Ce fichier n\'est pas une sauvegarde de cette activité.</p><button class="ev-b p" onclick="this.closest(\'.ev-ov\').remove()">Fermer</button>'); } };
+    fr.readAsText(f);
+  });
+
+  /* ---------- Interface : fenêtres ---------- */
+  function fenetreConnexion(manuel) {
+    var ov = fenetre('<h2>' + esc(C.titre || C.activite) + '</h2><p>Identifiez-vous avec votre <b>code de dépôt</b> : celui de la page de dépôt des travaux. Votre travail sera enregistré et vous le retrouverez sur n\'importe quel poste.</p>' +
+      '<form data-f="1"><label for="ev-code">Code de dépôt</label><div class="ev-row"><input class="ev-in" id="ev-code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="••••••" required><button class="ev-b p" type="submit">Se connecter</button></div></form>' +
+      '<p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">' + (manuel ? "Annuler" : "Travailler sans connexion (nom saisi à la main, travail gardé sur ce poste)") + "</button>");
+    var inp = ov.querySelector("#ev-code"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); if (!manuel) fenetreHorsLigne(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Connexion…"; msg.textContent = "";
+      try { await connexion(inp.value); ov.remove(); }
+      catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = "Se connecter"; inp.select(); }
+    };
+  }
+  function fenetreHorsLigne() {
+    var max = C.groupe ? ((C.groupe.max) || 3) : 1, champs = "";
+    for (var i = 0; i < max; i++) champs += '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend class="ev-sm">' + (i === 0 ? "Élève" : "Coéquipier " + i + " (facultatif)") + '</legend><label>Nom<input class="ev-tx" data-n="' + i + '" data-k="nom"' + (i === 0 ? " required" : "") + '></label><label>Prénom<input class="ev-tx" data-n="' + i + '" data-k="prenom"' + (i === 0 ? " required" : "") + "></label></fieldset>";
+    var ov = fenetre('<h2>Travailler sans connexion</h2><p class="ev-sm">Le travail reste sur ce poste. Pour le rendre, téléchargez la fiche et déposez-la ensuite sur la page de dépôt des travaux.</p><form data-f="1">' + champs +
+      '<label>Classe<input class="ev-tx" id="ev-cl" required></label><div class="ev-row" style="margin-top:12px"><button class="ev-b p" type="submit">Commencer</button><button class="ev-b" type="button" data-x="1">Revenir à la connexion</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); fenetreConnexion(false); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var cl = ov.querySelector("#ev-cl").value.trim(); membres = [];
+      for (var i = 0; i < max; i++) { var n = ov.querySelector('[data-n="' + i + '"][data-k="nom"]').value.trim(), p = ov.querySelector('[data-n="' + i + '"][data-k="prenom"]').value.trim();
+        if (n || p) membres.push({ nom: n.toUpperCase(), prenom: p, classe: cl, nomComplet: (n.toUpperCase() + " " + p).trim() }); }
+      S = { horsLigne: true, nomComplet: membres[0].nomComplet, classe: cl, sousDossiers: [] };
+      var loc = jget(localStorage, cleLocale()); if (loc && loc.owner === proprietaire()) { var keep = membres.slice(); appliquer(loc.paquet); membres = keep; } else { try { C.restaurer(null); } catch (x) { } }
+      ov.remove(); ecrireLocal(); barre(); notifier();
+    };
+  }
+  function fenetreAjout() {
+    var ov = fenetre('<h2>Ajouter un coéquipier</h2><p>Le coéquipier tape lui-même <b>son code de dépôt</b>. Il reste masqué et n\'est pas conservé.</p><form><label for="ev-c2">Code du coéquipier</label><div class="ev-row"><input class="ev-in" id="ev-c2" type="password" autocomplete="off" maxlength="12" required><button class="ev-b p" type="submit">Ajouter</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Fermer</button>');
+    var inp = ov.querySelector("input"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; msg.textContent = "";
+      try { await ajouterMembre(inp.value); ov.remove(); } catch (err) { msg.textContent = err.message; b.disabled = false; inp.select(); }
+    };
+  }
+  async function demanderProf() {
+    if (profActif()) return true;
+    return new Promise(function (res) {
+      var ov = fenetre('<h2>Code professeur</h2><form><div class="ev-row"><input class="ev-in" type="password" autocomplete="off" required style="text-transform:none"><button class="ev-b p" type="submit">Valider</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Annuler</button>');
+      var inp = ov.querySelector("input"); inp.focus();
+      ov.querySelector("[data-x]").onclick = function () { ov.remove(); res(false); };
+      ov.querySelector("form").onsubmit = async function (e) {
+        e.preventDefault(); var h = await hashPw(inp.value);
+        if (h === PROF.hash) { jset(sessionStorage, PROFK, Date.now()); ov.remove(); res(true); }
+        else { ov.querySelector(".ev-msg").textContent = "Code incorrect."; inp.select(); }
+      };
+    });
+  }
+  async function fenetreAjust() {
+    if (!(await demanderProf())) return;
+    var aj = ajust || {};
+    var ov = fenetre('<h2>Ajuster un membre du groupe</h2><p class="ev-sm">Laissez la note vide pour garder la note calculée. Le motif apparaît sur la fiche de l\'élève.</p><form>' +
+      membres.map(function (m, i) { var a = aj[m.nomComplet] || {}; return '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend><b>' + esc(m.prenom + " " + m.nom) + '</b></legend><label>Note fixée (sur ' + (C.sur20 ? 20 : "la note maximale") + ')<input class="ev-tx" data-i="' + i + '" data-k="note" inputmode="decimal" value="' + esc(a.note == null ? "" : a.note) + '"></label><label>Motif<input class="ev-tx" data-i="' + i + '" data-k="motif" value="' + esc(a.motif || "") + '" placeholder="ex. absent la moitié de la séance"></label></fieldset>'; }).join("") +
+      '<div class="ev-row"><button class="ev-b p" type="submit">Enregistrer</button><button class="ev-b" type="button" data-x="1">Annuler</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var res = {};
+      membres.forEach(function (m, i) { var n = ov.querySelector('[data-i="' + i + '"][data-k="note"]').value.trim().replace(",", "."), mo = ov.querySelector('[data-i="' + i + '"][data-k="motif"]').value.trim();
+        if (n !== "" || mo) res[m.nomComplet] = { note: n === "" || !isFinite(+n) ? null : +n, motif: mo }; });
+      ajust = res; ov.remove(); api.modifie();
+    };
+  }
+  var ajust = null; // ajustements en attente d'intégration dans l'état (lus par etatComplet)
+  async function fenetreRendre() {
+    var raison = ""; try { raison = C.peutRendre ? (C.peutRendre() || "") : ""; } catch (e) { raison = String(e.message || e); }
+    if (raison) { var o = fenetre("<h2>Pas encore</h2><p>" + esc(raison) + '</p><button class="ev-b p" data-x="1">Compris</button>'); o.querySelector("[data-x]").onclick = function () { o.remove(); }; return; }
+    if (S.horsLigne) {
+      var ok = membres.map(function (m) { return telecharger(nomFichier(m, C.activite), ficheDe(m), "text/html"); });
+      var o2 = fenetre("<h2>Fiches téléchargées</h2><p>" + membres.map(function (m) { return esc(nomFichier(m, C.activite)); }).join("<br>") + '</p><p class="ev-sm">Déposez-les sur la page de dépôt des travaux.</p><button class="ev-b p" data-x="1">Fermer</button>');
+      o2.querySelector("[data-x]").onclick = function () { o2.remove(); }; return;
+    }
+    await sauver(true);
+    var etat = membres.map(function (m) { return { m: m, code: codes[m.nomComplet] || null, res: null }; });
+    var ov = fenetre("");
+    function dessine() {
+      var sd = S.sousDossiers || [];
+      ov.firstChild.innerHTML = "<h2>Rendre le travail</h2>" + (membres.length > 1 ? '<p class="ev-sm">Chaque élève reçoit sa fiche dans son propre dossier. Les coéquipiers dont le code n\'est plus en mémoire le retapent ici.</p>' : "") +
+        (sd.length ? '<label for="ev-sd">Dossier</label><select id="ev-sd" class="ev-tx">' + sd.map(function (d) { return "<option>" + esc(d) + "</option>"; }).join("") + '<option value="">(dossier élève)</option></select>' : "") +
+        '<ul class="ev-list">' + etat.map(function (x, i) {
+          return "<li><b>" + esc(x.m.prenom + " " + x.m.nom) + '</b><span class="ev-sm">' + esc(nomFichier(x.m, C.activite)) + "</span>" +
+            (x.res === "ok" ? '<span class="ev-ok">✔ déposée</span>' : x.code ? (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : '<span class="ev-sm">prêt</span>') :
+              '<input class="ev-in" style="max-width:9em;font-size:16px" type="password" autocomplete="off" placeholder="son code" data-i="' + i + '">' + (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : "")) + "</li>";
+        }).join("") + "</ul>" +
+        '<div class="ev-row"><button class="ev-b p" data-go="1">' + (etat.some(function (x) { return x.res && x.res !== "ok"; }) ? "Réessayer" : "Déposer") + '</button><button class="ev-b" data-x="1">' + (etat.every(function (x) { return x.res === "ok"; }) ? "Fermer" : "Annuler") + "</button></div>";
+    }
+    dessine();
+    ov.addEventListener("click", async function (e) {
+      if (e.target.closest("[data-x]")) { ov.remove(); return; }
+      if (!e.target.closest("[data-go]")) return;
+      var sdSel = ov.querySelector("#ev-sd"), sd = sdSel ? sdSel.value : "";
+      ov.querySelectorAll("input[data-i]").forEach(function (i) { var x = etat[+i.dataset.i]; x.saisi = i.value.toUpperCase().replace(/\s+/g, ""); });
+      e.target.disabled = true; e.target.textContent = "Dépôt en cours…";
+      for (var i = 0; i < etat.length; i++) {
+        var x = etat[i]; if (x.res === "ok") continue;
+        try {
+          if (!x.code) {
+            if (!x.saisi) throw new Error("code manquant");
+            var j = await appel({ action: "connexion", code: x.saisi });
+            if (String(j.nom) !== x.m.nomComplet) throw new Error("ce code n'est pas celui de " + x.m.prenom + " " + x.m.nom);
+            x.code = x.saisi; codes[x.m.nomComplet] = x.saisi;
+          }
+          var corps = { action: "deposer", code: x.code, sousDossier: sd, nomFichier: nomFichier(x.m, C.activite), typeMime: "text/html", contenu: b64(ficheDe(x.m)), activite: C.activite, groupe: membres.length > 1 ? membres.map(function (m) { return m.nomComplet; }).join(" + ") : "" };
+          try { await appel(corps); } catch (err) { if (sd && /Sous-dossier introuvable/.test(err.message)) { corps.sousDossier = ""; await appel(corps); } else throw err; }
+          x.res = "ok";
+        } catch (err) { x.res = err.message; }
+      }
+      dessine();
+    });
+  }
+  function ficheDe(m) {
+    var aj = (ajust || {})[m.nomComplet] || null, el = { nom: m.nom, prenom: m.prenom, classe: m.classe };
+    var d = C.fiche({ eleve: el, groupe: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }), ajust: aj }) || {};
+    d.activite = C.activite; d.eleve = { nom: m.nom, prenom: m.prenom, classe: m.classe, nomComplet: m.prenom + " " + m.nom }; d.groupe = membres.map(function (x) { return x.prenom + " " + x.nom; });
+    if (d.sur20 == null) d.sur20 = !!C.sur20; d.ajust = aj; d.titre = d.titre || C.titre;
+    return ficheHTML(d);
+  }
+
+  /* ---------- API publique ---------- */
+  var api = {
+    version: "1.1",
+    init: function (cfg) {
+      C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
+      var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };
+      var restAct = C.restaurer; C.restaurer = function (e) { ajust = e && e.__ajust ? e.__ajust : null; return restAct(e); };
+      styles();
+      var go = function () {
+        var s = jget(sessionStorage, SESS), loc = jget(localStorage, cleLocale());
+        if (s && s.code) {
+          S = s; codes = {}; codes[s.nomComplet] = s.code; membres = [moi()];
+          if (loc && loc.owner === proprietaire()) appliquer(loc.paquet); else connexion(s.code).catch(function () { S = null; barre(); fenetreConnexion(false); });
+          barre(); notifier();
+        } else { barre(); fenetreConnexion(false); }
+        timer = setInterval(function () { if (sale) sauver(); }, 30000);
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && sale) sauver(); });
+        addEventListener("beforeunload", function (e) { if (S && !S.horsLigne && sale) { sauver(); e.preventDefault(); e.returnValue = ""; } });
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    },
+    /** À appeler à chaque changement du travail de l'élève. */
+    modifie: function () { if (!S) return; sale = !S.horsLigne; ecrireLocal(); barre(); },
+    /** Élève connecté et groupe : {connecte, horsLigne, nom, prenom, classe, membres:[{nom,prenom,classe}]} */
+    identite: function () { var m = membres[0] || {}; return { connecte: !!S && !S.horsLigne, horsLigne: !!(S && S.horsLigne), nom: m.nom || "", prenom: m.prenom || "", classe: (S && S.classe) || "", membres: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }) }; },
+    /** Code professeur (MSMA) : ouvre la fenêtre si besoin, renvoie true si déverrouillé (15 min). */
+    prof: { verifier: demanderProf, actif: profActif },
+    niveau: function (taux) { var n = niveauDe(taux); return { code: n.code, lab: n.lab, couleur: n.col }; },
+    referentiel: REFERENTIEL,
+    ficheHTML: function (d) { return ficheHTML(d); },
+    rendre: function () { if (S) fenetreRendre(); else fenetreConnexion(true); },
+    enregistrer: function () { return sauver(true); }
+  };
+  window.Eleve = api;
+})();
+</script>
+<script>
+"use strict";
+
+/* ---------- Données ---------- */
+const ORGS = [
+  ["rampe","Approvisionnement rampe"],["conv","Convoyeur"],["preh","Préhension capsule (vide)"],
+  ["verin","Vérin haut de rampe"],["det","Détecteur présence palette"],["pneu","Circuit pneumatique"],["bal","Balise lumineuse"]
+];
+const ORGL = Object.fromEntries(ORGS);
+
+// Ex1 : historique T1 2024 (12 interventions)
+const H1 = [
+ ["08/01/2024","Défaut approvisionnement rampe","rampe","Fourche optique encrassée","Nettoyage fourche",25],
+ ["11/01/2024","Défaut convoyeur","conv","Disjoncteur moteur déclenché","Réarmement",30],
+ ["17/01/2024","Défaut approvisionnement rampe","rampe","Vibration trop faible","Réglage vibreur",20],
+ ["24/01/2024","Défaut vide","preh","Ventouse usée","Remplacement ventouse",15],
+ ["02/02/2024","Défaut approvisionnement rampe","rampe","Comprimés bloqués dans la rampe","Nettoyage rampe",35],
+ ["09/02/2024","Palette non arrêtée","det","Détecteur desserré","Réglage et resserrage",10],
+ ["15/02/2024","Défaut convoyeur","conv","Chaîne encrassée","Nettoyage chaîne",20],
+ ["22/02/2024","Défaut approvisionnement rampe","rampe","Fourche optique encrassée","Nettoyage fourche",30],
+ ["01/03/2024","Défaut vide","preh","Venturi encrassé","Nettoyage venturi",25],
+ ["08/03/2024","Défaut approvisionnement rampe","rampe","Vitesse de sole trop faible","Réglage vitesse sur IHM",15],
+ ["14/03/2024","Palette non arrêtée","det","Palette posée à l'envers","Rappel opérateur",15],
+ ["27/03/2024","Défaut convoyeur","conv","Friction trop serrée","Réglage limiteur de couple",25]
+];
+const EX1_ORG = ["conv","preh","rampe","det"];
+
+// Ex2–Ex5 : bilan année 2024 (regroupé par organe)
+const G24 = [
+ {id:"rampe",short:"Rampe",n:14,t:360},{id:"conv",short:"Convoyeur",n:6,t:180},{id:"preh",short:"Préhension",n:9,t:162},
+ {id:"verin",short:"Vérin rampe",n:5,t:81},{id:"det",short:"Dét. palette",n:3,t:54},{id:"pneu",short:"Pneumatique",n:2,t:36},{id:"bal",short:"Balise",n:3,t:27}
+];
+const T24 = 900;
+(function(){let c=0;G24.forEach(g=>{g.p=g.t/T24*100;c+=g.p;g.c=c;g.k=g.c<=80.0001?"A":(g.c<=95.0001?"B":"C")})})();
+const G24_SHUF = ["conv","det","rampe","bal","preh","pneu","verin"];
+
+// Ex6 : détail des 14 interventions « Approvisionnement rampe » 2024
+const H6 = [
+ ["12/01","Fourche optique encrassée",25],["29/01","Vibration trop faible",20],["14/02","Comprimés bloqués dans la rampe",30],
+ ["04/03","Fourche optique encrassée",30],["21/03","Vitesse de sole trop faible",20],["09/04","Vibration trop faible",25],
+ ["30/04","Fourche optique encrassée",35],["23/05","Comprimés bloqués dans la rampe",25],["18/06","Vibration trop faible",25],
+ ["10/09","Fourche optique encrassée",25],["01/10","Vitesse de sole trop faible",25],["22/10","Comprimés bloqués dans la rampe",30],
+ ["14/11","Vibration trop faible",20],["10/12","Fourche optique encrassée",25]
+];
+const C6 = [
+ {id:"fourche",label:"Fourche optique encrassée",n:5,t:140},{id:"vib",label:"Vibration trop faible",n:4,t:90},
+ {id:"bloc",label:"Comprimés bloqués dans la rampe",n:3,t:85},{id:"sole",label:"Vitesse de sole trop faible",n:2,t:45}
+];
+const C6_ORDER = ["vib","sole","fourche","bloc"];
+
+// Exercice « Codifier » : Meca System EMF 25, un message peut avoir plusieurs causes
+const CT = [["V","Préhension par ventouse (vide)"],["B","Bras : limiteur de couple"],["P","Vérin pousseur"],["E","Électrique (lampe, câble)"]];
+const CTL = Object.fromEntries(CT);
+const CODIF = [
+ ["Défaut aspiration (alarme 19)","Ventouse fendue",15,"V"],
+ ["Défaut bras (alarme 16)","Limiteur de couple débrayé",15,"B"],
+ ["Défaut bras (alarme 16)","Pièce lâchée pendant le transfert : ventouse usée, perte de vide",25,"V"],
+ ["Défaut pousseur (alarme 21)","Limiteur de débit du pousseur déréglé",20,"P"],
+ ["Défaut aspiration (alarme 19)","Câble du vacuostat coupé, le vide est pourtant correct",30,"E"],
+ ["Colonne lumineuse : feu orange éteint","Lampe hors service",5,"E"],
+ ["Défaut pousseur (alarme 21)","Joint de tige du vérin pousseur usé",40,"P"],
+ ["Défaut aspiration (alarme 19)","Silencieux du générateur de vide colmaté",20,"V"],
+ ["Défaut bras (alarme 16)","Limiteur de couple débrayé après une collision",20,"B"],
+ ["Bourrage en sortie (alarme 18)","Pièce lâchée de travers au-dessus de la caisse : ventouse encrassée",30,"V"]
+];
+const QCOD = {k:"qcod",q:"Pourquoi regroupe-t-on selon la cause constatée plutôt que selon le message affiché ?",o:[
+ "Parce que le message est souvent faux et qu'il ne faut jamais le lire",
+ "Parce qu'un même message peut venir de plusieurs organes, et qu'un même organe peut déclencher plusieurs messages",
+ "Parce que la cause constatée est toujours plus courte à écrire",
+ "Parce que l'automate n'affiche pas de message sur cette machine"],c:1};
+
+// Évaluation finale : Ecolpap M340, 1er semestre 2025 (20 interventions, regrouper selon la cause constatée)
+const FT = {bd:"Bourrage déchiqueteuse",soud:"Soudure du film défectueuse",tapis:"Défaut tapis",charg:"Feuilles collées au chargeur",four:"Température du four basse",voy:"Voyant hors service"};
+const FT_OPTS = Object.keys(FT).map(k=>[k,FT[k]]).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+const HF = [
+ ["08/01/2025","Bourrage déchiqueteuse","Agrafe coincée entre les molettes",35],
+ ["13/01/2025","Film mal soudé","Fil de chauffe coupé",25],
+ ["20/01/2025","Défaut chargeur","Feuilles collées entre elles",15],
+ ["27/01/2025","Bourrage déchiqueteuse","Feuilles de grammage trop fort",30],
+ ["03/02/2025","Alarme défaut tapis","Tension du tapis insuffisante",25],
+ ["10/02/2025","Défaut chargeur","Trombone bloqué dans les molettes de la déchiqueteuse, feuilles refoulées vers le chargeur",40],
+ ["17/02/2025","Temp four basse","Thermocouple sorti de son support",15],
+ ["24/02/2025","Lot ouvert à la sortie du four","Bande téflon de la soudeuse usée, film arraché",30],
+ ["03/03/2025","Bourrage déchiqueteuse","Agrafes dans les molettes",35],
+ ["10/03/2025","Voyant « Défaut » éteint","Lampe hors service",5],
+ ["17/03/2025","Défaut chargeur","Feuilles collées entre elles",15],
+ ["24/03/2025","Bourrage déchiqueteuse","Molettes usées, bandelettes mal coupées",30],
+ ["07/04/2025","Film mal soudé","Fil de chauffe coupé",25],
+ ["14/04/2025","Bourrage déchiqueteuse","Feuilles cartonnées trop épaisses",35],
+ ["28/04/2025","Alarme défaut tapis","Rouleau d'entraînement qui patine",30],
+ ["05/05/2025","Temp four basse","Thermocouple desserré",15],
+ ["19/05/2025","Bourrage déchiqueteuse","Trombone dans les molettes",45],
+ ["26/05/2025","Défaut chargeur","Feuilles collées par l'humidité",15],
+ ["09/06/2025","Film mal soudé","Bande téflon usée",30],
+ ["23/06/2025","Voyant « Sous tension » éteint","Lampe hors service",5]
+];
+const FIN = [{id:"bd",short:"Déchiqueteuse",n:7,t:250},{id:"soud",short:"Soudure film",n:4,t:110},{id:"tapis",short:"Tapis",n:2,t:55},{id:"charg",short:"Chargeur",n:3,t:45},{id:"four",short:"Four",n:2,t:30},{id:"voy",short:"Voyant",n:2,t:10}];
+(function(){let c=0;FIN.forEach(g=>{g.p=g.t/500*100;c+=g.p;g.c=c;g.k=g.c<=80.0001?"A":(g.c<=95.0001?"B":"C")})})();
+
+// Les 9 sujets de projet d'améliorative
+const SUBJ = [
+ {id:"r1",sys:"RAVOUX 326",t:"Fiabiliser le contrôle « flacon plein »",hist:"34 interventions sur 12 mois",grp:"Par organe en cause (la colonne est fournie dans l'historique)",seuil:"A jusqu'à environ 50 %, B jusqu'à 80 à 90 %",n2:"Par cause constatée, sur les lignes de l'organe de classe A",piege:"Le seuil A est plus bas que d'habitude : applique bien environ 50 %."},
+ {id:"r2",sys:"RAVOUX 326",t:"Variateur de vitesse sur le convoyeur",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance : regroupe les symptômes de même nature, même s'ils sont rédigés différemment",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par circonstance : démarrages répétés, blocage, démarrage, arrêt…",piege:"Un même problème est décrit avec des mots différents d'une ligne à l'autre : lis chaque symptôme en entier."},
+ {id:"r3",sys:"RAVOUX 326",t:"Fiabiliser la préhension des capsules",hist:"40 interventions sur 6 mois",grp:"Par type de défaillance (message affiché)",seuil:"A jusqu'à 50 à 60 %, B jusqu'à 80 à 90 %",n2:"Par cause constatée, sur les lignes de la défaillance de classe A",piege:"L'historique couvre 6 mois : multiplie par 2 pour l'étude financière annuelle."},
+ {id:"e1",sys:"Ecolpap M340",t:"Pression stabilisée au poste de soudage",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance, selon la cause constatée : un même message peut avoir des origines différentes",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par moment où la pression a chuté : sortie du tiroir, soufflage, pression réseau basse relevée, non précisé",piege:"Deux messages proches n'ont pas forcément la même origine, et deux messages différents peuvent l'avoir : décide avec la colonne « Cause constatée »."},
+ {id:"e2",sys:"Ecolpap M340",t:"Détecteurs inductifs sur le vérin de compactage",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance, selon la cause constatée : l'alarme « Vérin hydraulique » n'a pas toujours la même origine",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par ce qui est arrivé à l'interrupteur à galet : levier desserré ou déréglé, galet encrassé ou grippé, galet ou levier usé, contact ou câble",piege:"Un symptôme visible loin du compacteur peut avoir sa cause au compacteur : lis la cause avant de classer la ligne."},
+ {id:"e3",sys:"Ecolpap M340",t:"Pressostat électronique sur la centrale hydraulique",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance, selon la cause constatée : l'alarme « Vérin hydraulique » n'a pas toujours la même origine",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par ce qui est arrivé au pressostat : seuil dérivé (ne commute pas), seuil dérivé vers le bas (commute trop tôt), contact usé ou oxydé, molette desserrée",piege:"Des symptômes très différents (machine arrêtée, briquettes molles, compacteur saturé) peuvent venir du même composant."},
+ {id:"m1",sys:"Meca System EMF 25",t:"Variateur de vitesse sur le convoyeur caisses",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance, selon la cause constatée : « Défaut disjoncteur » est commun aux trois disjoncteurs moteurs",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par circonstance : démarrages répétés, blocage, démarrage, arrêt…",piege:"Une alarme de bourrage peut avoir pour origine un mouvement brusque du convoyeur : lis la cause."},
+ {id:"m2",sys:"Meca System EMF 25",t:"Détecteurs de caisses à suppression d'arrière-plan",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance, selon la cause constatée : une alarme « Bourrage en sortie » peut être fausse ou réelle",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par situation : caisse foncée, fond inox sans caisse, reflet, lentille encrassée, non précisé",piege:"Une ligne sans numéro d'alarme (« pièces déposées sans caisse ») est quand même une défaillance : classe-la d'après sa cause."},
+ {id:"m3",sys:"Meca System EMF 25",t:"Fiabiliser le traitement de l'air comprimé",hist:"30 interventions sur 12 mois",grp:"Par type de défaillance = message affiché (numéro d'alarme)",seuil:"A jusqu'à environ 80 %, B jusqu'à environ 95 %",n2:"Par cause constatée : eau, particules, filtre colmaté, cuve pleine, autre",piege:"Ici le premier regroupement se fait par message : la cause commune n'apparaît qu'au second niveau."}
+];
+const SUBJL = id => { const s=SUBJ.find(x=>x.id===id); return s?`${s.sys} · ${s.t}`:"Non renseigné"; };
+
+// Exemple de cours (ensacheuse)
+const EXEMPLE = [{short:"Mâchoires",label:"Mâchoires de soudure",n:9,t:300},{short:"Dérouleur",label:"Dérouleur de film",n:7,t:120},{short:"Vérin coupe",label:"Vérin de coupe",n:3,t:50},{short:"Capteurs",label:"Capteurs",n:2,t:20},{short:"Divers",label:"Divers",n:2,t:10}];
+(function(){let c=0;EXEMPLE.forEach(g=>{g.p=g.t/500*100;c+=g.p;g.c=c;g.k=g.c<=80?"A":(g.c<=95?"B":"C")})})();
+
+/* Titre professionnel Technicien de maintenance industrielle (REAC TP-00442 v11, 2025)
+   CP 9 : Proposer des actions d'amélioration continue sur un équipement industriel.
+   Les trois codes ci-dessous découpent la CP 9 d'après ses critères d'évaluation. */
+const COMPS = {
+  "CP9.1":"CP 9 · Exploiter l'historique de maintenance : regrouper les interventions, calculer les temps d'arrêt",
+  "CP9.2":"CP 9 · Analyser et hiérarchiser les défaillances pour faire ressortir le potentiel d'amélioration",
+  "CP9.3":"CP 9 · Argumenter de façon claire et objective : diagramme lisible, gains chiffrés, conclusion"
+};
+
+/* ---------- Outils ---------- */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { if(v==null) return NaN; const s=String(v).replace(/\s/g,"").replace(",",".").replace(/[%€h]/gi,""); return s===""?NaN:Number(s); };
+const near = (v,e,t) => { const n=num(v); return !isNaN(n) && Math.abs(n-e)<=t+1e-9; };
+const fr = (x,d=1) => Number(x).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const deaccent = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"");
+const r2 = x => Math.round(x*100)/100;
+
+/* ---------- État (sauvegardé par le module Eleve : poste + Drive du formateur) ---------- */
+function fresh(){ return {v:1, subj:"", ex:{}, page:"id", seen:{}}; }
+let S = fresh();
+function save(){ if(window.Eleve) Eleve.modifie(); }
+const exState = id => (S.ex[id] = S.ex[id] || {a:{}, locked:false});
+const val = (ex,k) => { const e=S.ex[ex]; return e && e.a && e.a[k]!=null ? e.a[k] : ""; };
+const isLocked = ex => !!(S.ex[ex] && S.ex[ex].locked);
+function moi(){ const id=window.Eleve?Eleve.identite():{}; return (id.connecte||id.horsLigne)?id:null; }
+
+/* ---------- Questions ---------- */
+const QUIZ = [
+ {k:"q1",q:"Le principe de Pareto (règle des 20/80) dit qu'en général…",o:["20 % des causes produisent environ 80 % des effets","80 % des pannes durent moins de 20 minutes","il faut réparer 80 % des organes chaque année","20 % du budget suffit pour 80 % des machines"],c:0},
+ {k:"q2",q:"Dans un tableau de Pareto, les catégories sont classées…",o:["par ordre alphabétique","par ordre chronologique","par valeur décroissante du critère choisi","dans l'ordre du dossier technique"],c:2},
+ {k:"q3",q:"Le dernier pourcentage cumulé du tableau vaut toujours…",o:["50 %","80 %","100 %","le pourcentage de la dernière catégorie"],c:2},
+ {k:"q4",q:"Le responsable veut réduire les pertes de production. Quel critère choisis-tu ?",o:["Le nombre d'interventions","Le temps d'arrêt","Le nom du technicien","La date de l'intervention"],c:1},
+ {k:"q5",q:"Où trouve-t-on l'historique des interventions d'une machine ?",o:["Dans la GMAO (ou le fichier historique)","Sur la plaque signalétique","Dans le grafcet","Sur le schéma pneumatique"],c:0},
+ {k:"q6",q:"Comment calcule-t-on le pourcentage d'une catégorie ?",o:["valeur × total ÷ 100","valeur ÷ total × 100","total ÷ valeur","valeur − total"],c:1},
+ {k:"q7",q:"En maintenance améliorative, l'analyse de Pareto sert surtout à…",o:["remplir le bon de commande","choisir et justifier l'amélioration qui aura le plus d'effet","consigner la machine","calculer la TVA"],c:1},
+ {k:"q8",q:"La classe A d'un Pareto regroupe…",o:["les catégories les moins coûteuses","les quelques catégories qui pèsent le plus et qu'on traite en priorité","toutes les pannes électriques","les catégories classées par ordre alphabétique"],c:1}
+];
+const Q3AX = {k:"qax",q:"Sur le diagramme, la courbe des pourcentages cumulés se lit…",o:["sur l'axe vertical de gauche (en minutes)","sur l'axe vertical de droite (de 0 à 100 %)","sur l'axe horizontal","nulle part, elle est décorative"],c:1};
+const Q5CRIT = {k:"qcrit",q:"Pour réduire les pertes de production, quel classement utilises-tu pour choisir l'amélioration ?",o:["Le classement par nombre d'interventions","Le classement par temps d'arrêt","Les deux donnent toujours le même résultat","Aucun des deux"],c:1};
+const Q5WHY = {k:"qwhy",q:"« Préhension capsule » compte plus d'interventions que « Convoyeur », mais moins de temps d'arrêt. Pourquoi ?",o:["Il y a une erreur dans la GMAO","Ses interventions sont plus courtes (18 min en moyenne contre 30 min)","Le convoyeur tombe en panne plus souvent","Le temps d'arrêt ne compte pas pour la préhension"],c:1};
+const Q6AM = {k:"qam",q:"Quelle action est une vraie amélioration (maintenance améliorative) pour la cause principale ?",o:[
+  "Nettoyer la fourche optique plus souvent, comme d'habitude",
+  "Remplacer la fourche optique par un détecteur réglé par apprentissage, avec une sortie d'alarme d'encrassement",
+  "Remplacer le moteur du convoyeur",
+  "Augmenter la vitesse de la sole sur l'IHM"],c:1};
+
+/* ---------- Correction : chaque exercice renvoie ses items ---------- */
+function qcmItem(q,a,comp,w=1){ return {k:q.k,w,ok:String(a[q.k])===String(q.c),exp:"Réponse : "+q.o[q.c],comp}; }
+function conclItems(a,k,kw,comp,w){
+  const t=String(a[k]||"").trim(); const low=deaccent(t.toLowerCase());
+  return [
+    {k:k+"#1",w,ok:t.length>=120,exp:"Conclusion trop courte : au moins deux phrases complètes",comp},
+    {k:k+"#2",w,ok:kw.some(x=>low.includes(x)) && /\d/.test(t) && /%/.test(t),exp:"Cite l'organe ou la cause de classe A et au moins un pourcentage",comp}
+  ];
+}
+const EX = {
+  quiz:{max:1.5,title:"Quiz : les bases",items:a=>QUIZ.map(q=>qcmItem(q,a,"CP9.2"))},
+  ex1:{max:1.5,title:"Regrouper l'historique",items:a=>{
+    const it=[]; EX1_ORG.forEach(o=>{ const rows=H1.filter(r=>r[2]===o); const n=rows.length, t=rows.reduce((s,r)=>s+r[5],0);
+      it.push({k:"n_"+o,w:1,ok:num(a["n_"+o])===n,exp:"→ "+n,comp:"CP9.1"}); it.push({k:"t_"+o,w:1,ok:num(a["t_"+o])===t,exp:"→ "+t+" min",comp:"CP9.1"}); });
+    it.push({k:"n_tot",w:1,ok:num(a.n_tot)===12,exp:"→ 12",comp:"CP9.1"});
+    it.push({k:"t_tot",w:1,ok:num(a.t_tot)===265,exp:"→ 265 min",comp:"CP9.1"});
+    it.push({k:"best",w:1,ok:a.best==="rampe",exp:"→ Approvisionnement rampe",comp:"CP9.1"});
+    return it; }},
+  codif:{max:1.5,title:"Un message, plusieurs causes",items:a=>{
+    const it=CODIF.map((r,i)=>({k:"c_"+i,w:1,ok:a["c_"+i]===r[3],exp:"→ "+CTL[r[3]],comp:"CP9.1"}));
+    it.push({k:"totV",w:1,ok:num(a.totV)===90,exp:"→ 15 + 25 + 20 + 30 = 90 min",comp:"CP9.1"});
+    it.push({k:"msgA",w:1,ok:num(a.msgA)===65,exp:"→ 15 + 30 + 20 = 65 min",comp:"CP9.1"});
+    it.push(qcmItem(QCOD,a,"CP9.2")); return it; }},
+  ex2:{max:2,title:"Construire le tableau",items:a=>{
+    const it=[{k:"tot",w:1,ok:num(a.tot)===T24,exp:"→ 900 min",comp:"CP9.1"}];
+    G24.forEach((g,i)=>{
+      it.push({k:"o_"+i,w:1,ok:a["o_"+i]===g.id,exp:"→ "+ORGL[g.id],comp:"CP9.1"});
+      it.push({k:"p_"+i,w:1,ok:near(a["p_"+i],g.p,0.5),exp:"→ "+fr(g.p)+" %",comp:"CP9.1"});
+      it.push({k:"c_"+i,w:1,ok:near(a["c_"+i],g.c,0.5),exp:"→ "+fr(g.c)+" %",comp:"CP9.1"});
+    }); return it; }},
+  ex3:{max:1.5,title:"Tracer le diagramme",items:a=>{
+    const it=G24.map((g,i)=>({k:"s_"+i,w:1,ok:near(a["s_"+i],g.c,2),exp:"→ "+fr(g.c,0)+" %",comp:"CP9.3"}));
+    it.push({k:"q78",w:1,ok:near(a.q78,78,1),exp:"→ 78 %",comp:"CP9.3"});
+    it.push({k:"q90",w:1,ok:num(a.q90)===5,exp:"→ 5 organes",comp:"CP9.3"});
+    it.push(qcmItem(Q3AX,a,"CP9.3")); return it; }},
+  ex4:{max:1.5,title:"Classes A, B, C",items:a=>{
+    const it=G24.map((g,i)=>({k:"k_"+i,w:1,ok:a["k_"+i]===g.k,exp:"→ "+g.k,comp:"CP9.2"}));
+    it.push({k:"nA",w:1,ok:num(a.nA)===3,exp:"→ 3",comp:"CP9.2"});
+    it.push({k:"pA",w:1,ok:near(a.pA,78,0.5),exp:"→ 78 %",comp:"CP9.2"});
+    it.push({k:"prio",w:1,ok:a.prio==="rampe",exp:"→ Approvisionnement rampe",comp:"CP9.2"}); return it; }},
+  ex5:{max:1,title:"Choisir le bon critère",items:a=>[
+    {k:"n1",w:1,ok:a.n1==="rampe",exp:"→ Approvisionnement rampe (14)",comp:"CP9.1"},
+    {k:"n2",w:1,ok:a.n2==="preh",exp:"→ Préhension capsule (9)",comp:"CP9.1"},
+    {k:"cconv",w:1,ok:near(a.cconv,495,1),exp:"→ 3 h × 165 € = 495 €",comp:"CP9.3"},
+    {k:"crampe",w:1,ok:near(a.crampe,990,1),exp:"→ 6 h × 165 € = 990 €",comp:"CP9.3"},
+    qcmItem(Q5CRIT,a,"CP9.2"), qcmItem(Q5WHY,a,"CP9.1")]},
+  ex6:{max:1.5,title:"Pareto de second niveau",items:a=>{
+    const it=[]; C6.forEach(c=>{ it.push({k:"n_"+c.id,w:1,ok:num(a["n_"+c.id])===c.n,exp:"→ "+c.n,comp:"CP9.2"}); it.push({k:"t_"+c.id,w:1,ok:num(a["t_"+c.id])===c.t,exp:"→ "+c.t+" min",comp:"CP9.2"}); });
+    it.push({k:"main",w:1,ok:a.main==="fourche",exp:"→ Fourche optique encrassée",comp:"CP9.2"});
+    it.push({k:"pm",w:1,ok:near(a.pm,140/360*100,0.5),exp:"→ 140 ÷ 360 × 100 = 38,9 %",comp:"CP9.2"});
+    it.push(qcmItem(Q6AM,a,"CP9.2")); return it; }},
+  ex7:{max:2,title:"Exploiter et conclure",items:a=>[
+    {k:"h6",w:1,ok:near(a.h6,14,0.05),exp:"→ 420 × 2 = 840 min = 14 h",comp:"CP9.1"},
+    {k:"cost",w:1,ok:near(a.cost,2310,1),exp:"→ 14 × (120 + 45) = 2 310 €",comp:"CP9.3"},
+    {k:"h12",w:1,ok:near(a.h12,6,0.05),exp:"→ 360 ÷ 60 = 6 h",comp:"CP9.1"},
+    {k:"gain",w:1,ok:near(a.gain,1617,1),exp:"→ 2 310 × 0,70 = 1 617 €",comp:"CP9.3"},
+    ...conclItems(a,"concl",["rampe","fourche"],"CP9.3",1)]},
+  fin:{max:6,title:"Évaluation finale",items:a=>{
+    const it=[]; FIN.forEach((g,i)=>{
+      it.push({k:"o_"+i,w:.1,ok:a["o_"+i]===g.id,exp:"→ "+FT[g.id],comp:"CP9.1"});
+      it.push({k:"n_"+i,w:.1,ok:num(a["n_"+i])===g.n,exp:"→ "+g.n,comp:"CP9.1"});
+      it.push({k:"t_"+i,w:.1,ok:num(a["t_"+i])===g.t,exp:"→ "+g.t,comp:"CP9.1"});
+      it.push({k:"p_"+i,w:.1,ok:near(a["p_"+i],g.p,0.5),exp:"→ "+fr(g.p)+" %",comp:"CP9.1"});
+      it.push({k:"c_"+i,w:.1,ok:near(a["c_"+i],g.c,0.5),exp:"→ "+fr(g.c)+" %",comp:"CP9.1"});
+      it.push({k:"k_"+i,w:.1,ok:a["k_"+i]===g.k,exp:"→ "+g.k,comp:"CP9.2"});
+    });
+    it.push({k:"cause",w:.5,ok:a.cause==="metal",exp:"→ Agrafes ou trombones (lignes 1, 6, 9, 17)",comp:"CP9.2"});
+    it.push({k:"ct",w:.5,ok:num(a.ct)===155,exp:"→ 35 + 40 + 35 + 45 = 155 min",comp:"CP9.2"});
+    it.push({k:"h1",w:.5,ok:near(a.h1,500/60,0.05),exp:"→ 250 × 2 = 500 min = 8,33 h",comp:"CP9.1"});
+    it.push({k:"cost",w:.5,ok:near(a.cost,1375,10),exp:"→ 8,33 × 165 = 1 375 €",comp:"CP9.3"});
+    it.push(...conclItems(a,"concl",["dechiqueteuse","agrafe","trombone","metal"],"CP9.3",.625));
+    return it; }}
+};
+
+function itemsOf(ex){ return EX[ex].items((S.ex[ex]&&S.ex[ex].a)||{}); }
+function exScore(ex){ if(!isLocked(ex)) return 0; const it=itemsOf(ex); const W=it.reduce((s,x)=>s+x.w,0), G=it.reduce((s,x)=>s+(x.ok?x.w:0),0); return W?G/W*EX[ex].max:0; }
+function total(){ return Object.keys(EX).reduce((s,e)=>s+exScore(e),0); }
+
+/* ---------- Champs ---------- */
+let CUR = {};
+function resMap(ex){ if(!isLocked(ex)) return null; const m={}; itemsOf(ex).forEach(x=>m[x.k]=x); return m; }
+function st(ex,k){ const r=CUR[ex]; if(!r||!r[k]) return ""; return r[k].ok?" is-ok":" is-bad"; }
+function fb(ex,k){ const r=CUR[ex]; if(!r||!r[k]) return ""; return r[k].ok?'<span class="tick" aria-label="juste">✓</span>':'<span class="exp">'+esc(r[k].exp)+'</span>'; }
+function dis(ex){ return isLocked(ex)?" disabled":""; }
+function inN(ex,k,w=6,ph=""){ return `<span class="fld${st(ex,k)}"><input class="in" id="f-${ex}-${k}" data-ex="${ex}" data-k="${k}" inputmode="decimal" autocomplete="off" style="width:${w}ch" value="${esc(val(ex,k))}" placeholder="${esc(ph)}" aria-label="${esc(ph||k)}"${dis(ex)}>${fb(ex,k)}</span>`; }
+function sel(ex,k,opts,label=""){ const v=val(ex,k); return `<span class="fld${st(ex,k)}"><select class="in" id="f-${ex}-${k}" data-ex="${ex}" data-k="${k}" aria-label="${esc(label||k)}"${dis(ex)}><option value="">— choisir —</option>${opts.map(o=>`<option value="${esc(o[0])}"${o[0]===v?" selected":""}>${esc(o[1])}</option>`).join("")}</select>${fb(ex,k)}</span>`; }
+function qcm(ex,q,n){ const v=val(ex,q.k); const r=CUR[ex]&&CUR[ex][q.k]; const c=r?(r.ok?" is-ok":" is-bad"):"";
+  return `<fieldset class="q${c}"><legend>${n?n+". ":""}${esc(q.q)}</legend>${q.o.map((o,i)=>`<label><input type="radio" name="${ex}-${q.k}" id="f-${ex}-${q.k}-${i}" data-ex="${ex}" data-k="${q.k}" value="${i}"${String(i)===String(v)?" checked":""}${dis(ex)}><span>${esc(o)}</span></label>`).join("")}${r?`<div class="qfb">${r.ok?'<span class="tick">✓ Juste</span>':'<span class="exp">'+esc(r.exp)+'</span>'}</div>`:""}</fieldset>`; }
+function txt(ex,k,ph){ const r=CUR[ex]; let f=""; if(r){ f=[1,2].map(i=>{const x=r[k+"#"+i]; return x?(x.ok?'<div class="tick small">✓ '+(i===1?"Conclusion rédigée":"Conclusion ciblée et chiffrée")+'</div>':'<div class="exp">✗ '+esc(x.exp)+'</div>'):""}).join(""); }
+  return `<textarea class="in" id="f-${ex}-${k}" data-ex="${ex}" data-k="${k}" placeholder="${esc(ph)}"${dis(ex)}>${esc(val(ex,k))}</textarea>${f}`; }
+function exHead(ex,tag){ const lock=isLocked(ex); return `<h2 class="ex"><span class="tag">${tag} · ${fr(EX[ex].max,1).replace(",0","")} pt${EX[ex].max>1?"s":""}</span>${esc(EX[ex].title)}${lock?`<span class="score">${fr(exScore(ex),2)} / ${fr(EX[ex].max,1).replace(",0","")}</span>`:""}</h2>`; }
+function exFoot(ex){ if(isLocked(ex)) return `<div class="btnrow"><span class="locked-msg">✓ Exercice validé. Les corrections sont affichées en rouge à côté de tes réponses : relis-les avant de continuer.</span></div>`;
+  return `<div class="btnrow"><button class="btn primary" data-validate="${ex}">Valider mes réponses</button><span class="small muted" id="vmsg-${ex}">Une fois validé, l'exercice est corrigé et ne peut plus être modifié.</span></div>`; }
+const optsOrg = ids => ids.map(id=>[id,ORGL[id]]);
+
+/* ---------- Diagramme de Pareto (SVG) ---------- */
+const SVG_FICHE_CSS = "text{font-family:Arial,sans-serif;font-size:12px;fill:#16232e}.ax{stroke:#566573;stroke-width:1}.grid{stroke:#d3dbe2;stroke-width:1}.bA{fill:#0d5a78}.bB{fill:#6f9db1}.bC{fill:#b8cdd7}.cv{fill:none;stroke:#c2410c;stroke-width:2.5}.pt{fill:#c2410c}.ref{stroke:#f2b705;stroke-width:1.5;stroke-dasharray:5 4}.sm{font-size:11px;fill:#566573}";
+function paretoSVG(cats, cum, o={}){
+  const W=680,H=320,ml=54,mr=52,mt=18,mb=58, pw=W-ml-mr, ph=H-mt-mb;
+  const maxT = Math.max(...cats.map(c=>c.t||0),1); const step = maxT>250?100:maxT>120?50:20; const top=Math.ceil(maxT/step)*step;
+  const n=cats.length, band=pw/n, bw=band*0.72;
+  let s=o.fiche?`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:170mm;height:auto" role="img" aria-label="${esc(o.aria||"Diagramme de Pareto")}"><style>${SVG_FICHE_CSS}</style>`
+    :`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Diagramme de Pareto")}">`;
+  for(let v=0; v<=top; v+=step){ const y=mt+ph-v/top*ph; s+=`<line class="grid" x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}"/><text x="${ml-6}" y="${y+4}" text-anchor="end">${v}</text>`; }
+  for(let p=0;p<=100;p+=20){ const y=mt+ph-p/100*ph; s+=`<text x="${ml+pw+6}" y="${y+4}" class="sm">${p} %</text>`; }
+  if(o.ref){ o.ref.forEach(r=>{ const y=mt+ph-r/100*ph; s+=`<line class="ref" x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}"/><text x="${ml+pw-4}" y="${y-4}" text-anchor="end" class="sm">${r} %</text>`; }); }
+  cats.forEach((c,i)=>{ const h=(c.t||0)/top*ph, x=ml+i*band+(band-bw)/2, y=mt+ph-h; const cl=o.classes?("b"+(c.k||"A")):"bA";
+    s+=`<rect class="${cl}" x="${x}" y="${y}" width="${bw}" height="${h}"/>`;
+    if(c.t) s+=`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" class="sm">${c.t}</text>`;
+    s+=`<text x="${ml+i*band+band/2}" y="${mt+ph+16}" text-anchor="middle">${esc(c.short||"")}</text>`; });
+  s+=`<line class="ax" x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}"/><line class="ax" x1="${ml+pw}" x2="${ml+pw}" y1="${mt}" y2="${mt+ph}"/><line class="ax" x1="${ml}" x2="${ml+pw}" y1="${mt+ph}" y2="${mt+ph}"/>`;
+  s+=`<text x="${ml}" y="${H-8}" class="sm">Temps d'arrêt (min) à gauche · % cumulé à droite</text>`;
+  if(cum){ let d=`M ${ml} ${mt+ph}`; const pts=[]; cum.forEach((v,i)=>{ const vv=isNaN(num(v))?0:Math.max(0,Math.min(100,num(v))); const x=ml+(i+1)*band, y=mt+ph-vv/100*ph; d+=` L ${x} ${y}`; pts.push([x,y,vv]); });
+    s+=`<path class="cv" d="${d}"/>`; pts.forEach(p=>{ s+=`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4"/>`; if(o.cumLabels) s+=`<text x="${p[0]-4}" y="${p[1]-8}" text-anchor="end" class="sm">${fr(p[2],0)} %</text>`; }); }
+  return s+"</svg>";
+}
+
+/* ---------- Pages ---------- */
+const PAGES = [
+ {id:"p1",se:1,dur:45,title:"Pourquoi Pareto ?",ex:"quiz",render:p1},
+ {id:"p2",se:1,dur:45,title:"Regrouper l'historique",ex:"ex1",render:p2},
+ {id:"p2b",se:1,dur:40,title:"Un message, plusieurs causes",ex:"codif",render:p2b},
+ {id:"p3",se:1,dur:60,title:"Construire le tableau",ex:"ex2",render:p3},
+ {id:"p4",se:1,dur:50,title:"Tracer le diagramme",ex:"ex3",need:"ex2",render:p4},
+ {id:"p5",se:2,dur:35,title:"Classes A, B, C",ex:"ex4",need:"ex2",render:p5},
+ {id:"p6",se:2,dur:25,title:"Choisir le bon critère",ex:"ex5",need:"ex2",render:p6},
+ {id:"p7",se:2,dur:40,title:"Pareto de second niveau",ex:"ex6",render:p7},
+ {id:"p8",se:2,dur:40,title:"Exploiter et conclure",ex:"ex7",need:"ex6",render:p8},
+ {id:"p9",se:2,dur:20,title:"Méthode pour ton projet",render:p9},
+ {id:"p10",se:2,dur:75,title:"Évaluation finale",ex:"fin",render:p10},
+ {id:"p11",se:2,dur:5,title:"Rendre mon travail",render:p11}
+];
+
+function eyebrow(p){ return `<div class="eyebrow"><span>Séance ${p.se}</span><span>Durée conseillée : ${p.dur} min</span>${p.ex?`<span>Noté sur ${fr(EX[p.ex].max,1).replace(",0","")}</span>`:""}</div>`; }
+
+function p1(p){ return `${eyebrow(p)}<h1>Pourquoi faire un Pareto ?</h1>
+<p class="lead">Une machine tombe en panne pour beaucoup de raisons différentes. Le budget et le temps de l'équipe maintenance sont limités : il faut savoir <span class="mark">quelle amélioration rapportera le plus</span>. L'analyse de Pareto répond à cette question avec des chiffres.</p>
+<h2>La règle des 20/80</h2>
+<p>L'économiste italien Vilfredo Pareto a remarqué vers 1900 qu'une petite partie des causes produit souvent la plus grande partie des effets. En maintenance, cela donne : <strong>quelques organes provoquent l'essentiel des arrêts</strong>. Les chiffres 20 et 80 sont un ordre de grandeur, pas une loi exacte.</p>
+<div class="grid2">
+ <div class="card"><strong>Sans Pareto</strong><p class="small">« On a l'impression que le convoyeur tombe tout le temps en panne. » On répare, on recommence, et on change peut-être le mauvais composant.</p></div>
+ <div class="card"><strong>Avec Pareto</strong><p class="small">« Sur 12 mois, l'organe X représente 46 % du temps d'arrêt. » On sait où agir et on peut justifier la dépense auprès du responsable.</p></div>
+</div>
+<div class="note info">Dans le titre professionnel TMI, c'est le cœur de la <strong>CP 9</strong> : analyser l'historique de maintenance avec des outils simples, puis présenter à ton responsable une amélioration argumentée et chiffrée, pour qu'il la valide.</div>
+<h2>Les données de départ : l'historique GMAO</h2>
+<p>La GMAO (gestion de maintenance assistée par ordinateur) enregistre chaque intervention corrective. Une ligne de l'historique contient en général :</p>
+<div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date</th><th>Symptôme / message IHM</th><th>Organe en cause</th><th>Cause constatée</th><th>Action réalisée</th><th class="n">Arrêt (min)</th></tr></thead>
+<tbody><tr><td>12</td><td>05/02/2026</td><td>Défaut vide</td><td>Préhension capsule</td><td>Venturi encrassé</td><td>Nettoyage venturi</td><td class="n">30</td></tr></tbody></table></div>
+<p>Chaque colonne peut servir à regrouper les pannes : par <strong>organe</strong>, par <strong>type de défaillance</strong> (le symptôme), par <strong>cause</strong>. La colonne « Arrêt » donne le <strong>temps d'arrêt</strong> de la production.</p>
+<h2>Où se place Pareto dans ton projet d'améliorative ?</h2>
+<ol class="steps">
+ <li><span><strong>Analyser l'historique</strong> avec Pareto pour trouver l'organe ou la défaillance de classe A.</span></li>
+ <li><span><strong>Chercher la cause principale</strong> de cette défaillance (Pareto de second niveau).</span></li>
+ <li><span><strong>Proposer une amélioration</strong> : remplacer ou ajouter un composant qui supprime cette cause.</span></li>
+ <li><span><strong>Chiffrer</strong> : le temps d'arrêt trouvé dans le Pareto sert à calculer le coût de la panne et le retour sur investissement.</span></li>
+</ol>
+<div class="note">Le Pareto est la <strong>preuve chiffrée</strong> qui justifie tout le reste du projet. S'il est faux, l'étude financière et le choix de l'amélioration le sont aussi. Devant le jury, c'est souvent la première chose qu'on te demandera d'expliquer.</div>
+${exHead("quiz","Quiz")}
+<p>Huit questions pour vérifier que tu as compris l'essentiel. Lis bien toutes les propositions.</p>
+${QUIZ.map((q,i)=>qcm("quiz",q,i+1)).join("")}
+${exFoot("quiz")}`; }
+
+function p2(p){
+  const rows=H1.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(ORGL[r[2]])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="n">${r[5]}</td></tr>`).join("");
+  return `${eyebrow(p)}<h1>Regrouper l'historique</h1>
+<p class="lead">Un historique brut est une longue liste dans l'ordre des dates. Pour l'analyser, on <span class="mark">rassemble les lignes qui concernent la même catégorie</span>, puis on additionne.</p>
+<h2>Choisir la colonne de regroupement</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Regrouper par…</th><th>Question à laquelle on répond</th><th>Exemple de catégorie</th></tr></thead><tbody>
+<tr><td><strong>Organe en cause</strong></td><td>Quelle partie de la machine pose problème ?</td><td>Cellule « flacon plein », convoyeur…</td></tr>
+<tr><td><strong>Type de défaillance</strong></td><td>Quel défaut gêne le plus la production ?</td><td>« Défaut vide », « Défaut convoyeur »…</td></tr>
+<tr><td><strong>Cause constatée</strong></td><td>Pourquoi cet organe tombe-t-il en panne ?</td><td>Ventouse usée, réglage dérivé…</td></tr></tbody></table></div>
+<div class="note">Ton sujet de projet indique toujours la colonne à utiliser. Lis la consigne avant de commencer.</div>
+<h2>Pour chaque catégorie, calcule deux valeurs</h2>
+<ul><li>le <strong>nombre</strong> d'interventions (on compte les lignes) ;</li><li>le <strong>temps d'arrêt total</strong> (on additionne la colonne « Arrêt »).</li></ul>
+<p>Vérifie ensuite : la somme des nombres doit redonner le nombre total de lignes, et la somme des temps doit redonner le temps total de l'historique.</p>
+<h3>Méthode papier</h3>
+<p>Surligne chaque catégorie d'une couleur différente, puis compte et additionne couleur par couleur. Coche chaque ligne traitée pour n'en oublier aucune.</p>
+<h3>Méthode tableur (Excel, LibreOffice Calc)</h3>
+<p>Si l'organe est en colonne D et l'arrêt en colonne G :</p>
+<div class="formula">=NB.SI(D2:D35;"Convoyeur")</div> <span class="small muted">compte les lignes « Convoyeur »</span><br>
+<div class="formula">=SOMME.SI(D2:D35;"Convoyeur";G2:G35)</div> <span class="small muted">additionne leurs temps d'arrêt</span>
+<p class="small muted">Attention : le texte doit être écrit exactement pareil sur chaque ligne (« Convoyeur » et « convoyeur » ne sont pas toujours regroupés).</p>
+${exHead("ex1","Exercice 1")}
+<p>Voici l'historique RAVOUX 326 du 1er trimestre 2024. Regroupe les interventions par <strong>organe en cause</strong>.</p>
+<div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date</th><th>Symptôme</th><th>Organe en cause</th><th>Cause constatée</th><th>Action</th><th class="n">Arrêt (min)</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>Organe en cause</th><th class="n">Nombre</th><th class="n">Arrêt total (min)</th></tr></thead><tbody>
+${EX1_ORG.map(o=>`<tr><td>${esc(ORGL[o])}</td><td class="n">${inN("ex1","n_"+o,5,"nb")}</td><td class="n">${inN("ex1","t_"+o,6,"min")}</td></tr>`).join("")}
+<tr class="tot"><td>Total</td><td class="n">${inN("ex1","n_tot",5,"nb")}</td><td class="n">${inN("ex1","t_tot",6,"min")}</td></tr></tbody></table></div>
+<p>Quel organe a provoqué le plus de temps d'arrêt sur ce trimestre ? ${sel("ex1","best",optsOrg(EX1_ORG),"organe le plus pénalisant")}</p>
+<details class="hint"><summary>Besoin d'un indice ?</summary><div>Commence par l'approvisionnement rampe : il apparaît 5 fois. Additionne seulement ses 5 durées. Ton total général doit être égal à la somme de toute la colonne « Arrêt ».</div></details>
+${exFoot("ex1")}`; }
+
+function p2b(p){
+  return `${eyebrow(p)}<h1>Un message, plusieurs causes</h1>
+<p class="lead">Dans la GMAO, la colonne « Message IHM » dit <em>ce que l'automate a vu</em>. La colonne « Cause constatée » dit <span class="mark">ce que le technicien a trouvé</span>. Ce n'est pas toujours la même chose.</p>
+<h2>Trois pièges fréquents</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Piège</th><th>Exemple</th><th>Ce qu'il faut faire</th></tr></thead><tbody>
+<tr><td><strong>Un message commun à plusieurs organes</strong></td><td>« Défaut disjoncteur » s'affiche quel que soit le disjoncteur moteur qui a déclenché.</td><td>Regarde quel organe est cité dans la cause.</td></tr>
+<tr><td><strong>Un symptôme loin de son origine</strong></td><td>« Bourrage en sortie » alors que la pièce est tombée parce que la ventouse a lâché.</td><td>Classe la ligne avec l'organe qui a vraiment défailli.</td></tr>
+<tr><td><strong>Une fausse alarme</strong></td><td>« Défaut aspiration » alors que le vide est bon : c'est le câble du capteur qui est coupé.</td><td>La défaillance est électrique, pas pneumatique.</td></tr></tbody></table></div>
+<h2>La méthode : codifier chaque ligne</h2>
+<ol class="steps">
+<li><span>Lis la consigne : regroupe-t-on par <strong>message</strong>, par <strong>organe</strong> ou <strong>selon la cause constatée</strong> ?</span></li>
+<li><span>Fais la liste des types de défaillance (4 à 8 en général), avec des noms clairs.</span></li>
+<li><span>Ajoute une colonne « Type » à l'historique et écris le type de chaque ligne en lisant sa cause.</span></li>
+<li><span>Ensuite seulement, compte et additionne type par type, comme dans l'exercice précédent.</span></li>
+</ol>
+<div class="note">Dans la plupart des sujets Ecolpap et Meca System, la consigne dit : « regroupez selon la cause constatée ». Si tu regroupes seulement par message, ton Pareto désigne le mauvais organe et toute l'étude du projet est fausse.</div>
+${exHead("codif","Exercice 1 bis")}
+<p>Extrait de la GMAO de l'encaisseuse <strong>Meca System EMF 25</strong>. Attribue un type à chaque ligne <strong>selon la cause constatée</strong>.</p>
+<div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Message IHM</th><th>Cause constatée</th><th class="n">Arrêt (min)</th><th>Type</th></tr></thead><tbody>
+${CODIF.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${r[2]}</td><td>${sel("codif","c_"+i,CT,"type ligne "+(i+1))}</td></tr>`).join("")}</tbody></table></div>
+<p>1. Temps d'arrêt total du type « Préhension par ventouse (vide) » : ${inN("codif","totV",5,"min")} min</p>
+<p>2. Si on avait regroupé par <strong>message affiché</strong>, combien de minutes aurait compté « Défaut aspiration (alarme 19) » ? ${inN("codif","msgA",5,"min")} min</p>
+${qcm("codif",QCOD,3)}
+<details class="hint"><summary>Besoin d'un indice ?</summary><div>Cache la colonne « Message IHM » avec ta main et ne lis que la cause : de quel organe parle-t-elle ?</div></details>
+${exFoot("codif")}`; }
+
+function exampleTable(withClass){
+  return `<div class="tbl-wrap"><table><thead><tr><th>Organe</th><th class="n">Arrêt (min)</th><th class="n">%</th><th class="n">% cumulé</th>${withClass?"<th>Classe</th>":""}</tr></thead><tbody>
+${EXEMPLE.map(e=>`<tr><td>${esc(e.label)}</td><td class="n">${e.t}</td><td class="n">${fr(e.p)}</td><td class="n">${fr(e.c)}</td>${withClass?`<td><strong>${e.k}</strong></td>`:""}</tr>`).join("")}
+<tr class="tot"><td>Total</td><td class="n">500</td><td class="n">100,0</td><td class="n"></td>${withClass?"<td></td>":""}</tr></tbody></table></div>`;
+}
+
+function p3(p){
+  const shuf=G24_SHUF.map(id=>G24.find(g=>g.id===id));
+  const rows=G24.map((g,i)=>{ const chosen=val("ex2","o_"+i); const m=chosen?(G24.find(x=>x.id===chosen)||{}).t:"";
+    return `<tr><td class="n">${i+1}</td><td>${sel("ex2","o_"+i,optsOrg(G24_SHUF),"organe rang "+(i+1))}</td><td class="n" id="ex2-min-${i}">${m||"—"}</td><td class="n">${inN("ex2","p_"+i,6,"%")}</td><td class="n">${inN("ex2","c_"+i,6,"%")}</td></tr>`; }).join("");
+  return `${eyebrow(p)}<h1>Construire le tableau de Pareto</h1>
+<p class="lead">Une fois les catégories regroupées, on les <span class="mark">classe de la plus pénalisante à la moins pénalisante</span>, puis on calcule leur poids en pourcentage.</p>
+<h2>Les quatre colonnes du tableau</h2>
+<ol class="steps">
+<li><span><strong>Trier</strong> les catégories par temps d'arrêt décroissant. La plus grande valeur est en haut.</span></li>
+<li><span><strong>Calculer le total</strong> des temps d'arrêt.</span></li>
+<li><span><strong>Calculer le pourcentage</strong> de chaque catégorie :<br><span class="formula">% = temps de la catégorie ÷ temps total × 100</span></span></li>
+<li><span><strong>Calculer le pourcentage cumulé</strong> : on additionne le % de la ligne avec le cumulé de la ligne du dessus. La première ligne a un cumulé égal à son %. La dernière ligne vaut 100 %.</span></li>
+</ol>
+<h3>Exemple : ensacheuse de l'atelier, 12 mois</h3>
+${exampleTable(false)}
+<p class="small">Calculs : 300 ÷ 500 × 100 = 60,0 %. Cumulé ligne 2 : 60,0 + 24,0 = 84,0 %. Cumulé ligne 3 : 84,0 + 10,0 = 94,0 %…</p>
+<h3>Au tableur</h3>
+<p>Total en C7, temps en colonne C : <span class="formula">D2 =C2/$C$7*100</span> puis recopie vers le bas. Cumulé : <span class="formula">E2 =D2</span> et <span class="formula">E3 =E2+D3</span> recopié vers le bas. Le symbole $ bloque la cellule du total quand on recopie.</p>
+<div class="note info">Arrondis au dixième (une décimale). À cause des arrondis, la somme des % peut donner 99,9 % ou 100,1 % : c'est normal, écris 100 % sur la dernière ligne.</div>
+${exHead("ex2","Exercice 2")}
+<p>Voici le bilan de l'année 2024 de la RAVOUX 326, déjà regroupé par organe, mais <strong>dans le désordre</strong>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Organe en cause</th><th class="n">Nombre</th><th class="n">Arrêt total (min)</th></tr></thead><tbody>
+${shuf.map(g=>`<tr><td>${esc(ORGL[g.id])}</td><td class="n">${g.n}</td><td class="n">${g.t}</td></tr>`).join("")}</tbody></table></div>
+<p>1. Temps d'arrêt total de l'année : ${inN("ex2","tot",6,"min")} min</p>
+<p>2. Complète le tableau de Pareto : choisis l'organe de chaque rang (du plus grand au plus petit temps d'arrêt), puis calcule le % et le % cumulé, arrondis au dixième.</p>
+<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Organe</th><th class="n">Arrêt (min)</th><th class="n">%</th><th class="n">% cumulé</th></tr></thead><tbody>${rows}</tbody></table></div>
+<details class="hint"><summary>Besoin d'un indice ?</summary><div>Le premier organe fait 360 min sur un total de 900 min : 360 ÷ 900 × 100 = 40,0 %. Son cumulé vaut aussi 40,0 %. Le deuxième s'ajoute : 40,0 + son % = son cumulé.</div></details>
+${exFoot("ex2")}`; }
+
+function needBox(ex){ return `<div class="note">Cet exercice utilise les résultats de l'exercice « ${esc(EX[ex].title)} ». Valide-le d'abord, puis reviens ici.</div><div class="btnrow"><button class="btn primary" data-go="${PAGES.find(p=>p.ex===ex).id}">Aller à « ${esc(EX[ex].title)} »</button></div>`; }
+
+function p4(p){
+  const theory = `${eyebrow(p)}<h1>Tracer le diagramme de Pareto</h1>
+<p class="lead">Le diagramme montre d'un coup d'œil ce que le tableau dit en chiffres : <span class="mark">quelques barres hautes à gauche, et une courbe qui monte vite puis s'aplatit</span>.</p>
+<h2>Les règles de construction</h2>
+<ul>
+<li><strong>Barres</strong> : une par catégorie, dans l'ordre du tableau (décroissant), hauteur = temps d'arrêt. Axe vertical de <strong>gauche</strong> gradué en minutes.</li>
+<li><strong>Courbe des % cumulés</strong> : axe vertical de <strong>droite</strong> gradué de 0 à 100 %. La courbe part de 0 en bas à gauche ; chaque point est placé au bord droit de la barre correspondante. Le dernier point est à 100 %.</li>
+<li><strong>Habillage</strong> : un titre (machine, période), le nom et l'unité de chaque axe, le nom des catégories sous les barres.</li>
+</ul>
+<h3>Exemple : ensacheuse, 12 mois</h3>
+${paretoSVG(EXEMPLE,EXEMPLE.map(e=>e.c),{cumLabels:true,aria:"Exemple de diagramme de Pareto de l'ensacheuse"})}
+<p class="small">Lecture : les mâchoires de soudure représentent à elles seules 60 % du temps d'arrêt. Avec le dérouleur, on atteint 84 %. Là où la courbe s'aplatit (le « coude »), traiter les catégories suivantes rapporte peu.</p>
+<h3>Au tableur</h3>
+<p>Sélectionne les colonnes Organe, Arrêt et % cumulé, puis Insertion &gt; Graphique &gt; <strong>Graphique combiné</strong> : histogramme pour l'arrêt, courbe pour le % cumulé, placée sur l'<strong>axe secondaire</strong>. Règle l'axe secondaire de 0 à 100.</p>
+<div class="note info">Ce diagramme ira dans ton diaporama pour le jury : soigne-le, c'est lui qui montre le potentiel de l'amélioration.</div>`;
+  if(!isLocked("ex2")) return theory + exHead("ex3","Exercice 3") + needBox("ex2");
+  const cur=G24.map((g,i)=>val("ex3","s_"+i));
+  return theory + `${exHead("ex3","Exercice 3")}
+<p>Les barres du bilan 2024 sont tracées. À toi de placer chaque point de la courbe des pourcentages cumulés avec les curseurs (utilise ton tableau de l'exercice 2 corrigé).</p>
+<div id="ex3chart">${paretoSVG(G24,cur,{cumLabels:true,aria:"Diagramme de Pareto 2024 à compléter"})}</div>
+<div class="sliders">${G24.map((g,i)=>{ const v=val("ex3","s_"+i); return `<label for="f-ex3-s_${i}"><span>${i+1}. ${esc(g.short)} : <span class="v" id="ex3v-${i}">${v===""?"—":v+" %"}</span> ${fb("ex3","s_"+i)}</span><input type="range" min="0" max="100" step="1" id="f-ex3-s_${i}" data-ex="ex3" data-k="s_${i}" value="${v===""?0:esc(v)}"${dis("ex3")}></label>`; }).join("")}</div>
+<p>1. Lis sur ton diagramme : les 3 premiers organes représentent ${inN("ex3","q78",5,"%")} % du temps d'arrêt.</p>
+<p>2. Combien d'organes faut-il traiter pour dépasser 90 % du temps d'arrêt ? ${inN("ex3","q90",4,"nb")}</p>
+${qcm("ex3",Q3AX,3)}
+${exFoot("ex3")}`; }
+
+function sortedTable(cols){ return `<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Organe</th>${cols.map(c=>`<th class="${c.n?"n":""}">${c.h}</th>`).join("")}</tr></thead><tbody>${G24.map((g,i)=>`<tr><td class="n">${i+1}</td><td>${esc(ORGL[g.id])}</td>${cols.map(c=>`<td class="${c.n?"n":""}">${c.f(g,i)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+
+function p5(p){
+  const theory=`${eyebrow(p)}<h1>Les classes A, B et C</h1>
+<p class="lead">Le tableau est fait. Il reste à décider <span class="mark">ce qu'on traite en priorité</span>. On découpe les catégories en trois classes à l'aide des pourcentages cumulés.</p>
+<div class="grid2">
+<div class="card"><strong>Classe A — priorité</strong><p class="small">Les premières catégories, jusqu'au seuil A. Peu nombreuses, elles pèsent le plus. C'est là que porte l'amélioration.</p></div>
+<div class="card"><strong>Classe B — à surveiller</strong><p class="small">Les catégories suivantes, jusqu'au seuil B. On les traite ensuite si le budget le permet.</p></div>
+<div class="card"><strong>Classe C — secondaire</strong><p class="small">Le reste. Beaucoup de catégories pour peu de temps d'arrêt : on n'investit pas dessus.</p></div>
+</div>
+<h2>La règle à appliquer</h2>
+<p>Une catégorie est en <strong>classe A</strong> si son % cumulé est <strong>inférieur ou égal au seuil A</strong>. Elle est en <strong>classe B</strong> si son % cumulé est inférieur ou égal au seuil B. Sinon elle est en <strong>classe C</strong>.</p>
+<div class="note">Les seuils ne sont pas toujours les mêmes : 80 % / 95 % est courant, mais ton sujet peut demander A ≈ 50 % et B ≈ 80 à 90 %. <strong>Applique les seuils de ta consigne.</strong> Quand le sujet dit « environ », justifie ton découpage en une phrase.</div>
+<h3>Exemple : ensacheuse, seuils A = 80 % et B = 95 %</h3>
+${exampleTable(true)}
+<p class="small">Les mâchoires (60 %) sont en A. Le dérouleur dépasse 80 % (84 %) : il passe en B, comme le vérin de coupe (94 %). Capteurs et divers sont en C.</p>
+${paretoSVG(EXEMPLE,EXEMPLE.map(e=>e.c),{classes:true,ref:[80,95],aria:"Exemple de classes A B C"})}`;
+  if(!isLocked("ex2")) return theory+exHead("ex4","Exercice 4")+needBox("ex2");
+  const ABC=[["A","A"],["B","B"],["C","C"]];
+  return theory+`${exHead("ex4","Exercice 4")}
+<p>Bilan RAVOUX 2024, avec les seuils <strong>A = 80 %</strong> et <strong>B = 95 %</strong>. Attribue une classe à chaque organe.</p>
+${sortedTable([{h:"Arrêt (min)",n:1,f:g=>g.t},{h:"% cumulé",n:1,f:g=>fr(g.c)},{h:"Classe",f:(g,i)=>sel("ex4","k_"+i,ABC,"classe rang "+(i+1))}])}
+<p>1. Nombre d'organes en classe A : ${inN("ex4","nA",4,"nb")} &nbsp; 2. Part du temps d'arrêt qu'ils représentent : ${inN("ex4","pA",5,"%")} %</p>
+<p>3. Par quel organe l'étude d'amélioration doit-elle commencer ? ${sel("ex4","prio",optsOrg(G24.map(g=>g.id)),"organe prioritaire")}</p>
+${exFoot("ex4")}`; }
+
+function p6(p){
+  const theory=`${eyebrow(p)}<h1>Choisir le bon critère</h1>
+<p class="lead">Le même historique peut donner des classements différents selon ce que l'on mesure. <span class="mark">Le critère dépend de l'objectif</span> du responsable maintenance.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Critère</th><th>Ce qu'il mesure</th><th>À utiliser quand on veut…</th></tr></thead><tbody>
+<tr><td><strong>Nombre d'interventions</strong></td><td>La fréquence des pannes</td><td>réduire la gêne pour l'opérateur, le nombre de déplacements du technicien</td></tr>
+<tr><td><strong>Temps d'arrêt</strong></td><td>L'indisponibilité de la machine</td><td>réduire les pertes de production (cas de tes projets)</td></tr>
+<tr><td><strong>Coût</strong></td><td>Arrêt × coût horaire + pièces</td><td>justifier un investissement en euros</td></tr></tbody></table></div>
+<h3>Calculer un coût d'arrêt</h3>
+<p>Pendant un arrêt, l'entreprise perd de la production <strong>et</strong> paye le technicien qui intervient :</p>
+<div class="formula">coût = temps d'arrêt (h) × (perte de production €/h + coût technicien €/h)</div>
+<p class="small">Exemple : 90 min d'arrêt, perte 120 €/h, technicien 45 €/h → 1,5 h × 165 € = 247,50 €.</p>
+<div class="note">Pense à convertir les minutes en heures : on divise par 60.</div>`;
+  if(!isLocked("ex2")) return theory+exHead("ex5","Exercice 5")+needBox("ex2");
+  return theory+`${exHead("ex5","Exercice 5")}
+<p>Reprends le bilan 2024 (classé par temps d'arrêt) et regarde maintenant la colonne « Nombre ».</p>
+${sortedTable([{h:"Nombre",n:1,f:g=>g.n},{h:"Arrêt (min)",n:1,f:g=>g.t}])}
+<p>1. Si on classe par <strong>nombre d'interventions</strong>, quel organe est 1er ? ${sel("ex5","n1",optsOrg(G24.map(g=>g.id)),"premier par nombre")} &nbsp; et 2e ? ${sel("ex5","n2",optsOrg(G24.map(g=>g.id)),"deuxième par nombre")}</p>
+<p>2. Données de l'entreprise : perte de production 120 €/h, technicien 45 €/h.<br>Coût annuel des arrêts du convoyeur : ${inN("ex5","cconv",7,"€")} € &nbsp; Coût annuel des arrêts de l'approvisionnement rampe : ${inN("ex5","crampe",7,"€")} €</p>
+${qcm("ex5",Q5CRIT,3)}${qcm("ex5",Q5WHY,4)}
+${exFoot("ex5")}`; }
+
+function p7(p){
+  return `${eyebrow(p)}<h1>Le Pareto de second niveau</h1>
+<p class="lead">Savoir que la rampe pose problème ne suffit pas : il faut savoir <span class="mark">pourquoi</span>. On refait un Pareto, mais seulement sur les lignes de la catégorie de classe A, regroupées par <strong>cause constatée</strong>.</p>
+<h2>La démarche</h2>
+<ol class="steps">
+<li><span>Garde uniquement les lignes de l'organe (ou du type de défaillance) de classe A.</span></li>
+<li><span>Regroupe-les par cause constatée : nombre et temps d'arrêt.</span></li>
+<li><span>Classe les causes par temps décroissant. La première est la cause principale.</span></li>
+<li><span>Cherche le composant qui supprimerait cette cause : c'est ton amélioration.</span></li>
+</ol>
+<div class="grid2">
+<div class="card"><strong>Corrective ou préventive</strong><p class="small">On refait la même réparation (nettoyer, régler, changer la pièce à l'identique). La panne reviendra.</p></div>
+<div class="card"><strong>Améliorative</strong><p class="small">On change ou on ajoute un composant pour que la cause disparaisse ou soit signalée avant la panne. La fonction de la machine ne change pas.</p></div>
+</div>
+<h2>Regrouper par cause, par circonstance ou par situation</h2>
+<p>Le critère du second niveau dépend de ce que tu cherches. Ton sujet te l'indique.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Critère du second niveau</th><th>Question posée</th><th>Exemples de catégories</th></tr></thead><tbody>
+<tr><td><strong>Cause constatée</strong></td><td>Quelle pièce ou quel réglage a lâché ?</td><td>Ventouse usée, filtre colmaté, réglage dérivé</td></tr>
+<tr><td><strong>Circonstance (moment)</strong></td><td>Quand la panne apparaît-elle ?</td><td>Au démarrage, à l'arrêt, après des démarrages répétés, pendant un autre mouvement</td></tr>
+<tr><td><strong>Situation</strong></td><td>Dans quelles conditions le composant se trompe-t-il ?</td><td>Objet foncé, fond brillant, reflet, lentille sale</td></tr>
+<tr><td><strong>Ce qui est arrivé au composant</strong></td><td>Comment le composant s'est-il dégradé ?</td><td>Desserré, usé, encrassé, contact oxydé</td></tr></tbody></table></div>
+<p>Garde une catégorie « non précisé » pour les lignes où la GMAO ne donne pas l'information. Ne l'invente pas.</p>
+<div class="note info">Quand toutes les catégories du second niveau désignent <strong>le même point faible</strong> (une technologie mal adaptée, un réglage manuel qui dérive, une alimentation insuffisante), c'est la <strong>cause commune</strong> : c'est elle que l'amélioration doit supprimer.</div>
+${exHead("ex6","Exercice 6")}
+<p>Voici les 14 interventions « Approvisionnement rampe » de l'année 2024 (classe A, 360 min au total).</p>
+<div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date 2024</th><th>Cause constatée</th><th class="n">Arrêt (min)</th></tr></thead><tbody>
+${H6.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${esc(r[1])}</td><td class="n">${r[2]}</td></tr>`).join("")}</tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>Cause constatée</th><th class="n">Nombre</th><th class="n">Arrêt total (min)</th></tr></thead><tbody>
+${C6_ORDER.map(id=>{const c=C6.find(x=>x.id===id); return `<tr><td>${esc(c.label)}</td><td class="n">${inN("ex6","n_"+id,5,"nb")}</td><td class="n">${inN("ex6","t_"+id,6,"min")}</td></tr>`;}).join("")}</tbody></table></div>
+<p>1. Cause principale : ${sel("ex6","main",C6.map(c=>[c.id,c.label]),"cause principale")}</p>
+<p>2. Part de cette cause dans le temps d'arrêt de la rampe : ${inN("ex6","pm",6,"%")} %</p>
+${qcm("ex6",Q6AM,3)}
+${exFoot("ex6")}`; }
+
+function p8(p){
+  const theory=`${eyebrow(p)}<h1>Exploiter les résultats et conclure</h1>
+<p class="lead">Le Pareto alimente directement l'étude financière de ton projet. Il faut ensuite <span class="mark">l'expliquer en quelques lignes</span> au responsable maintenance.</p>
+<h2>Ramener l'historique à un an</h2>
+<p>L'étude financière se fait sur 12 mois. Si l'historique couvre une autre durée, on convertit :</p>
+<div class="formula">temps annuel = temps de l'historique × 12 ÷ nombre de mois de l'historique</div>
+<p class="small">Historique de 6 mois → on multiplie par 2. Historique de 12 mois → on garde la valeur. Puis on divise par 60 pour avoir des heures.</p>
+<h2>Du temps d'arrêt aux euros</h2>
+<div class="formula">coût annuel des arrêts = heures × (perte de production + coût technicien)</div><br>
+<div class="formula">gain annuel attendu = coût annuel de la défaillance × % de réduction attendu</div>
+<p class="small">Ces résultats servent ensuite à calculer le temps de retour sur investissement dans ton dossier. Le gain en disponibilité de l'équipement est un argument que le jury attend dans la CP 9.</p>
+<h2>Rédiger la conclusion</h2>
+<p>Une bonne conclusion cite les chiffres du Pareto et annonce l'action. Modèle :</p>
+<div class="note">« L'analyse de Pareto des <em>[nombre]</em> interventions de <em>[période]</em> montre que <em>[organe]</em> représente <em>[x] %</em> du temps d'arrêt (classe A). La cause principale est <em>[cause]</em>, avec <em>[y] %</em> du temps d'arrêt de cet organe. Nous proposons de <em>[amélioration]</em> afin de <em>[effet attendu]</em>. »</div>`;
+  if(!isLocked("ex6")) return theory+exHead("ex7","Exercice 7")+needBox("ex6");
+  return theory+`${exHead("ex7","Exercice 7")}
+<p>Données de l'entreprise : perte de production <strong>120 €/h</strong>, technicien <strong>45 €/h</strong>.</p>
+<p>1. Sur un historique de <strong>6 mois</strong>, l'organe de classe A cumule <strong>420 min</strong> d'arrêt. Temps d'arrêt annuel : ${inN("ex7","h6",5,"h")} h</p>
+<p>2. Coût annuel de ces arrêts : ${inN("ex7","cost",7,"€")} €</p>
+<p>3. Sur un historique de <strong>12 mois</strong>, un autre organe cumule <strong>360 min</strong>. Temps d'arrêt annuel : ${inN("ex7","h12",5,"h")} h</p>
+<p>4. L'amélioration doit réduire de 70 % le coût calculé à la question 2. Gain annuel attendu : ${inN("ex7","gain",7,"€")} €</p>
+<p>5. Rédige la conclusion de l'analyse RAVOUX 2024 (exercices 2 à 6) pour le responsable maintenance, en suivant le modèle.</p>
+${txt("ex7","concl","L'analyse de Pareto des 42 interventions de l'année 2024 montre que…")}
+${exFoot("ex7")}`; }
+
+function p9(p){
+  const me=S.subj; const s=SUBJ.find(x=>x.id===me);
+  const opts=SUBJ.map(x=>[x.id,x.sys+" · "+x.t]);
+  const card=s?`<div class="card" style="margin-top:12px"><div class="small muted">${esc(s.sys)}</div><h3 style="margin:.1em 0 .6em">${esc(s.t)}</h3>
+<div class="tbl-wrap"><table><tbody>
+<tr><th>Historique</th><td>${esc(s.hist)}</td></tr>
+<tr><th>1er regroupement</th><td>${esc(s.grp)}</td></tr>
+<tr><th>Seuils des classes</th><td>${esc(s.seuil)}</td></tr>
+<tr><th>Second niveau</th><td>${esc(s.n2)}</td></tr>
+<tr><th>Attention</th><td>${esc(s.piege)}</td></tr></tbody></table></div></div>`:`<p class="small muted">Choisis ton sujet pour voir sa fiche méthode.</p>`;
+  const sysList=["RAVOUX 326","Ecolpap M340","Meca System EMF 25"];
+  return `${eyebrow(p)}<h1>Méthode pour ton projet</h1>
+<p class="lead">Tu sais maintenant faire chaque étape. Voici comment les appliquer à <span class="mark">ton sujet d'améliorative</span>. Garde cette page ouverte pendant la première séance du projet.</p>
+<p><label for="f-subj-p9"><strong>Mon sujet :</strong></label> <select class="in" id="f-subj-p9" data-subj="1"><option value="">— choisir —</option>${opts.map(o=>`<option value="${o[0]}"${o[0]===me?" selected":""}>${esc(o[1])}</option>`).join("")}</select></p>
+${card}
+<h2>Les 9 sujets en un coup d'œil</h2>
+${sysList.map(sy=>`<h3>${esc(sy)}</h3><div class="tbl-wrap"><table><thead><tr><th>Sujet</th><th>1er regroupement</th><th>Historique</th><th>Seuils</th><th>Second niveau</th></tr></thead><tbody>
+${SUBJ.filter(x=>x.sys===sy).map(x=>`<tr${x.id===me?' style="outline:2px solid var(--mark);outline-offset:-2px"':""}><td><strong>${esc(x.t)}</strong></td><td>${esc(x.grp)}</td><td>${esc(x.hist)}</td><td>${esc(x.seuil)}</td><td>${esc(x.n2)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+<h2>Ta check-list avant de rendre la partie Pareto</h2>
+<ul>
+<li>Tu as regroupé avec la colonne demandée par ta consigne (message, organe ou cause constatée).</li>
+<li>Si on te demande de regrouper selon la cause constatée, chaque ligne a un type écrit à côté avant les calculs.</li>
+<li>La somme des nombres d'interventions est égale au nombre de lignes de l'historique.</li>
+<li>La somme des temps d'arrêt est égale au total de la colonne « Arrêt ».</li>
+<li>Les catégories sont classées par temps d'arrêt décroissant.</li>
+<li>Les % sont arrondis au dixième et le dernier cumulé vaut 100 %.</li>
+<li>Le diagramme a un titre, des axes nommés avec leur unité, et la courbe part de 0.</li>
+<li>Les classes A, B, C respectent les seuils de ta consigne.</li>
+<li>Le second niveau est fait uniquement sur les lignes de la classe A, avec le critère de ta consigne (cause, circonstance, situation…).</li>
+<li>Tu as répondu à la question de synthèse : pourquoi la technologie actuelle provoque ces défaillances, et ce que le nouveau composant doit faire.</li>
+<li>La conclusion cite l'organe, son %, la cause commune et l'amélioration proposée.</li>
+</ul>
+<div class="note">Le temps d'arrêt de la classe A que tu trouves ici est la donnée d'entrée de l'étude financière (travail demandé 3). Note-le bien.</div>
+<div class="btnrow"><button class="btn primary" data-go="p10">Passer à l'évaluation finale</button></div>`; }
+
+function p10(p){
+  const ABC=[["A","A"],["B","B"],["C","C"]];
+  return `${eyebrow(p)}<h1>Évaluation finale</h1>
+<p class="lead">Tu fais seul une analyse complète, comme dans ton projet. Utilise papier, calculatrice ou tableur. Prends ton temps : tu ne peux valider qu'une fois.</p>
+<div class="note info"><strong>Situation :</strong> machine à briquettes <strong>Ecolpap M340</strong>, historique GMAO du <strong>1er semestre 2025</strong> (6 mois, 20 interventions). Regroupe par type de défaillance <strong>selon la cause constatée</strong> : un même message peut avoir des origines différentes. Seuils : <strong>A = 80 %</strong>, <strong>B = 95 %</strong>. Perte de production 120 €/h, technicien 45 €/h.</div>
+${exHead("fin","Évaluation")}
+<div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date</th><th>Message IHM ou symptôme</th><th>Cause constatée</th><th class="n">Arrêt (min)</th></tr></thead><tbody>
+${HF.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="n">${r[3]}</td></tr>`).join("")}</tbody></table></div>
+<h3>1. Tableau de Pareto (par temps d'arrêt décroissant)</h3>
+<p class="small muted">Conseil : note d'abord sur ton brouillon le type de chaque ligne, puis compte et additionne.</p>
+<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Type de défaillance</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th class="n">%</th><th class="n">% cumulé</th><th>Classe</th></tr></thead><tbody>
+${FIN.map((g,i)=>`<tr><td class="n">${i+1}</td><td>${sel("fin","o_"+i,FT_OPTS,"type rang "+(i+1))}</td><td class="n">${inN("fin","n_"+i,4,"nb")}</td><td class="n">${inN("fin","t_"+i,5,"min")}</td><td class="n">${inN("fin","p_"+i,6,"%")}</td><td class="n">${inN("fin","c_"+i,6,"%")}</td><td>${sel("fin","k_"+i,ABC,"classe rang "+(i+1))}</td></tr>`).join("")}
+</tbody></table></div>
+<h3>2. Ton diagramme</h3>
+<p class="small muted">Il se dessine à partir de tes réponses du tableau.</p>
+<div id="finchart">${finChart()}</div>
+<h3>3. Second niveau sur le type classé 1er (par cause constatée)</h3>
+<p>Cause principale : ${sel("fin","cause",[["metal","Agrafes ou trombones dans les molettes"],["epais","Feuilles trop épaisses"],["usure","Molettes usées"],["fil","Fil de chauffe coupé"]],"cause principale")} &nbsp; Temps d'arrêt de cette cause : ${inN("fin","ct",5,"min")} min</p>
+<h3>4. Exploitation</h3>
+<p>Temps d'arrêt <strong>annuel</strong> du type classé 1er : ${inN("fin","h1",5,"h")} h &nbsp; Coût annuel de ces arrêts : ${inN("fin","cost",7,"€")} €</p>
+<h3>5. Conclusion pour le responsable maintenance</h3>
+${txt("fin","concl","L'analyse de Pareto des 20 interventions du 1er semestre 2025 montre que…")}
+${exFoot("fin")}`; }
+
+function finCats(a){ return FIN.map((_,i)=>({short:(FIN.find(g=>g.id===a["o_"+i])||{short:"?"}).short, t:num(a["t_"+i])||0})); }
+function finChart(fiche){ const a=(S.ex.fin&&S.ex.fin.a)||{}; const cats=finCats(a); if(!cats.some(c=>c.t)) return fiche?"":'<p class="small muted">Complète le tableau pour voir ton diagramme.</p>'; return paretoSVG(cats,FIN.map((_,i)=>a["c_"+i]),{cumLabels:true,fiche:!!fiche,aria:"Diagramme de Pareto de l'évaluation finale"}); }
+
+/* ---------- Rendre mon travail ---------- */
+function p11(p){
+  const tot=total(); const id=moi();
+  const missing=PAGES.filter(x=>x.ex&&!isLocked(x.ex));
+  const finOk=isLocked("fin");
+  return `<div class="eyebrow"><span>Fin de la séance 2</span></div><h1>Rendre mon travail</h1>
+<div class="grid2">
+ <div class="card"><div class="small muted">Stagiaire</div><strong>${id?esc(String(id.nom).toUpperCase()+" "+id.prenom):"Non connecté"}</strong><div>${id?esc(id.classe):""}</div><div class="small">Sujet : ${esc(SUBJL(S.subj))}</div></div>
+ <div class="card"><div class="small muted">Note</div><div class="bignote">${fr(tot,1)} <small>/ 20</small></div>${missing.length?`<div class="exp">${missing.length} exercice(s) non validé(s) : compté(s) 0</div>`:'<div class="tick small">Tous les exercices sont validés</div>'}</div>
+</div>
+<h2>Détail par exercice</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Séance</th><th>Exercice</th><th class="n">Points</th><th class="n">Barème</th></tr></thead><tbody>
+${PAGES.filter(p=>p.ex).map(p=>`<tr><td>${p.se}</td><td>${esc(EX[p.ex].title)}${isLocked(p.ex)?"":' <span class="exp">non validé</span>'}</td><td class="n">${fr(exScore(p.ex),2)}</td><td class="n">${fr(EX[p.ex].max,1)}</td></tr>`).join("")}
+<tr class="tot"><td></td><td>Total</td><td class="n">${fr(tot,2)}</td><td class="n">20,0</td></tr></tbody></table></div>
+<h2>Déposer ma fiche</h2>
+<p>Ta fiche d'évaluation (note, détail par exercice, niveau sur les critères de la CP 9, ton diagramme et tes conclusions) est déposée directement dans ton dossier du Drive de ton formateur. Tu n'as rien à envoyer par mail.</p>
+${finOk?"":`<div class="note">Valide d'abord l'<strong>évaluation finale</strong> : le dépôt n'est possible qu'après.</div>`}
+${missing.length&&finOk?`<div class="note">Il te reste ${missing.length} exercice(s) non validé(s). Tu peux revenir les valider avant de rendre : sinon ils comptent 0.</div>`:""}
+<div class="btnrow"><button class="btn primary" data-rendre="1"${finOk?"":" disabled"}>Rendre mon travail</button>${finOk?"":'<button class="btn" data-go="p10">Aller à l\'évaluation finale</button>'}</div>
+<p class="small muted">Si tu rends à nouveau plus tard, la nouvelle fiche remplace l'ancienne.</p>`; }
+
+function partiesFiche(){
+  const parts=[];
+  PAGES.filter(p=>p.ex).forEach(p=>{
+    const ex=p.ex, it=itemsOf(ex), W=it.reduce((s,x)=>s+x.w,0), lock=isLocked(ex);
+    const comps=[...new Set(it.map(x=>x.comp))].sort();
+    comps.forEach(c=>{
+      const sub=it.filter(x=>x.comp===c); const pos=sub.reduce((s,x)=>s+x.w,0)/W*EX[ex].max;
+      const got=lock?sub.reduce((s,x)=>s+(x.ok?x.w:0),0)/W*EX[ex].max:0;
+      const nOk=sub.filter(x=>x.ok).length;
+      parts.push({lab:"Séance "+p.se+" · "+EX[ex].title+(comps.length>1?" ("+c+")":""), note:r2(got), max:r2(pos), C:[c],
+        detail:[lock?nOk+" réponse(s) juste(s) sur "+sub.length:"Exercice non validé : compté 0"]});
+    });
+  });
+  return parts;
+}
+function htmlFiche(){
+  const a7=String(val("ex7","concl")||"").trim(), af=String(val("fin","concl")||"").trim();
+  const ch=finChart(true);
+  return `<h2>Sujet de projet</h2><p>${esc(SUBJL(S.subj))}</p>`+
+    (ch?`<h2>Diagramme de l'évaluation finale (réponses du stagiaire)</h2>${ch}`:"")+
+    `<h2>Conclusion · exercice 7 (RAVOUX 2024)</h2><div class="box">${esc(a7||"(non rédigée)")}</div>`+
+    `<h2>Conclusion · évaluation finale (Ecolpap M340, 1er semestre 2025)</h2><div class="box">${esc(af||"(non rédigée)")}</div>`;
+}
+
+/* ---------- Accueil ---------- */
+function pageId(){
+  const id=moi();
+  const subjSel=`<p><label for="f-subj-acc"><strong>Mon sujet de projet</strong> <span class="small muted">(si tu le connais déjà)</span></label><br><select class="in" id="f-subj-acc" data-subj="1"><option value="">Pas encore attribué</option>${["RAVOUX 326","Ecolpap M340","Meca System EMF 25"].map(sy=>`<optgroup label="${esc(sy)}">${SUBJ.filter(x=>x.sys===sy).map(x=>`<option value="${x.id}"${x.id===S.subj?" selected":""}>${esc(x.t)}</option>`).join("")}</optgroup>`).join("")}</select></p>`;
+  const intro=`<div class="grid2">
+<div class="card"><strong>Séance 1</strong><p class="small">Pourquoi Pareto · Regrouper l'historique · Un message, plusieurs causes · Construire le tableau · Tracer le diagramme</p></div>
+<div class="card"><strong>Séance 2</strong><p class="small">Classes A, B, C · Choisir le critère · Second niveau · Exploiter et conclure · Évaluation finale</p></div>
+</div>`;
+  if(id) return `<div class="eyebrow"><span>Accueil</span></div><h1>Bonjour ${esc(id.prenom)} !</h1>
+<p class="lead">Ton travail est enregistré tout seul dans le Drive de ton formateur : tu le retrouves sur n'importe quel poste avec ton code de dépôt.</p>
+${subjSel}${intro}
+<div class="btnrow"><button class="btn primary" data-go="${S.page&&S.page!=="id"?S.page:"p1"}">${Object.keys(S.ex).length?"Continuer":"Commencer"}</button></div>`;
+  return `<div class="eyebrow"><span>Formation · 2 séances de 4 h</span></div><h1>Analyse de Pareto en maintenance améliorative</h1>
+<p class="lead">Cette application t'entraîne à réaliser seul la partie Pareto de ton projet d'amélioration (RAVOUX 326, Ecolpap M340 ou Meca System EMF 25) : regrouper un historique, construire le tableau et le diagramme, trouver les classes A, B, C et la cause commune, puis conclure.</p>
+${intro}
+<p class="small muted">Chaque exercice est corrigé dès que tu le valides. À la fin, tu obtiens une note sur 20 et une fiche d'évaluation (CP 9 du titre TMI), déposée directement dans ton dossier.</p>
+<div class="note info">Pour commencer, connecte-toi avec ton <strong>code de dépôt</strong> (6 caractères) : bouton « Se connecter avec mon code » en haut de la page.</div>
+<div class="btnrow"><button class="btn primary" data-login="1">Se connecter avec mon code</button></div>`; }
+
+/* ---------- Rendu ---------- */
+function navHTML(){
+  const pts=e=>isLocked(e)?fr(exScore(e),1):"–";
+  const grp=se=>`<div class="seance"><h3><span>Séance ${se}</span><span>4 h</span></h3><ul class="navlist">${PAGES.filter(p=>p.se===se).map(p=>{
+    const done=p.ex?isLocked(p.ex):!!S.seen[p.id]; const lk=p.need&&!isLocked(p.need);
+    return `<li><button data-go="${p.id}"${S.page===p.id?' aria-current="page"':""}><span class="st${done?" done":""}${lk?" lock":""}">${done?"✓":""}</span><span>${esc(p.title)}</span><span class="pts">${p.ex?pts(p.ex)+"/"+fr(EX[p.ex].max,1).replace(",0",""):""}</span></button></li>`; }).join("")}</ul></div>`;
+  return grp(1)+grp(2)+`<div class="sidebox">Ton travail est enregistré automatiquement dans le Drive de ton formateur. Sur un autre poste, reconnecte-toi avec ton code de dépôt pour le retrouver.</div>`;
+}
+function render(){
+  const main=document.getElementById("main"), side=document.getElementById("side");
+  const nc=document.getElementById("noteChip"); const id=moi();
+  if(!id || S.page==="id"){ CUR={}; main.innerHTML=`<div class="sheet">${pageId()}</div>`; side.innerHTML=id?navHTML():""; }
+  else{
+    const p=PAGES.find(x=>x.id===S.page)||PAGES[0]; S.seen[p.id]=true; CUR={}; Object.keys(EX).forEach(e=>CUR[e]=resMap(e));
+    const i=PAGES.indexOf(p), prev=PAGES[i-1], next=PAGES[i+1];
+    main.innerHTML=`<article class="sheet">${p.render(p)}</article><div class="btnrow">${prev?`<button class="btn" data-go="${prev.id}">← ${esc(prev.title)}</button>`:""}<span style="flex:1"></span>${next?`<button class="btn" data-go="${next.id}">${esc(next.title)} →</button>`:""}</div>`;
+    side.innerHTML=navHTML();
+  }
+  if(id){ nc.hidden=false; nc.textContent=`Note : ${fr(total(),1)} / 20`; } else nc.hidden=true;
+}
+function go(id){ S.page=id; save(); render(); document.getElementById("side").classList.remove("open"); document.getElementById("navbtn").setAttribute("aria-expanded","false"); window.scrollTo({top:0}); }
+
+/* ---------- Événements ---------- */
+document.addEventListener("input",onField); document.addEventListener("change",onField);
+function onField(e){
+  const el=e.target; if(!el.closest || !el.closest("#main")) return;
+  if(el.dataset && el.dataset.subj && e.type==="change"){ S.subj=el.value; save(); const y=window.scrollY; render(); window.scrollTo({top:y}); return; }
+  if(!el.dataset||!el.dataset.ex||!el.dataset.k) return; const ex=el.dataset.ex; if(isLocked(ex)) return;
+  if(el.type==="radio" && !el.checked) return;
+  exState(ex).a[el.dataset.k]=el.value; save();
+  if(ex==="ex2" && el.dataset.k.startsWith("o_")){ const i=el.dataset.k.slice(2); const g=G24.find(x=>x.id===el.value); const c=document.getElementById("ex2-min-"+i); if(c) c.textContent=g?g.t:"—"; }
+  if(ex==="ex3" && el.dataset.k.startsWith("s_")){ const i=el.dataset.k.slice(2); const v=document.getElementById("ex3v-"+i); if(v) v.textContent=el.value+" %";
+    const box=document.getElementById("ex3chart"); if(box) box.innerHTML=paretoSVG(G24,G24.map((g,j)=>val("ex3","s_"+j)),{cumLabels:true,aria:"Diagramme de Pareto 2024 à compléter"}); }
+  if(ex==="fin" && (e.type==="input" || el.tagName==="SELECT")){ const b=document.getElementById("finchart"); if(b) b.innerHTML=finChart(); }
+}
+let pendingV=null, pendingT=null;
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t || !t.closest("#main,#side,.topbar")) return; // les fenêtres du module Eleve ont leurs propres boutons
+  if(t.id==="navbtn"){ const s=document.getElementById("side"); const o=s.classList.toggle("open"); t.setAttribute("aria-expanded",String(o)); return; }
+  if(t.dataset.go){ go(t.dataset.go); return; }
+  if(t.dataset.login){ Eleve.rendre(); return; }
+  if(t.dataset.rendre){ Eleve.rendre(); return; }
+  if(t.dataset.validate){ const ex=t.dataset.validate;
+    if(pendingV!==ex){ pendingV=ex; t.textContent="Confirmer : je ne pourrai plus modifier"; t.classList.add("warn"); t.classList.remove("primary");
+      const m=document.getElementById("vmsg-"+ex); if(m) m.textContent="Vérifie une dernière fois tes réponses, puis confirme.";
+      clearTimeout(pendingT); pendingT=setTimeout(()=>{ if(pendingV===ex){ pendingV=null; t.textContent="Valider mes réponses"; t.classList.remove("warn"); t.classList.add("primary"); } },6000); return; }
+    pendingV=null; const st=exState(ex); st.locked=true; st.at=Date.now(); save(); const y=window.scrollY; render(); window.scrollTo({top:y}); return; }
+});
+
+/* ---------- Branchement du module élève ---------- */
+Eleve.init({
+  activite: "Pareto-TMI",
+  titre: "Atelier Pareto – Analyse de l'historique (CP 9)",
+  entete: "Titre pro TMI · Fiche d'évaluation",
+  sur20: true,
+  barre: "#zone-eleve",
+  referentiel: COMPS,
+  etat: () => ({ v:1, subj:S.subj, ex:S.ex, seen:S.seen, page:S.page }),
+  restaurer: e => { S = e ? { v:1, subj:e.subj||"", ex:e.ex||{}, seen:e.seen||{}, page:e.page||"id" } : fresh(); render(); },
+  peutRendre: () => isLocked("fin") ? "" : "Valide d'abord l'évaluation finale (page « Évaluation finale »).",
+  fiche: () => ({
+    parties: partiesFiche(),
+    appreciation: "",
+    html: htmlFiche(),
+    donnees: { sujet:S.subj, note:r2(total()), exercices:Object.fromEntries(Object.keys(EX).map(k=>[k,{valide:isLocked(k),points:r2(exScore(k)),reponses:(S.ex[k]&&S.ex[k].a)||{}}])) }
+  }),
+  identiteChange: () => render()
+});
+render();
+</script>
+</body>
+</html>

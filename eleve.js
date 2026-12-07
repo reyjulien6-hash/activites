@@ -1,6 +1,6 @@
 /* =====================================================================
  *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
- *  Version 1.0
+ *  Version 1.1 (option entete : en-tête de la fiche, par défaut « Bac Pro MSPC · Fiche d'évaluation »)
  *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
  *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
  *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
@@ -187,7 +187,7 @@
       '.leg{font-size:8px;color:#5a6878;margin-top:3px}.grp{background:#f3f0fb;border:1px solid #c9c0ea;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}.adj{background:#fff6d6;border:1px solid #e6c84a;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}img{max-width:100%}' +
       '@media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}</style></head><body>' +
       '<div class="bar"><button type="button" onclick="window.print()">Imprimer</button></div><div class="page" id="pg">' +
-      '<header><div class="id"><div class="k">Bac Pro MSPC · Fiche d\'évaluation</div><h1>' + esc(d.titre || d.activite) + '</h1><div class="idt"><b>Nom</b><span>' + esc(String(e.nom || "").toUpperCase()) + '</span><b>Prénom</b><span>' + esc(e.prenom) + '</span><b>Classe</b><span>' + esc(e.classe) + '</span><b>Date</b><span>' + new Date().toLocaleDateString("fr-FR") + '</span></div></div>' +
+      '<header><div class="id"><div class="k">' + esc((C && C.entete) || "Bac Pro MSPC · Fiche d'évaluation") + '</div><h1>' + esc(d.titre || d.activite) + '</h1><div class="idt"><b>Nom</b><span>' + esc(String(e.nom || "").toUpperCase()) + '</span><b>Prénom</b><span>' + esc(e.prenom) + '</span><b>Classe</b><span>' + esc(e.classe) + '</span><b>Date</b><span>' + new Date().toLocaleDateString("fr-FR") + '</span></div></div>' +
       '<div class="note"><div class="l">Note</div><div class="v">' + (encours && !(d.ajust && d.ajust.note != null && d.ajust.note !== "") ? "…" : fmt(note)) + '<small>/' + sur + '</small></div>' + (encours ? '<div class="s">provisoire</div>' : "") + '</div></header>' +
       (grp.length ? '<div class="grp">Travail réalisé en ' + (grp.length === 1 ? "binôme" : "trinôme") + ' avec ' + esc(grp.join(" et ")) + '.</div>' : "") +
       (d.ajust && (d.ajust.note != null && d.ajust.note !== "" || d.ajust.motif) ? '<div class="adj">Ajustement du professeur' + (d.ajust.note != null && d.ajust.note !== "" ? " : note fixée à " + fmt(+d.ajust.note) + " / " + sur : "") + (d.ajust.motif ? " — " + esc(d.ajust.motif) : "") + '.</div>' : "") +
@@ -391,7 +391,7 @@
 
   /* ---------- API publique ---------- */
   var api = {
-    version: "1.0",
+    version: "1.1",
     init: function (cfg) {
       C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
       var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };

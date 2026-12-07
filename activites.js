@@ -15,7 +15,7 @@ const PORTAIL = {
   lienDepot: "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec",
 
   // Classes proposées dans le filtre en haut de la page.
-  classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
+  classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP", "TMI"],
 
   // Date affichée en bas de la page.
   miseAJour: "07/12/2026",
@@ -28,6 +28,7 @@ const CATEGORIES = [
   { id: "pneumatique",      nom: "Pneumatique",      icone: "verin"     },
   { id: "electrotechnique", nom: "Électrotechnique", icone: "eclair"    },
   { id: "mecanique",        nom: "Mécanique",        icone: "engrenage" },
+  { id: "methodes",         nom: "Méthodes de maintenance", icone: "engrenage" },
 ];
 
 // ---------------------------------------------------------------------
@@ -50,6 +51,15 @@ const CATEGORIES = [
 // ---------------------------------------------------------------------
 
 const ACTIVITES = [
+
+  {
+    titre: "Atelier Pareto — Titre pro TMI",
+    categorie: "methodes",
+    fichier: "methodes/Atelier_Pareto_TMI.html",
+    description: "Deux séances pour apprendre l'analyse de Pareto avant le projet d'amélioration : regrouper un historique GMAO, tableau et diagramme, classes A B C, second niveau, coût des arrêts. Évaluation finale sur 20 (CP 9), fiche rendue dans le Drive.",
+    classes: ["TMI"],
+    nouveau: true,
+  },
 
   {
     titre: "Simulateur Langlois — Câblage 2nde",
