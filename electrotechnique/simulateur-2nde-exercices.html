@@ -1334,7 +1334,7 @@ function schemaOf(ex,kind){const key=ex.id+kind;if(SCH[key])return SCH[key];cons
   h=h.replace(/<h4[^>]*>.*?<\/h4>/g,'').replace(/<p class="note">[\s\S]*?<\/p>/g,'');return SCH[key]=h}
 function schemaBlock(ex){const pw=ex.mods.some(m=>m[0]==='MOT');return `<div class="schm"><div class="schh"><b>Schéma à câbler</b><button data-x="zoom">Agrandir</button></div><div class="schs">${pw?'<p class="sm">Commande</p>':''}${schemaOf(ex,'cmd')}${pw?'<p class="sm">Puissance</p>'+schemaOf(ex,'pui'):''}</div></div>`}
 const allEx={};LEVELS.forEach((L,i)=>L.acts.forEach(a=>{a.lvl=i;allEx['P_'+a.id]=a;if(a.type==='qcm')a.max=a.qs.length;if(a.type==='mes')a.max=2+(a.qs||[]).length;if(a.type==='cab')a.max=a.pts}));
-BANK.forEach((b,i)=>{b.i=i;b.max=5;allEx['B_'+b.id]=b});
+const BPTS=[1,1,1,1.5,1.5,1.5,1.5,1.5,2.5,2,1,.75,.75,1,1.5];BANK.forEach((b,i)=>{b.i=i;b.max=BPTS[i];b.bloc=i<10?1:2;allEx['B_'+b.id]=b});
 
 /* ---------- état ---------- */
 let X=null,WSO=null,RENDU=null;
@@ -1391,7 +1391,7 @@ function cabHTML(a,w,kind){let b=schemaBlock(a);
   if(w.live)b+=`<p class="note">Câblé sous tension : ${w.live} fois (−${Math.min(30,w.live*10)} %). Coupez l'alimentation avant de câbler.</p>`;
   if(w.corr)b+=`<div class="note"><b>Liste des fils :</b> ${esc(a.sol.map(([x,y])=>x.replace(':',' ')+' → '+y.replace(':',' ')).join(' ; '))}</div>`;
   if(w.res)b+=`<p class="sm">Vérification n° ${w.checks}${w.checks>3?' (au-delà de 3, −10 % par vérification)':''} — le simulateur manœuvre votre montage et le compare au fonctionnement attendu :</p><ul class="tests">`+w.res.map(r=>`<li class="${r.ok?'t-ok':r.ne?'t-ne':'t-ko'}"><b>${r.ok?'✓':r.ne?'–':'✗'}</b> ${r.k?'★ ':''}${esc(r.l)}${r.ok||!r.h?'':`<br><small>${esc(r.h)}</small>`}</li>`).join('')+'</ul>';
-  if(done)b+=`<div class="ok">Câblage réussi : ${fmt(kind==='P'?w.cs*a.pts:w.cs*a.max)} / ${kind==='P'?a.pts:a.max} points.</div>`;else if(kind==='P'&&w.cdone)b+='';
+  if(done)b+=`<div class="ok">Câblage réussi : ${fmt(kind==='P'?w.cs*a.pts:w.cs*a.max)} / ${fmt(kind==='P'?a.pts:a.max)} point(s).</div>`;else if(kind==='P'&&w.cdone)b+='';
   return b}
 function mesSteps(a){const m=a.m,st=[];const p=t=>{const f=fr(t[0]);return f?NET[f[0].id+':'+t[1]]:-1};const want=m.at.map(p),got=[MM.r.t,MM.b.t].map(k=>k?NET[k]:-2);
   st.push(['Afficher le multimètre (bouton « Multimètre » en haut)',MM.show]);
@@ -1406,7 +1406,7 @@ function mesHTML(a,w){const st=mesSteps(a);let b=`<ol class="msteps" id="msteps"
   if(a.qs&&w.mdone){b+=qHTML(a,w,'Q');if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider les questions</button>'}return b}
 function exoTick(){if(!X||TAB!=='exo')return;const ol=document.getElementById('msteps');if(!ol||X.mode!=='par')return;const a=allEx['P_'+X.cur];if(!a||a.type!=='mes')return;
   const st=mesSteps(a);let all=true;st.forEach(([t,ok],i)=>{const li=ol.querySelector(`li[data-i="${i}"]`);if(li)li.className=ok?'t-ok':'';if(!ok)all=false});const b=document.getElementById('bmes');if(b)b.disabled=!all}
-function banHTML(){let h=`<p class="lo">Câblez à partir du schéma. Le câblage est noté sur 5 : fonctionnement vérifié automatiquement, −10 % par vérification au-delà de 3, −10 % par fil posé sous tension.</p><div class="bk">`+BANK.map((b,i)=>{const w=X.B[b.id]||{},op=bOpen(i);return `<button class="bkb${X.bcur===b.id?' on':''}${w.ok?' ok':''}" data-x="bk" data-id="${b.id}"${op?'':' disabled'}><b>${b.id}</b> ${esc(b.t)}<small>${w.ok?'Réussi · '+fmt(w.cs*5)+' / 5':w.checks?'En cours · '+w.checks+' vérif.':op?'À faire':'🔒 verrouillé'}</small></button>`}).join('')+'</div>';
+function banHTML(){let h=`<p class="lo">Câblez à partir du schéma. Note sur 20 : <b>bloc 1</b> (B01 à B10) = 15 points, <b>bloc 2</b> (B11 à B15) = 5 points. Fonctionnement vérifié automatiquement ; −10 % par vérification au-delà de 3, −10 % par fil posé sous tension.</p><div class="bk">`+BANK.map((b,i)=>{const w=X.B[b.id]||{},op=bOpen(i);return `<button class="bkb${X.bcur===b.id?' on':''}${w.ok?' ok':''}" data-x="bk" data-id="${b.id}"${op?'':' disabled'}><b>${b.id}</b> ${esc(b.t)}<small>${w.ok?'Réussi · '+fmt(w.cs*b.max)+' / '+fmt(b.max)+' pt':w.checks?'En cours · '+w.checks+' vérif. · '+fmt(b.max)+' pt':op?'À faire · '+fmt(b.max)+' pt':'🔒 verrouillé · '+fmt(b.max)+' pt'}</small></button>`}).join('')+'</div>';
   const b=X.bcur&&allEx['B_'+X.bcur];if(b){const w=Bw(b.id);h+=`<div class="act"><h4>${b.id} · ${esc(b.t)}</h4><div>${b.C.map(badge).join(' ')}</div><p class="con">${esc(b.intro)}</p>`+cabHTML(b,w,'B');
     const nx=BANK[b.i+1];if(w.ok&&nx)h+=`<div class="row"><button class="pri" data-x="bk" data-id="${nx.id}">Câblage suivant : ${nx.id} →</button></div>`;h+='</div>'}
   h+=`<div class="rend"><div class="depb">${depBanner('B')}</div><button class="pri" data-x="rendre" data-k="B">Rendre ma fiche « Banque de câblages » (${fmt(noteB())}/20)</button>${X.bunlock?'':'<button class="lnk" data-x="bunlock">Débloquer tous les câblages (professeur)</button>'}</div>`;return h}
@@ -1429,7 +1429,7 @@ function measure(a,w){const raw=(document.getElementById('mval').value||'').trim
 function check(ex,w,kind){w.checks=(w.checks||0)+1;const res=verify(ex);w.res=res;const p=res.filter(r=>r.ok).length/res.length;w.cs=Math.max(0,r1(p*penal(w)));
   if(p===1){if(kind==='P')w.cdone=1;else w.ok=1}}
 const noteP=()=>{let n=0,m=0;LEVELS.forEach(L=>L.acts.forEach(a=>{n+=pScore(a);m+=a.max}));return r1(n*20/m)};
-const noteB=()=>r1(BANK.reduce((s,b)=>s+((X.B[b.id]||{}).cs||0)*5,0)*20/(BANK.length*5));
+const noteB=()=>r1(BANK.reduce((s,b)=>s+((X.B[b.id]||{}).cs||0)*b.max,0));
 const depKey=k=>k==='L'?'L:'+(X.lib.name||'montage'):k;
 function depBanner(k){const d=(X.dep||{})[depKey(k)];if(!d)return '<p class="sm">Pas encore déposée.</p>';if(k==='L')return `<p class="ok">Montage « ${esc(X.lib.name||'')} » déposé le ${esc(d.date)}. Redéposez-le si vous le modifiez : la fiche sera mise à jour.</p>`;
   const now=k==='P'?noteP():noteB();return now!==d.note?`<p class="note"><b>À redéposer :</b> fiche déposée le ${esc(d.date)} avec ${fmt(d.note)}/20 ; votre note actuelle est ${fmt(now)}/20.</p>`:`<p class="ok">Fiche déposée le ${esc(d.date)} (${fmt(d.note)}/20) : elle est à jour.</p>`}
@@ -1504,7 +1504,7 @@ function ficheP(){const parts=[],noStart=[];LEVELS.forEach((L,i)=>{
   return {titre:'Simulateur Langlois — Parcours guidé (2nde PMIA)',parties:parts,html,appreciation:'',donnees:{P:X.P,ae:X.ae}}}
 function ficheB(){const parts=[];
   BANK.forEach(b=>{const w=X.B[b.id]||{},d=[w.checks?(w.ok?'Réussi':'Non réussi')+' en '+w.checks+' vérification(s).':'Non fait : 0 point.'];(w.res||[]).filter(r=>!r.ok&&!r.ne).slice(0,3).forEach(r=>d.push('Non obtenu : '+r.l));if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Liste des fils consultée.');
-    parts.push({lab:`${b.id} ${b.t}`,note:r1((w.cs||0)*5),max:5,C:b.C,detail:d})});
+    parts.push({lab:`${b.id} ${b.t} (bloc ${b.bloc})`,note:r1((w.cs||0)*b.max),max:b.max,C:b.C,detail:d})});
   return {titre:'Simulateur Langlois — Banque de câblages (2nde PMIA)',parties:parts,appreciation:'',html:`<p style="font-size:10px">${BANK.filter(b=>(X.B[b.id]||{}).ok).length} câblage(s) réussi(s) sur ${BANK.length}. Les ${BANK.length} câblages sont comptés ; un câblage non fait vaut 0.</p>`,donnees:{B:Object.fromEntries(Object.entries(X.B).map(([k,v])=>[k,{...v,res:undefined}]))}}}
 function ficheL(){const L=X.lib,name=L.name||'Montage libre';buildTopo();const sv=LIVE;LIVE=false;let c='',p='';try{c=cmdSchema();p=INST.some(I=>I.def==='RESEAU')?puiSchema():''}finally{LIVE=sv}
   return {titre:'Simulateur Langlois — Montage libre « '+name+' »',parties:[{lab:'Montage libre « '+name+' »',note:null,max:20,C:['CC1.1','CC3.1'],detail:[INST.length+' module(s), '+WIRES.length+' fil(s).',L.desc?'Description de l\'élève : '+L.desc:'Pas de description.']}],appreciation:'',
