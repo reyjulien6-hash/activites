@@ -79,7 +79,7 @@ footer{display:flex;gap:14px;align-items:center;padding:5px 12px;background:#fff
 .schm{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}.schh{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}.schs{overflow:auto;max-height:430px;padding:6px}.zoom{overflow:auto;max-height:70vh}.zoom svg{zoom:1.35}
 .msteps{padding-left:22px}.msteps li{padding:7px 9px;margin:4px 0;border-radius:8px;background:#f6f5fa;font-size:14px}.msteps li.t-ok{background:#e3f4e7;color:#1e6b2f}.msteps li.t-ok::marker{content:'✓  '}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin:8px 0}.bkb{text-align:left;min-height:56px}.bkb small{display:block;color:var(--mut);font-size:11.5px}.bkb.ok{background:#eef8f0;border-color:#9fd3aa}.bkb.on{box-shadow:0 0 0 2px var(--lav) inset;background:#fff;color:var(--ink)}.bkb:disabled{opacity:.55}
-.rend{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.depb{flex-basis:100%}.depb p{margin:0}.miss{max-height:40vh;overflow:auto;font-size:14px;margin:6px 0 10px}#dlg button:disabled{opacity:.5;cursor:not-allowed}.rend{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .libbar{display:flex;gap:6px;flex-wrap:wrap;align-items:end}.libbar label,.blk{display:grid;gap:3px;font-size:13px;font-weight:600;flex:1}.libbar input,.blk textarea,#lmodel{font:inherit;font-size:15px;padding:7px;border:1px solid var(--line);border-radius:8px;max-width:100%}.blk{margin:6px 0}
 .h4{margin:14px 0 6px;font-size:14px}.libl{list-style:none;padding:0;margin:0}.libl li{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:8px;margin:4px 0}.libl li.on{border-color:var(--lav)}.libl span{flex:1;display:grid}.libl small{color:var(--mut)}
 #res[hidden]{display:none!important}#res{position:absolute;left:0;top:0;bottom:0;width:min(460px,92%);background:#fff;border-right:2px solid var(--lav);box-shadow:6px 0 24px #0002;display:flex;flex-direction:column;z-index:5}
@@ -1376,7 +1376,7 @@ function parHTML(){let h='<div class="lv">'+LEVELS.map((L,i)=>`<button class="lv
   const L=LEVELS[X.lvl];h+=`<h3 class="lt">Niveau ${X.lvl+1} — ${esc(L.t)}</h3><p class="lo">${esc(L.obj)}</p><div class="acts">`+L.acts.map(a=>`<button class="actb${X.cur===a.id?' on':''}${pDone(a)?' ok':''}" data-x="act" data-id="${a.id}"><b>${a.id}</b> ${esc(a.t)}<small>${{qcm:'Questions',cab:'Câblage',mes:'Mesure'}[a.type]}${pDone(a)?' · '+fmt(pScore(a))+' / '+a.max:''}</small></button>`).join('')+'</div>';
   const a=X.cur&&allEx['P_'+X.cur];if(a&&a.lvl===X.lvl)h+=actHTML(a);else h+='<p class="note">Choisissez une activité ci-dessus, dans l\'ordre.</p>';
   if(lvlDone(X.lvl))h+=`<div class="ae"><b>Auto-évaluation du niveau ${X.lvl+1}</b><p class="sm">${esc(L.obj)}</p>${AE.map((t,j)=>`<label class="opt"><input type="radio" name="ae" data-ae="${X.lvl}" value="${j}"${X.ae[X.lvl]===j?' checked':''}> ${t}</label>`).join('')}</div>`;
-  h+=`<div class="rend"><button class="pri" data-x="rendre" data-k="P">Rendre ma fiche « Parcours guidé »</button>${X.unlock?'':'<button class="lnk" data-x="unlock">Débloquer tous les niveaux (professeur)</button>'}</div>`;return h}
+  h+=`<div class="rend"><div class="depb">${depBanner('P')}</div><button class="pri" data-x="rendre" data-k="P">Rendre ma fiche « Parcours guidé » (${fmt(noteP())}/20)</button>${X.unlock?'':'<button class="lnk" data-x="unlock">Débloquer tous les niveaux (professeur)</button>'}</div>`;return h}
 const AE=['Je ne sais pas encore faire','Je sais faire avec de l\'aide','Je sais faire seul(e)'];
 function actHTML(a){const w=Pw(a.id);let b=`<div class="act"><h4>${a.id} · ${esc(a.t)}</h4><div>${a.C.map(badge).join(' ')} <span class="sc">${fmt(pScore(a))} / ${a.max} pt${pDone(a)?' — terminé':''}</span></div><p class="con">${a.intro}</p>${resBtn(a.r)}`;
   if(a.type==='qcm'){b+=qHTML(a,w);if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider mes réponses</button>'}
@@ -1409,13 +1409,13 @@ function exoTick(){if(!X||TAB!=='exo')return;const ol=document.getElementById('m
 function banHTML(){let h=`<p class="lo">Câblez à partir du schéma. Le câblage est noté sur 5 : fonctionnement vérifié automatiquement, −10 % par vérification au-delà de 3, −10 % par fil posé sous tension.</p><div class="bk">`+BANK.map((b,i)=>{const w=X.B[b.id]||{},op=bOpen(i);return `<button class="bkb${X.bcur===b.id?' on':''}${w.ok?' ok':''}" data-x="bk" data-id="${b.id}"${op?'':' disabled'}><b>${b.id}</b> ${esc(b.t)}<small>${w.ok?'Réussi · '+fmt(w.cs*5)+' / 5':w.checks?'En cours · '+w.checks+' vérif.':op?'À faire':'🔒 verrouillé'}</small></button>`}).join('')+'</div>';
   const b=X.bcur&&allEx['B_'+X.bcur];if(b){const w=Bw(b.id);h+=`<div class="act"><h4>${b.id} · ${esc(b.t)}</h4><div>${b.C.map(badge).join(' ')}</div><p class="con">${esc(b.intro)}</p>`+cabHTML(b,w,'B');
     const nx=BANK[b.i+1];if(w.ok&&nx)h+=`<div class="row"><button class="pri" data-x="bk" data-id="${nx.id}">Câblage suivant : ${nx.id} →</button></div>`;h+='</div>'}
-  h+=`<div class="rend"><button class="pri" data-x="rendre" data-k="B">Rendre ma fiche « Banque de câblages »</button>${X.bunlock?'':'<button class="lnk" data-x="bunlock">Débloquer tous les câblages (professeur)</button>'}</div>`;return h}
+  h+=`<div class="rend"><div class="depb">${depBanner('B')}</div><button class="pri" data-x="rendre" data-k="B">Rendre ma fiche « Banque de câblages » (${fmt(noteB())}/20)</button>${X.bunlock?'':'<button class="lnk" data-x="bunlock">Débloquer tous les câblages (professeur)</button>'}</div>`;return h}
 function libHTML(){const L=X.lib;let h=`<p class="lo">Câblez librement. Les onglets « Schéma de commande », « Schéma de puissance » et « Chronogrammes » suivent votre montage.</p>`;
   h+=`<div class="libbar"><label>Nom du montage <input id="lname" value="${esc(L.name||'')}" placeholder="ex. Mon auto-maintien" maxlength="40"></label><button class="pri" data-x="lsave">Enregistrer</button><button data-x="lnew">Nouveau montage</button></div>`;
   h+='<h4 class="h4">Mes montages enregistrés</h4>'+(L.list.length?'<ul class="libl">'+L.list.map(m=>`<li${L.cur===m.id?' class="on"':''}><span><b>${esc(m.name)}</b><small>${esc(m.date)}</small></span><button data-x="lopen" data-id="${m.id}">Ouvrir</button><button data-x="ldel" data-id="${m.id}">Supprimer</button></li>`).join('')+'</ul>':'<p class="sm">Aucun montage enregistré.</p>');
   h+=`<h4 class="h4">Partir d'un schéma modèle (entraînement, sans note)</h4><select id="lmodel"><option value="">Choisir un schéma…</option>${[...LEVELS.flatMap(L=>L.acts.filter(a=>a.type==='cab').map(a=>['P_'+a.id,'Parcours '+a.id+' — '+a.t])),...BANK.map(b=>['B_'+b.id,'Banque '+b.id+' — '+b.t])].map(([k,t])=>`<option value="${k}"${L.model===k?' selected':''}>${esc(t)}</option>`).join('')}</select> <button data-x="lmodel">Charger les modules</button>`;
   if(L.model){const ex=allEx[L.model];h+=schemaBlock(ex)+'<div class="row"><button class="pri" data-x="lcheck">Vérifier (entraînement)</button></div>'+(L.res?'<ul class="tests">'+L.res.map(r=>`<li class="${r.ok?'t-ok':r.ne?'t-ne':'t-ko'}"><b>${r.ok?'✓':r.ne?'–':'✗'}</b> ${esc(r.l)}${r.ok||!r.h?'':`<br><small>${esc(r.h)}</small>`}</li>`).join('')+'</ul>':'')}
-  h+=`<h4 class="h4">Rendre un montage au professeur</h4><p class="sm">Le montage affiché sur le plan de travail est envoyé avec ses schémas. Le professeur l'évalue.</p><label class="blk">Description (ce que fait votre montage)<textarea id="ldesc" rows="3">${esc(L.desc||'')}</textarea></label><button class="pri" data-x="rendre" data-k="L">Rendre ce montage</button>`;return h}
+  h+=`<h4 class="h4">Rendre un montage au professeur</h4><p class="sm">Le montage affiché sur le plan de travail est envoyé avec ses schémas. Le professeur l'évalue.</p><label class="blk">Description (ce que fait votre montage)<textarea id="ldesc" rows="3">${esc(L.desc||'')}</textarea></label>${L.name?depBanner('L'):''}<button class="pri" data-x="rendre" data-k="L">Rendre ce montage</button>`;return h}
 
 /* ---------- actions ---------- */
 function evalQs(a,w){w.qs=w.qs||{};let miss=0;(a.qs||[]).forEach((q,i)=>{const s=w.qs[i]=w.qs[i]||{t:0};if(s.done)return;if(s.sel==null){miss++;return}
@@ -1428,8 +1428,25 @@ function measure(a,w){const raw=(document.getElementById('mval').value||'').trim
   else{w.mok=0;w.mmsg='La valeur notée ne correspond pas à l\'afficheur. Relisez-le bien (dernier essai).'}}
 function check(ex,w,kind){w.checks=(w.checks||0)+1;const res=verify(ex);w.res=res;const p=res.filter(r=>r.ok).length/res.length;w.cs=Math.max(0,r1(p*penal(w)));
   if(p===1){if(kind==='P')w.cdone=1;else w.ok=1}}
-function setRendu(k){if(k==='L'){const L=X.lib;L.desc=(document.getElementById('ldesc')||{}).value||'';if(!INST.length){toast('Le plan de travail est vide : rien à rendre.','warn');return}}RENDU=k;RSEEN=false;Eleve.rendre()}
-let RSEEN=false;new MutationObserver(()=>{if(!RENDU)return;if(document.querySelector('.ev-ov'))RSEEN=true;else if(RSEEN){RENDU=null;RSEEN=false}}).observe(document.body,{childList:true});
+const noteP=()=>{let n=0,m=0;LEVELS.forEach(L=>L.acts.forEach(a=>{n+=pScore(a);m+=a.max}));return r1(n*20/m)};
+const noteB=()=>r1(BANK.reduce((s,b)=>s+((X.B[b.id]||{}).cs||0)*5,0)*20/(BANK.length*5));
+const depKey=k=>k==='L'?'L:'+(X.lib.name||'montage'):k;
+function depBanner(k){const d=(X.dep||{})[depKey(k)];if(!d)return '<p class="sm">Pas encore déposée.</p>';if(k==='L')return `<p class="ok">Montage « ${esc(X.lib.name||'')} » déposé le ${esc(d.date)}. Redéposez-le si vous le modifiez : la fiche sera mise à jour.</p>`;
+  const now=k==='P'?noteP():noteB();return now!==d.note?`<p class="note"><b>À redéposer :</b> fiche déposée le ${esc(d.date)} avec ${fmt(d.note)}/20 ; votre note actuelle est ${fmt(now)}/20.</p>`:`<p class="ok">Fiche déposée le ${esc(d.date)} (${fmt(d.note)}/20) : elle est à jour.</p>`}
+function setRendu(k){if(k==='L'){const L=X.lib;L.desc=(document.getElementById('ldesc')||{}).value||'';if(!INST.length){toast('Le plan de travail est vide : rien à rendre.','warn');return}if(!L.name){toast('Donnez un nom à votre montage (et enregistrez-le) avant de le rendre.','warn');return}}
+  const go=()=>{RENDU=k;RSEEN=false;RDONE=false;Eleve.rendre()};
+  if(k==='L')return go();
+  const miss=k==='P'?LEVELS.flatMap(L=>L.acts.filter(a=>!pDone(a)).map(a=>a.id+' '+a.t)):BANK.filter(b=>!(X.B[b.id]||{}).ok).map(b=>b.id+' '+b.t+((X.B[b.id]||{}).checks?' (non réussi)':' (non fait)'));
+  if(!miss.length)return go();
+  const tot=k==='P'?LEVELS.reduce((n,L)=>n+L.acts.length,0):BANK.length;
+  dialog(`<h3>Il vous manque ${miss.length} ${k==='P'?'activité(s)':'câblage(s)'} sur ${tot}</h3><p>Ils comptent <b>0</b> dans la note. Votre note actuelle : <b>${fmt(k==='P'?noteP():noteB())} / 20</b>.</p><ul class="miss">${miss.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul><label class="opt"><input type="checkbox" id="dChk"> J'ai compris que les exercices manquants comptent 0.</label><div class="row"><button class="on" data-x>Continuer à travailler</button><button id="dOk" disabled>Déposer quand même</button></div>`,
+    ()=>{$('#dChk').onchange=e=>$('#dOk').disabled=!e.target.checked;$('#dOk').onclick=()=>{closeDlg();go()}})}
+let RSEEN=false,RDONE=false;
+new MutationObserver(()=>{if(!RENDU)return;const ov=document.querySelector('.ev-ov');
+  if(ov){RSEEN=true;const sd=ov.querySelector('#ev-sd');if(sd&&X.sdSet&&!sd.dataset.fixed){sd.dataset.fixed=1;if([...sd.options].some(o=>o.value===X.sd)){sd.value=X.sd;sd.disabled=true;sd.insertAdjacentHTML('afterend','<p class="ev-sm">Même dossier que vos dépôts précédents : la fiche y sera remplacée.</p>')}}
+    if(!RDONE&&(ov.querySelector('.ev-ok')||/Fiches téléchargées/.test(ov.textContent))){RDONE=true;(X.dep=X.dep||{})[depKey(RENDU)]={date:new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}),note:RENDU==='P'?noteP():RENDU==='B'?noteB():null};touch();setTimeout(renderExo,0)}}
+  else if(RSEEN){RENDU=null;RSEEN=false}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{if(!RENDU)return;const g=e.target.closest&&e.target.closest('[data-go]');if(!g)return;const sd=document.querySelector('.ev-ov #ev-sd');if(sd&&!X.sdSet){X.sd=sd.value;X.sdSet=1;touch()}},true);
 $('#sch').addEventListener('change',e=>{if(TAB!=='exo'||!X)return;const t=e.target,a=X.mode==='par'&&X.cur&&allEx['P_'+X.cur];
   if(t.dataset.q!=null&&a){const w=Pw(a.id);w.qs=w.qs||{};const s=w.qs[t.dataset.q]=w.qs[t.dataset.q]||{t:0};s.sel=+t.value;touch()}
   if(t.dataset.ae!=null){X.ae[t.dataset.ae]=+t.value;touch()}});
@@ -1476,19 +1493,19 @@ function openRes(r){const d=$('#res');const list=Object.keys(RES);const cur=r||d
 $('#res').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;if(b.dataset.rx==='close'){$('#res').hidden=true;return}openRes(b.dataset.rx)});
 
 /* ---------- fiches rendues ---------- */
-function ficheP(){const parts=[],noStart=[];LEVELS.forEach((L,i)=>{if(!lvlStarted(i)){noStart.push('N'+(i+1));return}
-  L.acts.forEach(a=>{const w=X.P[a.id]||{},d=[];if(!pDone(a))d.push(Object.keys(w).length?'Commencée, non terminée.':'Non faite.');
+function ficheP(){const parts=[],noStart=[];LEVELS.forEach((L,i)=>{
+  L.acts.forEach(a=>{const w=X.P[a.id]||{},d=[];if(!pDone(a))d.push(Object.keys(w).length?'Commencée, non terminée (compte pour ce qui est fait).':'Non faite : 0 point.');
     if(a.qs){const q=w.qs||{};d.push('Questions : '+a.qs.filter((_,k)=>q[k]?.ok&&q[k].t===1).length+' / '+a.qs.length+' justes du premier coup.')}
     if(a.type==='cab'&&w.checks){d.push(w.checks+' vérification(s)'+(w.res?', '+w.res.filter(r=>r.ok).length+' / '+w.res.length+' contrôles réussis':'')+'.');if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Liste des fils consultée.')}
     if(a.type==='mes'&&w.mt)d.push('Mesure '+(w.mok?'correcte':'incorrecte')+' ('+w.mt+' essai(s)).');
     const hn=hintCount(w);if(hn)d.push(hn+' indice(s) utilisé(s).');if(w.res_)d.push('Fiche ressource ouverte.');
     parts.push({lab:`N${i+1}·${a.id} ${a.t}`,note:r1(pScore(a)),max:a.max,C:a.C,detail:d})})});
-  const html='<h2>Auto-évaluation de l\'élève</h2><table><tr><th>Niveau</th><th>Ce que l\'élève pense savoir faire</th></tr>'+LEVELS.map((L,i)=>`<tr><td>N${i+1} — ${esc(L.t)}</td><td>${X.ae[i]!=null?esc(AE[X.ae[i]]):'—'}</td></tr>`).join('')+'</table>'+(noStart.length?`<p style="font-size:9px;color:#5a6878">Niveaux non commencés (non comptés) : ${noStart.join(', ')}.</p>`:'');
+  const html='<h2>Auto-évaluation de l\'élève</h2><table><tr><th>Niveau</th><th>Ce que l\'élève pense savoir faire</th></tr>'+LEVELS.map((L,i)=>`<tr><td>N${i+1} — ${esc(L.t)}</td><td>${X.ae[i]!=null?esc(AE[X.ae[i]]):'—'}</td></tr>`).join('')+'</table>'+`<p style="font-size:9px;color:#5a6878">${LEVELS.reduce((n,L)=>n+L.acts.filter(pDone).length,0)} activité(s) terminée(s) sur ${LEVELS.reduce((n,L)=>n+L.acts.length,0)}. Toutes les activités sont comptées ; une activité non faite vaut 0.</p>`;
   return {titre:'Simulateur Langlois — Parcours guidé (2nde PMIA)',parties:parts,html,appreciation:'',donnees:{P:X.P,ae:X.ae}}}
-function ficheB(){const parts=[],att=BANK.filter(b=>(X.B[b.id]||{}).checks);
-  att.forEach(b=>{const w=X.B[b.id],d=[(w.ok?'Réussi':'Non réussi')+' en '+w.checks+' vérification(s).'];(w.res||[]).filter(r=>!r.ok&&!r.ne).slice(0,3).forEach(r=>d.push('Non obtenu : '+r.l));if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Liste des fils consultée.');
+function ficheB(){const parts=[];
+  BANK.forEach(b=>{const w=X.B[b.id]||{},d=[w.checks?(w.ok?'Réussi':'Non réussi')+' en '+w.checks+' vérification(s).':'Non fait : 0 point.'];(w.res||[]).filter(r=>!r.ok&&!r.ne).slice(0,3).forEach(r=>d.push('Non obtenu : '+r.l));if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Liste des fils consultée.');
     parts.push({lab:`${b.id} ${b.t}`,note:r1((w.cs||0)*5),max:5,C:b.C,detail:d})});
-  return {titre:'Simulateur Langlois — Banque de câblages (2nde PMIA)',parties:parts,appreciation:'',html:`<p style="font-size:10px">${BANK.filter(b=>(X.B[b.id]||{}).ok).length} câblage(s) réussi(s) sur ${BANK.length}. Seuls les câblages tentés sont comptés.</p>`,donnees:{B:Object.fromEntries(Object.entries(X.B).map(([k,v])=>[k,{...v,res:undefined}]))}}}
+  return {titre:'Simulateur Langlois — Banque de câblages (2nde PMIA)',parties:parts,appreciation:'',html:`<p style="font-size:10px">${BANK.filter(b=>(X.B[b.id]||{}).ok).length} câblage(s) réussi(s) sur ${BANK.length}. Les ${BANK.length} câblages sont comptés ; un câblage non fait vaut 0.</p>`,donnees:{B:Object.fromEntries(Object.entries(X.B).map(([k,v])=>[k,{...v,res:undefined}]))}}}
 function ficheL(){const L=X.lib,name=L.name||'Montage libre';buildTopo();const sv=LIVE;LIVE=false;let c='',p='';try{c=cmdSchema();p=INST.some(I=>I.def==='RESEAU')?puiSchema():''}finally{LIVE=sv}
   return {titre:'Simulateur Langlois — Montage libre « '+name+' »',parties:[{lab:'Montage libre « '+name+' »',note:null,max:20,C:['CC1.1','CC3.1'],detail:[INST.length+' module(s), '+WIRES.length+' fil(s).',L.desc?'Description de l\'élève : '+L.desc:'Pas de description.']}],appreciation:'',
    html:('<h2>Schéma de commande</h2>'+c+(p?'<h2>Schéma de puissance</h2>'+p:'')+'<h2>Nomenclature</h2>'+nomen()).replace(/class="(note|ok)"/g,'style="font-size:10px;color:#7a4b00;margin:3px 0"'),donnees:{ws:snap(),desc:L.desc||''}}}
@@ -1498,8 +1515,7 @@ function exoInit(){X=fresh();
    etat:()=>{storeWS();return JSON.parse(JSON.stringify(X))},
    restaurer:e=>{WSO=null;X=e&&e.lib?{...fresh(),...e}:fresh();const k=wsKey();if(k)useWS(k,()=>k==='L'?poste2([M_T]):startWS(allEx[k]));else{INST=[];WIRES=[];step()}renderExo()},
    peutRendre:()=>{if(!RENDU)return 'Pour rendre, utilisez les boutons « Rendre » dans l\'onglet Exercices : un pour le parcours guidé, un pour la banque de câblages, un pour un montage libre.';
-     if(RENDU==='P'&&!LEVELS[0].acts.some(pDone)){RENDU=null;return 'Terminez au moins une activité du parcours avant de rendre la fiche.'}
-     if(RENDU==='B'&&!BANK.some(b=>(X.B[b.id]||{}).checks)){RENDU=null;return 'Vérifiez au moins un câblage de la banque avant de rendre la fiche.'}return ''},
+     return ''},
    fiche:()=>RENDU==='B'?ficheB():RENDU==='L'?ficheL():ficheP(),
    identiteChange:()=>renderExo()};
   if(window.Eleve)Eleve.init(cfg);else cfg.restaurer(null);renderExo();
