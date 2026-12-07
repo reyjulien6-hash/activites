@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exercices de câblage — 2nde PMIA</title>
+<title>Simulateur Langlois — 2nde PMIA</title>
 <style>
 /* VOICE: atelier d'électrotechnique, précis et calme
    IDEA: la table de câblage du lycée — modules Langlois translucides, douilles 4 mm, fils volants
@@ -72,6 +72,19 @@ footer{display:flex;gap:14px;align-items:center;padding:5px 12px;background:#fff
 .ord{padding-left:20px}.ord li{display:flex;gap:6px;align-items:center;padding:4px 6px;border-radius:8px;margin:4px 0;background:#fff;border:1px solid var(--line)}.ord li span{flex:1;font-size:14px}.ord button{min-width:40px;min-height:40px}
 .ae{margin-top:14px;border:1px dashed var(--lav);border-radius:12px;padding:10px 12px;display:grid;gap:5px}.bil{margin:10px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 .lnk{border:0;background:none;color:var(--lav3);text-decoration:underline;font-size:12.5px;min-height:0;padding:2px}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.nav button.on{background:var(--lav);color:#fff;border-color:var(--lav)}
+.home{display:grid;gap:10px}.hc{display:grid;gap:4px;text-align:left;padding:14px;border-radius:12px;min-height:90px}.hc b{font-size:16px;color:var(--lav3)}.hc span{font-size:14px}.hc small{color:var(--mut)}
+.hint{background:#fff8e1;border-color:#f0d58a;margin-top:6px;min-height:34px}.hn{background:#fff8e1;border-left:3px solid #f0b400;padding:5px 9px;margin:5px 0;font-size:13.5px;border-radius:4px}
+.resb{display:block;margin:6px 0 10px;background:#eef4ff;border-color:#b9cdf3;color:#1f4fa8;font-weight:600;min-height:40px}
+.schm{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}.schh{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}.schs{overflow:auto;max-height:430px;padding:6px}.zoom{overflow:auto;max-height:70vh}.zoom svg{zoom:1.35}
+.msteps{padding-left:22px}.msteps li{padding:7px 9px;margin:4px 0;border-radius:8px;background:#f6f5fa;font-size:14px}.msteps li.t-ok{background:#e3f4e7;color:#1e6b2f}.msteps li.t-ok::marker{content:'✓  '}
+.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin:8px 0}.bkb{text-align:left;min-height:56px}.bkb small{display:block;color:var(--mut);font-size:11.5px}.bkb.ok{background:#eef8f0;border-color:#9fd3aa}.bkb.on{box-shadow:0 0 0 2px var(--lav) inset;background:#fff;color:var(--ink)}.bkb:disabled{opacity:.55}
+.rend{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.libbar{display:flex;gap:6px;flex-wrap:wrap;align-items:end}.libbar label,.blk{display:grid;gap:3px;font-size:13px;font-weight:600;flex:1}.libbar input,.blk textarea,#lmodel{font:inherit;font-size:15px;padding:7px;border:1px solid var(--line);border-radius:8px;max-width:100%}.blk{margin:6px 0}
+.h4{margin:14px 0 6px;font-size:14px}.libl{list-style:none;padding:0;margin:0}.libl li{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:8px;margin:4px 0}.libl li.on{border-color:var(--lav)}.libl span{flex:1;display:grid}.libl small{color:var(--mut)}
+#res[hidden]{display:none!important}#res{position:absolute;left:0;top:0;bottom:0;width:min(460px,92%);background:#fff;border-right:2px solid var(--lav);box-shadow:6px 0 24px #0002;display:flex;flex-direction:column;z-index:5}
+#res .rh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--lav2)}#res .rt{display:flex;gap:4px;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}#res .rt button{font-size:12px;min-height:30px;padding:4px 8px}#res .rt button.on{background:var(--lav);color:#fff}
+#res .rb{overflow:auto;padding:4px 16px 20px;font-size:14.5px;line-height:1.5}#res h3{margin:10px 0 4px}#res h4{margin:14px 0 4px;color:var(--lav3)}#res table{border-collapse:collapse}#res td,#res th{border:1px solid var(--line);padding:4px 8px}.sy{display:flex;gap:10px;align-items:center;margin:8px 0}.sy p{margin:0}.sw2{display:inline-block;width:26px;height:12px;border-radius:3px}.ex{font-family:ui-monospace,monospace;background:#f4f2fb;padding:6px 10px;border-radius:6px}.rsch{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0}.tv td,.tv th{text-align:center;width:44px}
 #cart{display:none;border:1.5px solid #000;margin-top:10px;font-size:12px}
 #cart td{border:1px solid #000;padding:4px 8px}
 </style>
@@ -80,7 +93,7 @@ footer{display:flex;gap:14px;align-items:center;padding:5px 12px;background:#fff
 <div id="app">
 <div id="evbar"></div>
 <header>
-  <h1>Exercices de câblage <span>2nde PMIA</span></h1>
+  <h1>Simulateur Langlois <span>2nde PMIA</span></h1>
   <button hidden id="bNew" title="Vider le plan de travail">Nouveau</button>
   <button hidden id="bEx" title="Charger un montage d'exemple">Exemple</button>
   <button hidden id="bSave" title="Copier le montage (texte)">Enregistrer</button>
@@ -97,7 +110,7 @@ footer{display:flex;gap:14px;align-items:center;padding:5px 12px;background:#fff
 </header>
 <main>
   <aside id="lib"></aside>
-  <section id="ws"><svg id="svg"><g id="view"><g id="lMods"></g><g id="lWires"></g><g id="lTmp"></g><g id="lMM"></g></g></svg><div id="toasts"></div></section>
+  <section id="ws"><svg id="svg"><g id="view"><g id="lMods"></g><g id="lWires"></g><g id="lTmp"></g><g id="lMM"></g></g></svg><div id="toasts"></div><aside id="res" hidden></aside></section>
   <div id="split"></div>
   <section id="side">
     <div id="tabs">
@@ -736,7 +749,7 @@ function instant(){
       const want=s.pulled?(a>=12||d>=9):(a>=19||d>=14);if(want!==!!s.pulled){s.pulled=want?1:0;ch=true}}
     if(e.t==='lamp'&&!s.lburnt){const v=Math.hypot(mag(Vac(E)),Vdc(E));s.lv=v;if(v>40){s.lburnt=1;s.lv=0;ch=true;toast(rep(I,2)+' : voyant 24 V soumis à '+Math.round(v)+' V → grillé !','err')}}
     if(e.t==='src'&&s.on&&!s.trip){const i=Iel(E);if(i>3){s.trip=1;ch=true;toast(rep(I,0)+' : '+(i>15?'court-circuit':'surintensité ('+i.toFixed(1).replace('.',',')+' A)')+' → la protection de l\'alimentation a déclenché. Coupez (M/A) puis remettez en marche.','err')}}
-    if(e.t==='ph'&&s.on){const i=Iel(E);if(i>25){s.on=0;ch=true;toast(rep(I,0)+' : court-circuit sur le réseau 400 V → disjoncteur déclenché !','err')}}
+    if(e.t==='ph'&&s.on){const i=Iel(E);if(i>25){s.on=0;s.trp=1;ch=true;toast(rep(I,0)+' : court-circuit sur le réseau 400 V → disjoncteur déclenché !','err')}}
   }
   if(I.def==='MOT'&&s.state!=='burnt'){const W=I._els.map(Vac),m=W.map(mag),dc=Math.max(...I._els.map(E=>Math.abs(Vdc(E)))),mx=Math.max(...m),mn=Math.min(...m);let st='stop',dir=s.dir||1,delta=false;
     if(mx>30||dc>10){if(mn>150&&mn>.8*mx&&dc<10){const ang=v=>Math.atan2(v[1],v[0]);let d=(ang(W[1])-ang(W[0]))*180/Math.PI;while(d>180)d-=360;while(d<=-180)d+=360;dir=d<0?1:-1;st='run';delta=mn>320}else st='stall'}
@@ -1009,7 +1022,7 @@ function renderSchema(){if(TAB==='chr')return renderChrono();const h=TAB==='cmd'
 
 /* ============ cycle ============ */
 let schemaSig='';
-function step(){settle();record();render();if(TAB==='exo'){if(!schemaSig){schemaSig='x';renderExo()}return}if(TAB==='chr'){renderChrono();save();return}const sig=TAB+JSON.stringify(WIRES)+INST.map(I=>I.id+I.reps.join()).join()+(LIVE?ELS.map(E=>hotFn(E)?1:0).join(''):'');if(sig!==schemaSig){schemaSig=sig;renderSchema()}save()}
+function step(){settle();record();render();if(TAB==='exo'){if(!schemaSig){schemaSig='x';renderExo()}exoTick();return}if(TAB==='chr'){renderChrono();save();return}const sig=TAB+JSON.stringify(WIRES)+INST.map(I=>I.id+I.reps.join()).join()+(LIVE?ELS.map(E=>hotFn(E)?1:0).join(''):'');if(sig!==schemaSig){schemaSig=sig;renderSchema()}save()}
 let last=performance.now();
 setInterval(()=>{const now=performance.now(),dt=Math.min(.3,(now-last)/1000);last=now;if(!INST.length)return;buildTopo();solveAll();timed(dt);step()},100);
 
@@ -1117,365 +1130,380 @@ $('#bEx').onclick=example;
 
 /* ============ démarrage ============ */
 buildLib();
-/* ======================= MODULE EXERCICES — 2nde PMIA ======================= */
+/* ======================= SIMULATEUR LANGLOIS — 2nde PMIA (v2) ======================= */
 const REF_PMIA={
  'CC1.1':"Décoder l'organisation de l'installation (structurelle, fonctionnelle, temporelle)",
- 'CC2.1':"Approvisionner et préparer les installations, les matériels et les produits et accessoires",
- 'CC2.2':"Préparer les documents nécessaires à la maintenance de l'installation, organiser son intervention",
  'CC2.3':"Identifier les risques pour les biens et les personnes",
  'CC2.4':"Mettre en œuvre et vérifier les mesures de prévention associées aux risques identifiés",
  'CC3.1':"Piloter une installation, des modules de l'installation, en mode normal",
  'CC3.2':"Piloter une installation ou une partie en phase transitoire (mise à l'arrêt, remise en service)",
- 'CC3.3':"Assurer le suivi de la production (analyse des indicateurs, paramètres…)",
- 'CC4.1':"Réaliser des interventions de maintenance de niveau 1 (inspection, surveillance…)",
- 'CC4.2':"Réaliser des interventions de maintenance de niveau 2 (dépose, repose d'une pièce d'usure, maintenance préventive)",
- 'CC5.1':"Adopter une démarche éco-responsable",
- 'CC6.1':"Communiquer à l'écrit et/ou à l'oral dans son environnement professionnel",
- 'CC6.2':"Utiliser les outils numériques et informatiques"};
+ 'CC4.1':"Réaliser des interventions de maintenance de niveau 1 (inspection, surveillance…)"};
+const fE=(t,o={})=>({e:{t,a:o.a||'13',b:o.b||'14',...o},I:{reps:[o.rep||'']}});
+const sImg=(E,w=120)=>`<svg class="qimg" width="${w}" height="78" viewBox="0 0 ${w} 78" font-family="Inter,Arial,sans-serif">${sym(E,w-46,4,false,false)}</svg>`;
 
-/* ---------- symboles pour les questions ---------- */
-const fE=(t,o={})=>({e:{t,a:o.a||'13',b:o.b||'14',...o},I:{reps:['']}});
-const sImg=E=>`<svg class="qimg" width="120" height="78" viewBox="0 0 120 78" font-family="Inter,Arial,sans-serif">${sym(E,74,4,false,false)}</svg>`;
+/* ---------- fiches ressources ---------- */
+const RES={
+ R0:{t:'La sécurité électrique',h:`<p><b>Très basse tension (TBT)</b> : jusqu'à 50 V~. Les alimentations 24 V~ et 24 V= de la table sont en TBT : peu dangereuses pour le corps.</p><p><b>Basse tension</b> : le réseau 230 V / 400 V. Un contact peut <b>électriser</b> (blessure) ou <b>électrocuter</b> (mort).</p><h4>Les règles de l'atelier</h4><ul><li>Je câble <b>toujours hors tension</b> : alimentation coupée (M/A sur arrêt).</li><li>Je mets sous tension seulement pour essayer, sans toucher aux fils.</li><li>En entreprise, il faut une <b>habilitation électrique</b> pour travailler sur une installation.</li></ul><h4>Couleurs des conducteurs</h4><table><tr><td><i class="sw2" style="background:linear-gradient(90deg,#2f9e44 50%,#f5d000 50%)"></i></td><td><b>Vert/jaune</b> : conducteur de protection (PE, la terre). Toujours !</td></tr><tr><td><i class="sw2" style="background:#1f5fd0"></i></td><td><b>Bleu</b> : neutre.</td></tr><tr><td><i class="sw2" style="background:#222"></i></td><td><b>Noir, marron, gris</b> : phases (puissance).</td></tr><tr><td><i class="sw2" style="background:#d0202a"></i></td><td><b>Rouge</b> : souvent utilisé pour la commande en 24 V.</td></tr></table><h4>L'arrêt d'urgence</h4><p>Bouton « coup de poing » <b>rouge sur fond jaune</b>. On frappe dessus en cas de danger : tout s'arrête. Il reste enfoncé jusqu'à ce qu'on le déverrouille (clé).</p>`},
+ R1:{t:'Le circuit électrique',h:`<p>Un circuit électrique contient au minimum :</p><ul><li>une <b>alimentation</b> (ici T1, 24 V~) qui fournit l'énergie ;</li><li>un <b>récepteur</b> qui l'utilise (ici le voyant H1, qui s'allume) ;</li><li>des <b>fils</b> (conducteurs) qui les relient.</li></ul><h4>La boucle</h4><p>Le courant sort d'une borne de T1, traverse le récepteur, et <b>revient à l'autre borne</b> de T1. Si la boucle est coupée quelque part (fil débranché, contact ouvert), le courant ne passe plus : c'est un <b>circuit ouvert</b>.</p><p class="ex">T1 borne 1 → H1 (X1) … H1 (X2) → T1 borne 2</p><h4>Le schéma développé</h4><p>On dessine l'alimentation par deux traits horizontaux : en haut la borne 1, en bas la borne 2. Les appareils sont dessinés verticalement entre les deux, le récepteur en bas.</p>${'{SCH:P_A3}'}<h4>Les repères</h4><p>Chaque appareil a un repère : <b>T</b> transformateur (alimentation), <b>H</b> voyant, <b>S</b> bouton, <b>KM</b> contacteur. Chaque borne a un numéro écrit à côté de la douille.</p>`},
+ R2:{t:'Les contacts NO et NF',h:`<p>Un bouton poussoir (repère <b>S</b>) contient un ou plusieurs <b>contacts</b>. « Au repos » veut dire : quand on n'appuie pas.</p><div class="sy">${sImg(fE('c',{act:'bp'}))}<p><b>Contact NO</b> (normalement ouvert)<br>Au repos : ouvert, le courant ne passe pas.<br>Appuyé : fermé, le courant passe.<br>Bornes <b>13-14</b> (les unités 3-4).</p></div><div class="sy">${sImg(fE('c',{act:'bp',nc:1,a:'11',b:'12'}))}<p><b>Contact NF</b> (normalement fermé)<br>Au repos : fermé, le courant passe.<br>Appuyé : ouvert, le courant ne passe plus.<br>Bornes <b>11-12</b> (les unités 1-2).</p></div><h4>Sur la boîte S1 / S2 / H1</h4><ul><li><b>S1</b>, bouton rouge « Arrêt » : contact <b>NF</b> 11-12.</li><li><b>S2</b>, bouton noir « Marche » : contact <b>NO</b> 13-14.</li><li><b>H1</b>, voyant : bornes X1-X2.</li></ul><p>Le pointillé sur le symbole représente l'action du doigt sur le bouton.</p>`},
+ R3:{t:'Les fonctions ET et OU',h:`<h4>En série = fonction ET</h4><p>Deux contacts l'un <b>après</b> l'autre : le courant doit traverser les deux. Le voyant s'allume si on appuie sur S2 <b>ET</b> sur S3.</p>${'{SCH:B_B04}'}<table class="tv"><tr><th>S2</th><th>S3</th><th>H1</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table><h4>En parallèle = fonction OU</h4><p>Deux contacts <b>côte à côte</b>, reliés aux deux bouts : le courant passe par l'un ou par l'autre. Le voyant s'allume si on appuie sur S2 <b>OU</b> sur S3 (ou les deux).</p>${'{SCH:B_B05}'}<table class="tv"><tr><th>S2</th><th>S3</th><th>H1</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td><b>1</b></td></tr><tr><td>0</td><td>1</td><td><b>1</b></td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table><p>Astuce câblage : en parallèle, on relie les bornes d'entrée ensemble (13 avec 13) et les bornes de sortie ensemble (14 avec 14).</p>`},
+ R4:{t:'Le contacteur',h:`<p>Le contacteur (repère <b>KM</b>) est un interrupteur commandé à distance par une <b>bobine</b> (un électroaimant).</p><div class="sy">${sImg(fE('coil',{a:'A1',b:'A2'}))}<p><b>Bobine A1-A2</b> : sur la table, elle s'alimente en <b>24 V~</b>.<br>Bobine alimentée → le contacteur <b>colle</b>.<br>Plus de courant → il <b>se relâche</b>.</p></div><h4>Quand il colle, TOUS ses contacts changent d'état</h4><ul><li>Contacts de <b>puissance</b> 1-2, 3-4, 5-6 (douilles noires) : pour le moteur.</li><li>Contacts <b>auxiliaires NO</b> 13-14 et 53-54 : se <b>ferment</b>.</li><li>Contact <b>auxiliaire NF</b> 61-62 : s'<b>ouvre</b>.</li></ul><p>Rappel : chiffre des unités <b>3-4 = NO</b>, <b>1-2 = NF</b>.</p><div class="sy">${sImg(fE('c',{act:'relay',a:'53',b:'54',rep:'KM1'}))}<p>Contact NO de KM1 : on le dessine sans bouton (c'est la bobine qui le fait bouger), avec le repère KM1.</p></div>`},
+ R5:{t:'Marche / Arrêt avec auto-maintien',h:`<p>Avec un simple bouton Marche, KM1 se relâche dès qu'on lâche le bouton. Pour qu'il <b>reste collé</b>, on ajoute l'<b>auto-maintien</b>.</p>${'{SCH:B_B09}'}<h4>Comment ça marche</h4><ol><li>J'appuie sur <b>S2</b> (Marche) : la bobine KM1 est alimentée, KM1 colle.</li><li>Son contact <b>KM1 13-14</b> se ferme. Il est câblé <b>en parallèle sur S2</b> : il prend le relais.</li><li>Je relâche S2 : le courant passe par KM1 13-14, KM1 <b>reste collé</b>.</li><li>J'appuie sur <b>S1</b> (Arrêt, contact NF <b>en série</b> en haut) : le circuit est coupé, KM1 se relâche, et 13-14 s'ouvre.</li></ol><h4>À retenir</h4><ul><li>Arrêt : NF, en <b>série</b>, en tête du circuit. Il est <b>prioritaire</b>.</li><li>Marche : NO.</li><li>Auto-maintien : contact NO de KM1 en <b>parallèle</b> sur la Marche.</li><li>Après une coupure de courant, rien ne redémarre seul : c'est une sécurité.</li></ul>`},
+ R6:{t:'Le multimètre',h:`<h4>Choisir la bonne position</h4><table><tr><td><b>V~</b></td><td>Tension alternative (T1 : 24 V~, réseau 230/400 V).</td></tr><tr><td><b>V=</b></td><td>Tension continue (alimentation 24 V=).</td></tr><tr><td><b>Ω</b></td><td>Résistance. Toujours <b>hors tension</b>.</td></tr><tr><td><b>)))</b></td><td>Continuité : il <b>bipe</b> si le courant peut passer (fil ou contact fermé). Hors tension.</td></tr></table><h4>Les pointes</h4><ul><li>Pointe <b>noire</b> : douille <b>COM</b>.</li><li>Pointe <b>rouge</b> : douille <b>VΩ</b>.</li><li>On pose les deux pointes sur les deux bornes à mesurer (on fait glisser chaque pointe sur une douille).</li></ul><h4>Lire l'afficheur</h4><ul><li><b>24,0 V</b> : il y a 24 volts entre les pointes.</li><li><b>0,00 V</b> : pas de tension.</li><li><b>OL</b> : circuit ouvert (résistance trop grande), le courant ne peut pas passer.</li><li><b>0,0 Ω</b> + bip : continuité, le courant passe.</li></ul>`}};
 
-/* ---------- postes de travail (modules + fils) ---------- */
-const POS={T:['ALIM_AC',40,60,['T1']],B:['ORG8',300,40,['S1','S2','H1']],K:['C12',520,40,['KM1']],U:['ORG6',40,250,['S0']],F:['T6',800,40,['F1']]};
-const POSM={T:['ALIM_AC',40,60,['T1']],R:['RESEAU',720,40,['QF1']],Q:['SE3',740,280,['Q1']],U:['ORG6',300,60,['S0']],B:['ORG8',490,60,['S1','S2','H1']],K:['C12',1060,280,['KM1']],F:['T6',1070,680,['F1']],M:['MOT',740,640,['M1']]};
-const BL='#1f5fd0',NO='#222222';
-const W_AM=[['T','1','B','11'],['B','12','B','13'],['B','14','K','A1'],['B','13','K','13'],['K','14','K','A1'],['K','A2','T','2',BL],['B','12','K','53'],['K','54','B','X1'],['B','X2','T','2',BL]];
-const W_SEC=[['T','1','U','11'],['U','12','F','95'],['F','96','B','11'],...W_AM.slice(1)];
-const W_PW=[['R','L1','Q','1',NO],['R','L2','Q','3',NO],['R','L3','Q','5',NO],['R','N','Q','N1',BL],['Q','2','K','1',NO],['Q','4','K','3',NO],['Q','6','K','5',NO],['K','2','F','1',NO],['K','4','F','3',NO],['K','6','F','5',NO],['F','2','M','U1','#7a4a1f'],['F','4','M','V1',NO],['F','6','M','W1','#8a8f96'],['M','W2','M','U2',NO],['M','U2','M','V2',NO],['R','PE','M','PE','gy']];
-function poste(keys,wires=[],st={},pos=POS){let n=1;const ids={},I=[];for(const k of keys){const [d,x,y,r]=pos[k];const id='m'+(n++);ids[k]=id;I.push({id,def:d,x,y,reps:r.slice(),st:{...DEFS[d].init(),...(st[k]||{})}})}
-  return JSON.stringify({INST:I,WIRES:wires.map(([a,ta,b,tb,c])=>({id:'w'+(n++),a:ids[a]+':'+ta,b:ids[b]+':'+tb,c:c||'#d0202a'})),NID:n+1})}
+/* ---------- postes de travail ---------- */
+function poste2(mods,wires=[],st={}){let x=40,y=60,rowH=0,n=1;const I=[],by={};
+  for(const [d,reps] of mods){const D=DEFS[d];if(x+D.w>1320&&x>40){x=40;y+=rowH+80;rowH=0}const id='m'+(n++);I.push({id,def:d,x,y,reps:reps.slice(),st:{...D.init(),...(st[reps[0]]||{})}});reps.forEach(r=>by[r]=id);x+=D.w+50;rowH=Math.max(rowH,D.h)}
+  const W=wires.map(([a,b,c])=>{const [ra,ta]=a.split(':'),[rb,tb]=b.split(':');return {id:'w'+(n++),a:by[ra]+':'+ta,b:by[rb]+':'+tb,c:c||'#d0202a'}});
+  return JSON.stringify({INST:I,WIRES:W,NID:n+1})}
+const BL='#1f5fd0',NO='#222222',GY='gy';
+const M_T=['ALIM_AC',['T1']],M_B=['ORG8',['S1','S2','H1']],M_B2=['ORG8',['S3','S4','H2']],M_P=['ORG3',['S3']],M_K=['C12',['KM1']],M_U=['ORG6',['S0']],M_F=['T6',['F1']],M_C=['ORG10',['S3']],M_R=['RESEAU',['QF1']],M_Q=['SE3',['Q1']],M_M=['MOT',['M1']];
+const AM=[['T1:1','S1:11'],['S1:12','S2:13'],['S2:14','KM1:A1'],['S2:13','KM1:13'],['KM1:14','KM1:A1'],['KM1:A2','T1:2',BL],['S1:12','KM1:53'],['KM1:54','H1:X1'],['H1:X2','T1:2',BL]];
+const AMS=[['T1:1','S0:11'],['S0:12','F1:95'],['F1:96','S1:11'],...AM.slice(1)];
+const PWR=[['QF1:L1','Q1:1',NO],['QF1:L2','Q1:3',NO],['QF1:L3','Q1:5',NO],['Q1:2','KM1:1',NO],['Q1:4','KM1:3',NO],['Q1:6','KM1:5',NO],['KM1:2','F1:1',NO],['KM1:4','F1:3',NO],['KM1:6','F1:5',NO],['F1:2','M1:U1',NO],['F1:4','M1:V1',NO],['F1:6','M1:W1',NO],['M1:W2','M1:U2',NO],['M1:U2','M1:V2',NO],['QF1:PE','M1:PE',GY]];
+const ON={S2:1},OFF={S2:0};
+const tapS=(r)=>[{d:r+' appuyé',a:{[r]:1}},{d:r+' relâché',a:{[r]:0}}];
+const scAM=[...tapS('S2'),{d:'S1 appuyé (Arrêt)',a:{S1:1}},{d:'S1 relâché',a:{S1:0}},{d:'S1 et S2 appuyés ensemble',a:{S1:1,S2:1}},{d:'S1 et S2 relâchés',a:{S1:0,S2:0}},{d:'S2 appuyé puis relâché',a:{S2:1},then:{S2:0}},{d:'T1 coupé puis remis en marche',a:{T1:0},then:{T1:1}}];
 
-/* ---------- banc d'essai : on manœuvre l'installation sans toucher au travail de l'élève ---------- */
-const OK=(l,ok,h,k)=>({l,ok:!!ok,h,k:!!k});
-function banc(fn){
-  QUIET=true;const save=INST.map(I=>[I,JSON.parse(JSON.stringify(I.st))]);let r;
-  try{
-    const by=d=>{const c=INST.filter(I=>I.def===d);if(c.length<2)return c[0];return c.map(I=>[I,WIRES.filter(w=>w.a.startsWith(I.id+':')||w.b.startsWith(I.id+':')).length]).sort((a,b)=>b[1]-a[1])[0][0]};
-    const H={by,
-      rest(){for(const I of INST){const s=I.st;s.p0=0;s.p1=0;s.au=0;s.pulled=0;s.tdone=0;s.tt=0;s.chat=0;if(I.def==='ORG10')s.on=0;if(I.def==='T6'){s.trip=0;s.th=0}if(I.def==='MOT'){if(s.state!=='burnt')s.state='stop';s.ovl=0}if(I.def.startsWith('ALIM'))s.trip=0}settle()},
-      power(on){for(const I of INST){if(I.def.startsWith('ALIM')){I.st.on=on?1:0;I.st.trip=0}if(I.def==='RESEAU'||I.def==='SE3')I.st.on=on?1:0}settle()},
-      set(d,k,v){const I=by(d);if(I){I.st[k]=v;settle()}},
-      tap(d,k){H.set(d,k,1);H.set(d,k,0)},
-      km(){const I=by('C12');return !!(I&&I.st.pulled)},
-      lamp(){const I=by('ORG8');return !!(I&&!I.st.lburnt&&I.st.lv>12)},
-      mot(){const I=by('MOT');return I?I.st.state:'none'},
-      short(){return INST.some(I=>I.def.startsWith('ALIM')&&I.st.trip)},
-      net(d,t){const I=by(d);return I?NET[I.id+':'+t]:undefined},
-      burnt(){return INST.some(I=>I.st.burnt||I.st.lburnt||I.st.state==='burnt')},
-      chat(){return INST.some(I=>I.st.chat)}};
-    r=fn(H);
-  } catch(e){console.error(e);r=[OK('Vérification impossible : '+e.message,false)]}
-  finally{for(const [I,s] of save)I.st=s;settle();QUIET=false}
-  return r;
-}
-const need=(H,list)=>{const m=list.filter(d=>!H.by(d)).map(d=>DEFS[d].name);return m.length?[OK('Modules présents sur le plan de travail',false,'Il manque : '+m.join(', ')+'. Cliquez sur « Réinitialiser » pour retrouver le poste de départ.')]:null};
-
-/* ---------- contenu ---------- */
+/* ---------- PARCOURS GUIDÉ ---------- */
 const LEVELS=[
-{t:'Découvrir le matériel',obj:'Reconnaître les modules de la table, leurs symboles, leurs repères et les règles de sécurité.',acts:[
- {id:'A1',type:'qcm',t:'Les composants et leurs symboles',C:['CC1.1'],intro:'Chaque module de la table a un symbole normalisé et un repère (S, H, KM, F, Q, M…). Aidez-vous de la bibliothèque à gauche.',qs:[
-  {q:'Ce symbole représente :',img:sImg(fE('c',{act:'bp'})),o:['Un bouton poussoir à contact NF (fermé au repos)','Un bouton poussoir à contact NO (ouvert au repos)','Un voyant','Une bobine'],a:1,x:'Le contact est ouvert au repos et le trait pointillé avec le « crochet » représente la commande par poussoir.'},
-  {q:'Au repos (sans appui), ce contact est :',img:sImg(fE('c',{act:'bp',nc:1,a:'11',b:'12'})),o:['Ouvert','Fermé'],a:1,x:'NF = normalement fermé : le courant passe au repos et il est coupé quand on appuie.'},
-  {q:'Ce symbole représente :',img:sImg(fE('lamp',{a:'X1',b:'X2'})),o:['Un moteur','Un voyant','Un fusible','Une bobine de contacteur'],a:1,x:'Un rond barré d\'une croix : c\'est un voyant (repère H).'},
-  {q:'Quel est le repère normalisé d\'un voyant ?',o:['S','H','KM','F'],a:1,x:'H pour les appareils de signalisation (voyants).'},
-  {q:'Le repère KM désigne :',o:['Un bouton poussoir','Un contacteur','Un moteur','Un relais thermique'],a:1,x:'KM = contacteur (KA = contacteur auxiliaire).'},
-  {q:'Les bornes de la bobine d\'un contacteur sont repérées :',img:sImg(fE('coil',{a:'A1',b:'A2'})),o:['1 et 2','13 et 14','A1 et A2','95 et 96'],a:2,x:'La bobine se repère toujours A1-A2.'},
-  {q:'Le contact auxiliaire 13-14 d\'un contacteur est :',o:['NF (fermé au repos)','NO (ouvert au repos)'],a:1,x:'Chiffre des unités 3-4 → contact NO ; 1-2 → contact NF. Le chiffre des dizaines est un numéro d\'ordre.'},
-  {q:'Le contact auxiliaire 61-62 est :',o:['NO (ouvert au repos)','NF (fermé au repos)'],a:1,x:'Unités 1-2 → contact NF.'},
-  {q:'Quel module protège le moteur contre les surcharges ?',o:['Le sectionneur Q1','Le relais thermique F1','Le contacteur KM1','Le bouton Arrêt'],a:1,x:'Le relais thermique (repère F) surveille le courant du moteur et ouvre son contact 95-96 en cas de surcharge.'}]},
- {id:'A2',type:'qcm',t:'La sécurité électrique',C:['CC2.3'],intro:'Avant de toucher une installation électrique, il faut connaître les risques.',qs:[
-  {q:'Les alimentations 24 V de la table sont en :',o:['Très basse tension (TBT : jusqu\'à 50 V~)','Basse tension','Haute tension'],a:0,x:'24 V~ fait partie de la très basse tension : le risque est faible, mais les bonnes habitudes se prennent dès maintenant.'},
-  {q:'Avant de câbler ou de modifier un câblage, je dois :',o:['Laisser sous tension pour tester au fur et à mesure','Couper l\'alimentation','Prévenir le professeur une fois terminé'],a:1,x:'On câble toujours hors tension. Le simulateur vous signale (et pénalise) un câblage sous tension.'},
-  {q:'Le conducteur vert/jaune est :',o:['Le neutre','Une phase','Le conducteur de protection (PE, la terre)'],a:2,x:'Vert/jaune est réservé au conducteur de protection PE.'},
-  {q:'Le conducteur de neutre est en général de couleur :',o:['Bleu','Noir','Vert/jaune','Rouge'],a:0,x:'Le neutre est bleu clair.'},
-  {q:'L\'arrêt d\'urgence sert à :',o:['Démarrer la machine plus vite','Arrêter la machine en cas de danger','Régler la vitesse du moteur'],a:1,x:'Coup de poing rouge sur fond jaune : il coupe la commande et reste enfoncé jusqu\'au déverrouillage.'},
-  {q:'Toucher un conducteur du réseau 400 V expose à :',o:['Aucun risque','Un risque d\'électrisation ou d\'électrocution','Seulement une petite décharge sans danger'],a:1,x:'Au-delà de 50 V~, le contact peut être mortel.'},
-  {q:'Pour travailler sur une installation électrique en entreprise, il faut :',o:['Une habilitation électrique adaptée','Seulement des gants','Rien de particulier'],a:0,x:'L\'employeur délivre une habilitation (B0, BS, B1V…) après une formation.'}]}]},
-{t:'Premier circuit : un voyant',obj:'Câbler une boucle simple et réaliser vos premières mesures au multimètre.',acts:[
- {id:'B1',type:'cab',t:'Allumer un voyant avec un bouton',C:['CC1.1','CC2.4'],pts:4,ws:()=>poste(['T','B']),
-  intro:'Avec l\'alimentation <b>T1 (24 V~)</b> et la boîte <b>S1 / S2 / H1</b>, câblez le circuit pour que <b>le voyant H1 s\'allume tant qu\'on appuie sur le bouton Marche S2</b>.',
-  tips:['Câblez <b>hors tension</b> (interrupteur M/A de T1 sur arrêt).','Le courant fait une boucle : T1 borne 1 → contact S2 (13-14) → voyant H1 (X1-X2) → T1 borne 2.','Puis mettez sous tension et essayez avant de cliquer sur « Vérifier ».'],
-  corr:'T1 (1) → S2 (13) ; S2 (14) → H1 (X1) ; H1 (X2) → T1 (2).',
-  test:H=>need(H,['ALIM_AC','ORG8'])||(H.rest(),H.power(1),[
-   OK('Mise sous tension sans court-circuit',!H.short(),'La protection de T1 a déclenché : un fil relie directement les deux bornes de T1 ?'),
-   OK('Au repos, H1 est éteint',!H.lamp(),'H1 est allumé sans appui : il est alimenté sans passer par le contact de S2.'),
-   (H.set('ORG8','p1',1),OK('S2 appuyé : H1 s\'allume',H.lamp(),'La boucle n\'est pas fermée : T1 (1) → S2 (13-14) → H1 (X1-X2) → T1 (2).',1)),
-   (H.set('ORG8','p1',0),OK('S2 relâché : H1 s\'éteint',!H.lamp(),'H1 reste allumé : il ne dépend pas du bouton S2.'))])},
- {id:'B2',type:'mes',t:'Mesurer la tension de l\'alimentation',C:['CC4.1'],ws:()=>poste(['T']),
-  intro:'Mesurez la tension délivrée par <b>T1</b> entre ses bornes 1 et 2.',
-  tips:['Affichez le multimètre (bouton « Multimètre » en haut).','Choisissez le bon calibre : la tension est alternative.','Mettez T1 en marche, posez la pointe rouge et la pointe noire sur les douilles, puis notez la valeur affichée.'],
-  m:{at:[['ALIM_AC','1'],['ALIM_AC','2']],modes:['V~'],cond:{alim:1},v:24,tol:2,unit:'V'},
-  qs:[{q:'Pourquoi choisir le calibre V~ et pas V= ?',o:['Parce que T1 délivre une tension alternative (~)','Parce que la tension est continue','Le calibre n\'a pas d\'importance'],a:0,x:'Le symbole ~ indique une tension alternative ; = indique une tension continue.'}]},
- {id:'B3',type:'mes',t:'Contrôler un bouton à l\'ohmmètre',C:['CC4.1','CC2.4'],ws:()=>poste(['B']),
-  intro:'Hors tension, contrôlez le contact <b>13-14 du bouton Marche S2</b> au repos avec l\'ohmmètre (Ω) ou le testeur de continuité ()))).',
-  tips:['Une résistance se mesure toujours hors tension.','« OL » signifie que le circuit est ouvert (résistance trop grande pour être mesurée).'],
-  m:{at:[['ORG8','13'],['ORG8','14']],modes:['Ω',')))'],cond:{},v:'OL',unit:'Ω'},
-  qs:[{q:'Si on appuyait sur S2 pendant la mesure, l\'ohmmètre afficherait :',o:['OL','Environ 0 Ω (et le testeur bipe)','24 V'],a:1,x:'Contact fermé = résistance quasi nulle = continuité.'}]}]},
-{t:'Le contacteur',obj:'Comprendre la bobine et les contacts d\'un contacteur, le commander et lire un chronogramme.',acts:[
- {id:'C1',type:'qcm',t:'Le fonctionnement du contacteur',C:['CC1.1'],intro:'Le contacteur KM1 est un interrupteur commandé à distance par sa bobine.',qs:[
-  {q:'Quand la bobine A1-A2 est alimentée :',o:['Les contacts NO se ferment et les contacts NF s\'ouvrent','Rien ne change','Les contacts NO s\'ouvrent'],a:0,x:'La bobine attire la partie mobile : tous les contacts changent d\'état.'},
-  {q:'Les bobines des contacteurs de la table s\'alimentent en :',o:['24 V~','230 V','400 V'],a:0,x:'C\'est écrit sur l\'étiquette : « Bobine 24 Volt Alternatif ».'},
-  {q:'Les contacts de puissance 1-2, 3-4, 5-6 servent à :',o:['Alimenter le moteur','Alimenter la bobine','Allumer le voyant'],a:0,x:'Ce sont les gros contacts qui laissent passer le courant du moteur.'},
-  {q:'Que se passe-t-il si on alimente une bobine 24 V~ en 230 V ?',o:['Elle fonctionne normalement','Elle grille','Elle colle plus vite sans risque'],a:1,x:'La tension est presque 10 fois trop forte : la bobine chauffe et grille. Essayez-le dans le simulateur !'},
-  {q:'Le contact 53-54 de KM1 s\'utilise dans :',o:['Le circuit de commande ou de signalisation','Le circuit de puissance du moteur'],a:0,x:'Les contacts auxiliaires (13-14, 53-54, 61-62) servent à la commande et à la signalisation.'}]},
- {id:'C2',type:'cab',t:'Commander un contacteur',C:['CC1.1','CC3.1'],pts:5,ws:()=>poste(['T','B','K']),
-  intro:'Câblez pour que <b>KM1 colle tant qu\'on appuie sur S2</b> (Marche), et que <b>H1 s\'allume quand KM1 est collé</b> grâce à un contact NO de KM1.',
-  tips:['Branche 1 : T1 (1) → S2 (13-14) → bobine KM1 (A1-A2) → T1 (2).','Branche 2 : T1 (1) → contact KM1 53-54 → H1 (X1-X2) → T1 (2).','Les deux branches sont en parallèle sur T1.'],
-  corr:'T1 (1) → S2 (13) ; S2 (14) → KM1 (A1) ; KM1 (A2) → T1 (2) ; T1 (1) → KM1 (53) ; KM1 (54) → H1 (X1) ; H1 (X2) → T1 (2).',
-  test:H=>{const n=need(H,['ALIM_AC','ORG8','C12']);if(n)return n;H.rest();H.power(1);const K=H.by('C12'),B=H.by('ORG8');const hx=[NET[B.id+':X1'],NET[B.id+':X2']];return [
-   OK('Mise sous tension sans court-circuit',!H.short(),'La protection de T1 a déclenché : court-circuit.'),
-   OK('Au repos, KM1 est relâché et H1 éteint',!H.km()&&!H.lamp(),'KM1 ou H1 fonctionne sans appui : un élément est alimenté directement.'),
-   (H.set('ORG8','p1',1),OK('S2 appuyé : KM1 colle',H.km(),'La bobine A1-A2 doit être alimentée à travers S2 (13-14).',1)),
-   OK('KM1 collé : H1 s\'allume',H.lamp(),'H1 doit être alimenté à travers un contact NO de KM1 (53-54 ou 13-14).',1),
-   OK('H1 est commandé par un contact NO de KM1',['13','14','53','54'].some(t=>hx.includes(NET[K.id+':'+t])),'H1 ne passe pas par un contact de KM1 : branchez-le à travers 53-54.',1),
-   (H.set('ORG8','p1',0),OK('S2 relâché : KM1 se relâche et H1 s\'éteint',!H.km()&&!H.lamp(),'KM1 reste collé : ici on ne veut pas d\'auto-maintien.'))]}},
- {id:'C3',type:'mes',t:'Mesurer la résistance de la bobine',C:['CC4.1'],ws:()=>poste(['K']),
-  intro:'Hors tension, mesurez la résistance de la <b>bobine de KM1</b>.',
-  tips:['Calibre Ω, pointes sur A1 et A2.'],
-  m:{at:[['C12','A1'],['C12','A2']],modes:['Ω'],cond:{},v:10,tol:1.5,unit:'Ω'},
-  qs:[{q:'Une bobine coupée (fil interrompu) afficherait :',o:['OL','0 Ω','24 V'],a:0,x:'Fil coupé = circuit ouvert = OL. C\'est un contrôle classique de maintenance.'}]},
- {id:'C4',type:'chr',t:'Chronogramme : commande à impulsion',C:['CC1.1'],pts:3,
-  intro:'Avec le montage de l\'activité précédente (KM1 colle tant qu\'on appuie sur S2), complétez l\'état de KM1. Cliquez sur les cases pour les mettre à 1.',
-  ins:[{l:'S2 Marche',v:[0,0,1,1,0,0,1,0,0,1,1,0]}],outs:['KM1'],calc:(i,v)=>[v[0][i]]},
- ]},
-{t:'Marche / Arrêt avec auto-maintien',obj:'Câbler, piloter et décrire dans le temps le circuit de base de toute machine.',acts:[
- {id:'D1',type:'chr',t:'Chronogramme : Marche / Arrêt',C:['CC1.1'],pts:4,
-  intro:'Circuit avec auto-maintien : <b>S2 (Marche)</b> fait coller KM1, qui reste collé quand on relâche S2 ; <b>S1 (Arrêt)</b> le relâche. L\'arrêt est <b>prioritaire</b>. H1 s\'allume quand KM1 est collé. Complétez KM1 et H1.',
-  ins:[{l:'S1 Arrêt',v:[0,0,0,0,0,1,0,0,0,0,1,0,0]},{l:'S2 Marche',v:[0,1,0,0,0,0,0,1,1,0,1,0,0]}],outs:['KM1','H1'],
-  calc:(i,v,prev)=>{const k=v[0][i]?0:(v[1][i]||(prev?prev[0]:0))?1:0;return [k,k]}},
- {id:'D2',type:'cab',t:'Câbler la Marche / Arrêt',C:['CC1.1','CC3.1'],pts:6,ws:()=>poste(['T','B','K']),
-  intro:'Câblez la commande de KM1 avec <b>auto-maintien</b> : S2 met en marche, S1 arrête, et H1 signale que KM1 est collé.',
-  tips:['S1 (NF 11-12) en série en tête du circuit.','Le contact KM1 13-14 se câble en parallèle sur S2 (13-14) : c\'est l\'auto-maintien.','H1 passe par le contact KM1 53-54.','Ouvrez l\'onglet « Schéma de commande » pour contrôler votre câblage.'],
-  corr:'T1 (1) → S1 (11) ; S1 (12) → S2 (13) ; S2 (14) → KM1 (A1) ; KM1 (A2) → T1 (2) ; S2 (13) → KM1 (13) ; KM1 (14) → KM1 (A1) ; S1 (12) → KM1 (53) ; KM1 (54) → H1 (X1) ; H1 (X2) → T1 (2).',
-  test:H=>need(H,['ALIM_AC','ORG8','C12'])||amTests(H)},
- {id:'D3',type:'qcm',t:'Piloter le système',C:['CC3.1','CC3.2'],intro:'Mettez votre montage sous tension et pilotez-le avant de répondre.',qs:[
-  {q:'À quoi sert le contact d\'auto-maintien KM1 13-14 ?',o:['À garder KM1 alimenté quand on relâche le bouton Marche','À arrêter le moteur','À allumer le voyant'],a:0,x:'Il « remplace » le bouton Marche une fois que KM1 a collé.'},
-  {q:'Le bouton Arrêt S1 est câblé :',o:['En série, avec son contact NF','En parallèle, avec son contact NO'],a:0,x:'En série et NF : en l\'ouvrant, il coupe toute la commande.'},
-  {q:'Si on appuie en même temps sur Marche et sur Arrêt :',o:['KM1 colle','KM1 ne colle pas : l\'arrêt est prioritaire','KM1 bat (colle et décolle)'],a:1,x:'Le contact NF de S1 est en tête : il coupe aussi la branche Marche.'},
-  {q:'Après une coupure de courant, quand la tension revient :',o:['Le moteur redémarre tout seul','Rien ne redémarre : il faut réappuyer sur Marche'],a:1,x:'C\'est une sécurité : l\'auto-maintien a été perdu pendant la coupure. Une machine ne doit pas redémarrer seule.'}]}]},
-{t:'La sécurité : AU, relais thermique, consignation',obj:'Mettre en œuvre les mesures de prévention : arrêt d\'urgence, protection du moteur, consignation.',acts:[
- {id:'E1',type:'ord',t:'Les étapes de la consignation',C:['CC2.4'],
-  intro:'Avant d\'intervenir, on <b>consigne</b> l\'installation. Remettez les étapes dans l\'ordre avec les flèches.',
-  steps:['Séparer l\'installation de toute source d\'énergie (ouvrir le sectionneur)','Condamner l\'appareil de séparation en position ouverte (cadenas, pancarte)','Identifier l\'installation sur le lieu de travail','Vérifier l\'absence de tension (VAT) au plus près de l\'intervention','Mettre à la terre et en court-circuit (si nécessaire)'],start:[2,0,4,1,3]},
- {id:'E2',type:'cab',t:'Ajouter l\'arrêt d\'urgence et le relais thermique',C:['CC2.4','CC3.2'],pts:6,ws:()=>poste(['T','U','B','K','F'],W_AM),
-  intro:'Le circuit Marche / Arrêt est déjà câblé. Ajoutez en série, en tête du circuit, <b>l\'arrêt d\'urgence S0</b> (11-12) et le <b>contact 95-96 du relais thermique F1</b>.',
-  tips:['Coupez T1 avant de modifier le câblage.','Supprimez le fil T1 (1) → S1 (11) : clic droit dessus.','Nouveau chemin : T1 (1) → S0 (11-12) → F1 (95-96) → S1 (11).','Testez : AU enfoncé, puis déverrouillé ; F1 déclenché (réglez Ir au minimum et simulez une surcharge… ou faites-le dans l\'activité « Démarrer un moteur »).'],
-  corr:'Retirer T1 (1) → S1 (11). Ajouter : T1 (1) → S0 (11) ; S0 (12) → F1 (95) ; F1 (96) → S1 (11).',
-  test:H=>{const n=need(H,['ALIM_AC','ORG6','ORG8','C12','T6']);if(n)return n;H.rest();H.power(1);const r=[OK('Mise sous tension sans court-circuit',!H.short(),'Court-circuit sur T1.')];
-   H.tap('ORG8','p1');r.push(OK('Marche : KM1 colle et reste collé',H.km(),'La marche avec auto-maintien ne fonctionne plus : vérifiez le chemin jusqu\'à S1 (11).',1));
-   H.set('ORG6','au',1);r.push(OK('Arrêt d\'urgence enfoncé : KM1 se relâche',!H.km(),'S0 doit être en série en tête du circuit (contact NF 11-12).',1));
-   H.tap('ORG8','p1');r.push(OK('AU enfoncé + Marche : KM1 reste relâché',!H.km(),'Tant que l\'AU est enfoncé, rien ne doit pouvoir démarrer.'));
-   H.set('ORG6','au',0);r.push(OK('AU déverrouillé : pas de redémarrage seul',!H.km(),'Déverrouiller l\'AU ne doit jamais redémarrer la machine.'));
-   H.tap('ORG8','p1');const ok=H.km();H.set('T6','trip',1);r.push(OK('F1 déclenché : KM1 se relâche',ok&&!H.km(),'Le contact 95-96 de F1 doit être en série dans la commande.',1));
-   H.set('T6','trip',0);r.push(OK('F1 réarmé : pas de redémarrage seul',!H.km(),'Le réarmement de F1 ne doit pas redémarrer la machine.'));
-   H.tap('ORG8','p1');H.tap('ORG8','p0');r.push(OK('Le bouton Arrêt S1 fonctionne toujours',!H.km(),'S1 n\'arrête plus KM1.'));return r}},
- {id:'E3',type:'mes',t:'Vérifier l\'absence de tension',C:['CC2.4','CC4.1'],ws:()=>poste(['T','U','B','K','F'],W_SEC,{T:{on:1}}),
-  intro:'Vous devez intervenir sur KM1. Le circuit est <b>sous tension</b>. Mettez-le hors tension (T1 sur arrêt), puis <b>vérifiez l\'absence de tension entre A1 et A2 de KM1</b>.',
-  tips:['Coupez T1 avec son interrupteur M/A.','Calibre V~, pointes sur A1 et A2 de KM1.','La valeur attendue est… à vous de la trouver.'],
-  m:{at:[['C12','A1'],['C12','A2']],modes:['V~'],cond:{alim:0},v:0,tol:.5,unit:'V'},
-  qs:[{q:'En entreprise, on contrôle le VAT (ou le multimètre) sur une source connue :',o:['Avant et après la vérification d\'absence de tension','Jamais','Seulement une fois par an'],a:0,x:'Un appareil en panne afficherait 0 V même sous tension : on vérifie qu\'il fonctionne avant et après.'}]}]},
-{t:'Démarrer un moteur',obj:'Câbler le circuit de puissance d\'un démarrage direct et le mettre en service en sécurité.',acts:[
- {id:'F1',type:'qcm',t:'Le circuit de puissance',C:['CC1.1','CC2.3'],intro:'Le moteur est alimenté par le réseau triphasé 400 V à travers Q1, KM1 et F1.',qs:[
-  {q:'La tension entre deux phases du réseau (ex. L1 et L2) est :',o:['24 V','230 V','400 V'],a:2,x:'Tension composée U = 400 V.'},
-  {q:'La tension entre une phase et le neutre est :',o:['230 V','400 V','24 V'],a:0,x:'Tension simple V = 230 V.'},
-  {q:'Le rôle du sectionneur Q1 est de :',o:['Isoler (séparer) l\'installation du réseau','Démarrer le moteur','Protéger contre les surcharges'],a:0,x:'Il sépare l\'installation et peut être cadenassé pour la consignation.'},
-  {q:'Plaque du moteur « 230/400 V », réseau 400 V. Le couplage est :',o:['Étoile','Triangle'],a:0,x:'La plus grande tension de la plaque (400 V) correspond au couplage étoile.'},
-  {q:'Pour coupler en étoile, on relie entre elles les bornes :',o:['U1, V1, W1','W2, U2, V2','U1 et U2'],a:1,x:'Deux barrettes relient W2-U2-V2 ; le réseau arrive sur U1, V1, W1.'},
-  {q:'La borne PE du moteur se relie :',o:['Au neutre','À la terre (PE) du réseau','À une phase'],a:1,x:'La masse métallique du moteur est reliée à la terre pour protéger les personnes.'}]},
- {id:'F2',type:'cab',t:'Câbler la puissance d\'un démarrage direct',C:['CC1.1','CC3.1','CC2.4'],pts:7,ws:()=>poste(['T','R','Q','U','B','K','F','M'],W_SEC,{},POSM),
-  intro:'La commande est câblée. Câblez le <b>circuit de puissance</b> : réseau QF1 → sectionneur Q1 → contacteur KM1 → relais thermique F1 → moteur M1 couplé en <b>étoile</b>, sans oublier le <b>PE</b>.',
-  tips:['Tout hors tension : QF1 ouvert, Q1 ouvert, T1 arrêté.','Phases : L1 → 1, L2 → 3, L3 → 5 ; on ressort par 2, 4, 6 vers l\'appareil suivant.','F1 (2, 4, 6) → M1 (U1, V1, W1), puis barrettes W2-U2-V2.','Vert/jaune : PE du réseau → PE du moteur.'],
-  corr:'QF1 L1/L2/L3 → Q1 1/3/5 ; Q1 2/4/6 → KM1 1/3/5 ; KM1 2/4/6 → F1 1/3/5 ; F1 2/4/6 → M1 U1/V1/W1 ; M1 W2-U2-V2 reliées ; QF1 PE → M1 PE.',
-  test:H=>{const n=need(H,['ALIM_AC','RESEAU','SE3','C12','T6','MOT','ORG8']);if(n)return n;H.rest();H.power(1);const R=H.by('RESEAU'),M=H.by('MOT'),F=H.by('T6');const r=[];
-   r.push(OK('Mise sous tension sans court-circuit',R.st.on&&!H.short(),'Le disjoncteur QF1 a déclenché : deux phases sont reliées entre elles ?'));
-   r.push(OK('Au repos, M1 est arrêté',H.mot()!=='run','M1 tourne sans commande : KM1 est court-circuité ?'));
-   H.tap('ORG8','p1');const st=H.mot();
-   r.push(OK('Marche : KM1 colle et M1 tourne',H.km()&&st==='run',st==='stall'?'M1 ronfle : il manque une phase ou le couplage n\'est pas fait.':'Suivez chaque phase : QF1 → Q1 → KM1 → F1 → M1 (U1, V1, W1).',1));
-   r.push(OK('Couplage étoile : W2, U2 et V2 reliés',H.net('MOT','W2')===H.net('MOT','U2')&&H.net('MOT','U2')===H.net('MOT','V2')&&!M.st.delta,'Reliez W2, U2 et V2 entre eux (deux barrettes) et rien d\'autre.',1));
-   r.push(OK('Le courant du moteur traverse F1',st==='run'&&Math.min(...F._els.slice(0,3).map(Iel))>.5,'Les trois phases doivent passer par F1 (1-2, 3-4, 5-6) avant le moteur.',1));
-   r.push(OK('PE du moteur relié à la terre',H.net('MOT','PE')===H.net('RESEAU','PE'),'Reliez la borne PE de QF1 à la borne PE de M1 (fil vert/jaune).',1));
-   H.tap('ORG8','p0');r.push(OK('Arrêt : M1 s\'arrête',H.mot()!=='run','M1 tourne encore après l\'arrêt.'));
-   H.set('SE3','on',0);H.tap('ORG8','p1');r.push(OK('Q1 ouvert : M1 ne peut pas tourner',H.mot()!=='run','Q1 doit être en amont de KM1 sur les trois phases.'));return r}},
- {id:'F3',type:'mes',t:'Mesurer la tension entre phases',C:['CC4.1','CC2.3'],ws:()=>poste(['T','R','Q','U','B','K','F','M'],[...W_SEC,...W_PW],{R:{on:1}},POSM),
-  intro:'Le réseau QF1 est fermé. Fermez le sectionneur <b>Q1</b> et mesurez la tension <b>entre les bornes 2 et 4 de Q1</b>.',
-  tips:['Calibre V~.','Sur une vraie installation, cette mesure est réservée aux personnes habilitées, avec EPI.'],
-  m:{at:[['SE3','2'],['SE3','4']],modes:['V~'],cond:{q:1,r:1},v:400,tol:15,unit:'V'},
-  qs:[{q:'Cette mesure entre 2 et 4 de Q1 correspond à la tension entre :',o:['Deux phases (L1 et L2)','Une phase et le neutre','Une phase et la terre'],a:0,x:'Les bornes 2 et 4 sont la sortie des phases L1 et L2 : tension composée 400 V.'}]}]},
-{t:'Dépanner',obj:'Observer un symptôme, mesurer, trouver la cause et remettre en service.',acts:[
- {id:'G1',type:'cab',t:'Panne : KM1 ne reste pas collé',C:['CC4.1','CC4.2'],pts:3,ws:()=>poste(['T','B','K'],W_AM.filter(w=>!(w[0]==='B'&&w[1]==='13'&&w[2]==='K'))),
-  intro:'Ce circuit Marche / Arrêt est en panne. Mettez sous tension, observez, comparez avec le schéma de commande, puis <b>réparez</b>.',
-  tips:['Appuyez sur Marche puis relâchez : que se passe-t-il ?','L\'onglet « Schéma de commande » signale les fils « en l\'air ».','Le multimètre (continuité, hors tension) aide à suivre les fils.'],
-  qs:[{q:'Quel est le symptôme ?',o:['KM1 ne colle jamais','KM1 colle seulement tant qu\'on appuie sur Marche','KM1 colle et ne se relâche plus'],a:1,x:'C\'est le signe d\'un auto-maintien qui ne fonctionne pas.'},
-      {q:'Quelle est la cause ?',o:['La bobine de KM1 est grillée','Le contact d\'auto-maintien KM1 13-14 n\'est pas relié au circuit','Le bouton Arrêt est bloqué','T1 est en panne'],a:1,x:'Le fil entre S2 (13) et KM1 (13) manque.'}],
-  corr:'Ajouter le fil S2 (13) → KM1 (13).',
-  test:H=>{const n=need(H,['ALIM_AC','ORG8','C12']);if(n)return n;H.rest();H.power(1);H.tap('ORG8','p1');const a=H.km();H.tap('ORG8','p0');return [
-   OK('Marche relâché : KM1 reste collé',a,'L\'auto-maintien ne fonctionne toujours pas.',1),OK('Arrêt : KM1 se relâche',a&&!H.km(),'Le bouton Arrêt ne fonctionne plus.')]}},
- {id:'G2',type:'cab',t:'Panne : H1 ne s\'allume pas',C:['CC4.1','CC4.2'],pts:2,ws:()=>poste(['T','B','K'],W_AM,{B:{lburnt:1}}),
-  intro:'KM1 colle bien mais <b>H1 reste éteint</b>. Mettez en marche (KM1 reste collé grâce à l\'auto-maintien) et <b>mesurez la tension entre X1 et X2 de H1</b>. Concluez, puis remplacez le composant (bouton « Réparer » en haut).',
-  tips:['Multimètre en V~ pendant que KM1 est collé.','Une tension présente aux bornes d\'un récepteur qui ne fonctionne pas → le récepteur est en cause.'],
-  qs:[{q:'Quelle tension mesurez-vous entre X1 et X2 de H1 quand KM1 est collé ?',o:['0 V','Environ 24 V','400 V'],a:1,x:'La tension arrive bien aux bornes du voyant : le câblage est bon.'},
-      {q:'Conclusion :',o:['Il manque un fil','Le voyant H1 est défectueux (grillé)','Le contact KM1 53-54 est défectueux'],a:1,x:'Tension présente mais pas de lumière : la lampe est hors service. Elle se remplace (maintenance de niveau 2).'}],
-  corr:'Le câblage est correct : remplacer le voyant (bouton « Réparer »).',
-  test:H=>{const n=need(H,['ALIM_AC','ORG8','C12']);if(n)return n;H.rest();H.power(1);H.tap('ORG8','p1');return [OK('KM1 collé : H1 s\'allume',H.km()&&H.lamp(),'H1 reste éteint : avez-vous remplacé le voyant (bouton « Réparer ») ?',1)]}}]}];
-function amTests(H){H.rest();H.power(1);const r=[OK('Mise sous tension sans court-circuit',!H.short(),'La protection de T1 a déclenché : court-circuit.'),OK('Au repos, KM1 est relâché',!H.km(),'KM1 colle sans appui : la bobine est alimentée directement.')];
-  H.set('ORG8','p1',1);r.push(OK('Appui sur Marche (S2) : KM1 colle',H.km(),'Chemin à vérifier : T1 (1) → S1 (11-12) → S2 (13-14) → KM1 (A1-A2) → T1 (2).',1));
-  H.set('ORG8','p1',0);r.push(OK('Marche relâché : KM1 reste collé (auto-maintien)',H.km(),'Le contact KM1 13-14 doit être en parallèle sur S2 (13-14).',1));
-  r.push(OK('KM1 collé : H1 allumé',H.km()&&H.lamp(),'H1 se commande par le contact KM1 53-54, en parallèle sur la branche de la bobine.',1));
-  H.set('ORG8','p0',1);r.push(OK('Appui sur Arrêt (S1) : KM1 se relâche',!H.km(),'S1 (NF 11-12) doit être en série, en tête, avant S2 et l\'auto-maintien.'));
-  H.set('ORG8','p0',0);r.push(OK('Arrêt relâché : KM1 reste relâché',!H.km(),'KM1 recolle seul : l\'auto-maintien est mal placé.'));
-  H.set('ORG8','p0',1);H.set('ORG8','p1',1);r.push(OK('Marche + Arrêt ensemble : KM1 ne colle pas',!H.km(),'L\'arrêt doit être prioritaire : S1 en tête du circuit.'));H.set('ORG8','p0',0);H.set('ORG8','p1',0);
-  H.tap('ORG8','p1');H.power(0);H.power(1);r.push(OK('Coupure puis retour de T1 : pas de redémarrage seul',!H.km(),'Après une coupure, KM1 ne doit pas recoller seul.'));
-  r.push(OK('Pas de battement ni de composant grillé',!H.chat()&&!H.burnt(),'Un composant est grillé ou bat : cliquez « Réparer » et vérifiez le câblage.'));return r}
-const ACTS={};LEVELS.forEach((L,i)=>L.acts.forEach(a=>{a.lvl=i;ACTS[a.id]=a;if(a.type==='qcm')a.max=a.qs.length;if(a.type==='mes')a.max=2+(a.qs||[]).length;if(a.type==='cab')a.max=a.pts+(a.qs||[]).length;if(a.type==='chr')a.max=a.pts;if(a.type==='ord')a.max=a.steps.length}));
+{t:'Sécurité et circuit électrique',obj:'Connaître les règles de sécurité, réaliser une boucle simple et mesurer une tension.',acts:[
+ {id:'A1',type:'qcm',t:'La sécurité à l\'atelier',C:['CC2.3'],r:'R0',intro:'Lisez la fiche ressource « La sécurité électrique », puis répondez.',qs:[
+  {q:'Les alimentations 24 V~ de la table sont-elles aussi dangereuses que le réseau 230 V ?',o:['Non : 24 V~ est de la très basse tension (TBT)','Oui, c\'est pareil'],a:0,h:['Regardez la définition de la TBT dans la fiche.','La TBT va jusqu\'à 50 V~. Est-ce que 24 V est en dessous ?']},
+  {q:'Avant de brancher ou de débrancher un fil, je dois :',o:['Couper l\'alimentation','Laisser sous tension pour voir tout de suite si ça marche'],a:0,h:['Cherchez « Les règles de l\'atelier ».','Première règle : je câble toujours…']},
+  {q:'Le fil vert/jaune sert à :',o:['La phase','Le neutre','La protection (PE, la terre)'],a:2,h:['Regardez le tableau des couleurs.','Le vert/jaune est réservé à une seule chose, « toujours ».']},
+  {q:'Le bouton « coup de poing » rouge sur fond jaune s\'appelle :',o:['Le bouton Marche','L\'arrêt d\'urgence','Le voyant'],a:1,h:['Dernière partie de la fiche.','On frappe dessus en cas de danger.']}]},
+ {id:'A2',type:'qcm',t:'Le circuit électrique',C:['CC1.1'],r:'R1',intro:'Lisez la fiche « Le circuit électrique ».',qs:[
+  {q:'Pour que le voyant H1 s\'allume, le courant doit :',o:['Aller de T1 jusqu\'au voyant, c\'est tout','Faire une boucle : sortir de T1, traverser H1 et revenir à T1'],a:1,h:['Partie « La boucle ».','Le courant doit revenir à l\'autre borne de T1.']},
+  {q:'Si un fil est débranché dans la boucle :',o:['Le courant ne passe plus (circuit ouvert)','Le courant passe quand même'],a:0,h:['Partie « La boucle », dernière phrase.','Une boucle coupée = circuit…']},
+  {q:'Dans le circuit « T1 → H1 → T1 », le récepteur est :',o:['T1','Le voyant H1','Les fils'],a:1,h:['Le récepteur utilise l\'énergie.','Qui s\'allume ?']},
+  {q:'Sur un schéma, le repère H désigne :',o:['Un voyant','Un bouton','Un contacteur'],a:0,h:['Partie « Les repères ».','H… comme une lampe de signalisation.']}]},
+ {id:'A3',type:'cab',t:'Allumer un voyant',C:['CC1.1','CC2.4'],pts:3,r:'R1',
+  intro:'Câblez le schéma ci-dessous : le voyant <b>H1</b> doit s\'allumer quand l\'alimentation <b>T1</b> est en marche. Il n\'y a que 2 fils !',
+  mods:[M_T,M_B],sol:[['T1:1','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:[{d:'T1 à l\'arrêt',a:{T1:0}}],
+  h:['Faites glisser un fil depuis la douille 1 de T1 jusqu\'à la douille X1 de H1.','Le 2e fil ferme la boucle : de X2 de H1 jusqu\'à la douille 2 de T1.']},
+ {id:'A4',type:'mes',t:'Mesurer la tension de T1',C:['CC4.1'],r:'R6',mods:[M_T],
+  intro:'Mesurez la tension délivrée par l\'alimentation <b>T1</b>. Suivez les étapes une par une : chaque étape réussie passe au vert.',
+  m:{at:[['T1','1'],['T1','2']],modes:['V~'],cond:{T1:1},v:24,tol:2,unit:'V'},
+  qs:[{q:'Le multimètre affiche environ 24 V. Cela veut dire :',o:['T1 fournit bien sa tension de 24 V~','T1 est en panne'],a:0,h:['C\'est la tension écrite sur la plaque de T1.']}]}]},
+{t:'Les contacts NO et NF',obj:'Reconnaître un contact NO et un contact NF, et commander un voyant avec un bouton.',acts:[
+ {id:'B1',type:'qcm',t:'NO ou NF ?',C:['CC1.1'],r:'R2',intro:'Lisez la fiche « Les contacts NO et NF ».',qs:[
+  {q:'Ce symbole représente un contact :',img:sImg(fE('c',{act:'bp'})),o:['NO : ouvert au repos','NF : fermé au repos'],a:0,h:['Comparez avec les deux symboles de la fiche.','Le trait mobile ne touche pas l\'autre côté : le contact est…']},
+  {q:'Ce symbole représente un contact :',img:sImg(fE('c',{act:'bp',nc:1,a:'11',b:'12'})),o:['NO : ouvert au repos','NF : fermé au repos'],a:1,h:['Regardez les numéros de bornes : 11-12.','Unités 1-2 = …']},
+  {q:'Le bouton Marche S2 (noir) a un contact :',o:['NO (13-14)','NF (11-12)'],a:0,h:['Partie « Sur la boîte S1 / S2 / H1 ».']},
+  {q:'Le bouton Arrêt S1 (rouge) a un contact :',o:['NO (13-14)','NF (11-12)'],a:1,h:['Partie « Sur la boîte S1 / S2 / H1 ».']},
+  {q:'Quand on appuie sur un bouton à contact NF, le courant :',o:['Passe','Ne passe plus'],a:1,h:['NF : au repos fermé, appuyé…']}]},
+ {id:'B2',type:'cab',t:'Allumer H1 avec le bouton Marche',C:['CC1.1','CC2.4'],pts:3,r:'R2',
+  intro:'Câblez le schéma : <b>H1 s\'allume tant qu\'on appuie sur S2</b>.',
+  mods:[M_T,M_B],sol:[['T1:1','S2:13'],['S2:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:tapS('S2'),
+  h:['Le courant part de T1 (1), passe par le contact 13-14 de S2, puis par H1.','3 fils : T1 (1) → S2 (13) ; S2 (14) → H1 (X1) ; H1 (X2) → T1 (2).']},
+ {id:'B3',type:'cab',t:'Éteindre H1 avec le bouton Arrêt',C:['CC1.1','CC2.4'],pts:3,r:'R2',
+  intro:'Câblez le schéma : <b>H1 est allumé au repos et s\'éteint quand on appuie sur S1</b> (contact NF).',
+  mods:[M_T,M_B],sol:[['T1:1','S1:11'],['S1:12','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:tapS('S1'),
+  h:['C\'est le même circuit que l\'activité précédente, mais avec S1 (bornes 11-12).','3 fils : T1 (1) → S1 (11) ; S1 (12) → H1 (X1) ; H1 (X2) → T1 (2).']},
+ {id:'B4',type:'mes',t:'Contrôler le bouton Marche',C:['CC4.1','CC2.4'],r:'R6',mods:[M_B],
+  intro:'Hors tension, contrôlez le contact <b>13-14 du bouton S2</b> avec le testeur de continuité ))). Suivez les étapes.',
+  m:{at:[['S2','13'],['S2','14']],modes:[')))'],cond:{},v:'OL',unit:''},
+  qs:[{q:'Le multimètre affiche OL et ne bipe pas. Le contact 13-14 au repos est donc :',o:['Ouvert','Fermé'],a:0,h:['Fiche Multimètre : OL = circuit ouvert.']},{q:'Si on appuyait sur S2 pendant la mesure, le multimètre :',o:['Biperait (continuité)','Afficherait toujours OL'],a:0,h:['Appuyé, un contact NO se ferme.']}]}]},
+{t:'ET / OU : série et parallèle',obj:'Comprendre les montages en série (ET) et en parallèle (OU).',acts:[
+ {id:'C1',type:'qcm',t:'Série ou parallèle ?',C:['CC1.1'],r:'R3',intro:'Lisez la fiche « Les fonctions ET et OU ».',qs:[
+  {q:'Deux boutons NO en série : H1 s\'allume si on appuie…',o:['Sur S2 ET sur S3 en même temps','Sur S2 OU sur S3'],a:0,h:['En série, le courant doit traverser les deux contacts.','Regardez le premier tableau.']},
+  {q:'Deux boutons NO en parallèle : H1 s\'allume si on appuie…',o:['Sur les deux en même temps seulement','Sur l\'un OU l\'autre'],a:1,h:['En parallèle, le courant peut passer par l\'un ou par l\'autre.']},
+  {q:'Un montage en série correspond à la fonction :',o:['ET','OU'],a:0,h:['Titre de la première partie de la fiche.']},
+  {q:'Pour câbler deux contacts en parallèle, je relie :',o:['13 avec 13 et 14 avec 14','14 du premier avec 13 du second'],a:0,h:['Lisez l\'astuce en bas de la fiche.']}]},
+ {id:'C2',type:'cab',t:'Fonction ET',C:['CC1.1','CC3.1'],pts:4,r:'R3',
+  intro:'Câblez le schéma : <b>H1 s\'allume seulement si on appuie sur S2 ET sur S3</b> (S3 est le bouton noir de la petite boîte).',
+  mods:[M_T,M_B,M_P],sol:[['T1:1','S2:13'],['S2:14','S3:13'],['S3:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],
+  steps:[{d:'S2 seul appuyé',a:{S2:1}},{d:'S2 et S3 appuyés',a:{S3:1}},{d:'S3 seul appuyé',a:{S2:0}},{d:'Aucun bouton appuyé',a:{S3:0}}],
+  h:['Les deux contacts se suivent : la sortie 14 de S2 va à l\'entrée 13 de S3.','4 fils : T1 (1) → S2 (13) ; S2 (14) → S3 (13) ; S3 (14) → H1 (X1) ; H1 (X2) → T1 (2).']},
+ {id:'C3',type:'cab',t:'Fonction OU',C:['CC1.1','CC3.1'],pts:4,r:'R3',
+  intro:'Câblez le schéma : <b>H1 s\'allume si on appuie sur S2 OU sur S3</b>.',
+  mods:[M_T,M_B,M_P],sol:[['T1:1','S2:13'],['S2:13','S3:13'],['S2:14','S3:14'],['S3:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],
+  steps:[{d:'S2 seul appuyé',a:{S2:1}},{d:'Aucun bouton appuyé',a:{S2:0}},{d:'S3 seul appuyé',a:{S3:1}},{d:'S2 et S3 appuyés',a:{S2:1}},{d:'Les deux relâchés',a:{S2:0,S3:0}}],
+  h:['Reliez les deux entrées (S2 13 et S3 13) ensemble, et les deux sorties (S2 14 et S3 14) ensemble.','5 fils : T1 (1) → S2 (13) ; S2 (13) → S3 (13) ; S2 (14) → S3 (14) ; S3 (14) → H1 (X1) ; H1 (X2) → T1 (2).']}]},
+{t:'Le contacteur',obj:'Commander un contacteur et utiliser ses contacts.',acts:[
+ {id:'D1',type:'qcm',t:'Le contacteur KM1',C:['CC1.1'],r:'R4',intro:'Lisez la fiche « Le contacteur ».',qs:[
+  {q:'Le repère d\'un contacteur est :',o:['KM','H','S'],a:0,h:['Première ligne de la fiche.']},
+  {q:'Les bornes de la bobine sont :',img:sImg(fE('coil',{a:'A1',b:'A2'})),o:['13-14','A1-A2','1-2'],a:1,h:['Regardez le symbole : les numéros sont écrits à côté.']},
+  {q:'Quand la bobine est alimentée, le contact 53-54 :',o:['Se ferme','S\'ouvre'],a:0,h:['53-54 : unités 3-4 = NO.','Un contact NO, quand le contacteur colle…']},
+  {q:'Le contact 61-62 de KM1 est :',o:['NO (ouvert au repos)','NF (fermé au repos)'],a:1,h:['Unités 1-2 = …']},
+  {q:'La bobine des contacteurs de la table s\'alimente en :',o:['24 V~','230 V','400 V'],a:0,h:['C\'est écrit sous le symbole de la bobine dans la fiche.']}]},
+ {id:'D2',type:'cab',t:'Faire coller KM1',C:['CC1.1','CC3.1'],pts:4,r:'R4',
+  intro:'Câblez le schéma : <b>KM1 colle tant qu\'on appuie sur S2</b>. Regardez la fenêtre du contacteur : la palette bleue descend quand il colle.',
+  mods:[M_T,M_B,M_K],sol:[['T1:1','S2:13'],['S2:14','KM1:A1'],['KM1:A2','T1:2',BL]],watch:['KM1'],steps:tapS('S2'),
+  h:['C\'est comme le voyant, mais le récepteur est maintenant la bobine A1-A2.','3 fils : T1 (1) → S2 (13) ; S2 (14) → KM1 (A1) ; KM1 (A2) → T1 (2).']},
+ {id:'D3',type:'cab',t:'KM1 allume H1',C:['CC1.1','CC3.1'],pts:4,r:'R4',
+  intro:'Câblez le schéma : KM1 colle avec S2, et <b>son contact 53-54 allume H1</b>.',
+  mods:[M_T,M_B,M_K],sol:[['T1:1','S2:13'],['S2:14','KM1:A1'],['KM1:A2','T1:2',BL],['T1:1','KM1:53'],['KM1:54','H1:X1'],['H1:X2','T1:2',BL]],watch:['KM1','H1'],steps:tapS('S2'),
+  extra:N=>[OK('H1 passe par le contact 53-54 de KM1',[N('KM1','53'),N('KM1','54')].some(n=>n===N('H1','X1')||n===N('H1','X2')),'Le voyant doit être alimenté à travers KM1 (53-54), pas directement.')],
+  h:['Gardez le circuit de la bobine de l\'activité précédente, et ajoutez une 2e branche.','2e branche : T1 (1) → KM1 (53) ; KM1 (54) → H1 (X1) ; H1 (X2) → T1 (2).']},
+ {id:'D4',type:'mes',t:'Mesurer la bobine',C:['CC4.1'],r:'R6',mods:[M_K],
+  intro:'Hors tension, mesurez la <b>résistance de la bobine</b> de KM1 avec l\'ohmmètre. Suivez les étapes.',
+  m:{at:[['KM1','A1'],['KM1','A2']],modes:['Ω'],cond:{},v:10,tol:1.5,unit:'Ω'},
+  qs:[{q:'Une bobine dont le fil est coupé afficherait :',o:['OL','0 Ω'],a:0,h:['Fil coupé = circuit ouvert.']}]}]},
+{t:'L\'auto-maintien',obj:'Câbler et piloter la commande Marche / Arrêt qu\'on trouve sur toutes les machines.',acts:[
+ {id:'E1',type:'qcm',t:'Comprendre l\'auto-maintien',C:['CC1.1','CC3.1'],r:'R5',intro:'Lisez la fiche « Marche / Arrêt avec auto-maintien ».',qs:[
+  {q:'Sans auto-maintien, quand je relâche S2, KM1 :',o:['Reste collé','Se relâche'],a:1,h:['Première phrase de la fiche.']},
+  {q:'Le contact d\'auto-maintien KM1 13-14 se câble :',o:['En parallèle sur S2','En série avec S1'],a:0,h:['Étape 2 de « Comment ça marche ».']},
+  {q:'Le bouton Arrêt S1 se câble :',o:['En série, en haut du circuit (contact NF)','En parallèle sur S2'],a:0,h:['Partie « À retenir ».']},
+  {q:'Après une coupure de courant, quand le courant revient :',o:['KM1 recolle tout seul','KM1 reste relâché : il faut réappuyer sur Marche'],a:1,h:['Dernière ligne de la fiche.']}]},
+ {id:'E2',type:'cab',t:'L\'auto-maintien',C:['CC1.1','CC3.1'],pts:4,r:'R5',
+  intro:'Câblez le schéma : quand on appuie puis relâche <b>S2</b>, <b>KM1 reste collé</b> grâce à son contact 13-14. (Pour l\'arrêter, on coupe T1 : le bouton Arrêt arrive dans l\'activité suivante.)',
+  mods:[M_T,M_B,M_K],sol:[['T1:1','S2:13'],['S2:14','KM1:A1'],['KM1:A2','T1:2',BL],['S2:13','KM1:13'],['KM1:14','KM1:A1']],watch:['KM1'],
+  steps:[...tapS('S2'),{d:'T1 coupé',a:{T1:0}},{d:'T1 remis en marche',a:{T1:1}}],
+  h:['Commencez par le circuit de l\'activité « Faire coller KM1 ».','Ajoutez 2 fils pour mettre KM1 (13-14) en parallèle sur S2 (13-14) : S2 (13) → KM1 (13) et KM1 (14) → KM1 (A1).']},
+ {id:'E3',type:'cab',t:'Marche / Arrêt complet',C:['CC1.1','CC3.1','CC3.2'],pts:5,r:'R5',
+  intro:'Câblez le schéma complet : <b>S2 met en marche, S1 arrête, H1 signale la marche</b>.',
+  mods:[M_T,M_B,M_K],sol:AM,watch:['KM1','H1'],steps:scAM,
+  h:['Partez du circuit d\'auto-maintien, et insérez S1 (11-12) tout en haut, entre T1 (1) et le reste.','Le voyant : S1 (12) → KM1 (53) ; KM1 (54) → H1 (X1) ; H1 (X2) → T1 (2).']},
+ {id:'E4',type:'mes',t:'Vérifier l\'absence de tension',C:['CC2.4','CC4.1'],r:'R6',mods:[M_T,M_B,M_K],wires:AM,st:{T1:{on:1}},
+  intro:'Avant de toucher au contacteur KM1, on vérifie qu\'il n\'y a plus de tension. <b>Coupez T1</b>, puis mesurez entre <b>A1 et A2 de KM1</b>. Suivez les étapes.',
+  m:{at:[['KM1','A1'],['KM1','A2']],modes:['V~'],cond:{T1:0},v:0,tol:.5,unit:'V'},
+  qs:[{q:'Le multimètre affiche 0,00 V. Je peux intervenir sur KM1 :',o:['Oui, il n\'y a plus de tension','Non, il faut attendre'],a:0,h:['0 V = absence de tension.']}]}]}];
 
-/* ---------- état de l'élève ---------- */
-let X=null,WSO=null;
-const fresh=()=>({lvl:0,cur:null,view:'lvl',W:{},ae:{},unlock:0});
-const Wk=id=>X.W[id]||(X.W[id]={});
-const r1=x=>Math.round(x*100)/100;
-function qScore(w,a){return (a.qs||[]).reduce((s,q,i)=>s+((w.qs||{})[i]?.sc||0),0)}
-function qDone(w,a){return (a.qs||[]).every((q,i)=>(w.qs||{})[i]?.done)}
-function scoreOf(a){const w=X.W[a.id]||{};switch(a.type){
-  case'qcm':return qScore(w,a);
-  case'mes':return (w.ms||0)+(w.mv||0)+qScore(w,a);
-  case'cab':return (w.cs||0)*a.pts+qScore(w,a);
-  default:return (w.cs||0)*a.max}}
-function isDone(a){const w=X.W[a.id]||{};switch(a.type){case'qcm':return qDone(w,a);case'mes':return !!w.mdone&&qDone(w,a);case'cab':return !!w.cdone&&qDone(w,a);default:return !!w.done}}
-const lvlDone=i=>LEVELS[i].acts.every(isDone);
-const lvlOpen=i=>X.unlock||i===0||lvlDone(i-1);
-const lvlStarted=i=>LEVELS[i].acts.some(a=>X.W[a.id]&&Object.keys(X.W[a.id]).some(k=>k!=='ws'));
+/* ---------- BANQUE DE CÂBLAGES ---------- */
+const BANK=[
+ {id:'B01',t:'Voyant commandé par un bouton',C:['CC1.1','CC3.1'],intro:'H1 s\'allume tant qu\'on appuie sur S2.',mods:[M_T,M_B],sol:[['T1:1','S2:13'],['S2:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:tapS('S2')},
+ {id:'B02',t:'Voyant éteint par un bouton',C:['CC1.1','CC3.1'],intro:'H1 est allumé et s\'éteint tant qu\'on appuie sur S1.',mods:[M_T,M_B],sol:[['T1:1','S1:11'],['S1:12','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:tapS('S1')},
+ {id:'B03',t:'Voyant commandé par un commutateur',C:['CC1.1','CC3.1'],intro:'H1 est allumé quand le commutateur S3 est en position 1.',mods:[M_T,M_B,M_C],sol:[['T1:1','S3:13'],['S3:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:[{d:'S3 en position 1',a:{S3:1}},{d:'S3 en position 0',a:{S3:0}}]},
+ {id:'B04',t:'Fonction ET',C:['CC1.1','CC3.1'],intro:'H1 s\'allume si on appuie sur S2 ET sur S3.',mods:[M_T,M_B,M_P],sol:[['T1:1','S2:13'],['S2:14','S3:13'],['S3:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:[{d:'S2 seul',a:{S2:1}},{d:'S2 et S3',a:{S3:1}},{d:'S3 seul',a:{S2:0}},{d:'Aucun',a:{S3:0}}]},
+ {id:'B05',t:'Fonction OU',C:['CC1.1','CC3.1'],intro:'H1 s\'allume si on appuie sur S2 OU sur S3.',mods:[M_T,M_B,M_P],sol:[['T1:1','S2:13'],['S2:13','S3:13'],['S2:14','S3:14'],['S3:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:[{d:'S2 seul',a:{S2:1}},{d:'Aucun',a:{S2:0}},{d:'S3 seul',a:{S3:1}},{d:'S2 et S3',a:{S2:1}},{d:'Aucun',a:{S2:0,S3:0}}]},
+ {id:'B06',t:'ET avec un contact NF',C:['CC1.1','CC3.1'],intro:'H1 s\'allume si on appuie sur S2, sauf si on appuie aussi sur S1.',mods:[M_T,M_B],sol:[['T1:1','S1:11'],['S1:12','S2:13'],['S2:14','H1:X1'],['H1:X2','T1:2',BL]],watch:['H1'],steps:[{d:'S2 appuyé',a:{S2:1}},{d:'S2 et S1 appuyés',a:{S1:1}},{d:'S1 seul',a:{S2:0}},{d:'Aucun',a:{S1:0}}]},
+ {id:'B07',t:'Contacteur et voyant de marche',C:['CC1.1','CC3.1'],intro:'KM1 colle tant qu\'on appuie sur S2 ; son contact 53-54 allume H1.',mods:[M_T,M_B,M_K],sol:[['T1:1','S2:13'],['S2:14','KM1:A1'],['KM1:A2','T1:2',BL],['T1:1','KM1:53'],['KM1:54','H1:X1'],['H1:X2','T1:2',BL]],watch:['KM1','H1'],steps:tapS('S2'),
+  extra:N=>[OK('H1 passe par un contact de KM1',['53','54','13','14'].some(t=>[N('H1','X1'),N('H1','X2')].includes(N('KM1',t))),'H1 doit être commandé par un contact NO de KM1.')]},
+ {id:'B08',t:'Voyants « marche » et « arrêt »',C:['CC1.1','CC3.1'],intro:'KM1 colle tant qu\'on appuie sur S2. H1 s\'allume quand KM1 est collé (53-54), H2 quand KM1 est relâché (61-62).',mods:[M_T,M_B,M_K,M_B2],sol:[['T1:1','S2:13'],['S2:14','KM1:A1'],['KM1:A2','T1:2',BL],['T1:1','KM1:53'],['KM1:54','H1:X1'],['H1:X2','T1:2',BL],['T1:1','KM1:61'],['KM1:62','H2:X1'],['H2:X2','T1:2',BL]],watch:['KM1','H1','H2'],steps:tapS('S2')},
+ {id:'B09',t:'Marche / Arrêt avec auto-maintien',C:['CC1.1','CC3.1','CC3.2'],intro:'S2 met KM1 en marche, il reste collé ; S1 l\'arrête. H1 signale la marche.',mods:[M_T,M_B,M_K],sol:AM,watch:['KM1','H1'],steps:scAM},
+ {id:'B10',t:'Marche / Arrêt avec deux voyants',C:['CC1.1','CC3.1','CC3.2'],intro:'Comme le câblage précédent, avec en plus H2 allumé quand KM1 est à l\'arrêt (contact 61-62).',mods:[M_T,M_B,M_K,M_B2],sol:[...AM,['S1:12','KM1:61'],['KM1:62','H2:X1'],['H2:X2','T1:2',BL]],watch:['KM1','H1','H2'],steps:scAM.slice(0,4)},
+ {id:'B11',t:'Deux postes de commande',C:['CC1.1','CC3.1','CC3.2'],intro:'On peut mettre en marche depuis S2 OU S4, et arrêter depuis S1 OU S3. Arrêts en série, marches en parallèle.',mods:[M_T,M_B,M_K,M_B2],
+  sol:[['T1:1','S1:11'],['S1:12','S3:11'],['S3:12','S2:13'],['S2:13','S4:13'],['S2:14','S4:14'],['S2:14','KM1:A1'],['S2:13','KM1:13'],['KM1:14','KM1:A1'],['KM1:A2','T1:2',BL],['S3:12','KM1:53'],['KM1:54','H1:X1'],['H1:X2','T1:2',BL]],watch:['KM1','H1'],
+  steps:[...tapS('S2'),{d:'S3 appuyé (arrêt poste 2)',a:{S3:1}},{d:'S3 relâché',a:{S3:0}},...tapS('S4'),{d:'S1 appuyé (arrêt poste 1)',a:{S1:1}},{d:'S1 relâché',a:{S1:0}}]},
+ {id:'B12',t:'Marche / Arrêt avec arrêt d\'urgence',C:['CC2.4','CC3.1','CC3.2'],intro:'Le circuit Marche / Arrêt avec, en tête, l\'arrêt d\'urgence S0 (11-12).',mods:[M_T,M_U,M_B,M_K],sol:[['T1:1','S0:11'],['S0:12','S1:11'],...AM.slice(1)],watch:['KM1','H1'],
+  steps:[...tapS('S2'),{d:'Arrêt d\'urgence S0 enfoncé',a:{S0:1}},{d:'S2 appuyé, AU toujours enfoncé',a:{S2:1},then:{S2:0}},{d:'AU déverrouillé',a:{S0:0}},{d:'S2 appuyé puis relâché',a:{S2:1},then:{S2:0}}]},
+ {id:'B13',t:'Marche / Arrêt avec AU et relais thermique',C:['CC2.4','CC3.1','CC3.2'],intro:'Comme le câblage précédent, avec en plus le contact 95-96 du relais thermique F1 en série.',mods:[M_T,M_U,M_F,M_B,M_K],sol:AMS,watch:['KM1','H1'],
+  steps:[...tapS('S2'),{d:'AU enfoncé',a:{S0:1}},{d:'AU déverrouillé',a:{S0:0}},{d:'S2 appuyé puis relâché',a:{S2:1},then:{S2:0}},{d:'F1 déclenché (surcharge)',a:{F1:1}},{d:'F1 réarmé',a:{F1:0}},{d:'S2 appuyé puis relâché',a:{S2:1},then:{S2:0}}]},
+ {id:'B14',t:'Démarrage direct : circuit de puissance',C:['CC1.1','CC2.4','CC3.1'],intro:'La commande est déjà câblée. Câblez la puissance : QF1 → Q1 → KM1 → F1 → moteur M1 couplé en étoile, sans oublier le PE. Le moteur doit tourner dans le sens 1 (L1 → U1, L2 → V1, L3 → W1).',
+  mods:[M_T,M_U,M_F,M_B,M_K,M_R,M_Q,M_M],given:AMS,sol:[...AMS,...PWR],watch:['KM1','M1'],
+  steps:[...tapS('S2'),{d:'S1 appuyé (Arrêt)',a:{S1:1},then:{S1:0}},{d:'Q1 ouvert, puis S2 appuyé',a:{Q1:0,S2:1},then:{S2:0}}],extra:pwrExtra},
+ {id:'B15',t:'Démarrage direct complet',C:['CC1.1','CC2.4','CC3.1','CC3.2'],intro:'Câblez tout : la commande (AU, F1, Arrêt, Marche, auto-maintien, voyant) et la puissance (QF1 → Q1 → KM1 → F1 → M1 en étoile + PE).',
+  mods:[M_T,M_U,M_F,M_B,M_K,M_R,M_Q,M_M],sol:[...AMS,...PWR],watch:['KM1','H1','M1'],
+  steps:[...tapS('S2'),{d:'AU enfoncé',a:{S0:1}},{d:'AU déverrouillé, S2 appuyé puis relâché',a:{S0:0,S2:1},then:{S2:0}},{d:'F1 déclenché',a:{F1:1}},{d:'F1 réarmé',a:{F1:0}},{d:'S2 appuyé puis relâché',a:{S2:1},then:{S2:0}},{d:'S1 appuyé (Arrêt)',a:{S1:1},then:{S1:0}}],extra:pwrExtra}];
+function pwrExtra(N,run){const r=[];r.push(OK('Couplage étoile : W2, U2 et V2 reliés',N('M1','W2')===N('M1','U2')&&N('M1','U2')===N('M1','V2')&&N('M1','U2')!==N('M1','U1'),'Reliez W2, U2 et V2 entre eux, et seulement entre eux.',1));
+  r.push(OK('PE du moteur relié à la terre du réseau',N('M1','PE')===N('QF1','PE'),'Fil vert/jaune entre QF1 (PE) et M1 (PE).',1));
+  const i=run(()=>{doAct({S2:1});doAct({S2:0});const F=fr('F1');return F?Math.min(...F[0]._els.slice(0,3).map(Iel)):0});
+  r.push(OK('Le courant du moteur traverse le relais thermique F1',i>.5,'Les 3 phases doivent passer par F1 (1-2, 3-4, 5-6) avant le moteur.',1));return r}
+
+/* ---------- moteur de vérification ---------- */
+const OK=(l,ok,h,k)=>({l,ok:!!ok,h,k:!!k});
+const KEYS={ORG8:['p0','p1',null],ORG3:['p0'],ORG10:['on'],ORG6:['au'],T6:['trip'],SE3:['on'],ALIM_AC:['on'],ALIM_DC:['on'],RESEAU:['on'],MOT:['ovl']};
+function fr(rep){for(const I of INST){const g=I.reps.indexOf(rep);if(g>=0)return [I,g]}return null}
+function doAct(a){for(const r in a){const f=fr(r);if(!f)continue;const [I,g]=f,k=(KEYS[I.def]||[])[g];if(!k)continue;I.st[k]=a[r];if(I.def.startsWith('ALIM')&&!a[r])I.st.trip=0;if(I.def==='RESEAU'&&!a[r])I.st.trp=0}settle()}
+function outv(watch){return watch.map(r=>{const f=fr(r);if(!f)return '?';const s=f[0].st;switch(f[0].def){case'ORG8':return !s.lburnt&&s.lv>12?1:0;case'MOT':return s.state==='run'?(s.dir>0?'s1':'s2'):s.state==='stall'?'r':0;default:return s.pulled?1:0}})}
+const nm=(r,v)=>r[0]==='H'?r+(v?' allumé':' éteint'):r[0]==='M'?r+(v==='s1'?' tourne (sens 1)':v==='s2'?' tourne (sens 2)':v==='r'?' ronfle':v==='?'?' absent':' arrêté'):r+(v==='?'?' absent':v?' collé':' relâché');
+function restAll(){for(const I of INST){const s=I.st;s.p0=0;s.p1=0;s.au=0;s.pulled=0;s.tdone=0;s.tt=0;s.chat=0;s.trp=0;if(I.def==='ORG10')s.on=0;if(I.def==='T6'){s.trip=0;s.th=0}if(I.def==='MOT'){if(s.state!=='burnt')s.state='stop';s.ovl=0}if(I.def.startsWith('ALIM'))s.trip=0}settle()}
+function powerAll(){for(const I of INST){if(I.def.startsWith('ALIM')){I.st.on=1;I.st.trip=0}if(I.def==='RESEAU'||I.def==='SE3')I.st.on=1}settle()}
+const shorted=()=>INST.some(I=>(I.def.startsWith('ALIM')&&I.st.trip)||I.st.trp);
+function runSc(ex){restAll();powerAll();const out=[{o:outv(ex.watch),s:shorted()}];for(const s of ex.steps||[]){doAct(s.a);if(s.then)doAct(s.then);out.push({o:outv(ex.watch),s:shorted()})}return out}
+const parseWS=js=>{const d=JSON.parse(js);return {I:d.INST.map(I=>({...I,st:{...DEFS[I.def].init(),...(I.st||{})}})),W:d.WIRES}};
+function verify(ex){
+  QUIET=true;const keep=INST.map(I=>[I,JSON.parse(JSON.stringify(I.st))]);const svI=INST,svW=WIRES;let res=[];
+  try{
+    const stu=runSc(ex),chat=INST.some(I=>I.st.chat),burnt=INST.filter(I=>I.st.burnt||I.st.lburnt||I.st.state==='burnt');
+    const N=(rep,t)=>{const f=fr(rep);return f?NET[f[0].id+':'+t]:undefined};
+    const run=fn=>{restAll();powerAll();return fn()};
+    const ext=ex.extra?ex.extra(N,run):[];
+    const sol=parseWS(solWS(ex));INST=sol.I;WIRES=sol.W;const ref=runSc(ex);INST=svI;WIRES=svW;
+    const miss=ex.mods.flatMap(m=>m[1]).filter(r=>!fr(r));
+    if(miss.length)res.push(OK('Tous les modules sont sur le plan de travail',false,'Il manque : '+miss.join(', ')+'. Cliquez « Recommencer » pour retrouver le poste de départ.',1));
+    res.push(OK('Mise sous tension sans court-circuit',!stu[0].s,'Une protection a déclenché : un fil relie directement deux bornes d\'une alimentation (ou deux phases).',0));
+    const labs=['Mise sous tension',...(ex.steps||[]).map(s=>s.d)];
+    ref.forEach((r,i)=>{const exp=r.o,got=stu[i].o,ok=exp.every((v,j)=>v===got[j])&&!stu[i].s;
+      const diff=ex.watch.map((w,j)=>exp[j]!==got[j]?nm(w,got[j]):null).filter(Boolean);
+      res.push(OK(labs[i]+' → '+ex.watch.map((w,j)=>nm(w,exp[j])).join(', '),ok,diff.length?'Obtenu : '+diff.join(', ')+'.':(stu[i].s?'Court-circuit à cette étape.':''),exp.some(v=>v&&v!=='?')))});
+    res.push(...ext);
+    if(chat)res.push(OK('Pas de battement de contacteur',false,'Un contacteur colle et décolle sans arrêt : un contact NF du contacteur est dans sa propre bobine ?',0));
+    if(burnt.length)res.push(OK('Aucun composant grillé',false,'Composant grillé : '+burnt.map(I=>I.reps[0]).join(', ')+'. Cliquez « Réparer » en haut et vérifiez le câblage.',1));
+  }catch(e){console.error(e);res=[OK('Vérification impossible : '+e.message,false)]}
+  finally{INST=svI;WIRES=svW;for(const [I,s] of keep)I.st=s;settle();QUIET=false}
+  if(res.some(r=>r.k&&!r.ok))res.forEach(r=>{if(!r.k&&r.ok){r.ok=false;r.ne=1;r.h='Non évalué tant que le fonctionnement principal (lignes ★) n\'est pas obtenu.'}});
+  return res}
+const solWS=ex=>ex._sol||(ex._sol=poste2(ex.mods,ex.sol,ex.st));
+const startWS=ex=>poste2(ex.mods,ex.given||ex.wires||[],ex.st);
+const SCH={};
+function schemaOf(ex,kind){const key=ex.id+kind;if(SCH[key])return SCH[key];const svI=INST,svW=WIRES,svL=LIVE;let h='';
+  try{const s=parseWS(solWS(ex));INST=s.I;WIRES=s.W;LIVE=false;buildTopo();h=kind==='pui'?puiSchema():cmdSchema()}finally{INST=svI;WIRES=svW;LIVE=svL;buildTopo()}
+  h=h.replace(/<h4[^>]*>.*?<\/h4>/g,'').replace(/<p class="note">[\s\S]*?<\/p>/g,'');return SCH[key]=h}
+function schemaBlock(ex){const pw=ex.mods.some(m=>m[0]==='MOT');return `<div class="schm"><div class="schh"><b>Schéma à câbler</b><button data-x="zoom">Agrandir</button></div><div class="schs">${pw?'<p class="sm">Commande</p>':''}${schemaOf(ex,'cmd')}${pw?'<p class="sm">Puissance</p>'+schemaOf(ex,'pui'):''}</div></div>`}
+const allEx={};LEVELS.forEach((L,i)=>L.acts.forEach(a=>{a.lvl=i;allEx['P_'+a.id]=a;if(a.type==='qcm')a.max=a.qs.length;if(a.type==='mes')a.max=2+(a.qs||[]).length;if(a.type==='cab')a.max=a.pts}));
+BANK.forEach((b,i)=>{b.i=i;b.max=5;allEx['B_'+b.id]=b});
+
+/* ---------- état ---------- */
+let X=null,WSO=null,RENDU=null;
+const fresh=()=>({mode:'home',lvl:0,cur:null,bcur:null,P:{},B:{},ae:{},unlock:0,bunlock:0,ws:{},lib:{list:[],cur:null,model:null,name:''}});
+const r1=x=>Math.round(x*100)/100,fmt=x=>String(r1(x)).replace('.',',');
+const Pw=id=>X.P[id]||(X.P[id]={}),Bw=id=>X.B[id]||(X.B[id]={});
 const touch=()=>{try{window.Eleve&&Eleve.modifie()}catch(e){}};
-onChange=()=>{if(X&&X.cur&&WSO===X.cur)setTimeout(touch,0)};
-onLiveWire=()=>{if(X&&X.cur&&ACTS[X.cur].ws&&WSO===X.cur){const w=Wk(X.cur);w.live=(w.live||0)+1;touch()}};
+const wsKey=()=>X.mode==='par'&&X.cur&&(allEx['P_'+X.cur].type!=='qcm')?'P_'+X.cur:X.mode==='ban'&&X.bcur?'B_'+X.bcur:X.mode==='lib'?'L':null;
+onChange=()=>{if(X&&WSO)setTimeout(touch,0)};
+onLiveWire=()=>{if(!X||!WSO||WSO==='L')return;const w=WSO[0]==='P'?Pw(WSO.slice(2)):Bw(WSO.slice(2));w.live=(w.live||0)+1;touch()};
+function storeWS(){if(WSO&&X)X.ws[WSO]=snap()}
+function useWS(key,make){storeWS();if(key===WSO)return;WSO=key;HIST.length=0;load(X.ws[key]||make());for(const k of['r','b'])MM[k].t=null;setTimeout(fit,30)}
+function qScore(w,a){return (a.qs||[]).reduce((s,q,i)=>s+((w.qs||{})[i]?.sc||0),0)}
+const qDone=(w,a)=>(a.qs||[]).every((q,i)=>(w.qs||{})[i]?.done);
+function pScore(a){const w=X.P[a.id]||{};if(a.type==='qcm')return qScore(w,a);if(a.type==='mes')return (w.mv||0)+qScore(w,a);return (w.cs||0)*a.pts}
+function pDone(a){const w=X.P[a.id]||{};if(a.type==='qcm')return qDone(w,a);if(a.type==='mes')return !!w.mdone&&qDone(w,a);return !!w.cdone}
+const lvlDone=i=>LEVELS[i].acts.every(pDone),lvlOpen=i=>X.unlock||i===0||lvlDone(i-1),lvlStarted=i=>LEVELS[i].acts.some(a=>X.P[a.id]&&Object.keys(X.P[a.id]).length);
+const bOpen=i=>X.bunlock||i===0||!!(X.B[BANK[i-1].id]||{}).ok;
+const penal=w=>(w.checks<=3?1:Math.max(.6,1-.1*(w.checks-3)))*(w.corr?.75:1)-Math.min(.3,.1*(w.live||0));
+function hintCount(w){let n=w.hints||0;for(const k in (w.qs||{}))n+=w.qs[k].hn||0;return n}
 
-/* ---------- poste de travail par activité ---------- */
-function storeWS(){if(WSO&&X)Wk(WSO).ws=snap()}
-function openAct(id){storeWS();const a=ACTS[id];X.cur=id;X.lvl=a.lvl;X.view='lvl';
-  if(a.ws){const w=Wk(id);HIST.length=0;load(w.ws||a.ws());WSO=id;for(const k of['r','b'])MM[k].t=null;setTimeout(fit,30)}
-  renderExo();touch()}
-function resetAct(id){const a=ACTS[id];const keep=X.W[id]&&X.W[id].checks?{checks:X.W[id].checks,corr:X.W[id].corr}:{};X.W[id]=a.type==='cab'?keep:{};if(a.ws){WSO=null;openAct(id)}else{renderExo();touch()}}
-
-/* ---------- évaluation ---------- */
-function evalQs(a,w){w.qs=w.qs||{};let miss=0;(a.qs||[]).forEach((q,i)=>{const s=w.qs[i]=w.qs[i]||{t:0};if(s.done)return;if(s.sel==null){miss++;return}
-  s.t++;if(s.sel===q.a){s.done=1;s.ok=1;s.sc=s.t===1?1:.5}else if(s.t>=2){s.done=1;s.ok=0;s.sc=0}else s.wrong=s.sel});return miss}
-function measure(a,w){const m=a.m,msg=[];const by=d=>INST.find(I=>I.def===d);
-  if(!MM.show){w.mmsg=['Affichez d\'abord le multimètre (bouton « Multimètre » en haut).'];return}
-  const sel=document.getElementById('mval');const raw=(sel&&sel.value||'').trim().toUpperCase().replace(',','.');
-  if(!raw){w.mmsg=['Notez la valeur affichée par le multimètre avant de valider.'];return}
-  w.mt=(w.mt||0)+1;
-  // branchement
-  let setup=true;
-  if(!m.modes.includes(MM.mode)){setup=false;msg.push('Calibre incorrect : '+(MM.mode==='OFF'?'le multimètre est éteint.':'« '+MM.mode+' » ne convient pas pour cette mesure.'))}
-  const want=m.at.map(([d,t])=>{const I=by(d);return I?NET[I.id+':'+t]:-1}),got=[MM.r.t,MM.b.t].map(k=>k?NET[k]:-2);
-  if(!(want.includes(got[0])&&want.includes(got[1])&&got[0]!==got[1])){setup=false;msg.push('Les pointes ne sont pas sur les bonnes bornes.')}
-  const A=by('ALIM_AC'),Q=by('SE3'),R=by('RESEAU');
-  if(m.cond.alim===1&&!(A&&A.st.on&&!A.st.trip)){setup=false;msg.push('L\'alimentation T1 doit être en marche.')}
-  if(m.cond.alim===0&&A&&A.st.on){setup=false;msg.push('L\'installation doit être hors tension : coupez T1.')}
-  if(m.cond.q===1&&!(Q&&Q.st.on)){setup=false;msg.push('Le sectionneur Q1 doit être fermé.')}
-  if(m.cond.r===1&&!(R&&R.st.on)){setup=false;msg.push('Le réseau QF1 doit être fermé.')}
-  // valeur
-  const shown=meter()[0].toUpperCase().replace(',','.');let val=false;
-  if(setup){if(m.v==='OL')val=raw==='OL'&&shown==='OL';else{const x=parseFloat(raw),s=parseFloat(shown);val=isFinite(x)&&isFinite(s)&&Math.abs(x-s)<=Math.max(.15,Math.abs(s)*.03)&&Math.abs(x-m.v)<=m.tol}
-    if(!val)msg.push(m.v==='OL'?'Relisez l\'afficheur : notez exactement ce qui est affiché.':'La valeur notée ne correspond pas à l\'afficheur ('+meter()[0]+' '+meter()[1]+').')}
-  const f=w.mt===1?1:.5;
-  if(!w.msok&&setup){w.msok=1;w.ms=f}if(!w.mvok&&setup&&val){w.mvok=1;w.mv=f}
-  if((w.msok&&w.mvok)||w.mt>=2){w.mdone=1;if(!(w.msok&&w.mvok))msg.push('Réponse attendue : calibre '+m.modes.join(' ou ')+', pointes sur '+m.at.map(([d,t])=>repOf(d)+' '+t).join(' et ')+', valeur '+(m.v==='OL'?'OL':'≈ '+m.v+' '+m.unit)+'.')}
-  w.mmsg=msg.length?msg:['Mesure correcte : '+shown.replace('.',',')+' '+meter()[1]+'.'];w.mok=setup&&val}
-const repOf=d=>{const I=INST.find(i=>i.def===d);return I?I.reps[0]:DEFS[d].name};
-function checkCab(a,w){w.checks=(w.checks||0)+1;const res=banc(a.test);if(res.some(r=>r.k&&!r.ok))res.forEach(r=>{if(!r.k&&r.ok){r.ok=false;r.ne=1;r.h='Non évaluable tant que le fonctionnement principal (lignes marquées ★) n\'est pas obtenu.'}});w.res=res;const p=res.filter(r=>r.ok).length/res.length;
-  const f=(w.checks<=3?1:Math.max(.6,1-.1*(w.checks-3)))*(w.corr?.75:1)-Math.min(.3,.1*(w.live||0));
-  w.cs=Math.max(0,r1(p*f));if(p===1)w.cdone=1}
-function chrRows(a){const n=a.ins[0].v.length,v=a.ins.map(x=>x.v),out=[];let prev=null;for(let i=0;i<n;i++){prev=a.calc(i,v,prev);out.push(prev)}return a.outs.map((o,j)=>out.map(r=>r[j]))}
-
-/* ---------- rendu ---------- */
+/* ---------- rendu panneau ---------- */
 const badge=c=>`<span class="cc" title="${esc(REF_PMIA[c]||'')}">${c}</span>`;
-const pts=a=>{const s=scoreOf(a);return `${String(r1(s)).replace('.',',')} / ${a.max}`};
-function renderExo(){if(!X)return;const h=[];
-  h.push('<div class="lv">'+LEVELS.map((L,i)=>{const op=lvlOpen(i),d=lvlDone(i);return `<button class="lvb${X.view==='lvl'&&X.lvl===i?' on':''}${d?' ok':''}" data-x="lvl" data-i="${i}"${op?'':' disabled'} title="${esc(L.t)}">N${i+1}${d?' ✓':op?'':' 🔒'}</button>`}).join('')+`<button class="lvb${X.view==='bilan'?' on':''}" data-x="bilan">Bilan</button></div>`);
-  if(X.view==='bilan')h.push(bilanHTML());
-  else{const L=LEVELS[X.lvl];h.push(`<h3 class="lt">Niveau ${X.lvl+1} — ${esc(L.t)}</h3><p class="lo">${esc(L.obj)}</p><div class="acts">`+L.acts.map(a=>`<button class="actb${X.cur===a.id?' on':''}${isDone(a)?' ok':''}" data-x="act" data-id="${a.id}"><b>${a.id}</b> ${esc(a.t)}<small>${{qcm:'Questions',cab:'Câblage',mes:'Mesure',chr:'Chronogramme',ord:'Procédure'}[a.type]}${isDone(a)?' · '+pts(a):''}</small></button>`).join('')+'</div>');
-    const a=X.cur&&ACTS[X.cur];if(a&&a.lvl===X.lvl)h.push(actHTML(a));else h.push('<p class="note">Choisissez une activité ci-dessus. Faites-les dans l\'ordre : chaque niveau débloque le suivant.</p>');
-    if(lvlDone(X.lvl))h.push(aeHTML(X.lvl));}
-  if(!X.unlock)h.push('<p style="margin-top:18px"><button class="lnk" data-x="unlock">Débloquer tous les niveaux (professeur)</button></p>');
-  $('#sch').innerHTML='<div id="exo">'+h.join('')+'</div>';}
-function qHTML(a,w,pre=''){w.qs=w.qs||{};return (a.qs||[]).map((q,i)=>{const s=w.qs[i]||{};return `<div class="q${s.done?(s.ok?' good':' bad'):''}"><p><b>${pre}${i+1}.</b> ${esc(q.q)}</p>${q.img||''}<div class="opts">${q.o.map((o,j)=>`<label class="opt${s.done&&j===q.a?' ans':''}${s.wrong===j&&!s.done?' wr':''}"><input type="radio" name="q${i}" data-q="${i}" value="${j}"${s.sel===j?' checked':''}${s.done?' disabled':''}> ${esc(o)}</label>`).join('')}</div>${s.done?`<p class="fb">${s.ok?(s.t===1?'Bonne réponse.':'Bonne réponse au 2e essai.'):'Ce n\'était pas la bonne réponse.'} ${esc(q.x||'')}</p>`:(s.wrong!=null?'<p class="fb wr">Ce n\'est pas ça : relisez et réessayez (dernier essai).</p>':'')}</div>`}).join('')}
-function actHTML(a){const w=Wk(a.id);let b=`<div class="act"><h4>${a.id} · ${esc(a.t)}</h4><div>${a.C.map(badge).join(' ')} <span class="sc">${pts(a)} pt${isDone(a)?' — terminé':''}</span></div><p class="con">${a.intro}</p>`;
-  if(a.tips)b+='<details class="tips"><summary>Aide</summary><ul>'+a.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></details>';
-  if(a.type==='qcm'){b+=qHTML(a,w);if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider mes réponses</button>'}
-  if(a.type==='mes'){b+=`<div class="mes"><label>Valeur lue sur le multimètre <input id="mval" inputmode="decimal" autocomplete="off" placeholder="ex. 12,5 ou OL" ${w.mdone?'disabled':''} value="${esc(w.mval||'')}"> <span>${a.m.unit}</span></label>${w.mdone?'':'<button class="pri" data-x="mes">Valider ma mesure</button>'}</div>`+(w.mmsg?`<div class="${w.mok?'ok':'note'}">${w.mmsg.map(esc).join('<br>')}</div>`:'');
-    if(a.qs){b+=qHTML(a,w,'Q');if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider les questions</button>'}}
-  if(a.type==='cab'){if(a.qs){b+=qHTML(a,w,'Q');if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider les questions</button>'}
-    b+=`<div class="row">${w.cdone?'':'<button class="pri" data-x="check">Vérifier mon câblage</button>'}${!w.cdone&&(w.checks||0)>=2?'<button data-x="stop">Terminer sans tout réussir</button>':''}${(w.checks||0)>=3&&!w.corr?'<button data-x="corr">Voir le corrigé (−25 %)</button>':''}<button data-x="reset">Réinitialiser</button></div>`;
-    if(w.live)b+=`<p class="note">Câblé sous tension : ${w.live} fois (−${Math.min(30,w.live*10)} %). Coupez toujours l'alimentation avant de câbler.</p>`;
-    if(w.corr)b+=`<div class="note"><b>Corrigé :</b> ${esc(a.corr)}</div>`;
-    if(w.res)b+=`<p class="sm">Vérification n° ${w.checks}${w.checks>3?' (au-delà de 3 essais, −10 % par essai)':''}</p><ul class="tests">`+w.res.map(r=>`<li class="${r.ok?'t-ok':r.ne?'t-ne':'t-ko'}"><b>${r.ok?'✓':r.ne?'–':'✗'}</b> ${r.k?'★ ':''}${esc(r.l)}${r.ok||!r.h?'':`<br><small>${esc(r.h)}</small>`}</li>`).join('')+'</ul>';
-    if(w.cdone)b+=`<div class="ok">Activité terminée : ${pts(a)} points.</div>`}
-  if(a.type==='chr'){const sol=chrRows(a),n=a.ins[0].v.length;w.cells=w.cells||a.outs.map(()=>Array(n).fill(0));
-    const row=(l,v,cls,j)=>`<tr><th>${esc(l)}</th>${v.map((x,i)=>`<td class="cl${x?' on':''}${cls}${w.chk&&j!=null&&x!==sol[j][i]?' err':''}"${j!=null&&!w.done?` data-x="cell" data-r="${j}" data-c="${i}"`:''}></td>`).join('')}</tr>`;
-    b+=`<div class="chrt"><table><tr><th></th>${Array.from({length:n},(_,i)=>`<td class="tn">${i+1}</td>`).join('')}</tr>`+a.ins.map(x=>row(x.l,x.v,' in')).join('')+a.outs.map((o,j)=>row(o,w.cells[j],' out',j)).join('')+'</table></div>';
-    if(w.done&&w.cs<1)b+='<p class="sm">Solution :</p><div class="chrt"><table>'+a.outs.map((o,j)=>row(o,sol[j],' sol')).join('')+'</table></div>';
-    b+=w.done?`<div class="${w.cs===1?'ok':'note'}">${w.cs===1?'Chronogramme correct.':'Les cases en rouge étaient fausses.'} ${pts(a)} points.</div>`:`<div class="row"><button class="pri" data-x="chkchr">Vérifier</button></div>${w.chk?'<p class="note">Il reste des erreurs (en rouge). Dernier essai : il comptera pour 75 %.</p>':''}`}
-  if(a.type==='ord'){w.ord=w.ord||a.start.slice();b+='<ol class="ord">'+w.ord.map((s,i)=>`<li class="${w.chk||w.done?(s===i?'t-ok':'t-ko'):''}"><span>${esc(a.steps[s])}</span>${w.done?'':`<button data-x="up" data-i="${i}" aria-label="Monter"${i?'':' disabled'}>↑</button><button data-x="down" data-i="${i}" aria-label="Descendre"${i<w.ord.length-1?'':' disabled'}>↓</button>`}</li>`).join('')+'</ol>';
-    b+=w.done?`<div class="${w.cs===1?'ok':'note'}">${w.cs===1?'Ordre correct.':'Ordre attendu : '+a.steps.map((s,i)=>(i+1)+'. '+s).join(' — ')} ${pts(a)} points.</div>`:`<div class="row"><button class="pri" data-x="chkord">Vérifier l'ordre</button></div>${w.chk?'<p class="note">Les étapes en rouge sont mal placées. Dernier essai (75 %).</p>':''}`}
-  const L=LEVELS[a.lvl],k=L.acts.indexOf(a),nx=L.acts[k+1]||(LEVELS[a.lvl+1]&&lvlOpen(a.lvl+1)?LEVELS[a.lvl+1].acts[0]:null);
-  if(isDone(a)&&nx)b+=`<div class="row"><button class="pri" data-x="act" data-id="${nx.id}">Activité suivante : ${nx.id} →</button></div>`;
-  return b+'</div>'}
+function nav(){const t=[['home','Accueil'],['par','Parcours guidé'],['ban','Banque de câblages'],['lib','Simulateur libre']];return '<div class="nav">'+t.map(([m,l])=>`<button class="${X.mode===m?'on':''}" data-x="mode" data-m="${m}">${l}</button>`).join('')+'<button data-x="res" data-r="">Fiches ressources</button></div>'}
+function renderExo(){if(!X)return;let h=nav();
+  if(X.mode==='home')h+=homeHTML();if(X.mode==='par')h+=parHTML();if(X.mode==='ban')h+=banHTML();if(X.mode==='lib')h+=libHTML();
+  $('#sch').innerHTML='<div id="exo">'+h+'</div>';exoTick()}
+function homeHTML(){const pd=LEVELS.reduce((a,L)=>a+L.acts.filter(pDone).length,0),pn=LEVELS.reduce((a,L)=>a+L.acts.length,0),bd=BANK.filter(b=>(X.B[b.id]||{}).ok).length;
+  return `<div class="home"><button class="hc" data-x="mode" data-m="par"><b>1. Parcours guidé</b><span>Apprendre pas à pas : cours, questions avec indices, câblages à partir d'un schéma, mesures au multimètre.</span><small>${pd} / ${pn} activités terminées</small></button>
+  <button class="hc" data-x="mode" data-m="ban"><b>2. Banque de câblages</b><span>${BANK.length} câblages notés, du voyant au démarrage d'un moteur. Chaque câblage réussi débloque le suivant.</span><small>${bd} / ${BANK.length} réussis</small></button>
+  <button class="hc" data-x="mode" data-m="lib"><b>3. Simulateur libre</b><span>Câbler ce que vous voulez, partir d'un schéma modèle, enregistrer vos montages et en rendre un au professeur.</span><small>${X.lib.list.length} montage(s) enregistré(s)</small></button></div>
+  <p class="sm">Règle d'or : <b>on câble hors tension</b>. Tout fil posé sous tension fait perdre des points.</p>`}
+function qHTML(a,w,pre=''){w.qs=w.qs||{};return (a.qs||[]).map((q,i)=>{const s=w.qs[i]||{};const hn=s.hn||0;
+  return `<div class="q${s.done?(s.ok?' good':' bad'):''}"><p><b>${pre}${i+1}.</b> ${esc(q.q)}</p>${q.img||''}<div class="opts">${q.o.map((o,j)=>`<label class="opt${s.done&&j===q.a?' ans':''}${s.wrong===j&&!s.done?' wr':''}"><input type="radio" name="q${pre}${i}" data-q="${i}" value="${j}"${s.sel===j?' checked':''}${s.done?' disabled':''}> ${esc(o)}</label>`).join('')}</div>`+
+  (!s.done&&q.h&&hn<q.h.length?`<button class="hint" data-x="qh" data-i="${i}">Indice ${hn+1}</button>`:'')+(hn?q.h.slice(0,hn).map((t,k)=>`<p class="hn">Indice ${k+1} : ${esc(t)}</p>`).join(''):'')+
+  (s.done?`<p class="fb">${s.ok?(s.t===1?'Bonne réponse.':'Bonne réponse au 2e essai.'):'Ce n\'était pas la bonne réponse : elle est en vert.'}</p>`:(s.wrong!=null?'<p class="fb wr">Pas tout à fait. Relisez la fiche ou prenez un indice, puis réessayez (dernier essai).</p>':''))+'</div>'}).join('')}
+const resBtn=r=>r?`<button class="resb" data-x="res" data-r="${r}">Fiche ressource : ${esc(RES[r].t)}</button>`:'';
+function parHTML(){let h='<div class="lv">'+LEVELS.map((L,i)=>`<button class="lvb${X.lvl===i?' on':''}${lvlDone(i)?' ok':''}" data-x="lvl" data-i="${i}"${lvlOpen(i)?'':' disabled'} title="${esc(L.t)}">N${i+1}${lvlDone(i)?' ✓':lvlOpen(i)?'':' 🔒'}</button>`).join('')+'</div>';
+  const L=LEVELS[X.lvl];h+=`<h3 class="lt">Niveau ${X.lvl+1} — ${esc(L.t)}</h3><p class="lo">${esc(L.obj)}</p><div class="acts">`+L.acts.map(a=>`<button class="actb${X.cur===a.id?' on':''}${pDone(a)?' ok':''}" data-x="act" data-id="${a.id}"><b>${a.id}</b> ${esc(a.t)}<small>${{qcm:'Questions',cab:'Câblage',mes:'Mesure'}[a.type]}${pDone(a)?' · '+fmt(pScore(a))+' / '+a.max:''}</small></button>`).join('')+'</div>';
+  const a=X.cur&&allEx['P_'+X.cur];if(a&&a.lvl===X.lvl)h+=actHTML(a);else h+='<p class="note">Choisissez une activité ci-dessus, dans l\'ordre.</p>';
+  if(lvlDone(X.lvl))h+=`<div class="ae"><b>Auto-évaluation du niveau ${X.lvl+1}</b><p class="sm">${esc(L.obj)}</p>${AE.map((t,j)=>`<label class="opt"><input type="radio" name="ae" data-ae="${X.lvl}" value="${j}"${X.ae[X.lvl]===j?' checked':''}> ${t}</label>`).join('')}</div>`;
+  h+=`<div class="rend"><button class="pri" data-x="rendre" data-k="P">Rendre ma fiche « Parcours guidé »</button>${X.unlock?'':'<button class="lnk" data-x="unlock">Débloquer tous les niveaux (professeur)</button>'}</div>`;return h}
 const AE=['Je ne sais pas encore faire','Je sais faire avec de l\'aide','Je sais faire seul(e)'];
-function aeHTML(i){return `<div class="ae"><b>Auto-évaluation du niveau ${i+1}</b><p class="sm">${esc(LEVELS[i].obj)}</p>${AE.map((t,j)=>`<label class="opt"><input type="radio" name="ae${i}" data-ae="${i}" value="${j}"${X.ae[i]===j?' checked':''}> ${t}</label>`).join('')}</div>`}
-function compRows(){const acc={};LEVELS.forEach((L,i)=>{if(!lvlStarted(i))return;L.acts.forEach(a=>a.C.forEach(c=>{const o=acc[c]=acc[c]||{n:0,m:0};o.n+=scoreOf(a);o.m+=a.max}))});return Object.keys(acc).sort().map(c=>({c,t:acc[c].m?acc[c].n/acc[c].m:null}))}
-function bilanHTML(){const rows=compRows();let tot=0,max=0;LEVELS.forEach((L,i)=>{if(lvlStarted(i))L.acts.forEach(a=>{tot+=scoreOf(a);max+=a.max})});
-  return `<h3 class="lt">Bilan</h3><p class="lo">Note provisoire : <b>${max?String(r1(tot*20/max)).replace('.',','):'—'} / 20</b> (niveaux commencés uniquement).</p><table class="bil"><tr><th>Niveau</th><th>Points</th><th>Auto-évaluation</th></tr>`+LEVELS.map((L,i)=>{const s=L.acts.reduce((a,x)=>a+scoreOf(x),0),m=L.acts.reduce((a,x)=>a+x.max,0);return `<tr><td>N${i+1} ${esc(L.t)}${lvlDone(i)?' ✓':''}</td><td>${lvlStarted(i)?String(r1(s)).replace('.',',')+' / '+m:'—'}</td><td>${X.ae[i]!=null?AE[X.ae[i]]:'—'}</td></tr>`}).join('')+'</table>'+
-  `<table class="bil"><tr><th>Compétence</th><th>Réussite</th><th>Niveau</th></tr>`+(rows.length?rows.map(r=>{const n=window.Eleve?Eleve.niveau(r.t):{code:'',lab:'',couleur:'#ccc'};return `<tr><td><b>${r.c}</b> ${esc(REF_PMIA[r.c])}</td><td>${r.t==null?'—':Math.round(r.t*100)+' %'}</td><td><i class="dot" style="background:${n.couleur}"></i>${n.code} – ${esc(n.lab)}</td></tr>`}).join(''):'<tr><td colspan="3">Aucune activité commencée.</td></tr>')+'</table><p class="sm">Quand vous avez terminé, cliquez « Rendre mon travail » dans le bandeau en haut.</p>'}
+function actHTML(a){const w=Pw(a.id);let b=`<div class="act"><h4>${a.id} · ${esc(a.t)}</h4><div>${a.C.map(badge).join(' ')} <span class="sc">${fmt(pScore(a))} / ${a.max} pt${pDone(a)?' — terminé':''}</span></div><p class="con">${a.intro}</p>${resBtn(a.r)}`;
+  if(a.type==='qcm'){b+=qHTML(a,w);if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider mes réponses</button>'}
+  if(a.type==='mes')b+=mesHTML(a,w);
+  if(a.type==='cab')b+=cabHTML(a,w,'P');
+  const L=LEVELS[a.lvl],k=L.acts.indexOf(a),nx=L.acts[k+1]||(LEVELS[a.lvl+1]&&lvlOpen(a.lvl+1)?LEVELS[a.lvl+1].acts[0]:null);
+  if(pDone(a)&&nx)b+=`<div class="row"><button class="pri" data-x="act" data-id="${nx.id}">Activité suivante : ${nx.id} →</button></div>`;return b+'</div>'}
+function cabHTML(a,w,kind){let b=schemaBlock(a);
+  if(a.h&&!w.cdone){const n=w.hints||0;b+=(n?a.h.slice(0,n).map((t,i)=>`<p class="hn">Indice ${i+1} : ${esc(t)}</p>`).join(''):'')+(n<a.h.length?`<button class="hint" data-x="ch">Indice ${n+1}</button>`:'')}
+  const done=kind==='P'?w.cdone:w.ok;
+  b+=`<div class="row">${done?'':'<button class="pri" data-x="check">Vérifier mon câblage</button>'}${kind==='P'&&!done&&(w.checks||0)>=2?'<button data-x="stop">Terminer sans tout réussir</button>':''}${(w.checks||0)>=3&&!w.corr&&!done?'<button data-x="corr">Voir la liste des fils (−25 %)</button>':''}<button data-x="reset">Recommencer</button></div>`;
+  if(w.live)b+=`<p class="note">Câblé sous tension : ${w.live} fois (−${Math.min(30,w.live*10)} %). Coupez l'alimentation avant de câbler.</p>`;
+  if(w.corr)b+=`<div class="note"><b>Liste des fils :</b> ${esc(a.sol.map(([x,y])=>x.replace(':',' ')+' → '+y.replace(':',' ')).join(' ; '))}</div>`;
+  if(w.res)b+=`<p class="sm">Vérification n° ${w.checks}${w.checks>3?' (au-delà de 3, −10 % par vérification)':''} — le simulateur manœuvre votre montage et le compare au fonctionnement attendu :</p><ul class="tests">`+w.res.map(r=>`<li class="${r.ok?'t-ok':r.ne?'t-ne':'t-ko'}"><b>${r.ok?'✓':r.ne?'–':'✗'}</b> ${r.k?'★ ':''}${esc(r.l)}${r.ok||!r.h?'':`<br><small>${esc(r.h)}</small>`}</li>`).join('')+'</ul>';
+  if(done)b+=`<div class="ok">Câblage réussi : ${fmt(kind==='P'?w.cs*a.pts:w.cs*a.max)} / ${kind==='P'?a.pts:a.max} points.</div>`;else if(kind==='P'&&w.cdone)b+='';
+  return b}
+function mesSteps(a){const m=a.m,st=[];const p=t=>{const f=fr(t[0]);return f?NET[f[0].id+':'+t[1]]:-1};const want=m.at.map(p),got=[MM.r.t,MM.b.t].map(k=>k?NET[k]:-2);
+  st.push(['Afficher le multimètre (bouton « Multimètre » en haut)',MM.show]);
+  st.push(['Tourner le sélecteur sur « '+m.modes[0]+' » (cliquez la touche '+m.modes[0]+')',m.modes.includes(MM.mode)]);
+  for(const r in m.cond){const f=fr(r);st.push([m.cond[r]?'Mettre '+r+' en marche (interrupteur M/A)':'Couper '+r+' (interrupteur M/A sur arrêt)',!!f&&!!f[0].st.on===!!m.cond[r]&&!f[0].st.trip])}
+  if(!Object.keys(m.cond).length&&m.modes.some(x=>x==='Ω'||x===')))'))st.push(['Vérifier que rien n\'est sous tension (mesure hors tension)',!INST.some(I=>I.st.on&&I.def!=='SE3')]);
+  st.push(['Faire glisser la pointe rouge sur la douille '+m.at[0][1]+' de '+m.at[0][0],want.includes(got[0])]);
+  st.push(['Faire glisser la pointe noire sur la douille '+m.at[1][1]+' de '+m.at[1][0],want.includes(got[1])&&got[0]!==got[1]]);
+  return st}
+function mesHTML(a,w){const st=mesSteps(a);let b=`<ol class="msteps" id="msteps">${st.map(([t,ok],i)=>`<li data-i="${i}" class="${ok?'t-ok':''}">${esc(t)}</li>`).join('')}<li>Lire l'afficheur et noter la valeur ci-dessous</li></ol>`;
+  b+=`<div class="mes"><label>Valeur lue <input id="mval" inputmode="decimal" autocomplete="off" placeholder="ex. 12,5 ou OL" ${w.mdone?'disabled':''} value="${esc(w.mval||'')}"> <span>${a.m.unit}</span></label>${w.mdone?'':'<button class="pri" id="bmes" data-x="mes" disabled>Valider ma mesure</button>'}</div>`+(w.mmsg?`<div class="${w.mok?'ok':'note'}">${esc(w.mmsg)}</div>`:'');
+  if(a.qs&&w.mdone){b+=qHTML(a,w,'Q');if(!qDone(w,a))b+='<button class="pri" data-x="valq">Valider les questions</button>'}return b}
+function exoTick(){if(!X||TAB!=='exo')return;const ol=document.getElementById('msteps');if(!ol||X.mode!=='par')return;const a=allEx['P_'+X.cur];if(!a||a.type!=='mes')return;
+  const st=mesSteps(a);let all=true;st.forEach(([t,ok],i)=>{const li=ol.querySelector(`li[data-i="${i}"]`);if(li)li.className=ok?'t-ok':'';if(!ok)all=false});const b=document.getElementById('bmes');if(b)b.disabled=!all}
+function banHTML(){let h=`<p class="lo">Câblez à partir du schéma. Le câblage est noté sur 5 : fonctionnement vérifié automatiquement, −10 % par vérification au-delà de 3, −10 % par fil posé sous tension.</p><div class="bk">`+BANK.map((b,i)=>{const w=X.B[b.id]||{},op=bOpen(i);return `<button class="bkb${X.bcur===b.id?' on':''}${w.ok?' ok':''}" data-x="bk" data-id="${b.id}"${op?'':' disabled'}><b>${b.id}</b> ${esc(b.t)}<small>${w.ok?'Réussi · '+fmt(w.cs*5)+' / 5':w.checks?'En cours · '+w.checks+' vérif.':op?'À faire':'🔒 verrouillé'}</small></button>`}).join('')+'</div>';
+  const b=X.bcur&&allEx['B_'+X.bcur];if(b){const w=Bw(b.id);h+=`<div class="act"><h4>${b.id} · ${esc(b.t)}</h4><div>${b.C.map(badge).join(' ')}</div><p class="con">${esc(b.intro)}</p>`+cabHTML(b,w,'B');
+    const nx=BANK[b.i+1];if(w.ok&&nx)h+=`<div class="row"><button class="pri" data-x="bk" data-id="${nx.id}">Câblage suivant : ${nx.id} →</button></div>`;h+='</div>'}
+  h+=`<div class="rend"><button class="pri" data-x="rendre" data-k="B">Rendre ma fiche « Banque de câblages »</button>${X.bunlock?'':'<button class="lnk" data-x="bunlock">Débloquer tous les câblages (professeur)</button>'}</div>`;return h}
+function libHTML(){const L=X.lib;let h=`<p class="lo">Câblez librement. Les onglets « Schéma de commande », « Schéma de puissance » et « Chronogrammes » suivent votre montage.</p>`;
+  h+=`<div class="libbar"><label>Nom du montage <input id="lname" value="${esc(L.name||'')}" placeholder="ex. Mon auto-maintien" maxlength="40"></label><button class="pri" data-x="lsave">Enregistrer</button><button data-x="lnew">Nouveau montage</button></div>`;
+  h+='<h4 class="h4">Mes montages enregistrés</h4>'+(L.list.length?'<ul class="libl">'+L.list.map(m=>`<li${L.cur===m.id?' class="on"':''}><span><b>${esc(m.name)}</b><small>${esc(m.date)}</small></span><button data-x="lopen" data-id="${m.id}">Ouvrir</button><button data-x="ldel" data-id="${m.id}">Supprimer</button></li>`).join('')+'</ul>':'<p class="sm">Aucun montage enregistré.</p>');
+  h+=`<h4 class="h4">Partir d'un schéma modèle (entraînement, sans note)</h4><select id="lmodel"><option value="">Choisir un schéma…</option>${[...LEVELS.flatMap(L=>L.acts.filter(a=>a.type==='cab').map(a=>['P_'+a.id,'Parcours '+a.id+' — '+a.t])),...BANK.map(b=>['B_'+b.id,'Banque '+b.id+' — '+b.t])].map(([k,t])=>`<option value="${k}"${L.model===k?' selected':''}>${esc(t)}</option>`).join('')}</select> <button data-x="lmodel">Charger les modules</button>`;
+  if(L.model){const ex=allEx[L.model];h+=schemaBlock(ex)+'<div class="row"><button class="pri" data-x="lcheck">Vérifier (entraînement)</button></div>'+(L.res?'<ul class="tests">'+L.res.map(r=>`<li class="${r.ok?'t-ok':r.ne?'t-ne':'t-ko'}"><b>${r.ok?'✓':r.ne?'–':'✗'}</b> ${esc(r.l)}${r.ok||!r.h?'':`<br><small>${esc(r.h)}</small>`}</li>`).join('')+'</ul>':'')}
+  h+=`<h4 class="h4">Rendre un montage au professeur</h4><p class="sm">Le montage affiché sur le plan de travail est envoyé avec ses schémas. Le professeur l'évalue.</p><label class="blk">Description (ce que fait votre montage)<textarea id="ldesc" rows="3">${esc(L.desc||'')}</textarea></label><button class="pri" data-x="rendre" data-k="L">Rendre ce montage</button>`;return h}
 
-/* ---------- événements ---------- */
-$('#sch').addEventListener('change',e=>{if(TAB!=='exo'||!X)return;const t=e.target;
-  if(t.dataset.q!=null){const w=Wk(X.cur);w.qs=w.qs||{};const s=w.qs[t.dataset.q]=w.qs[t.dataset.q]||{t:0};s.sel=+t.value;touch()}
+/* ---------- actions ---------- */
+function evalQs(a,w){w.qs=w.qs||{};let miss=0;(a.qs||[]).forEach((q,i)=>{const s=w.qs[i]=w.qs[i]||{t:0};if(s.done)return;if(s.sel==null){miss++;return}
+  s.t++;delete s.wrong;if(s.sel===q.a){s.done=1;s.ok=1;s.sc=s.t===1?1:.5}else if(s.t>=2){s.done=1;s.ok=0;s.sc=0}else s.wrong=s.sel});return miss}
+function measure(a,w){const raw=(document.getElementById('mval').value||'').trim().toUpperCase().replace(',','.');if(!raw){w.mmsg='Notez d\'abord la valeur affichée.';w.mok=0;return}
+  w.mval=raw;w.mt=(w.mt||0)+1;const shown=meter()[0].toUpperCase().replace(',','.'),m=a.m;let ok;
+  if(m.v==='OL')ok=raw==='OL'&&shown==='OL';else{const x=parseFloat(raw),s=parseFloat(shown);ok=isFinite(x)&&isFinite(s)&&Math.abs(x-s)<=Math.max(.2,Math.abs(s)*.04)&&Math.abs(x-m.v)<=m.tol}
+  if(ok){w.mv=w.mt===1?2:1;w.mdone=1;w.mok=1;w.mmsg='Mesure correcte : '+shown.replace('.',',')+' '+meter()[1]+'.'}
+  else if(w.mt>=2){w.mv=0;w.mdone=1;w.mok=0;w.mmsg='Ce n\'est pas la bonne valeur. L\'afficheur indiquait '+meter()[0]+' '+meter()[1]+' ; valeur attendue : '+(m.v==='OL'?'OL':'environ '+m.v+' '+m.unit)+'.'}
+  else{w.mok=0;w.mmsg='La valeur notée ne correspond pas à l\'afficheur. Relisez-le bien (dernier essai).'}}
+function check(ex,w,kind){w.checks=(w.checks||0)+1;const res=verify(ex);w.res=res;const p=res.filter(r=>r.ok).length/res.length;w.cs=Math.max(0,r1(p*penal(w)));
+  if(p===1){if(kind==='P')w.cdone=1;else w.ok=1}}
+function setRendu(k){if(k==='L'){const L=X.lib;L.desc=(document.getElementById('ldesc')||{}).value||'';if(!INST.length){toast('Le plan de travail est vide : rien à rendre.','warn');return}}RENDU=k;RSEEN=false;Eleve.rendre()}
+let RSEEN=false;new MutationObserver(()=>{if(!RENDU)return;if(document.querySelector('.ev-ov'))RSEEN=true;else if(RSEEN){RENDU=null;RSEEN=false}}).observe(document.body,{childList:true});
+$('#sch').addEventListener('change',e=>{if(TAB!=='exo'||!X)return;const t=e.target,a=X.mode==='par'&&X.cur&&allEx['P_'+X.cur];
+  if(t.dataset.q!=null&&a){const w=Pw(a.id);w.qs=w.qs||{};const s=w.qs[t.dataset.q]=w.qs[t.dataset.q]||{t:0};s.sel=+t.value;touch()}
   if(t.dataset.ae!=null){X.ae[t.dataset.ae]=+t.value;touch()}});
-$('#sch').addEventListener('input',e=>{if(e.target.id==='mval'&&X&&X.cur){Wk(X.cur).mval=e.target.value;touch()}});
-$('#sch').addEventListener('click',async e=>{if(TAB!=='exo'||!X)return;const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x,a=X.cur&&ACTS[X.cur],w=a&&Wk(a.id);
-  if(x==='lvl'){X.lvl=+b.dataset.i;X.view='lvl';renderExo();touch();return}
-  if(x==='bilan'){X.view='bilan';renderExo();return}
-  if(x==='act'){openAct(b.dataset.id);return}
-  if(x==='unlock'){if(window.Eleve&&await Eleve.prof.verifier()){X.unlock=1;renderExo();touch()}return}
-  if(!a)return;
-  if(x==='valq'){const miss=evalQs(a,w);renderExo();touch();if(miss)toast('Répondez à toutes les questions ('+miss+' sans réponse).','warn');return}
-  if(x==='mes'){if(!w.mdone)measure(a,w);renderExo();touch();return}
-  if(x==='check'){checkCab(a,w);renderExo();touch();return}
-  if(x==='stop'){w.cdone=1;renderExo();touch();return}
-  if(x==='corr'){w.corr=1;if(w.checks)checkCab(a,w);renderExo();touch();return}
-  if(x==='reset'){resetAct(a.id);return}
-  if(x==='cell'){const r=+b.dataset.r,c=+b.dataset.c;w.cells[r][c]=w.cells[r][c]?0:1;renderExo();touch();return}
-  if(x==='chkchr'){const sol=chrRows(a),n=sol.length*sol[0].length;let ok=0;sol.forEach((r,j)=>r.forEach((v,i)=>{if(w.cells[j][i]===v)ok++}));const p=ok/n;
-    if(p===1||w.chk){w.done=1;w.cs=r1(w.chk?p*.75:p)}else w.chk=1;renderExo();touch();return}
-  if(x==='up'||x==='down'){const i=+b.dataset.i,j=x==='up'?i-1:i+1;[w.ord[i],w.ord[j]]=[w.ord[j],w.ord[i]];renderExo();touch();return}
-  if(x==='chkord'){const ok=w.ord.filter((s,i)=>s===i).length,p=ok/w.ord.length;if(p===1||w.chk){w.done=1;w.cs=r1(w.chk?p*.75:p)}else w.chk=1;renderExo();touch();return}
-});
+$('#sch').addEventListener('input',e=>{if(!X)return;if(e.target.id==='mval'&&X.cur){Pw(X.cur).mval=e.target.value;touch()}if(e.target.id==='lname')X.lib.name=e.target.value;if(e.target.id==='ldesc')X.lib.desc=e.target.value});
+$('#sch').addEventListener('click',async e=>{if(TAB!=='exo'||!X)return;const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+  const a=X.mode==='par'&&X.cur?allEx['P_'+X.cur]:null,bk=X.mode==='ban'&&X.bcur?allEx['B_'+X.bcur]:null,ex=a||bk,w=a?Pw(a.id):bk?Bw(bk.id):null,kind=a?'P':'B';
+  const go=()=>{renderExo();touch()};
+  switch(x){
+   case'mode':X.mode=b.dataset.m;if(X.mode==='lib')useWS('L',()=>poste2([M_T]));else if(X.mode==='par'&&X.cur)openP(X.cur);else if(X.mode==='ban'&&X.bcur)openB(X.bcur);go();return;
+   case'res':openRes(b.dataset.r);return;
+   case'lvl':X.lvl=+b.dataset.i;go();return;
+   case'act':openP(b.dataset.id);go();return;
+   case'bk':openB(b.dataset.id);go();return;
+   case'unlock':if(await Eleve.prof.verifier()){X.unlock=1;go()}return;
+   case'bunlock':if(await Eleve.prof.verifier()){X.bunlock=1;go()}return;
+   case'rendre':setRendu(b.dataset.k);return;
+   case'zoom':if(ex||X.lib.model)dialog(`<h3>Schéma à câbler</h3><div class="zoom">${(document.querySelector('.schs')||{}).innerHTML||''}</div><div class="row"><button class="on" data-x>Fermer</button></div>`);return;
+   case'lsave':{const L=X.lib,n=(L.name||'').trim()||'Montage '+(L.list.length+1);L.name=n;let m=L.list.find(m=>m.id===L.cur);if(!m){m={id:'L'+Date.now()};L.list.push(m);L.cur=m.id}m.name=n;m.ws=snap();m.date=new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});toast('Montage « '+n+' » enregistré.');go();return}
+   case'lnew':dialog('<h3>Nouveau montage ?</h3><p>Le plan de travail sera vidé. Pensez à enregistrer le montage en cours.</p><div class="row"><button data-x>Annuler</button><button class="on" id="dOk">Nouveau</button></div>',()=>$('#dOk').onclick=()=>{closeDlg();X.lib.cur=null;X.lib.name='';X.lib.model=null;X.lib.res=null;load(poste2([M_T]));storeWS();go()});return;
+   case'lopen':{const m=X.lib.list.find(m=>m.id===b.dataset.id);if(m){X.lib.cur=m.id;X.lib.name=m.name;load(m.ws);storeWS();setTimeout(fit,30);go()}return}
+   case'ldel':{const m=X.lib.list.find(m=>m.id===b.dataset.id);dialog(`<h3>Supprimer « ${esc(m.name)} » ?</h3><div class="row"><button data-x>Annuler</button><button class="on" id="dOk">Supprimer</button></div>`,()=>$('#dOk').onclick=()=>{closeDlg();X.lib.list=X.lib.list.filter(z=>z!==m);if(X.lib.cur===m.id)X.lib.cur=null;go()});return}
+   case'lmodel':{const k=$('#lmodel').value;if(!k)return;X.lib.model=k;X.lib.res=null;X.lib.cur=null;X.lib.name='Entraînement '+k.slice(2);load(startWS(allEx[k]));storeWS();setTimeout(fit,30);go();return}
+   case'lcheck':if(X.lib.model){X.lib.res=verify(allEx[X.lib.model]);go()}return;
+  }
+  if(!ex)return;
+  switch(x){
+   case'valq':{const miss=evalQs(ex,w);go();if(miss)toast('Répondez à toutes les questions ('+miss+' sans réponse).','warn');return}
+   case'qh':{w.qs=w.qs||{};const s=w.qs[b.dataset.i]=w.qs[b.dataset.i]||{t:0};s.hn=(s.hn||0)+1;go();return}
+   case'ch':w.hints=(w.hints||0)+1;go();return;
+   case'mes':if(!w.mdone)measure(ex,w);go();return;
+   case'check':check(ex,w,kind);go();return;
+   case'stop':w.cdone=1;go();return;
+   case'corr':dialog('<h3>Voir la liste des fils ?</h3><p>Ce câblage sera noté à 75 % au maximum.</p><div class="row"><button data-x>Annuler</button><button class="on" id="dOk">Voir</button></div>',()=>$('#dOk').onclick=()=>{closeDlg();w.corr=1;if(w.res)w.cs=Math.max(0,r1(w.res.filter(r=>r.ok).length/w.res.length*penal(w)));go()});return;
+   case'reset':dialog('<h3>Recommencer ce câblage ?</h3><p>Le plan de travail revient au poste de départ. Les vérifications déjà faites restent comptées.</p><div class="row"><button data-x>Annuler</button><button class="on" id="dOk">Recommencer</button></div>',()=>$('#dOk').onclick=()=>{closeDlg();const k=WSO;delete X.ws[k];WSO=null;useWS(k,()=>startWS(ex));go()});return;
+  }});
+function openP(id){const a=allEx['P_'+id];X.cur=id;X.lvl=a.lvl;if(a.type!=='qcm')useWS('P_'+id,()=>startWS(a));else{storeWS();WSO=null}}
+function openB(id){X.bcur=id;useWS('B_'+id,()=>startWS(allEx['B_'+id]))}
 
-/* ---------- liaison avec le module élève ---------- */
-function ficheData(){const parts=[];const noStart=[];
-  LEVELS.forEach((L,i)=>{if(!lvlStarted(i)){noStart.push('N'+(i+1));return}
-    L.acts.forEach(a=>{const w=X.W[a.id]||{},d=[];
-      if(!isDone(a))d.push(Object.keys(w).some(k=>k!=='ws')?'Activité commencée, non terminée.':'Non faite.');
-      if(a.type==='qcm'||a.qs){const q=w.qs||{};const n1=(a.qs||[]).filter((_,k)=>q[k]?.ok&&q[k].t===1).length;d.push('Questions : '+n1+' / '+a.qs.length+' justes du premier coup.')}
-      if(a.type==='cab'){if(w.checks)d.push(w.checks+' vérification(s), '+(w.res?w.res.filter(r=>r.ok).length+' / '+w.res.length+' essais réussis':'')+'.');(w.res||[]).filter(r=>!r.ok).slice(0,3).forEach(r=>d.push('Non réussi : '+r.l));if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Corrigé consulté.')}
-      if(a.type==='mes'&&w.mt)d.push('Mesure : '+(w.msok?'branchement correct':'branchement incorrect')+', '+(w.mvok?'valeur correcte':'valeur incorrecte')+' ('+w.mt+' essai(s)).');
-      if(a.type==='chr'&&w.done)d.push('Chronogramme '+Math.round((w.cs||0)*100)+' %.');
-      if(a.type==='ord'&&w.done)d.push('Procédure '+Math.round((w.cs||0)*100)+' %.');
-      parts.push({lab:`N${i+1}·${a.id} ${a.t}`,note:r1(scoreOf(a)),max:a.max,C:a.C,detail:d})})});
-  const ae='<h2>Auto-évaluation de l\'élève</h2><table><tr><th>Niveau</th><th>Ce que l\'élève pense savoir faire</th></tr>'+LEVELS.map((L,i)=>`<tr><td>N${i+1} — ${esc(L.t)}</td><td>${X.ae[i]!=null?esc(AE[X.ae[i]]):'—'}</td></tr>`).join('')+'</table>'+(noStart.length?`<p style="font-size:9px;color:#5a6878">Niveaux non commencés (non comptés) : ${noStart.join(', ')}.</p>`:'');
-  return {parts,ae}}
-function exoInit(){
-  X=fresh();
-  const cfg={activite:'SIMU-2NDE-ELEC',titre:'Simulateur Langlois — Exercices de câblage (2nde PMIA)',sur20:true,barre:'#evbar',referentiel:REF_PMIA,
-    etat:()=>{storeWS();return JSON.parse(JSON.stringify(X))},
-    restaurer:e=>{WSO=null;X=e&&e.W?{...fresh(),...e}:fresh();if(X.cur&&ACTS[X.cur]&&ACTS[X.cur].ws){const id=X.cur;X.cur=null;openAct(id)}else{INST=[];WIRES=[];step()}renderExo()},
-    peutRendre:()=>LEVELS[0].acts.some(isDone)?'':'Terminez au moins une activité du niveau 1 avant de rendre votre travail.',
-    fiche:()=>{const f=ficheData();return {parties:f.parts,html:f.ae,appreciation:'',donnees:{X:{lvl:X.lvl,W:Object.fromEntries(Object.entries(X.W).map(([k,v])=>[k,{...v,ws:undefined}])),ae:X.ae}}}},
-    identiteChange:()=>renderExo()};
+/* ---------- fiches ressources (tiroir) ---------- */
+function openRes(r){const d=$('#res');const list=Object.keys(RES);const cur=r||d.dataset.r||'R0';d.dataset.r=cur;
+  const body=RES[cur].h.replace(/\{SCH:([PB])_(\w+)\}/g,(m,k,id)=>{const ex=allEx[k+'_'+id];return ex?'<div class="rsch">'+schemaOf(ex,'cmd')+'</div>':''});
+  d.innerHTML=`<div class="rh"><b>Fiches ressources</b><button data-rx="close" aria-label="Fermer">✕</button></div><div class="rt">${list.map(k=>`<button data-rx="${k}" class="${k===cur?'on':''}">${esc(RES[k].t)}</button>`).join('')}</div><div class="rb"><h3>${esc(RES[cur].t)}</h3>${body}</div>`;d.hidden=false;
+  if(X&&X.mode==='par'&&X.cur){const w=Pw(X.cur);w.res_=(w.res_||0)+1}}
+$('#res').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;if(b.dataset.rx==='close'){$('#res').hidden=true;return}openRes(b.dataset.rx)});
+
+/* ---------- fiches rendues ---------- */
+function ficheP(){const parts=[],noStart=[];LEVELS.forEach((L,i)=>{if(!lvlStarted(i)){noStart.push('N'+(i+1));return}
+  L.acts.forEach(a=>{const w=X.P[a.id]||{},d=[];if(!pDone(a))d.push(Object.keys(w).length?'Commencée, non terminée.':'Non faite.');
+    if(a.qs){const q=w.qs||{};d.push('Questions : '+a.qs.filter((_,k)=>q[k]?.ok&&q[k].t===1).length+' / '+a.qs.length+' justes du premier coup.')}
+    if(a.type==='cab'&&w.checks){d.push(w.checks+' vérification(s)'+(w.res?', '+w.res.filter(r=>r.ok).length+' / '+w.res.length+' contrôles réussis':'')+'.');if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Liste des fils consultée.')}
+    if(a.type==='mes'&&w.mt)d.push('Mesure '+(w.mok?'correcte':'incorrecte')+' ('+w.mt+' essai(s)).');
+    const hn=hintCount(w);if(hn)d.push(hn+' indice(s) utilisé(s).');if(w.res_)d.push('Fiche ressource ouverte.');
+    parts.push({lab:`N${i+1}·${a.id} ${a.t}`,note:r1(pScore(a)),max:a.max,C:a.C,detail:d})})});
+  const html='<h2>Auto-évaluation de l\'élève</h2><table><tr><th>Niveau</th><th>Ce que l\'élève pense savoir faire</th></tr>'+LEVELS.map((L,i)=>`<tr><td>N${i+1} — ${esc(L.t)}</td><td>${X.ae[i]!=null?esc(AE[X.ae[i]]):'—'}</td></tr>`).join('')+'</table>'+(noStart.length?`<p style="font-size:9px;color:#5a6878">Niveaux non commencés (non comptés) : ${noStart.join(', ')}.</p>`:'');
+  return {titre:'Simulateur Langlois — Parcours guidé (2nde PMIA)',parties:parts,html,appreciation:'',donnees:{P:X.P,ae:X.ae}}}
+function ficheB(){const parts=[],att=BANK.filter(b=>(X.B[b.id]||{}).checks);
+  att.forEach(b=>{const w=X.B[b.id],d=[(w.ok?'Réussi':'Non réussi')+' en '+w.checks+' vérification(s).'];(w.res||[]).filter(r=>!r.ok&&!r.ne).slice(0,3).forEach(r=>d.push('Non obtenu : '+r.l));if(w.live)d.push('Câblé sous tension '+w.live+' fois.');if(w.corr)d.push('Liste des fils consultée.');
+    parts.push({lab:`${b.id} ${b.t}`,note:r1((w.cs||0)*5),max:5,C:b.C,detail:d})});
+  return {titre:'Simulateur Langlois — Banque de câblages (2nde PMIA)',parties:parts,appreciation:'',html:`<p style="font-size:10px">${BANK.filter(b=>(X.B[b.id]||{}).ok).length} câblage(s) réussi(s) sur ${BANK.length}. Seuls les câblages tentés sont comptés.</p>`,donnees:{B:Object.fromEntries(Object.entries(X.B).map(([k,v])=>[k,{...v,res:undefined}]))}}}
+function ficheL(){const L=X.lib,name=L.name||'Montage libre';buildTopo();const sv=LIVE;LIVE=false;let c='',p='';try{c=cmdSchema();p=INST.some(I=>I.def==='RESEAU')?puiSchema():''}finally{LIVE=sv}
+  return {titre:'Simulateur Langlois — Montage libre « '+name+' »',parties:[{lab:'Montage libre « '+name+' »',note:null,max:20,C:['CC1.1','CC3.1'],detail:[INST.length+' module(s), '+WIRES.length+' fil(s).',L.desc?'Description de l\'élève : '+L.desc:'Pas de description.']}],appreciation:'',
+   html:('<h2>Schéma de commande</h2>'+c+(p?'<h2>Schéma de puissance</h2>'+p:'')+'<h2>Nomenclature</h2>'+nomen()).replace(/class="(note|ok)"/g,'style="font-size:10px;color:#7a4b00;margin:3px 0"'),donnees:{ws:snap(),desc:L.desc||''}}}
+function exoInit(){X=fresh();
+  const cfg={get activite(){return RENDU==='P'?'SIMU-2NDE-PARCOURS':RENDU==='B'?'SIMU-2NDE-BANQUE':RENDU==='L'?'SIMU-2NDE-LIBRE-'+String(X.lib.name||'montage').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').slice(0,30):'SIMU-2NDE'},
+   titre:'Simulateur Langlois — 2nde PMIA',sur20:true,barre:'#evbar',referentiel:REF_PMIA,
+   etat:()=>{storeWS();return JSON.parse(JSON.stringify(X))},
+   restaurer:e=>{WSO=null;X=e&&e.lib?{...fresh(),...e}:fresh();const k=wsKey();if(k)useWS(k,()=>k==='L'?poste2([M_T]):startWS(allEx[k]));else{INST=[];WIRES=[];step()}renderExo()},
+   peutRendre:()=>{if(!RENDU)return 'Pour rendre, utilisez les boutons « Rendre » dans l\'onglet Exercices : un pour le parcours guidé, un pour la banque de câblages, un pour un montage libre.';
+     if(RENDU==='P'&&!LEVELS[0].acts.some(pDone)){RENDU=null;return 'Terminez au moins une activité du parcours avant de rendre la fiche.'}
+     if(RENDU==='B'&&!BANK.some(b=>(X.B[b.id]||{}).checks)){RENDU=null;return 'Vérifiez au moins un câblage de la banque avant de rendre la fiche.'}return ''},
+   fiche:()=>RENDU==='B'?ficheB():RENDU==='L'?ficheL():ficheP(),
+   identiteChange:()=>renderExo()};
   if(window.Eleve)Eleve.init(cfg);else cfg.restaurer(null);renderExo();
-  window.EXO={get X(){return X},openAct,ACTS,LEVELS,banc,checkCab,renderExo,measure,scoreOf,isDone,ficheData};
+  window.EXO={get X(){return X},LEVELS,BANK,allEx,openP,openB,verify,renderExo,pScore,pDone,ficheP,ficheB,ficheL,setRendu,check,useWS};
 }
 
 exoInit();step();

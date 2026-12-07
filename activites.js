@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
 
   // Date affichée en bas de la page.
-  miseAJour: "03/12/2026",
+  miseAJour: "07/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -52,10 +52,10 @@ const CATEGORIES = [
 const ACTIVITES = [
 
   {
-    titre: "Exercices de câblage — Simulateur Langlois",
+    titre: "Simulateur Langlois — Câblage 2nde",
     categorie: "electrotechnique",
     fichier: "electrotechnique/simulateur-2nde-exercices.html",
-    description: "7 niveaux progressifs sur simulateur des modules Langlois : symboles, câblage, multimètre, chronogrammes, sécurité et consignation, démarrage moteur, dépannage. Auto-corrigé, compétences PMIA, fiche rendue dans le Drive.",
+    description: "Trois modes : parcours guidé (fiches ressources, indices, câblage à partir du schéma, mesures guidées), banque de 15 câblages notés du voyant au moteur, simulateur libre avec montages enregistrés. Fiches rendues dans le Drive.",
     classes: ["2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
