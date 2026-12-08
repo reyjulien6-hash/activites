@@ -1,6 +1,8 @@
 /* =====================================================================
  *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
  *  Version 1.1 (option entete : en-tête de la fiche, par défaut « Bac Pro MSPC · Fiche d'évaluation »)
+ *  Version 1.2 (bloc « fiche-pronote » ajouté à chaque fiche : note + niveau par compétence, pour la saisie dans Pronote ;
+ *               options titreCourt et referentielPronote)
  *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
  *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
  *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
@@ -159,6 +161,25 @@
     sale = true; ecrireLocal(); barre(); notifier(); sauver();
   }
 
+  /* ---------- Bloc standard pour la saisie dans Pronote (format « fiche-pronote », v1) ----------
+     Ajouté à chaque fiche rendue, à côté du bloc « eleve-fiche » (qui reste inchangé).
+     Lu par l'outil de contrôle et le tableau récapitulatif ; ne sert à rien d'autre. */
+  function fichePronote(d, e, comp, note, sur, encours) {
+    var cl = String(e.classe || ""), aj = !!(d.ajust && d.ajust.note != null && d.ajust.note !== "");
+    return {
+      format: "fiche-pronote", v: 1, final: !encours || aj,
+      connecte: !!(S && !S.horsLigne),
+      activite: d.activite || (C && C.activite) || "", titre: d.titre || "",
+      titreCourt: (C && C.titreCourt) || d.activite || (C && C.activite) || "",
+      referentiel: (C && C.referentielPronote) || (/^2/.test(cl) ? "PMIA" : "MSPC"),
+      eleve: { nom: String(e.nom || "").toUpperCase(), prenom: String(e.prenom || ""), classe: cl },
+      groupe: (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); }),
+      date: new Date().toISOString().slice(0, 10),
+      note: (encours && !aj) ? null : note, sur: sur, ajustee: aj,
+      competences: comp.map(function (r) { return { code: r.c, niveau: r.niv.code, taux: r.taux == null ? null : Math.round(r.taux * 100) / 100 }; })
+    };
+  }
+
   /* ---------- Fiche A4 ---------- */
   function ficheHTML(d) {
     // d : {activite, titre, eleve:{nom,prenom,classe}, groupe:[noms], parties:[{lab,note,max,detail,C}], sur20, appreciation, ajust:{note,motif}, html, provisoire}
@@ -201,6 +222,7 @@
       '<div class="foot"><div><h2>Appréciation</h2><div class="box">' + esc(d.appreciation || "") + '</div></div><div><h2>Visa de l\'enseignant</h2><div class="box"></div></div></div></div>' +
       '<script>(function(){var p=document.getElementById("pg");addEventListener("beforeprint",function(){p.style.zoom="";var h=(297-18)*96/25.4,r=p.scrollHeight/h;if(r>1)p.style.zoom=String(Math.floor(100/r)/100);});addEventListener("afterprint",function(){p.style.zoom="";});})();<\/script>' +
       (d.donnees ? '<script type="application/json" id="eleve-fiche">' + JSON.stringify(d.donnees).replace(/</g, "\\u003c") + '<\/script>' : "") +
+      '<script type="application/json" id="fiche-pronote">' + JSON.stringify(fichePronote(d, e, comp, note, sur, encours)).replace(/</g, "\\u003c") + '<\/script>' +
       '</body></html>';
   }
 
