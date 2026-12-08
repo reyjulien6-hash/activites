@@ -805,6 +805,1126 @@ SUJETS.r3 = {
     "Pourquoi ne pas câbler directement sur la machine ?"
   ]
 };
+
+/* ===================== RAVOUX 326 · Fiabiliser le contrôle « flacon plein » ===================== */
+SUJETS.r1 = {
+  id:"r1", sys:"RAVOUX 326", titre:"Fiabiliser le contrôle « flacon plein »",
+  resume:"Remplacer la cellule « flacon plein » S3 (émetteur, récepteur et amplificateur à potentiomètre) par une cellule barrage à amplificateur intégré, réglée par apprentissage, avec sortie d'alarme d'encrassement.",
+  contexte:"Au module 1, une cellule barrage S3 vérifie que le flacon est vide avant le remplissage. Quand le réglage de son amplificateur dérive, des flacons sont remplis deux fois (lot bloqué) ou partent vides. Le responsable maintenance attend une amélioration argumentée et chiffrée.",
+  docs:"Dossier élève, folios 04, 07, 08 et 10 (d'origine et modifiés), corrigé, documentations constructeurs",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026", organe:true, libCat:"Organe en cause",
+    lignes:[
+      ["04/11","Flacon rempli deux fois","Sensibilité de l'amplificateur dérivée","Réglage du potentiomètre de l'amplificateur",35,"s3","amp"],
+      ["12/11","Défaut approvisionnement rampe","Vibration trop faible","Réglage du potentiomètre vibreur",25,"rampe"],
+      ["20/11","Défaut vide","Ventouse poreuse","Remplacement ventouse",35,"preh"],
+      ["27/11","Alarme « flacon rempli » sur flacon vide","Lentilles émetteur/récepteur encrassées (poussière de comprimés)","Nettoyage des lentilles",30,"s3","lent"],
+      ["05/12","Défaut convoyeur","Disjoncteur moteur déclenché, chaîne encrassée","Nettoyage chaîne, réarmement",30,"conv"],
+      ["11/12","Flacon rempli deux fois","Sensibilité de l'amplificateur dérivée","Réglage du potentiomètre de l'amplificateur",40,"s3","amp"],
+      ["18/12","Palette non arrêtée au module 1","Détecteur desserré","Réglage et resserrage",20,"palette"],
+      ["08/01","Alarme « flacon rempli » sur flacon vide","Émetteur et récepteur désalignés (support choqué)","Réalignement et resserrage du support",45,"s3","desal"],
+      ["15/01","Défaut approvisionnement rampe","Fourche optique rampe saturée encrassée","Nettoyage fourche optique",20,"rampe"],
+      ["22/01","Flacon rempli deux fois","Sensibilité de l'amplificateur dérivée","Réglage du potentiomètre de l'amplificateur",45,"s3","amp"],
+      ["29/01","Défaut comptage","Vérin haut de rampe décalé","Réglage position vérin",15,"verin"],
+      ["05/02","Alarme « flacon rempli » sur flacon vide","Lentilles émetteur/récepteur encrassées (poussière de comprimés)","Nettoyage des lentilles",35,"s3","lent"],
+      ["12/02","Défaut vide","Venturi encrassé","Nettoyage venturi",30,"preh"],
+      ["19/02","Défaut convoyeur","Friction trop serrée","Réglage limiteur de couple",25,"conv"],
+      ["05/03","Flacon rempli deux fois","Sensibilité de l'amplificateur dérivée","Réglage du potentiomètre de l'amplificateur",35,"s3","amp"],
+      ["12/03","Défaut approvisionnement rampe","Vitesse de sole trop faible","Réglage vitesse sole sur IHM",30,"rampe"],
+      ["19/03","Chute de pression, sifflement","Raccord instantané fuyard au module 1","Remplacement raccord",30,"pneu"],
+      ["26/03","Alarme « flacon rempli » sur flacon vide","Câble du récepteur pincé, faux contact","Remplacement du câble et de la boîte de jonction",60,"s3","cable"],
+      ["09/04","Palette non arrêtée au module 2","Détecteur présence palette défectueux","Remplacement détecteur",25,"palette"],
+      ["16/04","Flacon rempli deux fois","Sensibilité de l'amplificateur dérivée","Réglage du potentiomètre de l'amplificateur",40,"s3","amp"],
+      ["23/04","Défaut vide","Ventouse usée","Remplacement ventouse",40,"preh"],
+      ["07/05","Défaut approvisionnement rampe","Comprimés bloqués dans la rampe","Nettoyage rampe",25,"rampe"],
+      ["21/05","Alarme « flacon rempli » sur flacon vide","Lentilles émetteur/récepteur encrassées (poussière de comprimés)","Nettoyage des lentilles",30,"s3","lent"],
+      ["04/06","Défaut convoyeur","Disjoncteur moteur déclenché","Réarmement, contrôle intensité",35,"conv"],
+      ["18/06","Flacon rempli deux fois","Émetteur et récepteur désalignés (support choqué)","Réalignement et resserrage du support",40,"s3","desal"],
+      ["02/07","Défaut approvisionnement rampe","Vibration trop faible","Réglage du potentiomètre vibreur",20,"rampe"],
+      ["09/07","Défaut comptage","Vérin haut de rampe décalé","Réglage position vérin",20,"verin"],
+      ["27/08","Flacon rempli deux fois","Sensibilité de l'amplificateur dérivée","Réglage du potentiomètre de l'amplificateur",40,"s3","amp"],
+      ["03/09","Palette non arrêtée au module 1","Palette posée à l'envers","Repositionnement, rappel opérateur",15,"palette"],
+      ["10/09","Défaut vide","Seuil du convertisseur de vide déréglé","Réglage du seuil",25,"preh"],
+      ["17/09","Alarme « flacon rempli » sur flacon vide","Lentilles émetteur/récepteur encrassées (poussière de comprimés)","Nettoyage des lentilles",35,"s3","lent"],
+      ["01/10","Défaut approvisionnement rampe","Fourche optique rampe saturée encrassée","Nettoyage fourche optique",25,"rampe"],
+      ["08/10","Balise rouge inopérante","Lampe HS","Remplacement lampe",15,"balise"],
+      ["22/10","Défaut convoyeur","Disjoncteur moteur déclenché, chaîne encrassée","Nettoyage chaîne, réarmement",20,"conv"]
+    ],
+    types:{ s3:"Cellule flacon plein S3", rampe:"Approvisionnement rampe", preh:"Préhension capsule (vide)", conv:"Convoyeur", palette:"Détecteur présence palette", verin:"Vérin haut de rampe", pneu:"Circuit pneumatique", balise:"Balise lumineuse" },
+    courts:{ s3:"Cellule S3", rampe:"Rampe", preh:"Préhension", conv:"Convoyeur", palette:"Dét. palette", verin:"Vérin rampe", pneu:"Pneumatique", balise:"Balise" },
+    ordre:["s3","rampe","preh","conv","palette","verin","pneu","balise"],
+    consigne:"Regroupez les interventions par <strong>organe en cause</strong> (colonne fournie). Attention : « Flacon rempli deux fois » et « Alarme flacon rempli » concernent le même organe.",
+    seuils:{ A:[45,55], B:[86,92], texte:"A jusqu'à environ 50 %, B jusqu'à 86 à 92 %, C au-delà" }, bandeA:[45,54],
+    n2:{ type:"s3", critere:"cause constatée", titre:"causes des défaillances de la cellule S3",
+      causes:{ amp:"Sensibilité de l'amplificateur dérivée", lent:"Lentilles encrassées (poussière de comprimés)", desal:"Émetteur et récepteur désalignés", cable:"Câble du récepteur pincé" },
+      ordre:["amp","lent","desal","cable"],
+      actions:{ amp:"Supprimer le potentiomètre : seuil appris et mémorisé", lent:"Surveiller la réserve de signal pour nettoyer avant la panne", desal:"Aide à l'alignement, fixations rigides réglables", cable:"Connecteur démontable, cheminement protégé (hors projet)" } },
+    synthese:{ lab:"Le réglage par potentiomètre de l'amplificateur est la première cause de panne. Expliquez pourquoi un tel réglage dérive avec le temps, et quelles fonctions devrait offrir une nouvelle cellule pour éviter le réglage manuel et prévenir l'encrassement avant la panne.",
+      kw:[["potentiometre","reglage"],["vibration","choc","temperature","derive","vieilliss","manipul"],["apprentissage","teach","memoris","alarme","reserve","alignement"]],
+      exp:"Le potentiomètre se dérègle (vibrations, chocs, manipulations, température, vieillissement de l'émetteur). Il faut un seuil appris et mémorisé (Teach-in), une aide à l'alignement et une sortie d'alarme qui prévient quand la réserve de signal baisse." },
+    conclusion:{ kw:[["s3","cellule","flacon plein"],["amplificateur","potentiometre","lentille","encrass"]], ph:"L'analyse de Pareto des 34 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur les <strong>folios d'origine</strong> (04 commande, 07 et 08 entrées API, 10 bornier), analysez la chaîne d'information qui contrôle le flacon.",
+    photos:[
+      { id:"phAmp", rep:"S3", nom:"Amplificateur à potentiomètre (dans l'armoire)" },
+      { id:"phEm",  rep:"S3", nom:"Tête émettrice de la cellule" },
+      { id:"phRec", rep:"S3", nom:"Tête réceptrice de la cellule" },
+      { id:"phPoste", rep:"Module 1", nom:"Poste de remplissage : rampe, flacon et palette" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folio 04 : l'amplificateur S3</h3>" },
+      { id:"f_alim", t:"mot", lab:"Fils d'alimentation de l'amplificateur (+ puis 0 V)", r:["1 et 0","1-0","1/0","1,0","10"], c:"CP10.1", ph:"ex. 1 et 0", aide:"" },
+      { id:"f_em", t:"mot", lab:"Fils qui relient l'amplificateur à l'<strong>émetteur</strong>", r:["90 et 91","90-91","9091"], c:"CP10.1", ph:"fils" },
+      { id:"f_rec", t:"mot", lab:"Fils qui relient l'amplificateur au <strong>récepteur</strong>", r:["92 et 93","92-93","9293"], c:"CP10.1", ph:"fils" },
+      { id:"f_sort", t:"num", lab:"Numéro du fil de sortie de S3", r:113, tol:0, c:"CP10.1", ph:"fil" },
+      { id:"a_fv", t:"mot", lab:"Adresse automate de l'information « FLACON VIDE » (folio 07)", r:["%I.1.5","I1.5","%I1.5"], c:"CP10.1", ph:"%I…" },
+      { id:"x113", t:"qcm", lab:"Folio 10 : le fil 113 passe-t-il par le bornier X1 ?", o:["Oui, par la borne X1:113","Non : l'amplificateur est dans l'armoire, à côté de l'automate, la liaison reste interne","Oui, par les bornes X1:90 à 93","Non, il est raccordé directement à la tête réceptrice sur la machine"], r:1, c:"CP10.1" },
+      { id:"libre_e", t:"sel", lab:"Quelle <strong>entrée libre</strong> retenez-vous pour la nouvelle information ?", o:["%I.1.5 – fil 113","%I.1.19 – fil 127 (LIBRE, folio 08)","%I.1.15 – fil 123 (prise par le projet « préhension »)","%I.1.10 – fil 118"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>La chaîne « contrôler le flacon »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Émetteur","S3 (tête émettrice)",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Récepteur","S3 (tête réceptrice)",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Amplificateur","S3 (module 12 bornes)",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Entrée API « FLACON VIDE »","%I.1.5, fil 113",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Programme API","grafcet module 1",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}]
+      ]},
+      { id:"trajet", t:"txt", lab:"Décrivez le trajet de l'information, de l'émetteur jusqu'au programme de l'automate.", min:60,
+        kw:[["emetteur","faisceau"],["recepteur"],["amplificateur"],["113","%i.1.5","i1.5","automate","api"]], c:"CP10.1",
+        exp:"L'émetteur envoie un faisceau, le récepteur le reçoit (atténué ou non par le flacon), l'amplificateur compare le signal au seuil et ferme son contact sur le fil 113 vers l'entrée %I.1.5, que le grafcet du module 1 utilise." },
+      { id:"pourquoi", t:"txt", lab:"Justifiez : pourquoi la technologie actuelle (amplificateur séparé réglé par potentiomètre, têtes sans aide à l'alignement) provoque-t-elle les trois causes principales ?", min:80,
+        kw:[["potentiometre","reglage"],["derive","vibration","choc","encrass","poussiere","align"]], c:"CP10.1",
+        exp:"Le seuil réglé au potentiomètre dérive ; aucune information ne prévient de l'encrassement des lentilles ; les têtes se désalignent sans indicateur pour les réaligner." }
+    ],
+    listes:{ FCH:["Émettre un faisceau lumineux","Recevoir le faisceau","Comparer le signal au seuil réglé","Acquérir l'information","Décider le remplissage"],
+             SCH:["Lumière modulée","Signal électrique faible","Contact TOR 24 Vcc, fil 113","Bit « flacon vide »","Ordre de remplir ou de libérer la palette"] } },
+  solution:{
+    intro:"Comparez votre solution au <strong>cahier des charges</strong> (FC1 à FC8) et aux <strong>folios modifiés</strong> fournis. Le jury vous demandera de justifier chaque choix.",
+    extraits:[
+      { id:"fo04", folio:"Folio 04 – Commande (cellule S3)", aide:"Ce qui est barré (amplificateur, têtes, fils 90 à 93) et le raccordement des nouveaux capteurs 4 fils." },
+      { id:"fo08", folio:"Folio 08 – Entrées API", aide:"La sortie d'alarme raccordée : fil, borne, adresse, nouveau libellé." },
+      { id:"fo10", folio:"Folio 10 – Bornier X1", aide:"Bornes libérées, borne ajoutée, borne affectée, et pourquoi le fil 113 passe maintenant par X1." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix de la cellule</h3>" },
+      { id:"ch_cel", t:"qcm", lab:"Quelle cellule remplace S3 ?", o:["Un nouvel amplificateur séparé identique, réglé par potentiomètre","Cellule barrage Pepperl+Fuchs : récepteur à amplificateur intégré, apprentissage (Teach-in), sortie d'alarme de réserve, LED d'alignement, 24 Vcc PNP, M12","Un détecteur de proximité capacitif","Une cellule reflex sur réflecteur sans sortie d'alarme"], r:1, c:"CP10.1" },
+      { id:"j_cel", t:"txt", lab:"Justifiez ce choix fonction par fonction (FC1 à FC5).", min:80,
+        kw:[["apprentissage","teach","memoris"],["alarme","reserve","2e sortie","deuxieme sortie","q2"]], c:"CP10.1",
+        exp:"Barrage en lumière rouge (FC1) ; amplificateur intégré et seuil appris par apprentissage (Teach-in), sans potentiomètre (FC2) ; sortie d'alarme de réserve (FC3) ; LED d'alignement (FC4) ; 24 Vcc, PNP, M12 (FC5)." },
+      { t:"bloc", lab:"<h3>La sortie d'alarme Q2</h3>" },
+      { id:"q2_etat", t:"qcm", lab:"En fonctionnement normal (réserve de signal suffisante), la sortie d'alarme Q2 est…", o:["à 0","à 1","clignotante","à 1 seulement quand un flacon plein passe"], r:1, c:"CP10.1" },
+      { id:"q2_pos", t:"qcm", lab:"Pourquoi Q2 est-elle à 1 en fonctionnement normal ?", o:["Pour consommer moins","Sécurité positive : un fil coupé ou un capteur hors tension donne aussi 0, donc l'alarme apparaît","C'est imposé par l'automate M340","Pour allumer le voyant vert en permanence"], r:1, c:"CP10.1" },
+      { id:"j_q2", t:"txt", lab:"Que signifie le changement d'état de Q2, et quelle conduite à tenir proposez-vous à l'opérateur ?", min:60,
+        kw:[["encrass","desalign","reserve","sale","signal"],["nettoy","realign"]], c:"CP10.1",
+        exp:"Q2 passe à 0 quand le signal reçu tombe sous la réserve (lentilles sales, désalignement) alors que la détection marche encore : finir la palette, nettoyer les lentilles, réaligner si besoin." },
+      { t:"bloc", lab:"<h3>Folios 04, 08 et 10 modifiés</h3><p>Raccordement de l'émetteur S3E et du récepteur S3 (capteurs 4 fils, connecteur M12).</p>" },
+      { t:"tab", cols:["Fil du récepteur S3","Fonction","N° de fil","Adresse API"], rows:[
+        ["BN (marron)","+24 Vcc capteurs",{id:"w_bn",t:"num",r:1,tol:0,c:"CP10.1"},"–"],
+        ["BU (bleu)","0 V",{id:"w_bu",t:"num",r:0,tol:0,c:"CP10.1"},"–"],
+        ["BK (noir)","Q1 « flacon vide »",{id:"w_bk",t:"num",r:113,tol:0,c:"CP10.1"},{id:"a_bk",t:"mot",r:["%I.1.5","I1.5","%I1.5"],c:"CP10.1"}],
+        ["WH (blanc)","Q2 « alarme cellule »",{id:"w_wh",t:"num",r:127,tol:0,c:"CP10.1"},{id:"a_wh",t:"mot",r:["%I.1.19","I1.19","%I1.19"],c:"CP10.1"}]
+      ]},
+      { id:"x113n", t:"qcm", lab:"Pourquoi ajoute-t-on une borne X1:113 ?", o:["Pour faire joli sur le bornier","Le capteur est maintenant sur la partie opérative et non dans l'armoire : la liaison doit passer par le bornier","Parce que le fil 113 change de numéro","Pour alimenter l'émetteur"], r:1, c:"CP10.1" },
+      { id:"logD", t:"qcm", lab:"Que se passe-t-il si la logique « D » est choisie au lieu de « L » sur le récepteur ?", o:["Rien","Tous les flacons vides sont vus pleins","Le récepteur ne s'allume plus","L'alarme Q2 reste à 1"], r:1, c:"CP10.1" },
+      { id:"emPanne", t:"qcm", lab:"Que se passe-t-il si l'émetteur tombe en panne ?", o:["Tous les flacons sont remplis deux fois","Tous les flacons sont vus pleins et partent vides : aucun double remplissage n'est possible","La machine s'arrête en défaut vide","Rien, le récepteur compense"], r:1, c:"CP10.1" },
+      { id:"j_platine", t:"txt", lab:"Pourquoi valide-t-on la solution sur une platine déportée, sans toucher à la machine ?", min:50,
+        kw:[["machine","production","systeme"],["origine","valider","essai","tester","risque","arret"]], c:"CP10.1",
+        exp:"Pour garder la machine en état d'origine et valider la solution par des essais avant toute intervention, sans arrêter la production." }
+    ] },
+  commande:{
+    intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong>. N'oubliez ni les câbles ni les équerres : sans eux, la cellule est inutilisable à réception.",
+    conseil:"(les deux câbles M12 sur une seule ligne, repère W1)",
+    attendus:[
+      { id:"S3", rep:"S3", kw:"recepteur", des:"Récepteur barrage Teach-in, sortie alarme, M12", qte:1, pu:272.56 },
+      { id:"S3E", rep:"S3E", des:"Émetteur barrage associé, M12", qte:1, pu:177.86 },
+      { id:"W1", rep:["W1","W1, W2","W1-W2","W1/W2","W1 W2"], des:"Câble M12 femelle 5 broches, 2 m", qte:2, pu:31.99 },
+      { id:"EQ", kw:"equerre", des:"Équerre de fixation", qte:2, pu:16.72 }
+    ],
+    tva:20, plafond:600, plafondFC:"FC7 : matériel ajouté inférieur à 600 € HT", lignes:6 },
+  finance:{
+    intro:"Montrez au responsable que l'amélioration est rentable. Les données de l'entreprise sont <strong>propres à votre binôme</strong> : utilisez celles de votre carnet, pas celles du dossier papier.",
+    params:{ perte:[110,115,120,125,130], tech:[42,44,45,46,48], nq:[50,55,60,65,70], gain:[70,75,80], mo:[2] },
+    donnees: p => [["Perte de production pendant un arrêt", p.perte+" €/h"],["Coût horaire d'un technicien", p.tech+" €/h"],["Coût de non-qualité par défaillance de S3", p.nq+" € par événement"],["Durée d'installation sur la machine", p.mo+" h"],["Réduction attendue des défaillances de S3", p.gain+" %"]],
+    items:[
+      { t:"bloc", lab:"<h3>A. Coût actuel de la défaillance</h3>" },
+      { id:"h", lab:"Temps d'arrêt <strong>annuel</strong> dû à la cellule S3", unit:"h", f:(x)=>x.T.s3/60*12/x.mois, tol:0.05, c:"CP9.3", aide:"L'historique couvre déjà 12 mois." },
+      { id:"cArr", lab:"Coût annuel des arrêts (perte de production + main-d'œuvre)", unit:"€", f:(x,v)=>v.h*(x.p.perte+x.p.tech), tolr:0.005, c:"CP9.3" },
+      { id:"cNQ", lab:"Coût annuel de non-qualité (nombre de défaillances de S3 × coût)", unit:"€", f:(x)=>x.N.s3*x.p.nq, tolr:0.005, c:"CP9.3" },
+      { id:"cTot", lab:"Coût annuel total de la défaillance", unit:"€", f:(x,v)=>v.cArr+v.cNQ, tolr:0.005, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>B. Coût de l'amélioration</h3>" },
+      { id:"mat", lab:"Coût du matériel (total HT de votre bon de commande)", unit:"€", f:(x)=>x.mat, tol:0.05, c:"CP9.3" },
+      { id:"mo", lab:"Main-d'œuvre d'installation", unit:"€", f:(x)=>x.p.mo*x.p.tech, tol:0.05, c:"CP9.3" },
+      { id:"cAm", lab:"Coût total de l'amélioration", unit:"€", f:(x,v)=>v.mat+v.mo, tol:0.05, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>C. Rentabilité</h3><p><span class=\"formula\">TRI (mois) = coût de l'amélioration ÷ gain annuel × 12</span></p>" },
+      { id:"gain", lab:"Gain annuel attendu", unit:"€", f:(x,v)=>v.cTot*x.p.gain/100, tolr:0.005, c:"CP9.3" },
+      { id:"tri", lab:"Temps de retour sur investissement", unit:"mois", f:(x,v)=>v.cAm/v.gain*12, tol:0.1, c:"CP9.3" },
+      { id:"hEvit", lab:"Heures d'arrêt évitées par an", unit:"h", f:(x,v)=>v.h*x.p.gain/100, tol:0.1, c:"CP9.3" }
+    ],
+    conclusion:{ kw:[["€","euro"],["mois"],["cellule","amplificateur","teach","apprentissage"]], ph:"Le remplacement de la cellule flacon plein par une cellule à amplificateur intégré coûte…",
+      modele:"« Le remplacement de … coûte … € HT. Il doit supprimer … % des défaillances de S3, soit … h d'arrêt et … € économisés par an, remboursés en … mois. Il supprime surtout le risque de livrer un flacon à double dose (gain difficile à chiffrer). Nous proposons de valider la commande. »" } },
+  jury:["Pourquoi la nouvelle cellule ne dérive-t-elle plus ?","Pourquoi la sortie d'alarme est-elle à 1 en fonctionnement normal ?","Que se passe-t-il si l'émetteur tombe en panne ?","Pourquoi ajouter une borne X1:113 ?","Pourquoi ne pas câbler directement sur la machine ?"]
+};
+
+/* ===================== RAVOUX 326 · Variateur de vitesse sur le convoyeur ===================== */
+SUJETS.r2 = {
+  id:"r2", sys:"RAVOUX 326", titre:"Variateur de vitesse sur le convoyeur",
+  resume:"Remplacer le démarrage direct du convoyeur par contacteur (KM1) par un variateur de vitesse U4 à rampes, commandé par un relais KA7, sans modifier le programme de l'automate.",
+  contexte:"Le moto-réducteur M1 du convoyeur démarre en direct par KM1, protégé par le disjoncteur moteur Q4. Q4 déclenche de plus en plus souvent (« Défaut convoyeur »), et les à-coups au démarrage et à l'arrêt font basculer des flacons, qui sont détruits.",
+  docs:"Dossier élève, folios 02, 04, 07 et 09 (d'origine et modifiés), corrigé, documentations ATV320, GV2 et RXM",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["04/11","Défaut convoyeur","Disjoncteur moteur Q4 déclenché","Réarmement Q4, contrôle serrage des bornes",35,"q4","sans"],
+      ["13/11","Flacons renversés à l'arrêt du convoyeur","À-coup à l'arrêt (démarrage direct)","Évacuation des flacons, nettoyage, relance",25,"chute","arret"],
+      ["20/11","Défaut vide, capsule non saisie","Joint de ventouse poreux","Remplacement du joint",15,"vide"],
+      ["27/11","Défaut convoyeur après une série de marches pas à pas","Q4 déclenché, moteur chaud","Refroidissement, réarmement",50,"q4","rep"],
+      ["09/12","Défaut approvisionnement rampe","Vibration insuffisante","Réglage du potentiomètre vibreur",10,"rampe"],
+      ["16/12","Flacon tombé au démarrage, bloqué au poste de capsulage","À-coup au démarrage","Dégagement, initialisation F1",30,"chute","dem"],
+      ["06/01","Défaut convoyeur","Q4 déclenché, 0,82 A mesuré après démarrages répétés","Réarmement, mesure du courant",40,"q4","rep"],
+      ["15/01","Balise blanche éteinte","Lampe hors service","Remplacement de la lampe",5,"lampe"],
+      ["22/01","Flacon rempli basculé à l'arrêt palette, comprimés au sol","À-coup à l'arrêt","Nettoyage, destruction du flacon",20,"chute","arret"],
+      ["29/01","Défaut convoyeur","Blocage palette puis redémarrage direct, Q4 déclenché","Dégagement palette, réarmement",45,"q4","bloc"],
+      ["05/02","Palette non arrêtée au remplissage","Détecteur inductif desserré","Réglage et serrage",15,"palette"],
+      ["12/02","Défaut vide","Tête de prise mal positionnée","Réglage position basse ventouse",20,"vide"],
+      ["26/02","Défaut convoyeur","Q4 déclenché","Réarmement, contrôle limiteur de couple",30,"q4","sans"],
+      ["05/03","Flacons renversés en sortie du module 2 en marche de clôture","À-coup à l'arrêt","Évacuation, nettoyage",35,"chute","arret"],
+      ["12/03","Défaut approvisionnement rampe","Fourche optique encrassée","Nettoyage",15,"rampe"],
+      ["19/03","Défaut convoyeur, moteur chaud au toucher","Q4 déclenché","Refroidissement, réarmement",55,"q4","rep"],
+      ["26/03","Fuite audible sur vérin d'arrêt module 2","Raccord fissuré","Remplacement du raccord",15,"fuite"],
+      ["02/04","Flacon basculé à l'arrêt palette module 1","À-coup à l'arrêt","Nettoyage, destruction du flacon",30,"chute","arret"],
+      ["09/04","Défaut convoyeur","Q4 déclenché","Réarmement",40,"q4","sans"],
+      ["07/05","Flacon plein rempli une deuxième fois","Sensibilité amplificateur cellule","Réglage",20,"double"],
+      ["12/05","Défaut convoyeur en marche en ordre","Q4 déclenché après nombreux démarrages","Réarmement",45,"q4","rep"],
+      ["21/05","Défaut vide","Ventouse encrassée","Nettoyage",10,"vide"],
+      ["28/05","Flacons renversés au démarrage","À-coup au démarrage","Évacuation, nettoyage",25,"chute","dem"],
+      ["04/06","Défaut approvisionnement rampe","Vitesse de sole trop faible","Réglage vitesse",12,"rampe"],
+      ["11/06","Défaut convoyeur","Q4 déclenché","Réarmement",35,"q4","sans"],
+      ["15/09","Palette non arrêtée","Détecteur présence palette déréglé","Réglage",15,"palette"],
+      ["22/09","Flacon renversé à l'indexage après arrêt brusque","À-coup à l'arrêt","Évacuation, nettoyage",30,"chute","arret"],
+      ["01/10","Défaut vide","Joint de ventouse usé","Remplacement du joint",15,"vide"],
+      ["08/10","Défaut approvisionnement rampe","Fourche optique déréglée","Réglage",11,"rampe"],
+      ["15/10","Défaut convoyeur","Q4 déclenché","Réarmement",45,"q4","sans"]
+    ],
+    types:{ q4:"Défaut convoyeur (Q4 déclenché)", chute:"Chute ou basculement de flacons", vide:"Défaut vide (module 2)", rampe:"Défaut approvisionnement rampe", palette:"Palette non arrêtée", double:"Flacon rempli deux fois", fuite:"Fuite pneumatique", lampe:"Signalisation (lampe)" },
+    courts:{ q4:"Q4 déclenché", chute:"Chute flacons", vide:"Défaut vide", rampe:"Rampe", palette:"Palette", double:"Double rempl.", fuite:"Fuite pneu.", lampe:"Lampe" },
+    ordre:["q4","chute","vide","rampe","palette","double","fuite","lampe"],
+    consigne:"Regroupez les interventions par <strong>type de défaillance</strong> : un même problème est parfois décrit avec des mots différents (tous les flacons renversés, basculés ou tombés forment un seul type).",
+    seuils:{ A:[78,82], B:[93,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[48,58],
+    n2:{ types:["q4","chute"], critere:"circonstance (moment où la panne apparaît)", titre:"circonstances des défaillances de classe A", libCause:"Circonstance", libAction:"Lien avec le démarrage direct",
+      causes:{ rep:"Q4 déclenché après démarrages répétés, moteur chaud", sans:"Q4 déclenché sans circonstance notée", arret:"Flacons renversés à l'arrêt", dem:"Flacons renversés au démarrage", bloc:"Q4 déclenché après blocage palette" },
+      ordre:["rep","sans","arret","dem","bloc"],
+      actions:{ rep:"Chaque démarrage direct appelle 5 à 7 fois In : le moteur chauffe", sans:"Surcharge thermique probable, même mécanisme", arret:"Arrêt brutal par coupure du moteur", dem:"Couple maximal appliqué d'un coup", bloc:"Redémarrage direct en charge" } },
+    synthese:{ lab:"Expliquez pourquoi un démarrage direct par contacteur peut à la fois faire déclencher le disjoncteur moteur Q4 et renverser des flacons. Quelle caractéristique du démarrage faudrait-il pouvoir régler ?",
+      kw:[["courant","pointe","echauff","chauff","5 a 7"],["coup","brutal","couple","bascul"],["rampe","acceleration","deceleration","progressi"]],
+      exp:"Au démarrage direct, le moteur absorbe 5 à 7 fois In et donne tout son couple d'un coup : répétés, les démarrages l'échauffent (Q4 déclenche) ; départs et arrêts brutaux font basculer les flacons. Il faut régler les durées d'accélération et de décélération (rampes)." },
+    conclusion:{ kw:[["q4","disjoncteur"],["flacon","chute","bascul"],["demarrage","km1","direct"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur les <strong>folios d'origine</strong> (02 puissance, 04 commande, 07 entrées API, 09 sorties API), analysez la commande actuelle du convoyeur.",
+    photos:[
+      { id:"phM1", rep:"M1", nom:"Moto-réducteur du convoyeur et sa plaque signalétique" },
+      { id:"phKM1", rep:"KM1", nom:"Contacteur de démarrage direct (armoire)" },
+      { id:"phQ4", rep:"Q4", nom:"Disjoncteur moteur et son réglage" },
+      { id:"phConv", rep:"Convoyeur", nom:"Chaîne, palettes et flacons" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folio 02 : la puissance</h3>" },
+      { id:"trajet", t:"txt", lab:"Décrivez le trajet de l'énergie du réseau jusqu'au moteur M1, en nommant chaque appareil traversé.", min:60,
+        kw:[["q1","sectionneur"],["q4"],["km1","contacteur"],["m1","moteur"]], c:"CP10.1",
+        exp:"Réseau 400 V → sectionneur Q1 → disjoncteur Q2 → KA1 puis KA2 (chaîne de sécurité) → disjoncteur moteur Q4 → contacteur KM1 → bornier X1 → moto-réducteur M1." },
+      { id:"calQ4", t:"sel", lab:"Calibre actuel du disjoncteur moteur Q4", o:["0,63 à 1 A","1,6 à 2,5 A","6 A","2,5 à 4 A"], r:0, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folios 09, 04 et 07 : la commande</h3>" },
+      { id:"a_conv", t:"mot", lab:"Adresse de la sortie « CONVOYEUR » (folio 09)", r:["%Q.2.14","Q2.14","%Q2.14"], c:"CP10.1", ph:"%Q…" },
+      { id:"f_conv", t:"num", lab:"Numéro de fil de cette sortie", r:244, tol:0, c:"CP10.1", ph:"fil" },
+      { id:"rel", t:"mot", lab:"Relais d'interface commandé par cette sortie", r:["KA6"], c:"CP10.1", ph:"repère" },
+      { id:"f_km1", t:"num", lab:"Numéro du fil qui alimente la bobine de KM1 (folio 04)", r:202, tol:0, c:"CP10.1", ph:"fil" },
+      { id:"km1aux", t:"qcm", lab:"À quoi sert le contact auxiliaire KM1 13-14 ?", o:["À maintenir KM1 enclenché (auto-maintien)","À allumer la balise verte H3 « système en fonctionnement »","À informer l'automate que Q4 est armé","À couper le moteur en cas d'arrêt d'urgence"], r:1, c:"CP10.1" },
+      { id:"a_q4", t:"mot", lab:"Adresse de l'entrée « DISJONCTEUR MOTEUR » (folio 07)", r:["%I.1.2","I1.2","%I1.2"], c:"CP10.1", ph:"%I…" },
+      { id:"f_q4", t:"num", lab:"Numéro de fil de cette entrée", r:110, tol:0, c:"CP10.1", ph:"fil" },
+      { id:"q4arm", t:"qcm", lab:"Quand Q4 est armé, son contact vers l'automate est…", o:["Ouvert : %I.1.2 = 0 en fonctionnement normal","Fermé (contact NO fermé quand Q4 est armé) : %I.1.2 = 1 en fonctionnement normal","Fermé seulement quand le moteur tourne"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>La chaîne « convoyer les palettes »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Sortie API « CONVOYEUR »","%Q.2.14, fil 244",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Relais d'interface","KA6",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Contacteur","KM1",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Disjoncteur moteur","Q4",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Moto-réducteur","M1",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}],
+        ["Entrée API « DISJONCTEUR MOTEUR »","%I.1.2, fil 110",{id:"ch_f6",t:"sel",o:"@FCH",r:5,c:"CP10.1"},{id:"ch_s6",t:"sel",o:"@SCH",r:5,c:"CP10.1"}]
+      ]},
+      { id:"pourquoi", t:"txt", lab:"Justifiez : pourquoi la logique de l'entrée %I.1.2 est-elle dite « à sécurité positive » ?", min:60,
+        kw:[["ferme","a 1","vaut 1","= 1"],["coupe","coupure","rupture","casse","fil","defaut","declench"]], c:"CP10.1",
+        exp:"Le contact est fermé (entrée à 1) quand tout va bien : un déclenchement de Q4 comme un fil coupé font passer l'entrée à 0, donc le défaut est toujours signalé." }
+    ],
+    listes:{ FCH:["Donner l'ordre de marche","Isoler la sortie de l'automate","Distribuer l'énergie au moteur","Protéger le moteur (surcharge, court-circuit)","Entraîner la chaîne","Informer l'automate de l'état de Q4"],
+             SCH:["24 V cc vers la bobine KA6","Contact 11-14 fermé (fil 202)","400 V tri vers M1","400 V tri protégé + contact NO vers l'API","Rotation 19 tr/min","Bit lu par le programme"] } },
+  solution:{
+    intro:"Comparez votre solution au <strong>cahier des charges</strong> (FC1 à FC9) et aux <strong>folios modifiés</strong> fournis. Le jury vous demandera de justifier chaque choix.",
+    extraits:[
+      { id:"fo02", folio:"Folio 02 – Puissance", aide:"KM1 barré, variateur U4 inséré, nouveau calibre de Q4, câble blindé W1, potentiomètre R2." },
+      { id:"fo04", folio:"Folio 04 – Commande", aide:"Bobine KA7 sur le fil 202, contact pour la balise verte, circuit de marche KA7 → DI1." },
+      { id:"fo07", folio:"Folio 07 – Entrées API", aide:"Contact de défaut R1 du variateur en série avec Q4 sur l'entrée %I.1.2, nouveau fil 110a." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix des composants</h3>" },
+      { id:"ch_var", t:"qcm", lab:"Quel variateur choisissez-vous pour M1 (0,25 kW, 400 V) ?", o:["ATV12 0,25 kW monophasé 230 V","ATV320U04N4C : 0,37 kW, 380 à 500 V triphasé, 1,5 A en sortie, relais de défaut R1, entrées logiques 24 V","ATV320 4 kW triphasé","Un démarreur progressif sans réglage de vitesse"], r:1, c:"CP10.1" },
+      { id:"j_var", t:"txt", lab:"Justifiez ce choix (tension, puissance, courant de sortie, entrées et sorties de commande).", min:80,
+        kw:[["400","380","tri"],["0,37","0.37","puissance","1,5","courant"]], c:"CP10.1",
+        exp:"Alimentation 380-500 V tri comme le réseau ; 0,37 kW, calibre juste supérieur à 0,25 kW ; 1,5 A en sortie, supérieur à In de M1 ; entrées DI 24 V, AI1 pour le potentiomètre, relais de défaut R1." },
+      { id:"ch_q4", t:"qcm", lab:"Quel calibre pour le nouveau Q4 ?", o:["On garde 0,63 à 1 A","GV2ME07, 1,6 à 2,5 A","GV2ME10, 4 à 6,3 A","On supprime Q4"], r:1, c:"CP10.1" },
+      { id:"j_q4", t:"txt", lab:"Pourquoi Q4 change-t-il de calibre alors que le moteur est le même ?", min:50,
+        kw:[["ligne","entree","2,1","2.1"],["variateur","declench","calibre"]], c:"CP10.1",
+        exp:"Q4 protège maintenant la ligne d'alimentation du variateur, dont le courant d'entrée est d'environ 2,1 A : l'ancien calibre 0,63 à 1 A déclencherait dès la mise sous tension." },
+      { id:"pasCoup", t:"qcm", lab:"Pourquoi ne commande-t-on pas le variateur en coupant et rétablissant son alimentation ?", o:["Parce que c'est interdit par la norme","La coupure donne un arrêt en roue libre, sans rampe (les chutes resteraient), et les mises sous tension répétées fatiguent les condensateurs","Parce que le variateur ne se rallume jamais","Parce que l'automate ne le permet pas"], r:1, c:"CP10.1" },
+      { id:"therm", t:"qcm", lab:"Qui assure la protection thermique du moteur après l'amélioration ?", o:["Personne","Le variateur : il calcule l'image thermique du moteur (ItH réglé au courant nominal de la plaque)","Le relais KA7","Le potentiomètre R2"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Paramètres principaux</h3>" },
+      { id:"acc", t:"num", lab:"Durée de rampe d'accélération ACC (FC1)", unit:"s", ph:"1,5", c:"CP10.1", chk:(v)=>v>=1&&v<=2, exp:"Entre 1 et 2 s (FC1 : 1,5 s ± 0,5 s)" },
+      { id:"lsp", t:"num", lab:"Petite vitesse LSP (FC2)", unit:"Hz", r:20, tol:0, c:"CP10.1" },
+      { id:"hsp", t:"num", lab:"Grande vitesse HSP (FC2)", unit:"Hz", r:50, tol:0, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folios 02, 04 et 07 modifiés</h3>" },
+      { id:"f_ka7", t:"num", lab:"Fil qui alimente la bobine du nouveau relais KA7", r:202, tol:0, c:"CP10.1" },
+      { id:"di1", t:"sel", lab:"L'entrée DI1 du variateur est alimentée par…", o:["la sortie 24V du variateur, à travers le contact KA7 11-14","le 24 V machine (conducteur 1)","directement la sortie %Q.2.14 de l'automate"], r:0, c:"CP10.1" },
+      { id:"r1serie", t:"qcm", lab:"Le contact de défaut R1 du variateur est câblé avec Q4…", o:["en parallèle, pour que l'un ou l'autre suffise","en série : le contact de Q4 est NO fermé quand tout va bien, donc %I.1.2 passe à 0 si Q4 OU le variateur est en défaut","il n'est pas câblé, l'automate lit le défaut sur l'afficheur"], r:1, c:"CP10.1" },
+      { id:"pasKM", t:"qcm", lab:"Peut-on garder un contacteur entre le variateur et le moteur ?", o:["Oui, pour plus de sécurité","Non : ouvrir la sortie du variateur en charge l'endommage ; la sécurité est assurée en amont par KA1/KA2","Oui, si on ajoute une temporisation"], r:1, c:"CP10.1" },
+      { id:"att15", t:"qcm", lab:"Pourquoi attendre 15 minutes avant d'intervenir sur le variateur ?", o:["Pour laisser refroidir le moteur","Ses condensateurs restent chargés après la coupure (énergie stockée)","Pour que l'automate redémarre","Ce n'est pas nécessaire"], r:1, c:"CP10.1" },
+      { id:"j_platine", t:"txt", lab:"Pourquoi valide-t-on la solution sur une platine déportée, sans toucher à la machine ?", min:50,
+        kw:[["machine","production","systeme"],["origine","valider","essai","tester","risque","arret"]], c:"CP10.1",
+        exp:"Pour garder la machine en état d'origine et valider la solution par des essais avant toute intervention, sans arrêter la production." }
+    ] },
+  commande:{
+    intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong>. Attention aux articles vendus par bobine ou par sachet : ramenez le prix à la quantité utilisée (3 m de câble blindé).",
+    conseil:"(relais et embase sur deux lignes, repère KA7 pour les deux)",
+    attendus:[
+      { id:"U4", rep:"U4", des:"Variateur ATV320 0,37 kW 380-500 V tri", qte:1, pu:500.94 },
+      { id:"Q4", rep:"Q4", des:"Disjoncteur moteur GV2ME07 1,6-2,5 A", qte:1, pu:73.75 },
+      { id:"KA7r", rep:"KA7", kw:"relais", des:"Relais 2 RT bobine 24 V cc", qte:1, pu:7.36 },
+      { id:"KA7e", rep:"KA7", kw:"embase", des:"Embase pour relais RXM2", qte:1, pu:7.18 },
+      { id:"R2", rep:"R2", des:"Potentiomètre 2,2 kΩ Ø22", qte:1, pu:71.32 },
+      { id:"W1", rep:"W1", des:"Câble blindé 4G1,5 (au mètre)", qte:3, pu:8.71 },
+      { id:"PE", kw:"presse", des:"Presse-étoupe CEM M16", qte:2, pu:10.85 }
+    ],
+    tva:20, plafond:800, plafondFC:"FC8 : matériel ajouté inférieur à 800 € HT", lignes:8 },
+  finance:{
+    intro:"Montrez au responsable que l'amélioration est rentable. Les données de l'entreprise sont <strong>propres à votre binôme</strong> : utilisez celles de votre carnet, pas celles du dossier papier.",
+    params:{ perte:[160,170,180,190,200], tech:[42,44,45,46,48], fl:[10,12,15], gain:[75,80,85], mo:[6] },
+    donnees: p => [["Perte de production pendant un arrêt", p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)", p.tech+" €/h"],["Coût d'un incident avec flacon détruit", p.fl+" €"],["Durée d'installation sur la machine", p.mo+" h"],["Réduction attendue des pannes de classe A", p.gain+" %"]],
+    items:[
+      { t:"bloc", lab:"<h3>A. Coût actuel des défaillances de classe A</h3>" },
+      { id:"h", lab:"Temps d'arrêt <strong>annuel</strong> dû aux défaillances de classe A", unit:"h", f:(x)=>(x.T.q4+x.T.chute)/60*12/x.mois, tol:0.05, c:"CP9.3", aide:"Additionnez les deux types de classe A ; l'historique couvre 12 mois." },
+      { id:"cArr", lab:"Coût annuel des arrêts (perte de production + main-d'œuvre)", unit:"€", f:(x,v)=>v.h*(x.p.perte+x.p.tech), tolr:0.005, c:"CP9.3" },
+      { id:"cFl", lab:"Coût annuel des flacons détruits (incidents « chute de flacons » × coût)", unit:"€", f:(x)=>x.N.chute*x.p.fl, tolr:0.005, c:"CP9.3" },
+      { id:"cTot", lab:"Coût annuel total des défaillances de classe A", unit:"€", f:(x,v)=>v.cArr+v.cFl, tolr:0.005, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>B. Coût de l'amélioration</h3>" },
+      { id:"mat", lab:"Coût du matériel (total HT de votre bon de commande)", unit:"€", f:(x)=>x.mat, tol:0.05, c:"CP9.3" },
+      { id:"mo", lab:"Main-d'œuvre d'installation", unit:"€", f:(x)=>x.p.mo*x.p.tech, tol:0.05, c:"CP9.3" },
+      { id:"cAm", lab:"Coût total de l'amélioration", unit:"€", f:(x,v)=>v.mat+v.mo, tol:0.05, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>C. Rentabilité</h3><p><span class=\"formula\">TRI (mois) = coût de l'amélioration ÷ gain annuel × 12</span></p>" },
+      { id:"gain", lab:"Gain annuel attendu", unit:"€", f:(x,v)=>v.cTot*x.p.gain/100, tolr:0.005, c:"CP9.3" },
+      { id:"tri", lab:"Temps de retour sur investissement", unit:"mois", f:(x,v)=>v.cAm/v.gain*12, tol:0.1, c:"CP9.3" },
+      { id:"g3", lab:"Gain net sur 3 ans (3 × gain annuel − coût de l'amélioration)", unit:"€", f:(x,v)=>3*v.gain-v.cAm, tolr:0.005, c:"CP9.3" }
+    ],
+    conclusion:{ kw:[["€","euro"],["mois"],["variateur"]], ph:"Le remplacement du démarrage direct par un variateur coûte…",
+      modele:"« Le remplacement du démarrage direct par un variateur coûte … € HT, main-d'œuvre comprise. Il supprime la cause des deux premières pannes (… % du temps d'arrêt) et économise environ … € par an. L'investissement est remboursé en … mois ; le matériel (… € HT) respecte la limite du cahier des charges. »" } },
+  jury:["Pourquoi ne faut-il jamais placer de contacteur entre le variateur et le moteur ?","Pourquoi attendre 15 minutes avant d'intervenir sur le variateur ?","Que se passe-t-il sur la machine si le variateur passe en défaut ?","Pourquoi Q4 a-t-il changé de calibre alors que le moteur est le même ?","Pourquoi le relais R1 est-il câblé en série avec Q4 et non en parallèle ?"]
+};
+
+/* ===================== ECOLPAP M340 · Pression stabilisée au poste de soudage ===================== */
+const PLATINE_Q = { id:"j_platine", t:"txt", lab:"Pourquoi valide-t-on la solution sur une platine déportée, sans toucher à la machine ?", min:50,
+  kw:[["machine","production","systeme"],["origine","valider","essai","tester","risque","arret"]], c:"CP10.1",
+  exp:"Pour garder la machine en état d'origine et valider la solution par des essais avant toute intervention, sans arrêter la production." };
+const INTRO_SOL = "Comparez votre solution au <strong>cahier des charges</strong> et aux <strong>schémas modifiés</strong> fournis. Le jury vous demandera de justifier chaque choix.";
+const INTRO_FIN = "Montrez au responsable que l'amélioration est rentable. Les données de l'entreprise sont <strong>propres à votre binôme</strong> : utilisez celles de votre carnet, pas celles du dossier papier.";
+function finStd(o){ // étude financière type « classe A + pertes matière »
+  return { intro:INTRO_FIN, params:o.params, donnees:o.donnees,
+    items:[
+      { t:"bloc", lab:"<h3>A. Coût actuel des défaillances de classe A</h3>" },
+      { id:"h", lab:"Temps d'arrêt <strong>annuel</strong> dû aux défaillances de classe A", unit:"h", f:(x)=>o.typesA.reduce((s,k)=>s+x.T[k],0)/60*12/x.mois, tol:0.05, c:"CP9.3", aide:"Additionnez les types de classe A ; l'historique couvre 12 mois." },
+      { id:"cArr", lab:"Coût annuel des arrêts (perte de production + main-d'œuvre)", unit:"€", f:(x,v)=>v.h*(x.p.perte+x.p.tech), tolr:0.005, c:"CP9.3" },
+      { id:"cPer", lab:o.labPerte, unit:"€", f:(x)=>x.N[o.typePerte]*x.p.pm, tolr:0.005, c:"CP9.3" },
+      { id:"cTot", lab:"Coût annuel total des défaillances de classe A", unit:"€", f:(x,v)=>v.cArr+v.cPer, tolr:0.005, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>B. Coût de l'amélioration</h3>" },
+      { id:"mat", lab:"Coût du matériel (total HT de votre bon de commande)", unit:"€", f:(x)=>x.mat, tol:0.05, c:"CP9.3" },
+      { id:"mo", lab:"Main-d'œuvre d'installation", unit:"€", f:(x)=>x.p.mo*x.p.tech, tol:0.05, c:"CP9.3" },
+      { id:"cAm", lab:"Coût total de l'amélioration", unit:"€", f:(x,v)=>v.mat+v.mo, tol:0.05, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>C. Rentabilité</h3><p><span class=\"formula\">TRI (mois) = coût de l'amélioration ÷ gain annuel × 12</span></p>" },
+      { id:"gain", lab:"Gain annuel attendu", unit:"€", f:(x,v)=>v.cTot*x.p.gain/100, tolr:0.005, c:"CP9.3" },
+      { id:"tri", lab:"Temps de retour sur investissement", unit:"mois", f:(x,v)=>v.cAm/v.gain*12, tol:0.1, c:"CP9.3" },
+      { id:"hEvit", lab:"Heures d'arrêt évitées par an", unit:"h", f:(x,v)=>v.h*x.p.gain/100, tol:0.1, c:"CP9.3" }
+    ], conclusion:o.conclusion };
+}
+
+SUJETS.e1 = {
+  id:"e1", sys:"Ecolpap M340", titre:"Pression stabilisée au poste de soudage",
+  resume:"Donner au poste de soudage (vérins 5C et 6C) une alimentation en air régulée et tamponnée : clapet anti-retour 5V1, réservoir 5RS, régulateur 5R avec manomètre 5G.",
+  contexte:"Tous les vérins de l'Ecolpap sont sur le même réseau à 6,5 bar. Quand le gros vérin du tiroir 3C sort ou que le soufflage fonctionne, la pression chute au poste de soudage : soudures incomplètes (lots ouverts) et alarmes « Vérin soudeuse » ou « Vérin presseur ».",
+  docs:"Dossier élève, page pneumatique 3.3.3 (d'origine et modifiée), dossier technique Ecolpap M340, documentations constructeurs (régulateurs, réservoirs, clapets)",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["04/11","Lot ouvert à la sortie du four","Soudure incomplète : pression d'appui trop faible (réseau à 4,6 bar)","Tri, reprise des lots",35,"soud","basse"],
+      ["12/11","Vérin soudeuse","5B1 non atteint dans le temps : pression chutée pendant la sortie du tiroir","Réarmement, relance",30,"alsoud","tiroir"],
+      ["19/11","Bourrage déchiqueteuse","Agrafe","Nettoyage des molettes",25,"bourrage"],
+      ["26/11","Lot ouvert à la sortie du four","Soudure incomplète : manomètre du FRL à 4,8 bar pendant le cycle","Tri, reprise",35,"soud","basse"],
+      ["03/12","Vérin presseur","6B1 non atteint : chute de pression pendant la sortie du tiroir","Réarmement",30,"alpres","tiroir"],
+      ["10/12","Film mal soudé","Fil de chauffe coupé","Remplacement du fil",25,"fil"],
+      ["17/12","Vérin soudeuse","Pression réseau basse pendant le soufflage","Réarmement, relance",30,"alsoud","souffl"],
+      ["07/01","Lot ouvert à la sortie du four","Soudure incomplète : soudage pendant le soufflage du cycle suivant","Tri, reprise",35,"soud","souffl"],
+      ["14/01","Briquette bloquée chaîne","Lot collé à la soudeuse : téflon usé","Remplacement du téflon",30,"teflon"],
+      ["21/01","Vérin presseur","Chute de pression au moment de la sortie du tiroir","Réarmement",30,"alpres","tiroir"],
+      ["28/01","Lot ouvert à la sortie du four","Soudure incomplète, réseau d'atelier chargé","Tri, reprise",35,"soud","basse"],
+      ["04/02","Arrêt d'urgence (présence d'air)","Coupure totale du réseau d'air","Attente du retour d'air, réarmement",20,"reseau"],
+      ["11/02","Vérin soudeuse","5B1 non atteint (pression 4,5 bar mesurée)","Réarmement",30,"alsoud","basse"],
+      ["25/02","Temp four basse","Thermocouple sorti de son support","Remise en place",25,"four"],
+      ["04/03","Lot ouvert à la sortie du four","Soudure incomplète : soudage pendant la sortie du tiroir","Tri, reprise",35,"soud","tiroir"],
+      ["11/03","Vérin presseur","6B1 non atteint : pression chutée pendant le soufflage","Réarmement",30,"alpres","souffl"],
+      ["18/03","Vérin hydraulique","Pressostat 7SP déréglé","Réglage",30,"pressostat"],
+      ["25/03","Vérin soudeuse","Chute de pression pendant le soufflage","Réarmement",30,"alsoud","souffl"],
+      ["01/04","Lot ouvert à la sortie du four","Soudure incomplète","Tri, reprise",35,"soud","np"],
+      ["08/04","Alarme défaut tapis","Tension du tapis","Retension",20,"tapis"],
+      ["06/05","Vérin presseur","Pression basse pendant la sortie du tiroir","Réarmement",30,"alpres","tiroir"],
+      ["13/05","Bourrage déchiqueteuse","Feuilles trop épaisses","Débourrage",15,"bourrage"],
+      ["20/05","Lot ouvert à la sortie du four","Soudure incomplète : soudage pendant la sortie du tiroir","Tri, reprise",35,"soud","tiroir"],
+      ["27/05","Vérin soudeuse","5B1 non atteint (réseau à 4,4 bar)","Réarmement",30,"alsoud","basse"],
+      ["03/06","Défaut chargeur","Feuilles collées","Dégagement",10,"chargeur"],
+      ["10/06","Lot ouvert à la sortie du four","Soudure incomplète (pression d'appui faible)","Tri, reprise",35,"soud","np"],
+      ["16/09","Lot ouvert à la sortie du four","Soudure incomplète : soudage pendant le soufflage","Tri, reprise",35,"soud","souffl"],
+      ["23/09","Vérin presseur","6B1 non atteint : chute de pression pendant la sortie du tiroir","Réarmement",30,"alpres","tiroir"],
+      ["30/09","Voyant « Sous tension » éteint","Lampe hors service","Remplacement",5,"voyant"],
+      ["07/10","Vérin soudeuse","Chute de pression pendant le soufflage","Réarmement",30,"alsoud","souffl"]
+    ],
+    types:{ soud:"Soudure incomplète (pression d'appui faible)", alsoud:"Alarme vérin soudeuse (pression basse)", alpres:"Alarme vérin presseur (pression basse)", bourrage:"Bourrage déchiqueteuse", teflon:"Téflon soudeuse usé", pressostat:"Pressostat 7SP", fil:"Fil de chauffe coupé", four:"Température four", reseau:"Coupure du réseau d'air", tapis:"Patinage tapis à bande", chargeur:"Défaut chargeur", voyant:"Voyant" },
+    courts:{ soud:"Soudure incompl.", alsoud:"Alarme 5C", alpres:"Alarme 6C", bourrage:"Bourrage", teflon:"Téflon", pressostat:"Pressostat", fil:"Fil chauffe", four:"Four", reseau:"Coupure air", tapis:"Tapis", chargeur:"Chargeur", voyant:"Voyant" },
+    ordre:["soud","alsoud","alpres","bourrage","teflon","pressostat","fil","four","reseau","tapis","chargeur","voyant"],
+    consigne:"Regroupez par <strong>type de défaillance selon la cause constatée</strong> : « Film mal soudé » (fil de chauffe) n'a pas la même origine que « Lot ouvert ». Gardez séparées les alarmes « Vérin soudeuse » et « Vérin presseur ».",
+    seuils:{ A:[70,78], B:[93,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[33,41],
+    n2:{ types:["soud","alsoud","alpres"], critere:"moment où la pression a chuté", titre:"situations des défaillances de classe A", libCause:"Situation", libAction:"Réponse apportée par l'amélioration",
+      causes:{ tiroir:"Chute pendant la sortie du tiroir 3C", souffl:"Chute pendant le soufflage", basse:"Pression réseau basse relevée (4,4 à 4,8 bar)", np:"Moment non précisé" },
+      ordre:["tiroir","souffl","basse","np"],
+      actions:{ tiroir:"Le clapet isole le poste ; le réservoir fournit l'air pendant la chute", souffl:"Réserve d'air du réservoir pendant le soufflage", basse:"Le régulateur garde 5,0 bar tant que le réservoir est au-dessus", np:"Même origine probable : le manomètre 5G permettra de le confirmer" } },
+    synthese:{ lab:"Expliquez pourquoi la pression chute au poste de soudage quand le tiroir 3C sort ou que le soufflage fonctionne, et pourquoi cette chute provoque à la fois des soudures incomplètes et des alarmes de vérins. Que faut-il ajouter au circuit ?",
+      kw:[["3c","tiroir","soufflage"],["debit","consomm","meme conduite","meme reseau","partag"],["clapet","reservoir","regulateur"]],
+      exp:"Le tiroir 3C (Ø 63) et le soufflage consomment un gros débit sur la même conduite que le poste de soudage : la pression chute. L'effort de 5C (F = p × S) baisse (soudure incomplète) et les vérins ralentissent (5B1 ou 6B1 non atteint à temps). Il faut un clapet anti-retour, un réservoir et un régulateur avec manomètre." },
+    conclusion:{ kw:[["pression"],["soudure","verin","soudeuse","presseur"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur la <strong>page pneumatique 3.3.3 d'origine</strong>, analysez l'alimentation en air du poste de soudage.",
+    photos:[
+      { id:"ph5C", rep:"5C", nom:"Vérin de soudeuse et sa barre chauffante" },
+      { id:"ph6C", rep:"6C", nom:"Vérin presseur" },
+      { id:"ph3C", rep:"3C", nom:"Vérin du tiroir (Ø 63)" },
+      { id:"phFRL", rep:"FRL", nom:"Unité de traitement d'air de la machine et son manomètre" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Repérage sur la page 3.3.3</h3>" },
+      { id:"r_soud", t:"mot", lab:"Repère du vérin de soudeuse", r:["5C"], c:"CP10.1", ph:"repère" },
+      { id:"r_pres", t:"mot", lab:"Repère du vérin presseur", r:["6C"], c:"CP10.1", ph:"repère" },
+      { id:"r_dist", t:"mot", lab:"Repère du distributeur de la soudeuse", r:["5D1"], c:"CP10.1", ph:"repère" },
+      { id:"r_det", t:"mot", lab:"Repère du détecteur « soudeuse sortie »", r:["5B1"], c:"CP10.1", ph:"repère" },
+      { id:"ligne", t:"num", lab:"Numéro de la ligne d'alimentation commune", r:12, tol:0, c:"CP10.1" },
+      { id:"meme", t:"qcm", lab:"Le tiroir 3C et le soufflage sont alimentés…", o:["par un compresseur séparé","par la même conduite (ligne 12) que le poste de soudage","par la sortie du régulateur du poste de soudage","par la centrale hydraulique"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Calculs</h3><p class=\"small muted\">S = π × D² ÷ 4 ; volume = S × course ; F = p × S (1 bar = 10 N/cm²).</p>" },
+      { id:"s5c", t:"num", lab:"Section du piston de 5C (Ø 25 mm)", unit:"cm²", r:4.91, tol:0.05, c:"CP10.1" },
+      { id:"v5c", t:"num", lab:"Volume d'une sortie de 5C (course 160 mm)", unit:"cm³", r:78.5, tol:1, c:"CP10.1" },
+      { id:"f65", t:"num", lab:"Effort de poussée de 5C à 6,5 bar", unit:"N", r:319, tol:5, c:"CP10.1" },
+      { id:"f45", t:"num", lab:"Effort de poussée de 5C à 4,5 bar", unit:"N", r:221, tol:5, c:"CP10.1" },
+      { id:"pourquoi3c", t:"txt", lab:"Comparez le vérin 3C (Ø 63) au vérin 5C, et expliquez pourquoi la sortie de 3C fait chuter la pression au poste de soudage.", min:70,
+        kw:[["63","section","volume","debit","consomm"],["meme","ligne 12","conduite","reseau","partag"]], c:"CP10.1",
+        exp:"La section de 3C est environ 6,4 fois celle de 5C : sa sortie consomme un gros volume d'air en quelques secondes sur la même conduite (ligne 12), le réseau ne suit pas et la pression chute au poste de soudage." },
+      { t:"bloc", lab:"<h3>La chaîne « appliquer la barre chauffante sur le film »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Réseau d'air et FRL","ligne 12",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Distributeur de la soudeuse","5D1",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Vérin de soudeuse","5C",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Détecteur « soudeuse sortie »","5B1",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Message IHM si la position n'est pas atteinte","« Vérin soudeuse »",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}]
+      ]},
+      { id:"pourquoi", t:"txt", lab:"Justifiez : pourquoi une baisse de pression provoque-t-elle à la fois une soudure incomplète et une alarme de vérin ?", min:70,
+        kw:[["effort","force","f = p","appui"],["vitesse","temps","lent","ralent","5b1","6b1"]], c:"CP10.1",
+        exp:"L'effort F = p × S diminue : la barre appuie moins et la soudure est incomplète. Les vérins ralentissent : 5B1 ou 6B1 n'est pas atteint dans le temps surveillé par l'automate, d'où l'alarme." }
+    ],
+    listes:{ FCH:["Fournir et préparer l'air comprimé","Distribuer l'air au vérin","Appliquer la barre chauffante sur le film","Informer l'automate que la soudeuse est sortie","Signaler un défaut de position"],
+             SCH:["Air comprimé 6,5 bar traité","Air vers la chambre du vérin","Effort F = p × S sur la barre","Signal 24 V vers l'automate","Arrêt machine et message affiché"] } },
+  solution:{ intro:INTRO_SOL,
+    extraits:[ { id:"fo333", folio:"Page 3.3.3 – Schéma pneumatique modifié", aide:"La liaison supprimée, la nouvelle branche (clapet, réservoir avec purge, régulateur, manomètre), le réglage, et ce qui reste sur le réseau." } ],
+    questions:[
+      { t:"bloc", lab:"<h3>Les trois composants ajoutés</h3>" },
+      { id:"ordre", t:"qcm", lab:"Dans quel ordre, depuis la ligne 12, place-t-on les composants ?", o:["Régulateur → réservoir → clapet → distributeurs","Clapet anti-retour → réservoir → régulateur (avec manomètre) → distributeurs","Réservoir → clapet → régulateur → distributeurs","Clapet → régulateur → réservoir → distributeurs"], r:1, c:"CP10.1" },
+      { id:"j_clapet", t:"txt", lab:"Pourquoi le clapet anti-retour doit-il être placé avant le réservoir ?", min:50,
+        kw:[["retour","vide","vider","reflu","repart"],["reseau","3c","tiroir","ligne"]], c:"CP10.1",
+        exp:"Sinon, quand la pression du réseau chute, le réservoir se vide dans le réseau (vers le tiroir 3C) au lieu d'alimenter le poste de soudage." },
+      { id:"j_regul", t:"qcm", lab:"Que se passe-t-il si l'on place le régulateur avant le réservoir ?", o:["Rien de différent","La réserve est limitée à 5 bar et ne sert plus","Le clapet ne fonctionne plus","La pression monte au-dessus de 6,5 bar"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Dimensionnement du réservoir</h3><p class=\"small muted\">Besoin pour une sortie de 5C et une sortie de 6C : environ 0,84 NL. Réserve fournie = V × (p1 abs − p2 abs), avec 6,5 bar relatif = 7,5 bar abs et 5,0 bar = 6,0 bar abs.</p>" },
+      { id:"res04", t:"num", lab:"Réserve d'un réservoir de 0,4 L", unit:"NL", r:0.60, tol:0.02, c:"CP10.1" },
+      { id:"res075", t:"num", lab:"Réserve d'un réservoir de 0,75 L", unit:"NL", r:1.13, tol:0.02, c:"CP10.1" },
+      { id:"cap", t:"qcm", lab:"Quelle capacité retenez-vous (FC3) ?", o:["0,4 L","0,75 L","10 L"], r:1, c:"CP10.1" },
+      { id:"reg", t:"num", lab:"Réglage du régulateur 5R", unit:"bar", ph:"5,0", chk:(v)=>v>=4.8&&v<=5.2, exp:"5,0 bar ± 0,2 (FC1)", c:"CP10.1" },
+      { id:"j_cons", t:"qcm", lab:"Pourquoi la consigne doit-elle rester inférieure à la pression du réseau ?", o:["Pour économiser l'air","Pour que le réservoir garde une réserve au-dessus de la consigne, utilisable pendant la chute","Parce que le manomètre ne monte pas au-delà","Pour ralentir les vérins"], r:1, c:"CP10.1" },
+      { id:"tiroir", t:"qcm", lab:"Le tiroir 3C est-il branché sur la nouvelle branche régulée ?", o:["Oui, pour qu'il profite aussi du réservoir","Non : il reste sur le réseau (FC5), sinon il viderait la réserve du poste de soudage"], r:1, c:"CP10.1" },
+      { id:"coupure", t:"qcm", lab:"L'intervention n° 12 (coupure totale du réseau d'air) sera-t-elle supprimée ?", o:["Oui, le réservoir compense","Non : le réservoir ne couvre que quelques secondes de chute, pas une coupure totale"], r:1, c:"CP10.1" },
+      { id:"purge", t:"qcm", lab:"À quoi sert la purge du réservoir (FC7) ?", o:["À régler la pression","À vider l'air stocké avant toute intervention (consignation) et à évacuer les condensats","À remplir plus vite le réservoir"], r:1, c:"CP10.1" },
+      PLATINE_Q
+    ] },
+  commande:{ intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong>. Ajoutez une ligne de 20 € pour les raccords et le tube (forfait).",
+    conseil:"(raccords et tube : une ligne « forfait », quantité 1)",
+    attendus:[
+      { id:"5V1", rep:"5V1", des:"Clapet anti-retour G1/4", qte:1, pu:24.03 },
+      { id:"5RS", rep:"5RS", des:"Réservoir 0,75 L", qte:1, pu:109.04 },
+      { id:"5R", rep:["5R","5R/5G","5R-5G","5R + 5G","5R et 5G"], des:"Régulateur avec manomètre", qte:1, pu:45.04 },
+      { id:"RAC", kw:"raccord", des:"Raccords et tube (forfait)", qte:1, pu:20 }
+    ], tva:20, plafond:250, plafondFC:"FC9 : matériel ajouté inférieur à 250 € HT", lignes:6 },
+  finance: finStd({ typesA:["soud","alsoud","alpres"], typePerte:"soud", labPerte:"Coût annuel des lots perdus (lots ouverts × coût d'un lot)",
+    params:{ perte:[110,115,120,125,130], tech:[42,44,45,46,48], pm:[3,4,5,6], gain:[75,80,85], mo:[2] },
+    donnees:p=>[["Perte de production pendant un arrêt",p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)",p.tech+" €/h"],["Film et briquettes perdus par lot ouvert",p.pm+" €"],["Durée d'installation sur la machine",p.mo+" h"],["Réduction attendue des pannes de classe A",p.gain+" %"]],
+    conclusion:{ kw:[["€","euro"],["mois"],["reservoir","regulateur","clapet"]], ph:"L'alimentation régulée et tamponnée du poste de soudage coûte…",
+      modele:"« L'ajout d'un clapet, d'un réservoir et d'un régulateur coûte … € HT. Il supprime … % des arrêts de classe A, soit … h et … € par an, remboursés en … mois, sans modifier le programme. Nous proposons de valider la commande. »" } }),
+  jury:["Pourquoi le clapet est-il placé avant le réservoir ?","Pourquoi un réservoir de 0,75 L et pas 0,4 L ?","Pourquoi le tiroir 3C reste-t-il sur le réseau ?","La coupure totale du réseau d'air sera-t-elle supprimée ?","Comment consigner le poste de soudage après l'amélioration ?"]
+};
+
+/* ===================== ECOLPAP M340 · Détecteurs inductifs sur le vérin de compactage ===================== */
+SUJETS.e2 = {
+  id:"e2", sys:"Ecolpap M340", titre:"Détecteurs inductifs sur le vérin de compactage",
+  resume:"Remplacer les trois interrupteurs à galet du vérin de compactage (7S0, 7S2, 7S1) par des détecteurs inductifs M18, sur les mêmes entrées automate.",
+  contexte:"La position du compacteur 7C est surveillée par trois interrupteurs à galet actionnés par une came, dans un poste poussiéreux qui vibre à chaque descente. Leurs leviers se dérèglent, les galets s'encrassent : arrêts « Défaut capt. milieu compacteur » ou « Vérin hydraulique », et briquettes trop minces quand 7S2 a bougé.",
+  docs:"Dossier élève, folios 11 et 24, page hydraulique 3.4.2 (d'origine et modifiés), documentations constructeurs (détecteurs inductifs, brides, câbles)",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["05/11","Défaut capt. milieu compacteur","Levier du galet 7S2 desserré","Resserrage et réglage du levier",35,"milieu","levier"],
+      ["12/11","Bourrage déchiqueteuse","Trombone dans les molettes","Démontage, nettoyage",30,"bourrage"],
+      ["19/11","Vérin hydraulique : compacteur arrêté en position haute","Galet 7S0 bloqué par des bandelettes de papier","Nettoyage du galet 7S0",30,"fdc","galet"],
+      ["26/11","Briquette bloquée chaîne","Briquettes trop minces : 7S2 déplacé par les vibrations","Dégagement, réglage de 7S2",45,"mince","levier"],
+      ["03/12","Défaut capt. milieu compacteur","Galet 7S2 usé (méplat)","Remplacement du galet",40,"milieu","use"],
+      ["10/12","Temp four basse","Ventilateur du four encrassé","Nettoyage",25,"four"],
+      ["17/12","Vérin hydraulique : compacteur arrêté en position haute","Levier de 7S0 tordu","Redressage du levier, réglage",35,"fdc","use"],
+      ["07/01","Défaut capt. milieu compacteur","Molette de hauteur tournée, 7S2 hors course","Réglage de 7S2",30,"milieu","levier"],
+      ["14/01","Film mal soudé","Fil de chauffe coupé","Remplacement du fil",25,"soudure"],
+      ["21/01","La 2e briquette s'arc-boute au poste de soudage","Briquettes trop minces : 7S2 déplacé","Réglage de 7S2, tri",45,"mince","levier"],
+      ["28/01","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP déréglé","Réglage de 7SP",30,"pressostat"],
+      ["04/02","Défaut capt. milieu compacteur","Câble de 7S2 écrasé par le carter","Réparation du câble",40,"milieu","contact"],
+      ["11/02","Vérin hydraulique : compacteur arrêté en position haute","Galet 7S0 grippé (sciure de papier)","Nettoyage, lubrification",30,"fdc","galet"],
+      ["25/02","Vérin tiroir","Détecteur 3B1 desserré","Repositionnement",15,"tiroir"],
+      ["04/03","Défaut capt. milieu compacteur","Levier 7S2 desserré","Resserrage, réglage",35,"milieu","levier"],
+      ["11/03","Briquette bloquée chaîne","Briquettes trop minces : 7S2 déplacé","Dégagement, réglage",45,"mince","levier"],
+      ["18/03","Alarme défaut tapis","Tension du tapis insuffisante","Retension",20,"tapis"],
+      ["25/03","Vérin hydraulique : compacteur arrêté en position haute","Galet 7S0 bloqué par des bandelettes","Nettoyage",30,"fdc","galet"],
+      ["01/04","Défaut capt. milieu compacteur","Galet 7S2 usé","Remplacement du galet",40,"milieu","use"],
+      ["08/04","Arrêt d'urgence (présence d'air)","Coupure du réseau d'air de l'atelier","Attente, réarmement",15,"air"],
+      ["06/05","Vérin hydraulique : compacteur arrêté en position basse","Interrupteur 7S1 : contact NO collé","Remplacement de l'interrupteur 7S1",45,"fdc","contact"],
+      ["20/05","La 2e briquette s'arc-boute","Briquettes trop minces : 7S2 déplacé","Réglage, tri",45,"mince","levier"],
+      ["27/05","Bourrage déchiqueteuse","Feuilles trop épaisses","Débourrage",20,"bourrage"],
+      ["03/06","Vérin hydraulique : compacteur arrêté en position haute","Levier 7S0 desserré","Resserrage, réglage",30,"fdc","levier"],
+      ["10/06","Défaut chargeur","Feuilles collées","Dégagement",10,"chargeur"],
+      ["16/09","Défaut capt. milieu compacteur","Levier 7S2 desserré après nettoyage","Réglage",35,"milieu","levier"],
+      ["23/09","Temp four basse","Thermocouple sorti de son support","Remise en place",25,"four"],
+      ["30/09","Briquette bloquée chaîne","Briquettes trop minces : 7S2 déplacé","Dégagement, réglage",45,"mince","levier"],
+      ["07/10","Voyant « Défaut » éteint","Lampe hors service","Remplacement",5,"voyant"],
+      ["14/10","Vérin hydraulique : compacteur arrêté en position haute","Galet 7S0 bloqué par des bandelettes","Nettoyage",30,"fdc","galet"]
+    ],
+    types:{ milieu:"Défaut capteur milieu (7S2)", fdc:"Fin de course haut ou bas défaillant (7S0, 7S1)", mince:"Briquettes trop minces (7S2 déplacé)", bourrage:"Bourrage déchiqueteuse", four:"Température four", pressostat:"Pressostat 7SP", soudure:"Soudure film", tapis:"Patinage tapis à bande", tiroir:"Vérin tiroir", air:"Défaut air", chargeur:"Défaut chargeur", voyant:"Voyant" },
+    courts:{ milieu:"Capteur milieu", fdc:"Fin de course", mince:"Briq. minces", bourrage:"Bourrage", four:"Four", pressostat:"Pressostat", soudure:"Soudure", tapis:"Tapis", tiroir:"Tiroir", air:"Air", chargeur:"Chargeur", voyant:"Voyant" },
+    ordre:["milieu","fdc","mince","bourrage","four","pressostat","soudure","tapis","tiroir","air","chargeur","voyant"],
+    consigne:"Regroupez par <strong>type de défaillance selon la cause constatée</strong> : une alarme « Vérin hydraulique » n'a pas toujours la même origine (le n° 11 vient du pressostat 7SP).",
+    seuils:{ A:[70,78], B:[93,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[24,31],
+    n2:{ types:["milieu","fdc","mince"], critere:"ce qui est arrivé à l'interrupteur à galet", titre:"situations des défaillances de classe A", libCause:"Situation", libAction:"Lien avec la technologie de l'interrupteur à galet",
+      causes:{ levier:"Levier desserré ou déréglé, molette tournée", galet:"Galet encrassé ou grippé par les bandelettes", use:"Galet usé ou levier tordu", contact:"Contact collé ou câble écrasé" },
+      ordre:["levier","galet","use","contact"],
+      actions:{ levier:"Levier serré par une vis sur l'axe : chocs et vibrations le déplacent", galet:"Pièce mobile en contact, exposée à la sciure et aux bandelettes", use:"Frottement et chocs à chaque course", contact:"Contact mécanique usé ; câble fixe sans connecteur" } },
+    synthese:{ lab:"Expliquez pourquoi un interrupteur de position à galet (levier, galet, contact) se dérègle et s'use dans le poste de compactage. Quelles caractéristiques le nouveau détecteur doit-il avoir ?",
+      kw:[["levier","galet"],["vibration","vis","desserr","bandelette","poussiere","usure","use"],["sans contact","inductif","piece mobile","fixation","ecrou"]],
+      exp:"Le levier serré par une vis se desserre avec les vibrations (point de commutation déplacé), le galet s'use et se grippe avec la sciure, les bandelettes se coincent, le contact s'use. Il faut une détection sans contact, sans pièce mobile, fixée rigidement par deux écrous, insensible au papier (inductif)." },
+    conclusion:{ kw:[["galet","interrupteur","7s"],["levier","vibration","desserr","briquette","poussiere"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur le <strong>folio 11</strong> (entrées automate), le <strong>folio 24</strong> (bornier XH) et la <strong>page hydraulique 3.4.2</strong> d'origine, analysez la détection des positions du compacteur.",
+    photos:[
+      { id:"ph7S0", rep:"7S0", nom:"Interrupteur à galet position haute" },
+      { id:"ph7S2", rep:"7S2", nom:"Interrupteur à galet position milieu et sa molette" },
+      { id:"ph7S1", rep:"7S1", nom:"Interrupteur à galet position basse" },
+      { id:"phCame", rep:"7C", nom:"Plateau de compactage et sa came" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folios 11 et 24</h3>" },
+      { id:"a7s0", t:"mot", lab:"Adresse automate de 7S0 (position haute)", r:["%I0.1.11","I0.1.11","I0111"], c:"CP10.1", ph:"%I…" },
+      { id:"a7s2", t:"mot", lab:"Adresse automate de 7S2 (position milieu)", r:["%I0.1.12","I0.1.12","I0112"], c:"CP10.1", ph:"%I…" },
+      { id:"a7s1", t:"mot", lab:"Adresse automate de 7S1 (position basse)", r:["%I0.1.13","I0.1.13","I0113"], c:"CP10.1", ph:"%I…" },
+      { id:"contact", t:"qcm", lab:"Nature du contact des trois interrupteurs", o:["NF, ouvert quand la came actionne le galet","NO, fermé quand la came actionne le galet"], r:1, c:"CP10.1" },
+      { id:"r84", t:"num", lab:"Repère du 24 V qui alimente les contacts (bornes XH 21, 23, 25)", r:84, tol:0, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Page 3.4.2 et fonctionnement</h3>" },
+      { id:"role7s2", t:"qcm", lab:"Quel est le rôle de 7S2 dans le cycle ?", o:["Il arrête le compacteur en position basse","Associé à la pression Prhy, il lance le cycle de compactage : sa hauteur fixe l'épaisseur de la briquette","Il autorise le remplissage de la chambre","Il commande la pompe hydraulique"], r:1, c:"CP10.1" },
+      { id:"galet", t:"txt", lab:"Expliquez le fonctionnement d'un interrupteur à galet, et pourquoi son point de commutation se déplace dans ce poste.", min:70,
+        kw:[["came","galet"],["levier","contact"],["vibration","vis","desserr","usure","bandelette","poussiere"]], c:"CP10.1",
+        exp:"La came pousse le galet, le levier pivote et la tête actionne le contact. Le levier est serré par une vis sur l'axe : vibrations, usure du galet et bandelettes déplacent ou empêchent la commutation." },
+      { id:"inductif", t:"txt", lab:"Expliquez le principe d'un détecteur inductif et pourquoi il ne réagit pas au papier.", min:70,
+        kw:[["champ","oscillat","courant","foucault"],["metal","conduct"],["papier"]], c:"CP10.1",
+        exp:"Un oscillateur crée un champ magnétique alternatif ; une cible métallique y crée des courants de Foucault qui amortissent l'oscillation ; l'électronique commande alors la sortie PNP. Le papier n'est pas conducteur : il ne perturbe pas le champ." },
+      { t:"bloc", lab:"<h3>La chaîne « détecter la position milieu du compacteur »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Came du plateau","—",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Détecteur de position milieu","7S2",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Entrée API","%I0.1.12 (Fcmvh)",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Programme (grafcet de compactage)","—",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Message IHM si l'information manque","« Défaut capt. milieu »",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}]
+      ]}
+    ],
+    listes:{ FCH:["Matérialiser la position du plateau","Détecter la position milieu","Acquérir l'information","Décider du cycle de compactage","Informer l'opérateur"],
+             SCH:["Présence de métal devant le détecteur","Signal 24 V cc (sortie PNP)","Bit %I0.1.12","Ordres de descente ou de montée de 7C","Message affiché, arrêt"] } },
+  solution:{ intro:INTRO_SOL,
+    extraits:[
+      { id:"fo11", folio:"Folio 11 – Entrées automate", aide:"Les contacts barrés, les trois détecteurs 3 fils, les fils BN, BK, BU et leurs repères." },
+      { id:"fo24", folio:"Folio 24 – Bornier XH", aide:"Les bornes ajoutées pour le 0 V des détecteurs et leur raccordement." },
+      { id:"fo342", folio:"Page 3.4.2 – Schéma hydraulique", aide:"Les symboles remplacés et la distance de réglage notée." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix du détecteur</h3>" },
+      { id:"ch_det", t:"qcm", lab:"Quel détecteur retenez-vous ?", o:["Détecteur capacitif M18 PNP","Détecteur inductif M18 Telemecanique XS618B1PAM12 : Sn 8 mm, noyable, PNP NO, 12-24 V cc, M12, IP68, LED","Détecteur inductif M12, Sn 2 mm, NPN","Cellule photoélectrique reflex"], r:1, c:"CP10.1" },
+      { id:"j_det", t:"txt", lab:"Justifiez ce choix avec le cahier des charges (FC2 à FC8).", min:80,
+        kw:[["sans contact","piece mobile","inductif","metal"],["pnp","m12","ip6","noyable","sn","8 mm"]], c:"CP10.1",
+        exp:"Inductif : sans contact ni pièce mobile, insensible au papier (FC3) ; M18 bloqué par deux écrous dans une bride (FC2) ; PNP NO 24 V, 3 fils (FC4) ; Sn 8 mm noyable (FC5) ; LED et M12 (FC6) ; IP68 (FC8)." },
+      { id:"err_cap", t:"qcm", lab:"Pourquoi refuse-t-on un détecteur capacitif ou photoélectrique ?", o:["Ils sont trop chers","Ils réagissent au papier et à la poussière","Ils n'existent pas en 24 V"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Portée et réglage</h3>" },
+      { id:"sa", t:"num", lab:"Portée de travail garantie Sa = 0,81 × Sn", unit:"mm", r:6.48, tol:0.05, c:"CP10.1" },
+      { id:"dist", t:"num", lab:"Distance de réglage retenue entre la came et le détecteur", unit:"mm", ph:"5", chk:(v)=>v>=4&&v<=6, exp:"Entre 4 et 6 mm, inférieure à Sa (corrigé : 5 mm)", c:"CP10.1" },
+      { id:"alu", t:"qcm", lab:"Que se passe-t-il si la came est en aluminium ?", o:["Rien, tous les métaux se valent","La portée réelle tombe vers 0,4 × Sn (≈ 3 mm) : à 5 mm, la came n'est plus détectée ; il faut une came en acier","Le détecteur est détruit"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folio 11 modifié</h3><p>Raccordement d'un détecteur 3 fils (connecteur M12).</p>" },
+      { t:"tab", cols:["Fil du détecteur","Fonction","Raccordement"], rows:[
+        ["BN (marron, broche 1)","+24 V",{id:"w_bn",t:"num",r:84,tol:0,c:"CP10.1",ph:"repère"}],
+        ["BU (bleu, broche 3)","0 V",{id:"w_bu",t:"num",r:83,tol:0,c:"CP10.1",ph:"repère"}],
+        ["BK (noir, broche 4)","Sortie de 7S2",{id:"w_bk",t:"mot",r:["%I0.1.12","I0.1.12","I0112"],c:"CP10.1",ph:"adresse"}]
+      ]},
+      { id:"zero", t:"qcm", lab:"Pourquoi faut-il ajouter des bornes 0 V sur le folio 24 ?", o:["Pour faire plus propre","Un détecteur 3 fils a besoin d'une alimentation : l'ancien contact 2 fils n'avait pas de 0 V","Pour la terre"], r:1, c:"CP10.1" },
+      { id:"pnp", t:"qcm", lab:"Pourquoi une sortie PNP NO ?", o:["Parce qu'elle est moins chère","Le module d'entrées est en logique positive et l'ancien contact était NO : le programme reste inchangé","Parce que NPN est interdit"], r:1, c:"CP10.1" },
+      PLATINE_Q
+    ] },
+  commande:{ intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong> pour les trois positions. Ajoutez 5 € par détecteur pour la came en acier et la visserie.",
+    conseil:"(une ligne par article, quantité 3 ; repère 7S0-7S2-7S1 pour les détecteurs)",
+    attendus:[
+      { id:"DET", kw:"detecteur", des:"Détecteur inductif M18, PNP NO, M12", qte:3, pu:69.20 },
+      { id:"CAB", kw:"cable", des:"Câble M12 femelle droit, 5 m", qte:3, pu:39.30 },
+      { id:"BRI", kw:"bride", des:"Bride de fixation Ø 18", qte:3, pu:9.90 },
+      { id:"CAM", kw:"came", des:"Came acier et visserie", qte:3, pu:5.00 }
+    ], tva:20, plafond:400, plafondFC:"FC9 : matériel ajouté inférieur à 400 € HT", lignes:6 },
+  finance: finStd({ typesA:["milieu","fdc","mince"], typePerte:"mince", labPerte:"Coût annuel des pertes de film et de papier (incidents « briquettes trop minces » × coût)",
+    params:{ perte:[110,115,120,125,130], tech:[42,44,45,46,48], pm:[5,6,7,8], gain:[75,80,85], mo:[3] },
+    donnees:p=>[["Perte de production pendant un arrêt",p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)",p.tech+" €/h"],["Film et papier perdus par incident « briquettes trop minces »",p.pm+" €"],["Durée d'installation (3 détecteurs)",p.mo+" h"],["Réduction attendue des pannes de classe A",p.gain+" %"]],
+    conclusion:{ kw:[["€","euro"],["mois"],["detecteur","inductif"]], ph:"Le remplacement des trois interrupteurs à galet par des détecteurs inductifs coûte…",
+      modele:"« Le remplacement des interrupteurs à galet par trois détecteurs inductifs coûte … € HT. Il supprime … % des arrêts de classe A, soit … h et … € par an, remboursés en … mois. Le matériel respecte FC9. Nous proposons de valider la commande. »" } }),
+  jury:["Pourquoi un détecteur inductif ne voit-il pas le papier ?","Pourquoi régler à 5 mm et pas à 8 mm ?","Que se passe-t-il avec une came en aluminium ?","Pourquoi ajouter un fil 0 V ?","Pourquoi garder les repères 7S0, 7S2, 7S1 ?"]
+};
+
+/* ===================== ECOLPAP M340 · Pressostat électronique sur la centrale hydraulique ===================== */
+SUJETS.e3 = {
+  id:"e3", sys:"Ecolpap M340", titre:"Pressostat électronique sur la centrale hydraulique",
+  resume:"Remplacer le pressostat mécanique 7SP de la centrale hydraulique par un pressostat électronique à afficheur (ifm PN7271), sur la même entrée %I0.1.7.",
+  contexte:"Le pressostat 7SP, réglé à 95 bar, indique que le compacteur est en appui sur la briquette (fin de course basse) et lance le cycle de compactage avec 7S2. Depuis un an, il doit être réglé presque chaque mois : compacteur bloqué en bas, cycle non lancé, briquettes molles.",
+  docs:"Dossier élève, folios 11 et 24, page hydraulique 3.4.2 (d'origine et modifiés), documentations constructeurs (pressostats, câbles)",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["06/11","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP ne commute pas (réglage dérivé)","Réglage du pressostat à 95 bar",40,"bas","haut"],
+      ["13/11","Bourrage déchiqueteuse","Agrafe dans les molettes","Démontage, nettoyage des molettes",30,"bourrage"],
+      ["20/11","Briquettes cassées sur le tapis","Pressostat 7SP commute trop tôt : briquette peu compactée","Tri des briquettes, réglage de 7SP",50,"molles","bas"],
+      ["27/11","Vérin hydraulique : compacteur arrêté en position basse","Contact du pressostat 7SP oxydé","Nettoyage du contact, essais",40,"bas","contact"],
+      ["04/12","Compacteur saturé de bandelettes, bac de soufflage bourré","Cycle de compactage jamais lancé : 7SP ne donne pas l'information","Vidage du compacteur, réglage de 7SP",55,"cycle","haut"],
+      ["11/12","Alarme défaut tapis","Tension du tapis insuffisante, le rouleau patine","Retension du tapis",20,"tapis"],
+      ["18/12","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP déréglé (molette desserrée)","Réglage et blocage de la molette",40,"bas","molette"],
+      ["08/01","Briquettes cassées au poste de soudage","Pressostat 7SP commute vers 70 bar","Tri, réglage de 7SP",50,"molles","bas"],
+      ["15/01","Film mal soudé","Fil de chauffe de la soudeuse coupé","Remplacement du fil de chauffe",25,"soudure"],
+      ["22/01","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP ne commute pas","Réglage de 7SP",40,"bas","haut"],
+      ["29/01","Fuite d'huile sous le compacteur","Raccord du flexible hydraulique desserré","Resserrage, nettoyage, appoint d'huile",45,"fuite"],
+      ["05/02","Compacteur saturé, bandelettes hors de la matrice","Information pression absente : 7SP déréglé","Vidage, réglage de 7SP",55,"cycle","haut"],
+      ["12/02","Vérin hydraulique : compacteur arrêté en position haute","Interrupteur à galet 7S0 bloqué par des bandelettes","Nettoyage du galet",25,"galet"],
+      ["26/02","Briquettes molles, film rétracté déformé","Pressostat 7SP commute trop tôt","Tri, réglage de 7SP",50,"molles","bas"],
+      ["05/03","Vérin hydraulique : compacteur arrêté en position basse","Contact du pressostat 7SP usé","Nettoyage, réglage",40,"bas","contact"],
+      ["12/03","Temp four basse","Thermocouple sorti de son support","Remise en place du thermocouple",25,"four"],
+      ["19/03","Cycle de compactage non lancé, compacteur saturé","7SP ne commute pas à 95 bar","Vidage, réglage de 7SP",55,"cycle","haut"],
+      ["26/03","Vérin poussoir","Réducteur de débit du poussoir déréglé","Réglage du réducteur",15,"poussoir"],
+      ["02/04","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP déréglé","Réglage de 7SP",40,"bas","haut"],
+      ["09/04","Briquettes cassées sur le tapis","Pressostat 7SP commute trop tôt","Tri, réglage de 7SP",50,"molles","bas"],
+      ["07/05","Défaut chargeur","Feuilles collées entre elles","Dégagement des feuilles",10,"chargeur"],
+      ["21/05","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP ne commute pas","Réglage de 7SP",40,"bas","haut"],
+      ["04/06","Compacteur saturé de bandelettes","Cycle de compactage non lancé : 7SP ne commute pas","Vidage, réglage de 7SP",55,"cycle","haut"],
+      ["11/06","Bourrage déchiqueteuse","Feuilles de grammage trop fort","Débourrage en marche arrière",20,"bourrage"],
+      ["18/06","Voyant « En service » éteint","Lampe hors service","Remplacement",5,"voyant"],
+      ["17/09","Briquettes molles après la reprise","Pressostat 7SP commute trop tôt","Tri, réglage de 7SP",50,"molles","bas"],
+      ["24/09","Vérin hydraulique : compacteur arrêté en position basse","Pressostat 7SP ne commute pas","Réglage de 7SP",40,"bas","haut"],
+      ["01/10","Film mal soudé","Bande téflon de la soudeuse usée","Remplacement du téflon",25,"soudure"],
+      ["08/10","Alarme défaut tapis","Briquette coincée sous le guide","Dégagement, réglage du guide",15,"tapis"],
+      ["15/10","Compacteur saturé, soufflage bourré","Information pression absente (7SP)","Vidage, réglage de 7SP",55,"cycle","haut"]
+    ],
+    types:{ bas:"Compacteur bloqué en bas (7SP ne commute pas)", cycle:"Cycle de compactage non lancé (7SP)", molles:"Briquettes molles (7SP commute trop tôt)", bourrage:"Bourrage déchiqueteuse", soudure:"Soudure film", fuite:"Fuite hydraulique", tapis:"Patinage tapis à bande", galet:"Fin de course 7S0 encrassé", four:"Température four", poussoir:"Vérin poussoir", chargeur:"Défaut chargeur", voyant:"Voyant" },
+    courts:{ bas:"Bloqué en bas", cycle:"Cycle non lancé", molles:"Briq. molles", bourrage:"Bourrage", soudure:"Soudure", fuite:"Fuite hydr.", tapis:"Tapis", galet:"Galet 7S0", four:"Four", poussoir:"Poussoir", chargeur:"Chargeur", voyant:"Voyant" },
+    ordre:["bas","cycle","molles","bourrage","soudure","fuite","tapis","galet","four","poussoir","chargeur","voyant"],
+    consigne:"Regroupez par <strong>type de défaillance selon la cause constatée</strong> : une alarme « Vérin hydraulique » n'a pas toujours la même origine (le n° 13 vient du galet 7S0, pas du pressostat).",
+    seuils:{ A:[70,78], B:[93,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[25,33],
+    n2:{ types:["bas","cycle","molles"], critere:"ce qui est arrivé au pressostat", titre:"situations des défaillances de classe A", libCause:"Situation", libAction:"Lien avec la technologie du pressostat",
+      causes:{ haut:"Seuil dérivé vers le haut : ne commute plus à 95 bar", bas:"Seuil dérivé vers le bas : commute trop tôt", contact:"Contact oxydé ou usé", molette:"Molette de réglage desserrée" },
+      ordre:["haut","bas","contact","molette"],
+      actions:{ haut:"Ressort et membrane vieillissent : le seuil remonte vers la pression de tarage", bas:"Même mécanisme dans l'autre sens : la briquette n'est pas assez pressée", contact:"Contact mécanique sollicité à chaque compactage", molette:"Réglage par vis, sensible aux vibrations" } },
+    synthese:{ lab:"Expliquez pourquoi un pressostat mécanique (ressort, molette, contact) peut à la fois « ne plus commuter » et « commuter trop tôt » au fil des mois. Quelles caractéristiques le nouveau pressostat doit-il avoir ?",
+      kw:[["ressort","membrane","vis","molette"],["fatigue","derive","tourne","vibration","durc","vieill"],["numerique","electronique","afficheur","verrouill","pnp"]],
+      exp:"La pression pousse une membrane contre un ressort réglé par une vis : avec le temps, le ressort se fatigue, la vis tourne, la membrane durcit, et le seuil dérive vers le haut ou vers le bas. Il faut un seuil numérique stable, une sortie statique PNP, un afficheur et un réglage verrouillable." },
+    conclusion:{ kw:[["7sp","pressostat"],["derive","seuil","ressort","reglage"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur le <strong>folio 11</strong>, le <strong>folio 24</strong> et la <strong>page hydraulique 3.4.2</strong> d'origine, analysez la détection de fin de compactage.",
+    photos:[
+      { id:"ph7SP", rep:"7SP", nom:"Pressostat mécanique et sa molette" },
+      { id:"ph7G", rep:"7G", nom:"Manomètre de la centrale et son robinet 7Q" },
+      { id:"phCent", rep:"Centrale", nom:"Centrale hydraulique et limiteur 7R" },
+      { id:"ph7C", rep:"7C", nom:"Vérin de compactage" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folios 11 et 24</h3>" },
+      { id:"a7sp", t:"mot", lab:"Adresse automate de 7SP", r:["%I0.1.7","I0.1.7","I017"], c:"CP10.1", ph:"%I…" },
+      { id:"mn", t:"mot", lab:"Mnémonique de cette entrée", r:["Prhy"], c:"CP10.1", ph:"mnémonique" },
+      { id:"contact", t:"qcm", lab:"Nature du contact de 7SP", o:["NF, qui s'ouvre à la montée en pression","NO, qui se ferme à la montée en pression"], r:1, c:"CP10.1" },
+      { id:"r84", t:"num", lab:"Repère du 24 V qui alimente le contact (borne XH 13)", r:84, tol:0, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Page 3.4.2 : la centrale</h3>" },
+      { id:"pos", t:"qcm", lab:"Où 7SP est-il raccordé ?", o:["Sur le retour au réservoir","Sur la ligne A, entre le distributeur 7D et la chambre du vérin 7C qui fait descendre le piston","À la sortie de la pompe, avant le limiteur 7R","Sur le manomètre 7G"], r:1, c:"CP10.1" },
+      { id:"r7r", t:"qcm", lab:"Rôle du limiteur de pression 7R", o:["Afficher la pression","Fixer la pression maximale (tarage) et protéger la pompe","Détecter la fin de compactage","Régler la vitesse du vérin"], r:1, c:"CP10.1" },
+      { id:"tarage", t:"num", lab:"Pression de tarage de la centrale (page 2.3.0)", unit:"bar", r:100, tol:0, c:"CP10.1" },
+      { id:"meca", t:"txt", lab:"Expliquez le principe d'un pressostat mécanique et pourquoi son seuil dérive et son contact s'use.", min:70,
+        kw:[["ressort","membrane","piston"],["fatigue","vis","molette","vibration","durc","derive","usure","use"]], c:"CP10.1",
+        exp:"La pression pousse une membrane ou un piston contre un ressort dont la vis règle la précontrainte ; au seuil, un levier bascule un contact. Le ressort se fatigue, la vis tourne, la membrane durcit (dérive) et le contact s'use (milliers de manœuvres par mois)." },
+      { id:"elec", t:"txt", lab:"Expliquez le principe d'un pressostat électronique et pourquoi son seuil ne dérive presque pas.", min:70,
+        kw:[["cellule","mesure","piezo","capteur"],["piece mobile","sans contact","statique","transistor","pnp","electronique"]], c:"CP10.1",
+        exp:"Une cellule transforme la pression en signal électrique ; l'électronique la compare au seuil réglé et commande une sortie à transistor PNP ; un afficheur montre la pression. Pas de pièce mobile ni de contact : le seuil reste stable." },
+      { t:"bloc", lab:"<h3>La chaîne « détecter la fin de compactage »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Pressostat de la centrale","7SP",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Entrée API","%I0.1.7 (Prhy)",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Programme (grafcet de compactage)","—",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Message IHM si l'information manque","« Vérin hydraulique »",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}]
+      ]}
+    ],
+    listes:{ FCH:["Détecter l'appui du compacteur","Acquérir l'information","Arrêter la descente et lancer le maintien ou le cycle","Informer l'opérateur"],
+             SCH:["Signal 24 V cc quand la pression atteint 95 bar","Bit %I0.1.7","Ordres de montée ou de descente du vérin","Message affiché, arrêt dans l'état"] } },
+  solution:{ intro:INTRO_SOL,
+    extraits:[
+      { id:"fo11", folio:"Folio 11 – Entrées automate", aide:"Le contact barré, le capteur 3 fils B7SP, les fils BN, BK, BU, WH isolé, les réglages notés." },
+      { id:"fo24", folio:"Folio 24 – Bornier XH", aide:"La borne ajoutée pour le 0 V et son raccordement." },
+      { id:"fo342", folio:"Page 3.4.2 – Schéma hydraulique", aide:"Le symbole remplacé au même point de la ligne A, avec ses réglages." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix du pressostat</h3>" },
+      { id:"ch_pr", t:"qcm", lab:"Quel pressostat retenez-vous ?", o:["Pressostat électronique 0–100 bar, PNP, M12","ifm PN7271 : 0–250 bar, 2 sorties programmables (OUT1 PNP NO), 18–30 V cc, M12, IP65/IP67, afficheur, menu verrouillable","Pressostat mécanique neuf identique","Pressostat électronique 0–250 bar, sortie NPN"], r:1, c:"CP10.1" },
+      { id:"j_pr", t:"txt", lab:"Justifiez ce choix avec le cahier des charges (FC1 à FC9).", min:80,
+        kw:[["250","plage","160","130"],["pnp","m12","afficheur","verrouill","ip6"]], c:"CP10.1",
+        exp:"Plage 0–250 bar, supérieure aux 130 bar maxi de la centrale (FC5) ; seuil numérique verrouillable (FC2) ; afficheur en bar (FC3) ; OUT1 PNP NO 24 V, 3 fils (FC4) ; M12 (FC6) ; IP65/67 (FC8) ; prix compatible avec FC9." },
+      { id:"plage", t:"qcm", lab:"Pourquoi refuse-t-on un pressostat 0–100 bar ?", o:["Il est trop précis","Sa plage est trop faible : la centrale monte jusqu'à 130 bar maxi (FC5)","Il n'a pas d'afficheur"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Réglages</h3>" },
+      { id:"sp1", t:"num", lab:"Seuil d'enclenchement SP1", unit:"bar", ph:"95", chk:(v)=>v>=93&&v<=97, exp:"95 bar ± 2 (FC1)", c:"CP10.1" },
+      { id:"rp1", t:"num", lab:"Seuil de retour rP1", unit:"bar", ph:"90", chk:(v,A)=>v>=88&&v<=92&&(isNaN(A.sp1)||v<A.sp1), exp:"90 bar, inférieur à SP1 (FC1)", c:"CP10.1" },
+      { id:"sp100", t:"qcm", lab:"Que se passe-t-il si SP1 est réglé au-dessus de 100 bar ?", o:["La briquette est plus dure","Le pressostat ne commute jamais : la pression ne dépasse pas le tarage de 100 bar","Rien"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folio 11 modifié</h3><p>Raccordement du pressostat (connecteur M12).</p>" },
+      { t:"tab", cols:["Fil","Fonction","Raccordement"], rows:[
+        ["BN (marron, broche 1)","+24 V",{id:"w_bn",t:"num",r:84,tol:0,c:"CP10.1",ph:"repère"}],
+        ["BU (bleu, broche 3)","0 V",{id:"w_bu",t:"num",r:83,tol:0,c:"CP10.1",ph:"repère"}],
+        ["BK (noir, broche 4)","OUT1",{id:"w_bk",t:"mot",r:["%I0.1.7","I0.1.7","I017"],c:"CP10.1",ph:"adresse"}],
+        ["WH (blanc, broche 2)","OUT2",{id:"w_wh",t:"sel",o:["Isolé, non utilisé","Sur %I0.1.7 avec OUT1","Sur le 0 V"],r:0,c:"CP10.1"}]
+      ]},
+      { id:"xmlr", t:"qcm", lab:"Le Telemecanique XMLR250 convient techniquement. Pourquoi ne pas le retenir ?", o:["Il n'a pas de sortie PNP","Avec son câble et son adaptateur, il dépasse le budget de FC9","Il ne tient pas 100 bar"], r:1, c:"CP10.1" },
+      PLATINE_Q
+    ] },
+  commande:{ intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong> : pressostat, câble et adaptateur de raccordement.",
+    conseil:"(repère B7SP pour le pressostat)",
+    attendus:[
+      { id:"PR", kw:"pressostat", des:"Pressostat électronique 0–250 bar, PNP, M12", qte:1, pu:420.41 },
+      { id:"CAB", kw:"cable", des:"Câble M12 femelle droit 4 broches, 5 m", qte:1, pu:39.30 },
+      { id:"ADA", kw:"adaptateur", des:"Adaptateur G1/4 et joint", qte:1, pu:6.00 }
+    ], tva:20, plafond:600, plafondFC:"FC9 : matériel ajouté inférieur à 600 € HT", lignes:5 },
+  finance: finStd({ typesA:["bas","cycle","molles"], typePerte:"molles", labPerte:"Coût annuel des pertes de film et de papier (incidents « briquettes molles » × coût)",
+    params:{ perte:[110,115,120,125,130], tech:[42,44,45,46,48], pm:[5,6,7,8], gain:[75,80,85], mo:[2] },
+    donnees:p=>[["Perte de production pendant un arrêt",p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)",p.tech+" €/h"],["Film et papier perdus par incident « briquettes molles »",p.pm+" €"],["Durée d'installation sur la machine",p.mo+" h"],["Réduction attendue des pannes de classe A",p.gain+" %"]],
+    conclusion:{ kw:[["€","euro"],["mois"],["pressostat"]], ph:"Le remplacement du pressostat mécanique par un pressostat électronique coûte…",
+      modele:"« Le remplacement de 7SP par un pressostat électronique coûte … € HT. Il supprime … % des arrêts de classe A, soit … h et … € par an, remboursés en … mois. Le technicien voit enfin la pression réelle sur l'afficheur. Nous proposons de valider la commande. »" } }),
+  jury:["Pourquoi le seuil d'un pressostat électronique ne dérive-t-il pas ?","Pourquoi SP1 à 95 bar et rP1 à 90 bar ?","Que se passe-t-il si SP1 dépasse 100 bar ?","Pourquoi le fil blanc (OUT2) reste-t-il isolé ?","Pourquoi faut-il ajouter un 0 V ?"]
+};
+
+/* ===================== MECA SYSTEM EMF 25 · Variateur de vitesse sur le convoyeur caisses ===================== */
+SUJETS.m1 = {
+  id:"m1", sys:"Meca System EMF 25", titre:"Variateur de vitesse sur le convoyeur caisses",
+  resume:"Remplacer le démarrage direct du convoyeur caisses (contacteur KM03) par un variateur de vitesse U03 commandé par un relais KA03, sans modifier le programme.",
+  contexte:"Le moteur M03 du convoyeur caisses démarre en direct par KM03, protégé par le disjoncteur DMT03. DMT03 déclenche de plus en plus souvent (alarme 1 « Défaut disjoncteur »), et les à-coups au démarrage et à l'arrêt déplacent les caisses et les pièces.",
+  docs:"Dossier élève, folios 03, 05, 09 et 10 (d'origine et modifiés), nomenclature, corrigé, documentations ATV320, GV2 et RXM",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["04/11","Défaut disjoncteur (alarme 1)","Disjoncteur moteur DMT03 (convoyeur caisses) déclenché","Réarmement DMT03, contrôle serrage des bornes",35,"dmt","sans"],
+      ["13/11","Bourrage en sortie (alarme 18)","Caisse décalée sur sa palette à l'arrêt du convoyeur caisses","Remise en place de la caisse, relance",25,"dep","arret"],
+      ["20/11","Défaut aspiration (alarme 19)","Ventouse fendue","Remplacement de la ventouse",15,"asp"],
+      ["27/11","Défaut disjoncteur après une série de marches cycle par cycle","DMT03 déclenché, moteur M03 chaud","Refroidissement, réarmement",50,"dmt","rep"],
+      ["09/12","Attente caisse (alarme 20) alors qu'une caisse est présente","Détecteur S16 déréglé","Réglage du détecteur",15,"attente"],
+      ["16/12","Pièces glissées dans la caisse au démarrage du convoyeur","À-coup au démarrage, 2e couche déplacée","Remise en place des pièces, relance",30,"dep","dem"],
+      ["06/01","Défaut disjoncteur (alarme 1)","DMT03 déclenché, 1,15 A mesuré après démarrages répétés","Réarmement, mesure du courant",40,"dmt","rep"],
+      ["15/01","Colonne lumineuse : feu vert éteint","Lampe hors service","Remplacement de la lampe",5,"col"],
+      ["22/01","Bourrage en sortie (alarme 18)","Caisse basculée contre le guide à l'arrêt brusque","Dégagement de la caisse",20,"dep","arret"],
+      ["29/01","Défaut disjoncteur (alarme 1)","Caisse bloquée contre la butée puis redémarrage direct, DMT03 déclenché","Dégagement de la caisse, réarmement",45,"dmt","bloc"],
+      ["05/02","Défaut pousseur (alarme 21)","Détecteur S19 desserré","Réglage et serrage",15,"pous"],
+      ["12/02","Défaut aspiration (alarme 19)","Silencieux du générateur de vide colmaté","Nettoyage du silencieux",20,"asp"],
+      ["26/02","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",30,"dmt","sans"],
+      ["05/03","Bourrage en sortie (alarme 18)","Pièces déplacées à l'arrêt, caisse calée en sortie","Évacuation, remise en place",35,"dep","arret"],
+      ["12/03","Attente caisse (alarme 20)","Détecteur S16 encrassé","Nettoyage",15,"attente"],
+      ["19/03","Défaut disjoncteur après marches par impulsions en réglage","DMT03 déclenché, moteur chaud au toucher","Refroidissement, réarmement",55,"dmt","rep"],
+      ["26/03","Défaut bras (alarme 16)","Limiteur de couple du bras débrayé","Réenclenchement du bras",15,"bras"],
+      ["02/04","Bourrage en sortie (alarme 18)","Caisse décalée à l'arrêt du convoyeur","Remise en place",30,"dep","arret"],
+      ["09/04","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",40,"dmt","sans"],
+      ["07/05","Défaut aspiration (alarme 19)","Ventouse encrassée par la sciure","Nettoyage",15,"asp"],
+      ["12/05","Défaut disjoncteur en production 2 couches","DMT03 déclenché après de nombreux démarrages","Réarmement",45,"dmt","rep"],
+      ["21/05","Défaut air (alarme 2)","Eau dans la cuve du filtre","Purge, réarmement",15,"air"],
+      ["28/05","Pièces glissées dans la caisse au démarrage","À-coup au démarrage","Remise en place",25,"dep","dem"],
+      ["04/06","Défaut aspiration (alarme 19)","Générateur de vide encrassé","Nettoyage",12,"asp"],
+      ["11/06","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",35,"dmt","sans"],
+      ["15/09","Défaut pousseur (alarme 21)","Vérin pousseur lent, limiteur de débit déréglé","Réglage du limiteur",20,"pous"],
+      ["22/09","Bourrage en sortie (alarme 18)","Caisse basculée à l'arrêt brusque","Évacuation, nettoyage",30,"dep","arret"],
+      ["01/10","Défaut bras (alarme 16)","Limiteur de couple débrayé","Réenclenchement",15,"bras"],
+      ["08/10","Défaut aspiration (alarme 19)","Ventouse usée","Remplacement",11,"asp"],
+      ["15/10","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",45,"dmt","sans"]
+    ],
+    types:{ dmt:"Déclenchement DMT03 (convoyeur caisses)", dep:"Caisse ou pièces déplacées par le convoyeur caisses", asp:"Défaut aspiration", pous:"Défaut pousseur", attente:"Attente caisse (détecteur S16)", bras:"Défaut bras", air:"Défaut air", col:"Colonne lumineuse" },
+    courts:{ dmt:"DMT03", dep:"Caisse déplacée", asp:"Aspiration", pous:"Pousseur", attente:"Attente caisse", bras:"Bras", air:"Air", col:"Colonne" },
+    ordre:["dmt","dep","asp","pous","attente","bras","air","col"],
+    consigne:"Regroupez par <strong>type de défaillance selon la cause constatée</strong> : « Défaut disjoncteur » est commun aux trois disjoncteurs, et un « Bourrage en sortie » peut venir d'un à-coup du convoyeur (même type que les pièces glissées).",
+    seuils:{ A:[70,80], B:[93,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[48,58],
+    n2:{ types:["dmt","dep"], critere:"circonstance (moment où la panne apparaît)", titre:"circonstances des défaillances de classe A", libCause:"Circonstance", libAction:"Lien avec le démarrage direct",
+      causes:{ rep:"DMT03 après démarrages répétés", sans:"DMT03 sans circonstance notée", arret:"Caisse ou pièces déplacées à l'arrêt", dem:"Caisse ou pièces déplacées au démarrage", bloc:"DMT03 après blocage d'une caisse" },
+      ordre:["rep","sans","arret","dem","bloc"],
+      actions:{ rep:"Chaque démarrage appelle 5 à 7 fois In : moteur et relais thermique chauffent", sans:"Même mécanisme (cadence élevée, démarrages fréquents)", arret:"Arrêt brutal par coupure : la caisse continue sur sa lancée", dem:"Couple maximal d'un coup : la palette part sous la caisse", bloc:"Redémarrage direct à couple maximal sur un convoyeur chargé" } },
+    synthese:{ lab:"Expliquez pourquoi un démarrage direct par contacteur peut à la fois faire déclencher DMT03 et déplacer les caisses et les pièces. Quelle caractéristique du démarrage faudrait-il pouvoir régler ?",
+      kw:[["courant","pointe","echauff","chauff","5 a 7"],["coup","brutal","couple","glisse","lancee"],["rampe","acceleration","deceleration","progressi"]],
+      exp:"Au démarrage direct, le courant d'appel atteint 5 à 7 fois In et le couple est maximal d'un coup : répétés à la cadence de la machine, ces appels échauffent le moteur et DMT03 déclenche ; le couple brutal fait glisser la caisse, et à l'arrêt elle continue sur sa lancée. Il faut régler l'accélération et la décélération (rampes)." },
+    conclusion:{ kw:[["dmt03","disjoncteur"],["caisse","piece"],["demarrage","km03","direct"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur les <strong>folios d'origine</strong> (03 puissance, 05 sécurité, 09 sorties API, 10 entrées API), analysez la commande actuelle du convoyeur caisses.",
+    photos:[
+      { id:"phM03", rep:"M03", nom:"Moteur du convoyeur caisses et sa plaque signalétique" },
+      { id:"phKM03", rep:"KM03", nom:"Contacteur de démarrage direct (armoire)" },
+      { id:"phDMT", rep:"DMT03", nom:"Disjoncteur moteur et son réglage" },
+      { id:"phConv", rep:"Convoyeur", nom:"Convoyeur caisses, palette et caisse chargée" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folio 03 : la puissance</h3>" },
+      { id:"trajet", t:"txt", lab:"Décrivez le trajet de l'énergie du réseau jusqu'au moteur M03, en nommant chaque appareil traversé.", min:50,
+        kw:[["dmt03"],["km03","contacteur"],["m03","moteur"]], c:"CP10.1",
+        exp:"Réseau 400 V (L7, L8, L9) → disjoncteur moteur DMT03 → fils L113 à L115 → contacteur KM03 → fils L116 à L118 → bornier XP1 → moteur M03." },
+      { id:"calDMT", t:"sel", lab:"Calibre actuel de DMT03", o:["0,63 à 1 A","1,6 à 2,5 A","6 A","2,5 à 4 A"], r:0, c:"CP10.1" },
+      { id:"in", t:"num", lab:"Courant nominal de M03 en étoile sur 400 V (plaque)", unit:"A", r:0.8, tol:0.05, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folios 09, 05 et 10 : la commande</h3>" },
+      { id:"a_conv", t:"mot", lab:"Adresse de la sortie « convoyeur boîtes » (folio 09)", r:["Q4.07","Q407","%Q4.07"], c:"CP10.1", ph:"Q…" },
+      { id:"bob", t:"sel", lab:"Tension de la bobine de KM03", o:["24 V continu","24 V alternatif (24 V~)","230 V alternatif","400 V"], r:1, c:"CP10.1" },
+      { id:"au", t:"qcm", lab:"Comment l'ordre de marche est-il coupé lors d'un arrêt d'urgence (folio 05) ?", o:["Le programme met Q4.07 à 0","Les relais de sécurité KA01/KA02 retombent : le commun des sorties n'est plus alimenté et KM03 retombe, quel que soit Q4.07","DMT03 déclenche automatiquement","Le variateur freine le moteur"], r:1, c:"CP10.1" },
+      { id:"a_dmt", t:"mot", lab:"Adresse de l'entrée « DISJONCTEURS MOTEURS 01 A 03 » (folio 10)", r:["I5.00","I500","%I5.00"], c:"CP10.1", ph:"I…" },
+      { id:"nf", t:"qcm", lab:"Les contacts des disjoncteurs sur cette entrée sont…", o:["NO en série","NF (21-22) en parallèle","NF en série","NO en parallèle"], r:1, c:"CP10.1" },
+      { id:"val", t:"qcm", lab:"Que vaut I5.00 quand les trois disjoncteurs sont armés ?", o:["1","0 : les trois contacts NF sont ouverts ; un déclenchement ferme un contact et I5.00 passe à 1"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>La chaîne « convoyer les caisses »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Sortie API « convoyeur boîtes »","Q4.07",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Contacteur","KM03",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Disjoncteur moteur","DMT03",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Moteur du convoyeur","M03",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Entrée API « disjoncteurs moteurs »","I5.00",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}]
+      ]},
+      { id:"pourquoi", t:"txt", lab:"Justifiez : pourquoi l'arrêt d'urgence coupe-t-il toujours le convoyeur, même si le programme commande encore Q4.07 ?", min:60,
+        kw:[["ka01","ka02","securite","preventa"],["commun","alimentation des sorties","retomb"]], c:"CP10.1",
+        exp:"Les relais de sécurité KA01 et KA02 alimentent le commun des sorties de l'automate : en arrêt d'urgence ils retombent, le commun n'est plus alimenté et la bobine KM03 retombe, indépendamment du programme." }
+    ],
+    listes:{ FCH:["Commander le convoyeur","Distribuer l'énergie au moteur","Protéger (court-circuit, surcharge) et sectionner","Convertir l'énergie électrique en énergie mécanique","Acquérir l'état des disjoncteurs"],
+             SCH:["24 V~ vers la bobine","400 V vers le moteur","400 V protégé et information « déclenché »","Rotation (couple, vitesse)","Bit I5.00 (1 = défaut)"] } },
+  solution:{ intro:INTRO_SOL,
+    extraits:[
+      { id:"fo03", folio:"Folio 03 – Puissance", aide:"KM03 barré, variateur U03 inséré, nouveau calibre de DMT03, câble blindé W03, potentiomètre R03." },
+      { id:"fo09", folio:"Folio 09 – Sorties API", aide:"Bobine KA03 à la place de KM03 sur Q4.07, circuit de marche 24V → KA03 → DI1." },
+      { id:"fo10", folio:"Folio 10 – Entrées API", aide:"Contact de défaut R1B-R1C du variateur en parallèle sur I5.00." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix des composants</h3>" },
+      { id:"ch_var", t:"qcm", lab:"Quel variateur choisissez-vous pour M03 (0,25 kW, 400 V) ?", o:["ATV12 0,25 kW monophasé 230 V","ATV320U04N4C : 0,37 kW, 380 à 500 V triphasé, 1,5 A en sortie, relais de défaut R1, entrées logiques","ATV320 4 kW triphasé","Un démarreur progressif sans réglage de vitesse"], r:1, c:"CP10.1" },
+      { id:"j_var", t:"txt", lab:"Justifiez ce choix (tension, puissance, courant de sortie, entrées et sorties de commande).", min:80,
+        kw:[["400","380","tri"],["0,37","0.37","puissance","1,5","courant"]], c:"CP10.1",
+        exp:"Alimentation 380-500 V tri (réseau 400 V) ; 0,37 kW ≥ 0,25 kW ; 1,5 A ≥ 0,8 A ; DI1 pour la marche, R1 pour le défaut, AI1 pour la consigne ; format compact." },
+      { id:"ch_dmt", t:"qcm", lab:"Quel calibre pour le nouveau DMT03 ?", o:["On garde 0,63 à 1 A","GV2ME07, 1,6 à 2,5 A, réglé vers 2,1 A (courant de ligne du variateur)","GV2ME10, 4 à 6,3 A"], r:1, c:"CP10.1" },
+      { id:"ch_rel", t:"qcm", lab:"Quel relais pour transmettre l'ordre de marche ?", o:["RXM2AB2BD, bobine 24 V continu","RXM2LB2B7, bobine 24 V alternatif, comme la sortie Q4.07","Un contacteur 400 V","Aucun : Q4.07 directement sur DI1"], r:1, c:"CP10.1" },
+      { id:"pasCoup", t:"qcm", lab:"Pourquoi ne commande-t-on pas le variateur en coupant son alimentation ?", o:["C'est interdit par la norme","Chaque mise sous tension recharge les condensateurs (usure), le démarrage est retardé, et rampes et signalisation des défauts sont perdues","Le variateur ne se rallume jamais"], r:1, c:"CP10.1" },
+      { id:"therm", t:"qcm", lab:"Qui assure la protection thermique du moteur après l'amélioration ?", o:["Personne","Le variateur : il calcule l'échauffement du moteur (ItH réglé au courant nominal de la plaque)","Le relais KA03"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Paramètres principaux</h3>" },
+      { id:"acc", t:"num", lab:"Durée de rampe d'accélération ACC (FC1)", unit:"s", ph:"2", chk:(v)=>v>=1.5&&v<=2.5, exp:"Entre 1,5 et 2,5 s (FC1 : 2 s ± 0,5 s)", c:"CP10.1" },
+      { id:"lsp", t:"num", lab:"Petite vitesse LSP (FC2)", unit:"Hz", r:20, tol:0, c:"CP10.1" },
+      { id:"hsp", t:"num", lab:"Grande vitesse HSP (FC2)", unit:"Hz", r:50, tol:0, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folios 09 et 10 modifiés</h3>" },
+      { id:"di1", t:"sel", lab:"L'entrée DI1 du variateur est alimentée par…", o:["la borne 24V du variateur, à travers le contact KA03 11-14","le 24 V~ de la machine","directement la sortie Q4.07"], r:0, c:"CP10.1" },
+      { id:"r1", t:"qcm", lab:"Quel contact de défaut du variateur, et comment le câbler sur I5.00 ?", o:["R1A-R1C en série avec les contacts des disjoncteurs","R1B-R1C (fermé en défaut ou hors tension) en parallèle avec les contacts NF des disjoncteurs","Aucun, l'automate lit l'afficheur"], r:1, c:"CP10.1" },
+      { id:"j_r1", t:"txt", lab:"Justifiez ce câblage en parallèle (comparez avec la logique de l'entrée I5.00).", min:60,
+        kw:[["parallele"],["ferme","1","defaut","nf"]], c:"CP10.1",
+        exp:"I5.00 vaut 0 quand tout va bien et passe à 1 dès qu'un contact NF se ferme : le contact de défaut du variateur, fermé en défaut, doit donc être en parallèle pour faire passer I5.00 à 1 comme un disjoncteur déclenché." },
+      { id:"pasKM", t:"qcm", lab:"Peut-on garder un contacteur entre le variateur et le moteur ?", o:["Oui, pour plus de sécurité","Non : ouvrir la sortie du variateur en charge l'endommage"], r:1, c:"CP10.1" },
+      PLATINE_Q
+    ] },
+  commande:{ intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong>. Ramenez le prix du câble blindé à la longueur utilisée (5 m). Le bloc de contacts de l'ancien DMT03 est récupéré.",
+    conseil:"(relais et embase sur deux lignes, repère KA03 pour les deux)",
+    attendus:[
+      { id:"U03", rep:"U03", des:"Variateur ATV320 0,37 kW 400 V", qte:1, pu:500.94 },
+      { id:"DMT03", rep:"DMT03", des:"Disjoncteur moteur GV2ME07 1,6-2,5 A", qte:1, pu:73.75 },
+      { id:"KA03r", rep:"KA03", kw:"relais", des:"Relais 2 RT bobine 24 V~", qte:1, pu:4.39 },
+      { id:"KA03e", rep:"KA03", kw:"embase", des:"Embase relais", qte:1, pu:7.18 },
+      { id:"R03", rep:"R03", des:"Potentiomètre 2,2 kΩ", qte:1, pu:71.32 },
+      { id:"W03", rep:"W03", des:"Câble blindé 4G1,5 (au mètre)", qte:5, pu:8.71 },
+      { id:"PE", kw:"presse", des:"Presse-étoupe CEM M16", qte:2, pu:10.85 }
+    ], tva:20, plafond:800, plafondFC:"FC8 : matériel ajouté inférieur à 800 € HT", lignes:8 },
+  finance: finStd({ typesA:["dmt","dep"], typePerte:"dep", labPerte:"Coût annuel des pièces rebutées (incidents « caisse ou pièces déplacées » × coût)",
+    params:{ perte:[150,155,160,165,170], tech:[42,44,45,46,48], pm:[8,10,12], gain:[75,80,85], mo:[6] },
+    donnees:p=>[["Perte de production pendant un arrêt",p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)",p.tech+" €/h"],["Pièces rebutées par incident « caisse ou pièces déplacées »",p.pm+" €"],["Durée d'installation sur la machine",p.mo+" h"],["Réduction attendue des pannes de classe A",p.gain+" %"]],
+    conclusion:{ kw:[["€","euro"],["mois"],["variateur"]], ph:"Le remplacement du démarrage direct du convoyeur caisses par un variateur coûte…",
+      modele:"« Le remplacement du démarrage direct par un variateur coûte … € HT, main-d'œuvre comprise. Il supprime l'essentiel des déclenchements de DMT03 et des déplacements de caisses, soit … h d'arrêt et … € par an, remboursés en … mois ; le matériel (… € HT) respecte le budget. »" } }),
+  jury:["Pourquoi le contact de défaut du variateur est-il en parallèle ici, alors qu'il serait en série sur une entrée active à 1 ?","Pourquoi un relais à bobine 24 V~ ?","Pourquoi DMT03 change-t-il de calibre ?","Pourquoi ne jamais mettre de contacteur entre le variateur et le moteur ?","L'arrêt d'urgence coupe-t-il toujours le convoyeur après l'amélioration ?"]
+};
+
+/* ===================== MECA SYSTEM EMF 25 · Détecteurs de caisses à suppression d'arrière-plan ===================== */
+SUJETS.m2 = {
+  id:"m2", sys:"Meca System EMF 25", titre:"Détecteurs de caisses à suppression d'arrière-plan",
+  resume:"Remplacer les détecteurs photoélectriques de proximité S16 (présence caisse) et S17 (bourrage en sortie) par des détecteurs à suppression d'arrière-plan, sur les mêmes entrées I1.05 et I1.06.",
+  contexte:"Depuis l'arrivée de caisses grises, bleues et noires, S16 ne voit pas les caisses foncées (fausses « Attente caisse ») et, réglé plus sensible, il voit le fond inox : des pièces sont déposées sans caisse. S17 déclenche de faux bourrages sur des reflets.",
+  docs:"Dossier élève, folio 06, nomenclature (folios 13 à 16), implantation p. 6, corrigé, documentations constructeurs (détecteurs photoélectriques)",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["04/11","Attente caisse (alarme 20), caisse bleue présente","Détecteur S16 ne voit pas la caisse foncée","Réglage de la sensibilité de S16",25,"attente","fonce"],
+      ["13/11","Pièces tombées au sol, aucune caisse en place","S16 a détecté le bâti inox en l'absence de caisse","Ramassage, tri des pièces, réglage de S16",50,"sans","inox"],
+      ["20/11","Défaut aspiration (alarme 19)","Ventouse fendue","Remplacement de la ventouse",15,"asp"],
+      ["27/11","Bourrage en sortie (alarme 18), aucune caisse bloquée","S17 détecte la paroi inox du convoyeur","Réglage de S17",25,"faux","reflet"],
+      ["09/12","Attente caisse (alarme 20), caisse noire présente","S16 ne voit pas la caisse","Nettoyage et réglage de S16",25,"attente","fonce"],
+      ["16/12","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",25,"disj"],
+      ["06/01","Attente caisse (alarme 20)","Réglage de S16 perdu après livraison d'un lot de caisses bleues","Réglage de S16",30,"attente","fonce"],
+      ["15/01","Colonne lumineuse : feu vert éteint","Lampe hors service","Remplacement",5,"col"],
+      ["22/01","Pièces déposées sans caisse","S16 détecte le fond inox","Ramassage, réglage de S16",55,"sans","inox"],
+      ["29/01","Bourrage en sortie (alarme 18) intempestif","S17 détecte un reflet","Réglage de S17",30,"faux","reflet"],
+      ["05/02","Défaut pousseur (alarme 21)","Détecteur S18 desserré","Réglage et serrage",15,"pous"],
+      ["12/02","Attente caisse (alarme 20)","S16 ne détecte pas la caisse","Réglage de S16",30,"attente","np"],
+      ["26/02","Défaut air (alarme 2)","Cuve du filtre pleine d'eau","Purge",15,"air"],
+      ["05/03","Pièces tombées au sol, caisse absente","S16 activé par le fond inox éclairé","Ramassage, réglage de S16",50,"sans","inox"],
+      ["12/03","Attente caisse (alarme 20), caisse bleue présente","S16 ne voit pas la caisse foncée","Réglage de S16",20,"attente","fonce"],
+      ["19/03","Bourrage en sortie (alarme 18) intempestif","S17 détecte un reflet sur la paroi inox","Réglage de S17",35,"faux","reflet"],
+      ["26/03","Défaut aspiration (alarme 19)","Silencieux du générateur de vide colmaté","Nettoyage",15,"asp"],
+      ["02/04","Attente caisse (alarme 20)","S16 ne détecte pas la caisse","Réglage de S16",30,"attente","np"],
+      ["09/04","Défaut bras (alarme 16)","Limiteur de couple débrayé","Réenclenchement",15,"bras"],
+      ["07/05","Pièces déposées sans caisse","S16 détecte le fond inox","Ramassage, réglage de S16",45,"sans","inox"],
+      ["12/05","Attente caisse (alarme 20)","S16 encrassé par la sciure","Nettoyage de la lentille",15,"attente","lent"],
+      ["21/05","Bourrage en sortie (alarme 18) intempestif","S17 détecte un reflet","Réglage de S17",30,"faux","reflet"],
+      ["28/05","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",25,"disj"],
+      ["04/06","Attente caisse (alarme 20), caisse noire présente","S16 ne voit pas la caisse foncée","Réglage de S16",30,"attente","fonce"],
+      ["11/06","Défaut aspiration (alarme 19)","Ventouse usée","Remplacement",15,"asp"],
+      ["15/09","Attente caisse (alarme 20) après changement de lot de caisses","S16 ne voit pas les nouvelles caisses","Réglage de S16",35,"attente","fonce"],
+      ["22/09","Pièces déposées sans caisse","S16 détecte le fond inox","Ramassage, réglage de S16",50,"sans","inox"],
+      ["01/10","Défaut pousseur (alarme 21)","Vérin pousseur lent, limiteur déréglé","Réglage",20,"pous"],
+      ["08/10","Bourrage en sortie (alarme 18), caisse coincée","Guide de sortie desserré","Réglage et serrage du guide",25,"vrai"],
+      ["15/10","Attente caisse (alarme 20)","S16 ne détecte pas la caisse","Réglage de S16",20,"attente","np"]
+    ],
+    types:{ attente:"Fausse attente caisse (S16)", sans:"Pièces déposées sans caisse (S16)", faux:"Faux bourrage en sortie (S17)", disj:"Défaut disjoncteur", asp:"Défaut aspiration", pous:"Défaut pousseur", vrai:"Bourrage réel en sortie (guide desserré)", air:"Défaut air", bras:"Défaut bras", col:"Colonne lumineuse" },
+    courts:{ attente:"Fausse attente", sans:"Dépose sans caisse", faux:"Faux bourrage", disj:"Disjoncteur", asp:"Aspiration", pous:"Pousseur", vrai:"Vrai bourrage", air:"Air", bras:"Bras", col:"Colonne" },
+    ordre:["attente","sans","faux","disj","asp","pous","vrai","air","bras","col"],
+    consigne:"Regroupez par <strong>type de défaillance selon la cause constatée</strong> : une alarme « Bourrage en sortie » peut être fausse (reflet sur S17) ou réelle (n° 29, guide desserré). Une ligne sans numéro d'alarme (« pièces déposées sans caisse ») est quand même une défaillance.",
+    seuils:{ A:[70,79], B:[92,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[28,36],
+    n2:{ types:["attente","sans","faux"], critere:"situation rencontrée", titre:"situations des défaillances de classe A", libCause:"Situation", libAction:"Lien avec le principe de détection",
+      causes:{ inox:"Fond inox détecté sans caisse", fonce:"Caisse foncée ou nouveau lot non détecté", reflet:"Reflet de la paroi inox (S17)", np:"Non précisé", lent:"Lentille encrassée" },
+      ordre:["inox","fonce","reflet","np","lent"],
+      actions:{ inox:"Le fond brillant renvoie assez de lumière pour faire commuter le détecteur", fonce:"Une caisse sombre renvoie trop peu de lumière", reflet:"Même mécanisme que le fond inox", np:"Probablement le même mécanisme", lent:"Aucun lien avec le principe : entretien" } },
+    synthese:{ lab:"Expliquez pourquoi un même détecteur photoélectrique de proximité peut à la fois « ne pas voir » une caisse noire et « voir » une caisse qui n'existe pas. Quelle grandeur le nouveau détecteur devrait-il mesurer ?",
+      kw:[["lumiere","quantite","renvo","reflech"],["noir","sombre","absorb","fonce"],["distance","triangulation","arriere-plan","arriere plan"]],
+      exp:"Le détecteur commute quand la lumière renvoyée dépasse un seuil : une caisse noire absorbe la lumière et n'est pas vue ; en augmentant la sensibilité, le fond inox brillant renvoie assez de lumière et le détecteur « voit » une caisse absente. Il faut mesurer la distance de l'objet (triangulation, suppression d'arrière-plan)." },
+    conclusion:{ kw:[["s16","s17","detecteur"],["inox","fond","noir","couleur","reflet","fonce"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur le <strong>folio 06</strong> d'origine et la nomenclature, analysez la détection actuelle des caisses.",
+    photos:[
+      { id:"phS16", rep:"S16", nom:"Détecteur de présence caisse au chargement" },
+      { id:"phS17", rep:"S17", nom:"Détecteur de bourrage en sortie" },
+      { id:"phCaisse", rep:"Chargement", nom:"Caisse foncée au poste de chargement" },
+      { id:"phInox", rep:"Bâti", nom:"Fond et parois inox derrière les détecteurs" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folio 06</h3>" },
+      { id:"aS16", t:"mot", lab:"Adresse automate de S16", r:["I1.05","I105","%I1.05"], c:"CP10.1", ph:"I…" },
+      { id:"aS17", t:"mot", lab:"Adresse automate de S17", r:["I1.06","I106","%I1.06"], c:"CP10.1", ph:"I…" },
+      { id:"contact", t:"qcm", lab:"Nature du contact et raccordement de S16", o:["NF, 2 fils","NO, 3 fils (24V, 0V, sortie)","NO, 2 fils","NF, 4 fils"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Les deux principes de détection</h3>" },
+      { id:"prox", t:"txt", lab:"Expliquez le principe d'un détecteur photoélectrique de proximité, et pourquoi la lumière renvoyée dépend de la couleur, de la brillance et du fond.", min:70,
+        kw:[["lumiere","faisceau","emet"],["couleur","noir","sombre","fonce","clair"],["brillant","inox","fond","reflet"]], c:"CP10.1",
+        exp:"L'émetteur envoie un faisceau ; l'objet en renvoie une partie vers le récepteur du même boîtier ; le détecteur commute si la lumière reçue dépasse un seuil. Une caisse claire renvoie beaucoup, une caisse noire peu, et un fond inox brillant beaucoup, même de loin." },
+      { id:"sap", t:"txt", lab:"Expliquez le principe d'un détecteur à suppression d'arrière-plan, et pourquoi il ne dépend presque plus de la couleur.", min:70,
+        kw:[["triangulation","position","angle","spot","distance"],["couleur","luminosite","quantite"]], c:"CP10.1",
+        exp:"Le spot renvoyé tombe à un endroit différent du récepteur selon la distance de l'objet (triangulation) : le détecteur compare la position du spot, pas sa luminosité ; il voit un objet sombre proche et ignore un objet brillant éloigné." },
+      { id:"sensib", t:"qcm", lab:"Pourquoi régler la sensibilité de S16 ne résout-il pas le problème ?", o:["Parce que le potentiomètre est cassé","Moins sensible, il manque les caisses foncées ; plus sensible, il voit le fond inox","Parce que l'automate ne lit pas l'entrée"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>La chaîne « autoriser la dépose des pièces »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Détecteur présence caisse","S16",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Entrée API","I1.05",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Programme (grafcet)","—",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Message IHM","Alarme 20",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}]
+      ]}
+    ],
+    listes:{ FCH:["Détecter la caisse","Acquérir l'information","Autoriser la dépose ou attendre","Informer l'opérateur"],
+             SCH:["Signal 24 V cc (contact NO)","Bit I1.05","Ordre de dépose ou attente","« Attente caisse » affiché"] } },
+  solution:{ intro:INTRO_SOL,
+    extraits:[
+      { id:"fo06", folio:"Folio 06 – Entrées module emplacement 1", aide:"Désignations barrées et remplacées, référence, couleurs de fils sur 24V, 0V et sortie." },
+      { id:"fo16", folio:"Folio 16 – Nomenclature", aide:"Les lignes S16 et S17 mises à jour (détecteur, câble, équerre)." },
+      { id:"croq", folio:"Croquis d'implantation de S16", aide:"Position de S16, distance de réglage vers la caisse, position du fond inox." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix du détecteur</h3>" },
+      { id:"ch_det", t:"qcm", lab:"Quel détecteur retenez-vous ?", o:["Un détecteur de proximité plus sensible","Telemecanique XUK8AKSNM12 : suppression d'arrière-plan, portée réglable jusqu'à 1 m, 24 V cc, PNP NO, M12, IP65+, réglage par apprentissage","Une barrière émetteur-récepteur","Le même modèle en sortie NPN"], r:1, c:"CP10.1" },
+      { id:"j_det", t:"txt", lab:"Justifiez ce choix avec le cahier des charges (FC1 à FC7).", min:80,
+        kw:[["arriere-plan","arriere plan","triangulation","distance"],["pnp","m12","ip6","apprentissage","1 m"]], c:"CP10.1",
+        exp:"Suppression d'arrière-plan : détecte toutes les couleurs (FC1) et ignore le fond à 600 mm (FC2) ; portée réglable jusqu'à 1 m, caisse à 400 mm (FC3) ; 24 V PNP NO, 3 fils (FC4) ; M12 (FC5) ; IP65 ou mieux (FC7)." },
+      { id:"barr", t:"qcm", lab:"Pourquoi ne retient-on pas une barrière émetteur-récepteur ?", o:["Elle ne détecte pas les caisses","Deux appareils par point de détection : câblage et réglage d'alignement en plus","Elle est interdite en logistique"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Réglage</h3><p class=\"small muted\">La caisse passe à environ 400 mm du détecteur ; le fond inox est à 600 mm.</p>" },
+      { id:"lim", t:"num", lab:"Limite de détection réglée par apprentissage", unit:"mm", ph:"500", chk:(v)=>v>420&&v<580, exp:"Entre la caisse (400 mm) et le fond (600 mm), par exemple 500 mm", c:"CP10.1" },
+      { id:"fc1", t:"qcm", lab:"Comment vérifier FC1 sur le banc ?", o:["Un essai avec une caisse grise suffit","20 détections sur 20 essais pour chaque couleur de caisse (grise, bleue, noire)","En regardant la LED une fois"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folio 06 modifié</h3>" },
+      { t:"tab", cols:["Fil du câble M12","Fonction","Raccordement"], rows:[
+        ["BN (marron, broche 1)","+24 V",{id:"w_bn",t:"sel",o:"@RAC",r:0,c:"CP10.1"}],
+        ["BU (bleu, broche 3)","0 V",{id:"w_bu",t:"sel",o:"@RAC",r:1,c:"CP10.1"}],
+        ["BK (noir, broche 4)","Sortie de S16",{id:"w_bk",t:"sel",o:"@RAC",r:2,c:"CP10.1"}]
+      ]},
+      { id:"lent", t:"qcm", lab:"L'intervention n° 21 (lentille encrassée) disparaîtra-t-elle ?", o:["Oui, le nouveau détecteur ne s'encrasse pas","Non : c'est de l'entretien, la lentille devra toujours être nettoyée"], r:1, c:"CP10.1" },
+      PLATINE_Q
+    ],
+    listes:{ RAC:["Borne 24V","Borne 0V","Entrée I1.05","Non raccordé"] } },
+  commande:{ intro:"Rédigez la commande pour les <strong>deux</strong> détecteurs S16 et S17 et leurs accessoires.",
+    conseil:"(une ligne par article, quantité 2 ; repère S16-S17)",
+    attendus:[
+      { id:"DET", kw:"detecteur", des:"Détecteur à suppression d'arrière-plan 1 m, M12", qte:2, pu:196.32 },
+      { id:"CAB", kw:"cable", des:"Câble M12 femelle 4 broches, 5 m", qte:2, pu:19.50 },
+      { id:"EQ", kw:"equerre", des:"Équerre de fixation", qte:2, pu:14.00 }
+    ], tva:20, plafond:600, plafondFC:"FC8 : matériel inférieur à 600 € HT pour les deux détecteurs", lignes:5 },
+  finance: finStd({ typesA:["attente","sans","faux"], typePerte:"sans", labPerte:"Coût annuel des pièces rebutées (incidents « pièces déposées sans caisse » × coût)",
+    params:{ perte:[150,155,160,165,170], tech:[42,44,45,46,48], pm:[9,12,15], gain:[75,80,85], mo:[3] },
+    donnees:p=>[["Perte de production pendant un arrêt",p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)",p.tech+" €/h"],["Pièces rebutées par incident « pièces déposées sans caisse »",p.pm+" €"],["Durée d'installation sur la machine",p.mo+" h"],["Réduction attendue des pannes de classe A",p.gain+" %"]],
+    conclusion:{ kw:[["€","euro"],["mois"],["detecteur","arriere"]], ph:"Le remplacement de S16 et S17 par des détecteurs à suppression d'arrière-plan coûte…",
+      modele:"« Le remplacement de S16 et S17 par des détecteurs à suppression d'arrière-plan coûte … € HT. Il supprime les fausses attentes, les faux bourrages et les déposes sans caisse, soit … h et … € par an, remboursés en … mois. Le matériel respecte le budget. »" } }),
+  jury:["Pourquoi un détecteur de proximité ne voit-il pas une caisse noire ?","Comment le nouveau détecteur ignore-t-il le fond inox ?","Pourquoi pas une barrière émetteur-récepteur ?","Comment avez-vous vérifié FC1 sur le banc ?","Le nettoyage des lentilles reste-t-il nécessaire ?"]
+};
+
+/* ===================== MECA SYSTEM EMF 25 · Fiabiliser le traitement de l'air comprimé ===================== */
+SUJETS.m3 = {
+  id:"m3", sys:"Meca System EMF 25", titre:"Fiabiliser le traitement de l'air comprimé",
+  resume:"Remplacer le filtre à purge manuelle FIL par un filtre 5 µm (FIL1) suivi d'un séparateur de brouillard 0,3 µm (FIL2), tous deux à purge automatique, en amont du piquage vers REG2.",
+  contexte:"L'air du réseau traverse un filtre FIL à purge manuelle quotidienne. Quand la purge est oubliée, l'eau passe dans la machine : distributeurs collés, vérins lents (alarmes 21 et 22), et chutes de pression (alarme 2 « Défaut air »).",
+  docs:"Dossier élève, folios 17 à 20 (pneumatique et nomenclature), folios 04, 07 et 10, corrigé, documentations SMC (filtres AF et AFM)",
+  hist:{ mois:12, periode:"novembre 2025 à octobre 2026",
+    lignes:[
+      ["04/11","Défaut pousseur (alarme 21)","Distributeur EV02/EV03 collé, eau dans le corps","Démontage, nettoyage, séchage",45,"pous","eau"],
+      ["13/11","Défaut air (alarme 2) à la reprise du matin","Cuve du filtre FIL pleine d'eau, purge non faite","Purge, réarmement",20,"air","cuve"],
+      ["20/11","Défaut disjoncteur (alarme 1)","DMT03 déclenché","Réarmement",30,"disj"],
+      ["27/11","Défaut vérin prise produit (alarme 22)","Vérin lent en montée, eau à l'échappement","Purge du circuit, nettoyage du silencieux",40,"prise","eau"],
+      ["09/12","Attente caisse (alarme 20)","Détecteur S16 déréglé","Réglage",15,"attente"],
+      ["16/12","Défaut pousseur (alarme 21)","Silencieux d'échappement EV03 colmaté par une émulsion huile-eau","Remplacement du silencieux",30,"pous","emul"],
+      ["06/01","Défaut air (alarme 2) pendant les mouvements simultanés","Élément filtrant du filtre FIL colmaté","Remplacement de l'élément filtrant",35,"air","colm"],
+      ["15/01","Défaut vérin prise produit (alarme 22)","Distributeur EV07/EV08 collé, traces d'oxydation","Remplacement du distributeur",60,"prise","eau"],
+      ["22/01","Défaut aspiration (alarme 19)","Ventouse fendue","Remplacement de la ventouse",20,"asp"],
+      ["29/01","Défaut pousseur (alarme 21)","Vérin pousseur grippé, joints gonflés par l'eau","Remplacement du jeu de joints",75,"pous","eau"],
+      ["05/02","Bourrage en sortie (alarme 18)","Caisse décalée sur la palette","Remise en place",20,"bourrage"],
+      ["12/02","Défaut air (alarme 2)","Cuve du filtre FIL pleine d'eau","Purge, réarmement",15,"air","cuve"],
+      ["26/02","Défaut vérin prise produit (alarme 22)","Régulateur REG3 bloqué par des particules","Démontage et nettoyage de REG3",30,"prise","emul"],
+      ["05/03","Défaut pousseur (alarme 21)","Distributeur EV02 collé, eau dans le tiroir","Nettoyage, séchage",40,"pous","eau"],
+      ["12/03","Défaut bras (alarme 16)","Limiteur de couple débrayé","Réenclenchement",15,"bras"],
+      ["19/03","Défaut vérin prise produit (alarme 22)","Eau dans le vérin, montée saccadée","Purge, réglage des limiteurs de débit",35,"prise","eau"],
+      ["26/03","Défaut aspiration (alarme 19)","Silencieux du générateur de vide colmaté","Nettoyage",15,"asp"],
+      ["02/04","Défaut pousseur (alarme 21)","Détecteur S18 desserré","Réglage et serrage",15,"pous","autre"],
+      ["09/04","Défaut air (alarme 2)","Élément filtrant du filtre FIL colmaté","Remplacement de l'élément filtrant",30,"air","colm"],
+      ["07/05","Défaut disjoncteur (alarme 1)","DMT01 déclenché","Réarmement",25,"disj"],
+      ["12/05","Défaut vérin prise produit (alarme 22)","Distributeur EV07 collé, eau","Nettoyage, séchage",45,"prise","eau"],
+      ["21/05","Attente caisse (alarme 20)","Détecteur S16 encrassé","Nettoyage",10,"attente"],
+      ["28/05","Défaut pousseur (alarme 21)","Eau dans le distributeur EV03","Nettoyage, séchage",35,"pous","eau"],
+      ["04/06","Défaut aspiration (alarme 19)","Ventouse fendue","Remplacement",15,"asp"],
+      ["11/06","Défaut air (alarme 2)","Purge non faite, eau entraînée vers EV01","Purge, séchage d'EV01",25,"air","cuve"],
+      ["15/09","Défaut vérin prise produit (alarme 22) après l'arrêt d'été","Joints collés, rouille dans le distributeur EV07","Nettoyage, graissage",50,"prise","eau"],
+      ["22/09","Colonne lumineuse : feu rouge éteint","Lampe hors service","Remplacement",5,"col"],
+      ["01/10","Défaut pousseur (alarme 21)","Silencieux d'échappement colmaté","Remplacement du silencieux",25,"pous","emul"],
+      ["08/10","Défaut bras (alarme 16)","Limiteur de couple débrayé","Réenclenchement",15,"bras"],
+      ["15/10","Défaut air (alarme 2)","Cuve du filtre FIL pleine d'eau","Purge, réarmement",20,"air","cuve"]
+    ],
+    types:{ pous:"Défaut pousseur (alarme 21)", prise:"Défaut vérin prise produit (alarme 22)", air:"Défaut air (alarme 2)", disj:"Défaut disjoncteur (alarme 1)", asp:"Défaut aspiration (alarme 19)", bras:"Défaut bras (alarme 16)", attente:"Attente caisse (alarme 20)", bourrage:"Bourrage en sortie (alarme 18)", col:"Colonne lumineuse" },
+    courts:{ pous:"Pousseur", prise:"Prise produit", air:"Défaut air", disj:"Disjoncteur", asp:"Aspiration", bras:"Bras", attente:"Attente caisse", bourrage:"Bourrage", col:"Colonne" },
+    ordre:["pous","prise","air","disj","asp","bras","attente","bourrage","col"],
+    consigne:"Ici, le premier regroupement se fait <strong>par message affiché</strong> (numéro d'alarme) : la cause commune n'apparaîtra qu'au second niveau. Classez sur le temps d'arrêt, pas sur le nombre.",
+    seuils:{ A:[70,80], B:[93,96], texte:"A jusqu'à environ 80 %, B jusqu'à environ 95 %, C au-delà" }, bandeA:[27,35],
+    n2:{ types:["pous","prise","air"], critere:"cause constatée", titre:"causes des défaillances de classe A", libCause:"Cause constatée", libAction:"Lien avec la qualité de l'air",
+      causes:{ eau:"Eau dans un distributeur ou un vérin", emul:"Émulsion ou particules dans un silencieux ou REG3", cuve:"Cuve du filtre pleine, purge non faite", colm:"Élément filtrant colmaté", autre:"Autre cause : détecteur S18 desserré" },
+      ordre:["eau","emul","cuve","colm","autre"],
+      actions:{ eau:"Eau de condensation non purgée", emul:"Mélange eau, huile et poussières non filtré", cuve:"Purge manuelle oubliée", colm:"Filtre unique saturé, perte de charge", autre:"Aucun" } },
+    synthese:{ lab:"Expliquez comment l'eau et les particules contenues dans l'air comprimé provoquent à la fois des défauts de vérins et des défauts de pression. Quelles fonctions le nouveau traitement de l'air devra-t-il assurer ?",
+      kw:[["eau","condens"],["tiroir","joint","rouill","gonfl","graisse","colle"],["automatique","filtr","separateur"]],
+      exp:"L'eau non purgée colle les tiroirs des distributeurs, fait gonfler et rouiller les joints, lave la graisse et forme une émulsion qui colmate silencieux et régulateurs : vérins lents ou bloqués (alarmes 21 et 22). Une cuve pleine ou un élément colmaté freine l'air : la pression chute et P01 déclenche (alarme 2). Il faut évacuer l'eau automatiquement, filtrer à 5 µm puis séparer le brouillard à 0,3 µm." },
+    conclusion:{ kw:[["air","eau"],["pousseur","prise","verin","distributeur"]], ph:"L'analyse de Pareto des 30 interventions de novembre 2025 à octobre 2026 montre que…" } },
+  existant:{
+    intro:"Sur les <strong>folios 17 à 20</strong> (pneumatique et nomenclature) et les folios 04, 07 et 10, analysez l'alimentation en air de la machine.",
+    photos:[
+      { id:"phFIL", rep:"FIL", nom:"Filtre à purge manuelle et sa cuve" },
+      { id:"phREG", rep:"REG1", nom:"Régulateur et manomètre" },
+      { id:"phEV", rep:"EV02/EV03", nom:"Distributeurs du pousseur" },
+      { id:"phVer", rep:"Pousseur", nom:"Vérin pousseur produits" }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Folio 17 : le trajet de l'air</h3>" },
+      { id:"trajet", t:"txt", lab:"Décrivez le trajet de l'air du réseau jusqu'à l'électrovanne générale EV01, en nommant chaque appareil et sa fonction.", min:60,
+        kw:[["van","vanne"],["fil","filtre"],["reg1","regulateur"],["ev01","electrovanne"]], c:"CP10.1",
+        exp:"Réseau → vanne verrouillable VAN (isoler, consigner) → filtre FIL (eau et particules, purge manuelle) → régulateur REG1 avec manomètre (6 bar) → pressostat P01 → électrovanne générale EV01." },
+      { id:"purge", t:"qcm", lab:"Type de purge et raccordement du filtre FIL (nomenclature folio 20)", o:["Purge automatique, G1/4","Purge manuelle, taille 2, G3/8","Purge semi-automatique, G1/2"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folios 18, 19 et 07 : vérins et distributeurs</h3>" },
+      { id:"typeEV", t:"sel", lab:"Type des distributeurs EV02/EV03 du pousseur", o:["3/2 monostable","5/2 bistable","5/3 centre fermé","5/2 monostable"], r:1, c:"CP10.1" },
+      { id:"sorties", t:"mot", lab:"Sorties API qui commandent EV02 / EV03 (folio 07)", r:["Q2.01 / Q2.02","Q2.01/Q2.02","Q2.01 et Q2.02","Q201Q202"], c:"CP10.1", ph:"Q… / Q…" },
+      { id:"eau", t:"txt", lab:"Expliquez pourquoi un distributeur à tiroir et un vérin craignent l'eau et les particules.", min:60,
+        kw:[["tiroir","joint"],["eau","rouill","gonfl","graisse","particule","ray","bloqu"]], c:"CP10.1",
+        exp:"Le tiroir coulisse dans un alésage ajusté au micron et l'étanchéité du vérin repose sur des joints graissés : l'eau rouille, fait gonfler les joints et lave la graisse ; les particules rayent et bloquent le tiroir." },
+      { t:"bloc", lab:"<h3>Pressostat P01 et consommation</h3>" },
+      { id:"p01", t:"qcm", lab:"Que se passe-t-il quand la pression chute sous le seuil de P01 ?", o:["Rien, la machine continue","Le contact 21-22 ferme l'entrée I5.01 : alarme 2 « Défaut air » et arrêt ; le contact 13-14 ouvre la chaîne de marche (réarmement nécessaire)","Le régulateur augmente la pression"], r:1, c:"CP10.1" },
+      { id:"conso", t:"num", lab:"Consommation de la machine (20 m³/h, page 3) convertie", unit:"l/min", r:333, tol:3, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>La chaîne d'énergie « pousser les produits »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Vanne verrouillable","VAN",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Filtre","FIL",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Régulateur","REG1",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Électrovanne générale","EV01",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Distributeur du pousseur","EV02 / EV03",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}],
+        ["Vérin pousseur","—",{id:"ch_f6",t:"sel",o:"@FCH",r:5,c:"CP10.1"},{id:"ch_s6",t:"sel",o:"@SCH",r:5,c:"CP10.1"}]
+      ]}
+    ],
+    listes:{ FCH:["Isoler, consigner","Retenir l'eau et les particules","Régler et stabiliser la pression","Mettre en air la partie opérative","Distribuer l'air aux chambres du vérin","Convertir l'énergie pneumatique en énergie mécanique"],
+             SCH:["Air réseau ou échappement","Air filtré","Air à 6 bar","Air 6 bar distribué","Air vers la chambre avant ou arrière","Translation, effort"] } },
+  solution:{ intro:INTRO_SOL,
+    extraits:[
+      { id:"fo17", folio:"Folio 17 – Schéma pneumatique", aide:"FIL barré, FIL1 et FIL2 en série avec purges automatiques, évacuation vers le bac, position avant le piquage REG2." },
+      { id:"fo20", folio:"Folio 20 – Nomenclature pneumatique", aide:"FIL supprimé ; FIL1, FIL2 et l'entretoise ajoutés avec leurs références." }
+    ],
+    questions:[
+      { t:"bloc", lab:"<h3>Choix des filtres</h3>" },
+      { id:"ch_f1", t:"qcm", lab:"Quel filtre remplace FIL (FIL1) ?", o:["Filtre 40 µm à purge manuelle","SMC AF30-F03BD-D : 5 µm, 1 500 l/min, G3/8, 10 bar, purge automatique","Filtre 5 µm G1/8, 100 l/min"], r:1, c:"CP10.1" },
+      { id:"ch_f2", t:"qcm", lab:"Quel séparateur de brouillard (FIL2) ?", o:["SMC AFM30-F03D-D : 0,3 µm, 450 l/min, G3/8, purge automatique","Un deuxième filtre 5 µm","Un sécheur frigorifique d'usine"], r:0, c:"CP10.1" },
+      { id:"debit", t:"qcm", lab:"FIL2 laisse passer 450 l/min au maximum. Convient-il (FC4) ?", o:["Non, c'est trop peu","Oui : 450 l/min > 333 l/min consommés par la machine"], r:1, c:"CP10.1" },
+      { id:"j_ordre", t:"txt", lab:"Pourquoi le séparateur 0,3 µm doit-il être placé après le filtre 5 µm, et non avant ?", min:60,
+        kw:[["5 µm","5 um","5µm","eau liquide","grosse","premier","d'abord"],["colmat","cher","fin","0,3","sature"]], c:"CP10.1",
+        exp:"Le filtre 5 µm arrête d'abord l'eau liquide et les grosses particules ; sinon l'élément fin du séparateur, plus coûteux, se colmaterait en quelques semaines." },
+      { id:"empl", t:"qcm", lab:"Où place-t-on FIL1 et FIL2 ?", o:["Après le piquage vers REG2","Avant le piquage vers REG2 : le générateur de vide et EV13/EV14 reçoivent aussi l'air traité","Juste avant le vérin pousseur seulement"], r:1, c:"CP10.1" },
+      { id:"bac", t:"qcm", lab:"Que deviennent les purges automatiques ?", o:["Elles s'évacuent au sol","Elles sont raccordées à un bac de récupération","Elles retournent dans le réseau"], r:1, c:"CP10.1" },
+      { id:"inchange", t:"qcm", lab:"Que reste-t-il inchangé (FC6) ?", o:["Rien","REG1, REG2, P01, EV01, le programme et la pression de service de 6 bar"], r:1, c:"CP10.1" },
+      PLATINE_Q
+    ] },
+  commande:{ intro:"Rédigez la commande des composants à installer <strong>sur la machine</strong> : les deux filtres, l'entretoise de liaison modulaire et deux mamelons (raccords) G3/8.",
+    conseil:"(repères FIL1 et FIL2)",
+    attendus:[
+      { id:"FIL1", rep:"FIL1", des:"Filtre 5 µm G3/8 purge automatique", qte:1, pu:56.00 },
+      { id:"FIL2", rep:"FIL2", des:"Séparateur de brouillard 0,3 µm G3/8 purge automatique", qte:1, pu:77.00 },
+      { id:"ENT", kw:"entretoise", des:"Entretoise de liaison modulaire", qte:1, pu:8.00 },
+      { id:"MAM", kw:["mamelon","raccord"], des:"Mamelon G3/8 laiton", qte:2, pu:6.00 }
+    ], tva:20, plafond:250, plafondFC:"FC8 : matériel ajouté inférieur à 250 € HT", lignes:5 },
+  finance:{ intro:INTRO_FIN,
+    params:{ perte:[150,155,160,165,170], tech:[42,44,45,46,48], gain:[75,80,85], mo:[2], jours:[200] },
+    donnees:p=>[["Perte de production pendant un arrêt",p.perte+" €/h"],["Coût horaire d'un technicien (présent pendant tout l'arrêt)",p.tech+" €/h"],["Pièces de rechange de classe A (GMAO)","EV07 145 € ; joints du pousseur 38 € ; 2 éléments filtrants à 18 € ; 2 silencieux à 9 €"],["Purge manuelle du filtre","5 min par jour, "+p.jours+" jours par an"],["Durée d'installation sur la machine",p.mo+" h"],["Réduction attendue des arrêts et des pièces de classe A",p.gain+" % (la purge manuelle disparaît entièrement)"]],
+    items:[
+      { t:"bloc", lab:"<h3>A. Coût actuel</h3>" },
+      { id:"h", lab:"Temps d'arrêt <strong>annuel</strong> dû aux défaillances de classe A", unit:"h", f:(x)=>(x.T.pous+x.T.prise+x.T.air)/60*12/x.mois, tol:0.05, c:"CP9.3" },
+      { id:"cArr", lab:"Coût annuel des arrêts (perte de production + main-d'œuvre)", unit:"€", f:(x,v)=>v.h*(x.p.perte+x.p.tech), tolr:0.005, c:"CP9.3" },
+      { id:"cPie", lab:"Coût annuel des pièces de rechange de classe A", unit:"€", f:()=>145+38+2*18+2*9, tol:0.5, c:"CP9.3" },
+      { id:"cPur", lab:"Coût annuel de la purge manuelle (temps × coût du technicien)", unit:"€", f:(x)=>x.p.jours*5/60*x.p.tech, tolr:0.005, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>B. Coût de l'amélioration</h3>" },
+      { id:"mat", lab:"Coût du matériel (total HT de votre bon de commande)", unit:"€", f:(x)=>x.mat, tol:0.05, c:"CP9.3" },
+      { id:"mo", lab:"Main-d'œuvre d'installation", unit:"€", f:(x)=>x.p.mo*x.p.tech, tol:0.05, c:"CP9.3" },
+      { id:"cAm", lab:"Coût total de l'amélioration", unit:"€", f:(x,v)=>v.mat+v.mo, tol:0.05, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>C. Rentabilité</h3><p><span class=\"formula\">gain = réduction × (arrêts + pièces) + purge manuelle supprimée</span> &nbsp; <span class=\"formula\">TRI (mois) = coût ÷ gain × 12</span></p>" },
+      { id:"gain", lab:"Gain annuel attendu", unit:"€", f:(x,v)=>x.p.gain/100*(v.cArr+v.cPie)+v.cPur, tolr:0.005, c:"CP9.3" },
+      { id:"tri", lab:"Temps de retour sur investissement", unit:"mois", f:(x,v)=>v.cAm/v.gain*12, tol:0.1, c:"CP9.3" },
+      { id:"hEvit", lab:"Heures d'arrêt évitées par an", unit:"h", f:(x,v)=>v.h*x.p.gain/100, tol:0.1, c:"CP9.3" }
+    ],
+    conclusion:{ kw:[["€","euro"],["mois"],["filtre","separateur","purge"]], ph:"Le remplacement du filtre à purge manuelle par deux filtres à purge automatique coûte…",
+      modele:"« Le remplacement du filtre à purge manuelle par un filtre 5 µm et un séparateur 0,3 µm à purge automatique coûte … € HT. Il supprime l'essentiel des blocages de vérins et des défauts d'air, soit … h d'arrêt évitées par an, et libère … h de purge manuelle. L'investissement est remboursé en … mois. »" } },
+  jury:["Pourquoi le séparateur est-il placé après le filtre 5 µm ?","Pourquoi placer les filtres avant le piquage vers REG2 ?","Le débit des filtres suffit-il pour la machine ?","Pourquoi le gain compte-t-il la purge manuelle en entier ?","Que reste-t-il comme entretien après l'amélioration ?"]
+};
 </script>
 <script>
 "use strict";
@@ -848,20 +1968,25 @@ const locked = e => !!S.lock[e];
 function moi(){ const id=window.Eleve?Eleve.identite():{}; return (id.connecte||id.horsLigne)?id:null; }
 
 /* ---------- Données propres au binôme ---------- */
+const typesA = su => su.hist.n2.types || [su.hist.n2.type];
 function totaux(su, dur){
   const T={}, N={}, C={}, CN={};
   su.hist.ordre.forEach(t=>{T[t]=0;N[t]=0;});
   su.hist.n2.ordre.forEach(c=>{C[c]=0;CN[c]=0;});
-  su.hist.lignes.forEach((l,i)=>{ T[l[5]]+=dur[i]; N[l[5]]++; if(l[5]===su.hist.n2.type){ C[l[6]]+=dur[i]; CN[l[6]]++; } });
+  const tA=typesA(su); su.hist.lignes.forEach((l,i)=>{ T[l[5]]+=dur[i]; N[l[5]]++; if(tA.includes(l[5])){ C[l[6]]+=dur[i]; CN[l[6]]++; } });
   return {T,N,C,CN,tot:dur.reduce((s,x)=>s+x,0)};
 }
 function genereDonnees(su){
   const base=su.hist.lignes.map(l=>l[4]); let dur=base;
   for(let essai=0; essai<3000; essai++){
-    const d=base.map(x=>Math.max(10, x+pick([-5,0,0,5])));
+    const d=base.map(x=>Math.max(5, x+pick([-5,0,0,5])));
     const t=totaux(su,d), o=su.hist.ordre, c=su.hist.n2.ordre;
-    let ok=o.every((k,i)=>i===0||t.T[o[i-1]]>t.T[k]) && c.every((k,i)=>i===0||t.C[c[i-1]]>t.C[k]);
-    const pA=t.T[o[0]]/t.tot*100; ok=ok && pA>=su.hist.bandeA[0] && pA<=su.hist.bandeA[1];
+    const tA=typesA(su), autres=o.filter(k=>!tA.includes(k));
+    const so=[...o].sort((a,b)=>t.T[b]-t.T[a]||o.indexOf(a)-o.indexOf(b));
+    let ok=Math.min(...tA.map(k=>t.T[k]))>Math.max(...autres.map(k=>t.T[k]));
+    const pA=t.T[so[0]]/t.tot*100; ok=ok && pA>=su.hist.bandeA[0] && pA<=su.hist.bandeA[1] && so[0]===o[0];
+    const nA=tA.length, cumA=tA.reduce((s,k)=>s+t.T[k],0)/t.tot*100, cumN=cumA+t.T[so[nA]]/t.tot*100;
+    ok=ok && cumA<=su.hist.seuils.A[1]+0.05 && cumN>su.hist.seuils.A[1];
     ok=ok && d.filter((x,i)=>x!==base[i]).length>=8 && t.T[o[0]]!==totaux(su,base).T[o[0]];
     if(ok){ dur=d; break; }
   }
@@ -873,10 +1998,10 @@ function genereDonnees(su){
   return {dur,p,perm};
 }
 function pareto(){ // résultats exacts du binôme
-  const su=SU(), t=totaux(su,S.dur), o=su.hist.ordre; let c=0;
+  const su=SU(), t=totaux(su,S.dur), o0=su.hist.ordre, o=[...o0].sort((a,b)=>t.T[b]-t.T[a]||o0.indexOf(a)-o0.indexOf(b)); let c=0;
   const rows=o.map((k,i)=>{ const p=t.T[k]/t.tot*100; c+=p; return {k,i,n:t.N[k],t:t.T[k],p,c}; });
-  const c2=su.hist.n2.ordre.map(k=>({k,n:t.CN[k],t:t.C[k]}));
-  return {rows,c2,tot:t.tot,ntot:su.hist.lignes.length,T:t.T};
+  const n0=su.hist.n2.ordre, c2=[...n0].sort((a,b)=>t.C[b]-t.C[a]||n0.indexOf(a)-n0.indexOf(b)).map(k=>({k,n:t.CN[k],t:t.C[k]}));
+  return {rows,c2,tot:t.tot,ntot:su.hist.lignes.length,T:t.T,N:t.N,C:t.C,CN:t.CN};
 }
 function classesOK(i,c,s){ const r=[]; if(i===0) return ["A"]; if(c<=s.A[1]) r.push("A"); if(c>s.A[0]&&c<=s.B[1]) r.push("B"); if(c>s.B[0]) r.push("C"); return r; }
 
@@ -905,9 +2030,9 @@ function ctxNums(e){ const o={}; Object.keys(S.rep[e]||{}).forEach(k=>o[k]=num(S
 
 const ITEMS = {
   e1(){ const su=SU(), P=pareto(), it=[];
-    P.rows.forEach((r,i)=>{ const a=k=>val("e1",k+i);
-      it.push({k:"ty"+i,w:1,ok:a("ty")===r.k,exp:"→ "+su.hist.types[r.k],c:"CP9.1"});
-      it.push({k:"nb"+i,w:1,ok:num(a("nb"))===r.n,exp:"→ "+r.n,c:"CP9.1"});
+    P.rows.forEach((r,i)=>{ const a=k=>val("e1",k+i), tk=(a("ty")&&P.T[a("ty")]===r.t)?a("ty"):r.k;
+      it.push({k:"ty"+i,w:1,ok:tk===a("ty"),exp:"→ "+su.hist.types[r.k],c:"CP9.1"});
+      it.push({k:"nb"+i,w:1,ok:num(a("nb"))===P.N[tk],exp:"→ "+P.N[tk],c:"CP9.1"});
       it.push({k:"mi"+i,w:1,ok:num(a("mi"))===r.t,exp:"→ "+r.t+" min",c:"CP9.1"});
       it.push({k:"pc"+i,w:.5,ok:Math.abs(num(a("pc"))-r.p)<=0.5,exp:"→ "+fr(r.p)+" %",c:"CP9.1"});
       it.push({k:"cu"+i,w:.5,ok:Math.abs(num(a("cu"))-r.c)<=0.6,exp:"→ "+fr(r.c)+" %",c:"CP9.1"});
@@ -915,22 +2040,23 @@ const ITEMS = {
       it.push({k:"cl"+i,w:.5,ok:okC.includes(a("cl")),exp:"→ "+okC.join(" ou "),c:"CP9.2"}); });
     it.push({k:"nbT",w:1,ok:num(val("e1","nbT"))===P.ntot,exp:"→ "+P.ntot,c:"CP9.1"});
     it.push({k:"miT",w:1,ok:num(val("e1","miT"))===P.tot,exp:"→ "+P.tot+" min",c:"CP9.1"});
-    P.c2.forEach((r,i)=>{ const a=k=>val("e1",k+i);
-      it.push({k:"ca"+i,w:1,ok:a("ca")===r.k,exp:"→ "+su.hist.n2.causes[r.k],c:"CP9.2"});
-      it.push({k:"cn"+i,w:.5,ok:num(a("cn"))===r.n,exp:"→ "+r.n,c:"CP9.2"});
+    P.c2.forEach((r,i)=>{ const a=k=>val("e1",k+i), ck=(a("ca")&&P.C[a("ca")]===r.t)?a("ca"):r.k;
+      it.push({k:"ca"+i,w:1,ok:ck===a("ca"),exp:"→ "+su.hist.n2.causes[r.k],c:"CP9.2"});
+      it.push({k:"cn"+i,w:.5,ok:num(a("cn"))===P.CN[ck],exp:"→ "+P.CN[ck],c:"CP9.2"});
       it.push({k:"cm"+i,w:.5,ok:num(a("cm"))===r.t,exp:"→ "+r.t+" min",c:"CP9.2"});
-      it.push({k:"ac"+i,w:.5,ok:a("ac")===r.k,exp:"→ "+su.hist.n2.actions[r.k],c:"CP9.2"}); });
+      it.push({k:"ac"+i,w:.5,ok:a("ac")===ck,exp:"→ "+su.hist.n2.actions[ck],c:"CP9.2"}); });
     it.push(...txtItems("e1",{id:"synth",min:80,c:"CP9.3",w:2,kw:su.hist.synthese.kw,exp:su.hist.synthese.exp}));
     it.push(...txtItems("e1",{id:"concl",min:120,c:"CP9.3",w:2,kw:su.hist.conclusion.kw,exp:"cite le type de classe A, son %, ses causes principales"},t=>/\d/.test(t)&&/%/.test(t)));
     return it; },
   e2(){ const A=ctxNums("e2"); return SU().existant.questions.flatMap(q=>qItems("e2",q,A)); },
   e3(){ const A=ctxNums("e3"); return SU().solution.questions.flatMap(q=>qItems("e3",q,A)); },
   e4(){ const su=SU(), cm=su.commande, L=lignesCmd(), it=[];
-    cm.attendus.forEach(a=>{ const l=L.find(x=>norm(x.rep)===norm(a.rep));
-      it.push({k:"rep_"+a.rep,w:1,ok:!!l,exp:"Ligne manquante : "+a.rep+" – "+a.des,c:"CP10.2"});
-      it.push({k:"qte_"+a.rep,w:1,ok:!!l&&l.qte===a.qte,exp:"→ quantité "+a.qte,c:"CP10.2"});
-      it.push({k:"ref_"+a.rep,w:.5,ok:!!l&&l.ref.length>=4&&l.four.length>=2,exp:"Référence et fournisseur à renseigner",c:"CP10.2"});
-      it.push({k:"pu_"+a.rep,w:.5,ok:!!l&&l.pu>0,exp:"Prix unitaire à renseigner",c:"CP10.2"}); });
+    cm.attendus.forEach(a=>{ const l=L.find(x=>corresp(a,x));
+      const id=a.id||repA(a);
+      it.push({k:"rep_"+id,w:1,ok:!!l,exp:"Ligne manquante : "+repA(a)+" – "+a.des,c:"CP10.2"});
+      it.push({k:"qte_"+id,w:1,ok:!!l&&l.qte===a.qte,exp:"→ quantité "+a.qte,c:"CP10.2"});
+      it.push({k:"ref_"+id,w:.5,ok:!!l&&l.ref.length>=4&&l.four.length>=2,exp:"Référence et fournisseur à renseigner",c:"CP10.2"});
+      it.push({k:"pu_"+id,w:.5,ok:!!l&&l.pu>0,exp:"Prix unitaire à renseigner",c:"CP10.2"}); });
     const remplies=L.filter(l=>l.rep||l.qte||l.pu);
     it.push({k:"totl",w:1,ok:remplies.length>0&&remplies.every(l=>Math.abs(l.tot-l.qte*l.pu)<=0.02),exp:"Total de ligne = quantité × prix unitaire",c:"CP10.2"});
     const ht=remplies.reduce((s,l)=>s+l.qte*l.pu,0);
@@ -945,10 +2071,14 @@ const ITEMS = {
     it.push(...txtItems("e5",{id:"concl",min:150,c:"CP9.3",w:2,kw:SU().finance.conclusion.kw,exp:"coût, gain annuel, retour en mois, heures évitées, proposition"},t=>/\d/.test(t)));
     return it; }
 };
+function corresp(a,l){ const reps=[].concat(a.rep||[]).map(norm).filter(Boolean);
+  const okRep=!reps.length||reps.includes(norm(l.rep)), okKw=!a.kw||[].concat(a.kw).some(k=>deaccent(l.des.toLowerCase()).includes(k));
+  return (l.rep||l.des) && okRep && okKw; }
+const repA = a => [].concat(a.rep||[])[0] || "—";
 function lignesCmd(){ const n=SU().commande.lignes, L=[]; for(let i=0;i<n;i++){ const g=k=>val("e4",k+i);
   L.push({rep:String(g("rp")).trim(),des:String(g("ds")).trim(),ref:String(g("rf")).trim(),four:String(g("fo")).trim(),qte:num(g("qt"))||0,pu:num(g("pu"))||0,tot:num(g("tl"))}); } return L; }
 function matCmd(){ return lignesCmd().filter(l=>l.rep||l.qte||l.pu).reduce((s,l)=>s+l.qte*l.pu,0); }
-function ctxFin(){ return {p:S.p, T:pareto().T, mat:matCmd(), mois:SU().hist.mois}; }
+function ctxFin(){ const t=totaux(SU(),S.dur); return {p:S.p, T:t.T, N:t.N, C:t.C, CN:t.CN, mat:matCmd(), mois:SU().hist.mois}; }
 function finStud(x){ // valeurs exactes et valeurs « erreur reportée »
   const ex={}, mix={}; SU().finance.items.filter(q=>q.id).forEach(q=>{ ex[q.id]=q.f(x,ex); const s=num(val("e5",q.id)); mix[q.id]=isNaN(s)?ex[q.id]:s; });
   return {ex,mix};
@@ -1016,7 +2146,7 @@ function diagEleve(fiche){ const su=SU(); const n=su.hist.ordre.length; const ca
 
 /* ---------- Pages ---------- */
 function pageE1(){ const su=SU(), H=su.hist, e="e1";
-  const rows=H.lignes.map((l,i)=>`<tr><td>${i+1}</td><td>${l[0]}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td class="n">${S.dur[i]}</td></tr>`).join("");
+  const rows=H.lignes.map((l,i)=>`<tr><td>${i+1}</td><td>${l[0]}</td><td>${esc(l[1])}</td>${H.organe?`<td>${esc(H.types[l[5]])}</td>`:""}<td>${esc(l[2])}</td><td>${esc(l[3])}</td><td class="n">${S.dur[i]}</td></tr>`).join("");
   const optT=S.perm.types.map(i=>[H.ordre[i],H.types[H.ordre[i]]]);
   const optC=S.perm.causes.map(i=>[H.n2.ordre[i],H.n2.causes[H.n2.ordre[i]]]);
   const optA=S.perm.actions.map(i=>[H.n2.ordre[i],H.n2.actions[H.n2.ordre[i]]]);
@@ -1024,17 +2154,17 @@ function pageE1(){ const su=SU(), H=su.hist, e="e1";
   return `${head(e)}
 <p class="lead">Vous refaites, sur l'historique de <strong>votre</strong> machine, l'analyse apprise dans l'Atelier Pareto. Elle désigne la défaillance que votre amélioration doit traiter.</p>
 <div class="note"><strong>Attention :</strong> les durées de votre carnet sont <strong>propres à votre binôme</strong> et diffèrent légèrement du dossier papier et du corrigé. Travaillez uniquement avec le tableau ci-dessous.</div>
-<details class="hist" open><summary>Historique GMAO : ${H.lignes.length} interventions, ${esc(H.periode)} (${H.mois} mois)</summary><div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date</th><th>Message IHM ou symptôme</th><th>Cause constatée</th><th>Action réalisée</th><th class="n">Arrêt (min)</th></tr></thead><tbody>${rows}</tbody></table></div></details>
+<details class="hist" open><summary>Historique GMAO : ${H.lignes.length} interventions, ${esc(H.periode)} (${H.mois} mois)</summary><div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date</th><th>Message IHM ou symptôme</th>${H.organe?"<th>Organe en cause</th>":""}<th>Cause constatée</th><th>Action réalisée</th><th class="n">Arrêt (min)</th></tr></thead><tbody>${rows}</tbody></table></div></details>
 <h2>1. Tableau de Pareto</h2>
 <p>${H.consigne} Classez par temps d'arrêt décroissant. Seuils des classes : ${esc(H.seuils.texte)}.</p>
-<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Type de défaillance</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th class="n">%</th><th class="n">% cumulé</th><th>Classe</th></tr></thead><tbody>
+<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>${esc(H.libCat||"Type de défaillance")}</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th class="n">%</th><th class="n">% cumulé</th><th>Classe</th></tr></thead><tbody>
 ${H.ordre.map((_,i)=>`<tr><td class="n">${i+1}</td><td>${selH(e,"ty"+i,optT,"type rang "+(i+1))}</td><td class="n">${inp(e,"nb"+i,4,"nb")}</td><td class="n">${inp(e,"mi"+i,5,"min")}</td><td class="n">${inp(e,"pc"+i,6,"%")}</td><td class="n">${inp(e,"cu"+i,6,"%")}</td><td>${selH(e,"cl"+i,ABC,"classe rang "+(i+1))}</td></tr>`).join("")}
 <tr class="tot"><td></td><td>Total</td><td class="n">${inp(e,"nbT",4,"nb")}</td><td class="n">${inp(e,"miT",5,"min")}</td><td class="n">100 %</td><td></td><td></td></tr></tbody></table></div>
 <h2>2. Diagramme</h2><div id="diag">${diagEleve()}</div>
 <p class="small muted">Ce diagramme est construit avec vos valeurs. Gardez-le : il ira dans votre diaporama.</p>
-<h2>3. Second niveau : causes du type classé 1er</h2>
-<p>Gardez seulement les lignes du type de classe A et regroupez-les par <strong>${esc(H.n2.critere)}</strong>, par temps d'arrêt décroissant. Pour chaque cause, choisissez l'action qui la supprimerait.</p>
-<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Cause</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th>Action possible</th></tr></thead><tbody>
+<h2>3. Second niveau : ${esc(H.n2.titre||"causes de la classe A")}</h2>
+<p>Gardez seulement les lignes de la classe A (${typesA(su).map(k=>esc(H.types[k])).join(" et ")}) et regroupez-les par <strong>${esc(H.n2.critere)}</strong>, par temps d'arrêt décroissant. Pour chaque catégorie, choisissez ${esc(H.n2.libAction?H.n2.libAction.toLowerCase():"l'action qui la supprimerait")}.</p>
+<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>${esc(H.n2.libCause||"Cause")}</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th>${esc(H.n2.libAction||"Action possible")}</th></tr></thead><tbody>
 ${H.n2.ordre.map((_,i)=>`<tr><td class="n">${i+1}</td><td>${selH(e,"ca"+i,optC,"cause rang "+(i+1))}</td><td class="n">${inp(e,"cn"+i,4,"nb")}</td><td class="n">${inp(e,"cm"+i,5,"min")}</td><td>${selH(e,"ac"+i,optA,"action rang "+(i+1))}</td></tr>`).join("")}</tbody></table></div>
 <h2>4. Synthèse</h2>
 <div class="qbox"><p class="qlab">${esc(H.synthese.lab)}</p>${txtH(e,"synth")}</div>
@@ -1069,10 +2199,10 @@ ${e==="e2"?photosH(e):""}${bloc.questions.map(q=>qH(e,q)).join("")}${e==="e3"?ph
 
 function pageE4(){ const su=SU(), cm=su.commande, e="e4";
   const rows=[]; for(let i=0;i<cm.lignes;i++) rows.push(`<tr><td>${inp(e,"rp"+i,6,"repère","text")}</td><td>${inp(e,"ds"+i,24,"désignation","text")}</td><td>${inp(e,"rf"+i,12,"référence","text")}</td><td>${inp(e,"fo"+i,10,"fournisseur","text")}</td><td class="n">${inp(e,"qt"+i,3,"qté")}</td><td class="n">${inp(e,"pu"+i,7,"€")}</td><td class="n">${inp(e,"tl"+i,8,"€")}</td></tr>`);
-  const r=CUR[e]; const fbLines = r ? cm.attendus.map(a=>["rep_","qte_","ref_","pu_"].map(p=>r[p+a.rep]).filter(x=>x&&!x.ok).map(x=>`<li class="exp">${esc(a.rep)} : ${esc(x.exp)}</li>`).join("")).join("") : "";
-  const ecarts = locked(e) ? cm.attendus.map(a=>{ const l=lignesCmd().find(x=>norm(x.rep)===norm(a.rep)); return l&&l.pu>0&&Math.abs(l.pu-a.pu)/a.pu>0.1?`<li>${esc(a.rep)} : ${fr(l.pu,2)} € au lieu d'environ ${fr(a.pu,2)} € dans le dossier. Vérifiez la référence ou le conditionnement (prix au sachet ?).</li>`:""; }).join("") : "";
+  const r=CUR[e]; const fbLines = r ? cm.attendus.map(a=>["rep_","qte_","ref_","pu_"].map(p=>r[p+(a.id||repA(a))]).filter(x=>x&&!x.ok).map(x=>`<li class="exp">${esc(repA(a)+" "+a.des)} : ${esc(x.exp)}</li>`).join("")).join("") : "";
+  const ecarts = locked(e) ? cm.attendus.map(a=>{ const l=lignesCmd().find(x=>corresp(a,x)); return l&&l.pu>0&&Math.abs(l.pu-a.pu)/a.pu>0.1?`<li>${esc(repA(a)+" "+a.des)} : ${fr(l.pu,2)} € au lieu d'environ ${fr(a.pu,2)} € dans le dossier. Vérifiez la référence ou le conditionnement (prix au sachet ?).</li>`:""; }).join("") : "";
   return `${head(e)}<p class="lead">${cm.intro}</p>
-<ul class="small"><li>Une ligne par composant, avec son <strong>repère</strong> sur le schéma modifié.</li><li>Attention aux articles vendus par sachet : ramenez le prix à l'unité.</li><li>Pensez à la pièce de rechange prévue par votre solution.</li></ul>
+<ul class="small"><li>Une ligne par composant, avec son <strong>repère</strong> sur le schéma modifié${cm.conseil?" "+cm.conseil:""}.</li><li>Attention aux articles vendus par sachet : ramenez le prix à l'unité.</li><li>Pensez à la pièce de rechange prévue par votre solution.</li></ul>
 <div class="tbl-wrap"><table><thead><tr><th>Repère</th><th>Désignation</th><th>Référence fournisseur</th><th>Fournisseur</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>${rows.join("")}
 <tr class="tot"><td colspan="6">Total HT</td><td class="n">${inp(e,"ht",8,"€")}</td></tr>
 <tr class="tot"><td colspan="6">TVA ${cm.tva} %</td><td class="n">${inp(e,"tva",8,"€")}</td></tr>
@@ -1084,7 +2214,7 @@ ${foot(e)}`; }
 function pageE5(){ const su=SU(), F=su.finance, e="e5"; const nb=needBox(e); if(nb) return head(e)+nb;
   return `${head(e)}<p class="lead">${F.intro}</p>
 <div class="tbl-wrap"><table><thead><tr><th>Donnée de l'entreprise (votre binôme)</th><th class="n">Valeur</th></tr></thead><tbody>${F.donnees(S.p).map(d=>`<tr><td>${esc(d[0])}</td><td class="n">${esc(d[1])}</td></tr>`).join("")}
-<tr><td>Temps d'arrêt du type classé 1er (votre Pareto corrigé)</td><td class="n">${pareto().rows[0].t} min sur ${su.hist.mois} mois</td></tr>
+<tr><td>Temps d'arrêt de la classe A (votre Pareto corrigé)</td><td class="n">${typesA(su).map(k=>pareto().T[k]).reduce((s,x)=>s+x,0)} min sur ${su.hist.mois} mois</td></tr>
 <tr><td>Total HT de votre bon de commande</td><td class="n">${fr(matCmd(),2)} €</td></tr></tbody></table></div>
 ${F.items.map(q=>q.t==="bloc"?q.lab:`<p class="qline"><span class="qlab">${q.lab}</span> ${inp(e,q.id,9,q.unit)} ${esc(q.unit)}${q.aide?`<br><span class="small muted">${esc(q.aide)}</span>`:""}</p>`).join("")}
 <p class="small muted">Si une valeur est fausse, la suivante est corrigée à partir de <strong>votre</strong> valeur (erreur reportée).</p>
