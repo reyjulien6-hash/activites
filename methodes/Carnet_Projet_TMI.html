@@ -126,6 +126,10 @@ fieldset.q.is-bad{border-color:var(--bad);background:var(--bad-soft)}
 .eyebrow .ok{color:var(--ok);font-weight:700}
 h2{border-top:1px solid var(--line);padding-top:12px}
 td .fld select.in{max-width:26ch}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}
+.pcard{border:1.5px dashed var(--line);border-radius:8px;padding:12px;background:var(--sunk)}.pcard.has{border-style:solid}
+.ptitle{display:grid;gap:2px}.pimg{margin-top:8px;height:170px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}.pimg img{max-width:100%;max-height:170px;object-fit:contain}
+.pbtn{display:inline-flex;align-items:center}
 .hist{margin:12px 0}.hist summary{cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0}
 .small{font-size:.88rem}
 @media (max-width:860px){
@@ -667,6 +671,12 @@ SUJETS.r3 = {
 
   /* ---------- Étape 2 : étude de l'existant ---------- */
   existant: {
+    photos: [
+      { id:"ph8C",  rep:"8C",   nom:"Générateur de vide (venturi) et son silencieux" },
+      { id:"ph8C1", rep:"8C1",  nom:"Ventouse de préhension des capsules" },
+      { id:"ph8SP2",rep:"8SP2", nom:"Convertisseur de vide actuel (à remplacer)" },
+      { id:"ph8YV1",rep:"8YV1", nom:"Électrodistributeur de commande du vide" }
+    ],
     intro: "Sur les <strong>folios d'origine</strong> (14 pneumatique module 2b, 07 entrées API, 09 sorties API), analysez la chaîne qui saisit la capsule.",
     questions: [
       { t:"bloc", lab:"<h3>Folio 14 : le circuit de vide</h3>" },
@@ -705,6 +715,11 @@ SUJETS.r3 = {
 
   /* ---------- Étape 3 : solution et schémas modifiés ---------- */
   solution: {
+    extraits: [
+      { id:"fo14", folio:"Folio 14 – Pneumatique module 2b", aide:"Ce qui est barré, ce qui est ajouté sur la ligne de vide (filtre, té, vacuostat), et pourquoi à cet endroit." },
+      { id:"fo07", folio:"Folio 07 – Entrées API", aide:"Le capteur supprimé, le raccordement des 4 fils du vacuostat (fils, bornes, adresses) et la voie renommée." },
+      { id:"fo09", folio:"Folio 09 – Sorties API", aide:"Le voyant ajouté, son fil, sa borne, son adresse et son retour au 0 V." }
+    ],
     intro: "Comparez votre solution au <strong>cahier des charges</strong> (FC1 à FC8) et aux <strong>folios modifiés</strong> fournis. Le jury vous demandera de justifier chaque choix.",
     questions: [
       { t:"bloc", lab:"<h3>Choix des composants</h3>" },
@@ -1026,10 +1041,31 @@ ${H.n2.ordre.map((_,i)=>`<tr><td class="n">${i+1}</td><td>${selH(e,"ca"+i,optC,"
 <div class="qbox"><p class="qlab"><strong>Conclusion pour le responsable maintenance</strong> : citez le type de classe A, son pourcentage, ses causes principales et ce que l'amélioration doit faire.</p>${txtH(e,"concl",H.conclusion.ph)}</div>
 ${foot(e)}`; }
 
+/* ---------- Photos et extraits de schémas (obligatoires, non notés) ---------- */
+function compresser(file,max,q){ return new Promise((ok,ko)=>{ const fr=new FileReader(); fr.onerror=()=>ko(new Error("Lecture impossible"));
+  fr.onload=()=>{ const im=new Image(); im.onerror=()=>ko(new Error("Ce fichier n'est pas une image lisible."));
+    im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), cv=document.createElement("canvas"); cv.width=Math.round(im.width*k); cv.height=Math.round(im.height*k);
+      const g=cv.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,cv.width,cv.height); g.drawImage(im,0,0,cv.width,cv.height); ok(cv.toDataURL("image/jpeg",q)); };
+    im.src=fr.result; }; fr.readAsDataURL(file); }); }
+function imgCarte(e,id,titre,sousTitre,champ){ const src=val(e,"img_"+id), l=locked(e);
+  return `<div class="pcard${src?" has":""}"><div class="ptitle"><strong>${esc(titre)}</strong>${sousTitre?`<span class="small muted">${esc(sousTitre)}</span>`:""}</div>
+<div class="pimg">${src?`<img src="${src}" alt="${esc(titre)}">`:`<span class="small muted">Aucune image</span>`}</div>
+${l?"":`<div class="btnrow" style="margin-top:8px"><label class="btn pbtn">${src?"Remplacer":"Prendre ou choisir une photo"}<input type="file" accept="image/*" data-img="${id}" data-ie="${e}" hidden></label>${src?`<button class="btn" data-delimg="${id}" data-ie="${e}">Supprimer</button>`:""}<span class="small" id="pm-${id}"></span></div>`}
+${champ}</div>`; }
+function photosH(e){ const su=SU(), L=(e==="e2"?su.existant.photos:su.solution.extraits)||[]; if(!L.length) return "";
+  const sync=`<p class="small muted">Sur téléphone, « Prendre ou choisir une photo » ouvre l'appareil photo. Le téléphone et le PC ne se mettent pas à jour en direct : cliquez sur « Enregistrer maintenant » sur l'un, puis rechargez la page sur l'autre. Ne travaillez pas sur les deux en même temps.</p>`;
+  if(e==="e2") return `<h2>Photos des composants (obligatoires)</h2><p>La machine étant <strong>consignée</strong>, photographiez chaque composant de la chaîne étudiée. Écrivez une légende : ce qu'on voit et à quoi sert le composant. Ces photos serviront à votre diaporama.</p>${sync}
+<div class="pgrid">${L.map(x=>imgCarte(e,x.id,x.rep+" · "+x.nom,"",`<label class="small" style="display:block;margin-top:8px">Légende<input class="in" style="width:100%;font-family:var(--f-body)" data-e="${e}" data-k="leg_${x.id}" value="${esc(val(e,"leg_"+x.id))}" placeholder="Ce qu'on voit, rôle du composant"${dis(e)}></label>`)).join("")}</div>`;
+  return `<h2>Extraits des folios modifiés (obligatoires)</h2><p>Faites une capture de la partie utile de chaque folio modifié fourni, puis expliquez en 2 à 4 phrases ce qui est <strong>ajouté</strong>, <strong>supprimé</strong> ou <strong>déplacé</strong>, et pourquoi. Ces phrases vous serviront à l'oral.</p>${sync}
+<div class="pgrid">${L.map(x=>imgCarte(e,x.id,x.folio,"",`<label class="small" style="display:block;margin-top:8px">Modifications et raisons<span class="muted"> · ${esc(x.aide)}</span><textarea class="in" style="min-height:90px" data-e="${e}" data-k="mod_${x.id}" placeholder="Ajouté : … Supprimé : … Pourquoi : …"${dis(e)}>${esc(val(e,"mod_"+x.id))}</textarea></label>`)).join("")}</div>`; }
+function manquants(e){ const su=SU(); if(!su) return [];
+  if(e==="e2") return (su.existant.photos||[]).filter(x=>!val(e,"img_"+x.id)||String(val(e,"leg_"+x.id)).trim().length<5).map(x=>"photo et légende de "+x.rep);
+  if(e==="e3") return (su.solution.extraits||[]).filter(x=>!val(e,"img_"+x.id)||String(val(e,"mod_"+x.id)).trim().length<60).map(x=>x.folio.split(" –")[0]+" (extrait et modifications)");
+  return []; }
 function pageQ(e,bloc){ const su=SU();
   return `${head(e)}<p class="lead">${bloc.intro}</p>
 <div class="note info">Vous avez le dossier, les folios modifiés et le corrigé : l'enjeu n'est pas de recopier mais de <strong>comprendre pour justifier</strong>. Les réponses rédigées sont celles que le jury vous demandera à l'oral.</div>
-${bloc.questions.map(q=>qH(e,q)).join("")}${foot(e)}`; }
+${e==="e2"?photosH(e):""}${bloc.questions.map(q=>qH(e,q)).join("")}${e==="e3"?photosH(e):""}${foot(e)}`; }
 
 function pageE4(){ const su=SU(), cm=su.commande, e="e4";
   const rows=[]; for(let i=0;i<cm.lignes;i++) rows.push(`<tr><td>${inp(e,"rp"+i,6,"repère","text")}</td><td>${inp(e,"ds"+i,24,"désignation","text")}</td><td>${inp(e,"rf"+i,12,"référence","text")}</td><td>${inp(e,"fo"+i,10,"fournisseur","text")}</td><td class="n">${inp(e,"qt"+i,3,"qté")}</td><td class="n">${inp(e,"pu"+i,7,"€")}</td><td class="n">${inp(e,"tl"+i,8,"€")}</td></tr>`);
@@ -1106,6 +1142,10 @@ function go(p){ S.page=p; save(); render(); document.getElementById("side").clas
 /* ---------- Événements ---------- */
 document.addEventListener("input",onField); document.addEventListener("change",onField);
 function onField(ev){ const el=ev.target; if(!el.closest||!el.closest("#main")) return;
+  if(el.dataset.img&&ev.type==="change"){ const f=el.files&&el.files[0], e=el.dataset.ie, id=el.dataset.img; if(!f||locked(e)) return;
+    const m=document.getElementById("pm-"+id); if(m) m.textContent="Réduction de l'image…";
+    Promise.all([compresser(f,1400,0.72),compresser(f,360,0.6)]).then(([big,th])=>{ R(e)["img_"+id]=big; R(e)["th_"+id]=th; save(); const y=window.scrollY; render(); window.scrollTo({top:y}); })
+      .catch(err=>{ if(m){ m.className="small exp"; m.textContent=err.message; } }); return; }
   if(el.dataset.sujet&&ev.type==="change"){ choisirSujet(el.value); return; }
   const e=el.dataset.e, k=el.dataset.k; if(!e||!k||locked(e)) return; if(el.type==="radio"&&!el.checked) return;
   R(e)[k]=el.value; save();
@@ -1118,10 +1158,12 @@ document.addEventListener("click",async ev=>{
   const t=ev.target.closest("button"); if(!t||!t.closest("#main,#side,.topbar")) return;
   if(t.id==="navbtn"){ const s=document.getElementById("side"); const o=s.classList.toggle("open"); t.setAttribute("aria-expanded",String(o)); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
+  if(t.dataset.delimg){ const e=t.dataset.ie; if(locked(e)) return; delete R(e)["img_"+t.dataset.delimg]; delete R(e)["th_"+t.dataset.delimg]; save(); const y=window.scrollY; render(); window.scrollTo({top:y}); return; }
   if(t.dataset.login||t.dataset.rendre){ Eleve.rendre(); return; }
   if(t.dataset.changer){ if(await Eleve.prof.verifier()){ S.sujet=""; S.rep={}; S.lock={}; S.dur=null; S.p=null; S.perm={}; save(); render(); } return; }
   if(t.dataset.reouvrir){ if(await Eleve.prof.verifier()){ delete S.lock[t.dataset.reouvrir]; save(); render(); } return; }
   if(t.dataset.valider){ const e=t.dataset.valider;
+    const m=manquants(e); if(m.length){ const v=document.getElementById("vmsg-"+e); if(v){ v.className="exp"; v.textContent="Avant de valider, il manque : "+m.join(", ")+"."; } return; }
     if(pendingV!==e){ pendingV=e; t.textContent="Confirmer : nous ne pourrons plus modifier"; t.classList.add("warn"); t.classList.remove("primary");
       const m=document.getElementById("vmsg-"+e); if(m) m.textContent="Vérifiez une dernière fois vos réponses, puis confirmez.";
       clearTimeout(pendingT); pendingT=setTimeout(()=>{ if(pendingV===e){ pendingV=null; t.textContent="Valider l'étape"; t.classList.remove("warn"); t.classList.add("primary"); } },6000); return; }
@@ -1144,7 +1186,11 @@ function htmlFiche(){ const su=SU(); if(!su) return "";
   return `<h2>Sujet</h2><p>${esc(su.sys)} · ${esc(su.titre)}</p>`+
     (diagEleve(true)?`<h2>Diagramme de Pareto du binôme</h2>${diagEleve(true)}`:"")+
     txts.map(x=>`<h2>${esc(x[2])}</h2><div class="box">${t(x[0],x[1])}</div>`).join("")+
+    vignettes("e2",(su.existant.photos||[]).map(x=>[x.id,x.rep+" · "+x.nom,val("e2","leg_"+x.id)]),"Étape 2 · Photos des composants")+
+    vignettes("e3",(su.solution.extraits||[]).map(x=>[x.id,x.folio,val("e3","mod_"+x.id)]),"Étape 3 · Extraits des folios modifiés")+
     `<h2>Étude financière (valeurs du binôme)</h2><table><tr><th>Calcul</th><th>Résultat</th></tr>${F}</table>`; }
+function vignettes(e,L,titre){ const ok=L.filter(x=>val(e,"th_"+x[0])||val(e,"img_"+x[0])); if(!ok.length) return "";
+  return `<h2>${esc(titre)}</h2><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">${ok.map(x=>`<figure style="margin:0;border:1px solid #cdd6de;border-radius:4px;padding:3px;break-inside:avoid"><img src="${val(e,"th_"+x[0])||val(e,"img_"+x[0])}" style="width:100%;height:30mm;object-fit:contain;background:#f4f6f8"><figcaption style="font-size:8.5px;line-height:1.25"><b>${esc(x[1])}</b><br>${esc(String(x[2]||"").slice(0,220))}</figcaption></figure>`).join("")}</div>`; }
 function bilan(){ if(!SU()) return {sujet:""}; return {sujet:S.sujet, titre:SU().titre, note20:r2(total()/maxTotal*20), etapes:Object.fromEntries(ETAPES.map(E=>[E.id,{valide:locked(E.id),points:r2(score(E.id)),max:E.max,rempli:Object.keys(S.rep[E.id]||{}).length}])), page:S.page, maj:new Date().toISOString()}; }
 
 /* ---------- Branchement du module élève ---------- */
@@ -1156,7 +1202,7 @@ Eleve.init({
   etat:()=>({v:1,sujet:S.sujet,page:S.page,rep:S.rep,lock:S.lock,dur:S.dur,p:S.p,perm:S.perm,bilan:bilan()}),
   restaurer:e=>{ S=e&&e.v?{v:1,sujet:e.sujet||"",page:e.page||"acc",rep:e.rep||{},lock:e.lock||{},dur:e.dur||null,p:e.p||null,perm:e.perm||{}}:fresh(); if(S.sujet&&(!SUJETS[S.sujet]||!S.dur)) S=fresh(); render(); },
   peutRendre:()=>SU()&&ETAPES.some(E=>locked(E.id))?"":"Validez au moins une étape avant de rendre la fiche.",
-  fiche:()=>({titre:"Carnet de projet – "+(SU()?SU().titre:""),parties:partiesFiche(),appreciation:"",html:htmlFiche(),donnees:{bilan:bilan(),rep:S.rep,p:S.p}}),
+  fiche:()=>({titre:"Carnet de projet – "+(SU()?SU().titre:""),parties:partiesFiche(),appreciation:"",html:htmlFiche(),donnees:{bilan:bilan(),rep:Object.fromEntries(Object.entries(S.rep).map(([k,o])=>[k,Object.fromEntries(Object.entries(o).filter(([x])=>!/^(img|th)_/.test(x)))])),p:S.p}}),
   identiteChange:()=>render()
 });
 render();
