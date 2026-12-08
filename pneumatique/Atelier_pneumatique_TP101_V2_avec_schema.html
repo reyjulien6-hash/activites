@@ -1953,6 +1953,19 @@ const EVAL_PARTS=[
   {k:"nomen",lab:"Nomenclature des composants",max:3,C:["C1.2","C1.4"],qui:"Calcul automatique"},
   {k:"cours",lab:"Questions de cours",max:4,C:["C1.2","C1.3"],qui:"QCM · calcul automatique"}
 ];
+/* Référentiel selon la classe de l'élève : 2nde (classe « 2… ») → PMIA, 1re / Tle → MSPC.
+   Codes PMIA identiques à ceux du simulateur de 2nde ; intitulés identiques au référentiel PMIA de Pronote. */
+const PMIA_DES_PARTIES={schema:["CC1.1"],platine:["CC2.3","CC2.4","CC3.2"],simu:["CC1.1","CC3.1"],nomen:["CC1.1"],cours:["CC1.1"]};
+Object.assign(COMPS,{
+ "CC1.1":"Décoder l'organisation de l'installation (structurelle, fonctionnelle, temporelle)",
+ "CC2.3":"Identifier les risques pour les biens et les personnes",
+ "CC2.4":"Mettre en œuvre et vérifier les mesures de prévention associées aux risques identifiés",
+ "CC3.1":"Piloter une installation, des modules de l'installation, en mode normal",
+ "CC3.2":"Piloter une installation ou une partie en phase transitoire (mise à l'arrêt, remise en service)"});
+let REF_CLASSE_FORCE=null; // classe imposée le temps de fabriquer une fiche importée (enseignant)
+const classeEleve=()=>String(REF_CLASSE_FORCE!=null?REF_CLASSE_FORCE:((store.get("tp101-eval-id")||{}).classe||"")).trim();
+const estPMIA=()=>/^2/.test(classeEleve());
+EVAL_PARTS.forEach(p=>{const mspc=p.C;Object.defineProperty(p,"C",{get:()=>estPMIA()?PMIA_DES_PARTIES[p.k]:mspc,enumerable:true});});
 /* Versions autonomes (fichier HTML hors Claude) : V1 sans schéma dessiné, V2 avec schéma noté ensuite par l'enseignant */
 const SA=window.TP101_MODE||"", V1=SA==="v1", V2=SA==="v2", STANDALONE=V1||V2;
 const SA_PW={"salt": "eba704feeedb2caae84a26e389145df3", "iter": 150000, "hash": "1e13aae659f9f8a5f0991cc46be09b69cbe566d1f98ce668fabe03982c34e385"};
@@ -2382,7 +2395,7 @@ function ficheHTMLOf(F,json){
   const pronote={format:"fiche-pronote",v:1,final:!!F.final,connecte:!!st.code||!!st.connecte,activite:"TP101",titre:`TP${F.n} – ${F.t}`,titreCourt:"TP101-TP"+F.n,
     referentiel:/^2/.test(String(st.classe||""))?"PMIA":"MSPC",eleve:{nom:String(st.nom||"").toUpperCase(),prenom:String(st.prenom||""),classe:String(st.classe||"")},groupe:[],
     date:new Date().toISOString().slice(0,10),note:F.final?r2(F.total):null,sur:20,ajustee:false,
-    competences:comp.map(r=>({code:r.c,niveau:r.niv.code,taux:r.taux==null?null:Math.round(r.taux*100)/100}))};
+    competences:comp.map(r=>({code:r.c,lab:r.lab||"",niveau:r.niv.code,taux:r.taux==null?null:Math.round(r.taux*100)/100}))};
   const pronoteTag=`<script type="application/json" id="fiche-pronote">${JSON.stringify(pronote).replace(/</g,"\\u003c")}<\/script>`;
   const dataTag=json?`<script type="application/json" id="tp101-fiche">${JSON.stringify(json).replace(/</g,"\\u003c")}<\/script>`:"";
   const col={n4:"#0a7a2f",n3:"#4cbb5a",n2:"#f5d000",n1:"#e53225",nA:"#1aa3e8",nD:"#1aa3e8",n0:"#cdd6de"};
@@ -2552,7 +2565,7 @@ function bindImport(){
   $("imp-dl").onclick=async()=>{
     const A=impA(); if(A.schema.note==null) return;
     const F=IMP.F, total=r2(EVAL_PARTS.reduce((t,p)=>t+(A[p.k].note??0),0));
-    const html=ficheHTMLOf({n:F.n,t:F.t||(TPS.find(t=>t.n===F.n)||{}).t||"",st:F.id||{},A,app:IMP.app,photo:F.photo,final:true,total,scale:1},null);
+    REF_CLASSE_FORCE=String((F.id||{}).classe||""); let html; try{html=ficheHTMLOf({n:F.n,t:F.t||(TPS.find(t=>t.n===F.n)||{}).t||"",st:F.id||{},A,app:IMP.app,photo:F.photo,final:true,total,scale:1},null);}finally{REF_CLASSE_FORCE=null;}
     const r=await saveFile(ficheNomN(F.id||{},F.n)+"_final.html",html,"text/html");
     $("imp-dl-msg").textContent=r==="ok"?"Fiche finale enregistrée.":r==="declined"?"Téléchargement annulé.":"Téléchargement impossible.";};
 }

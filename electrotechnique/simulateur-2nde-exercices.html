@@ -156,14 +156,19 @@ footer{display:flex;gap:14px;align-items:center;padding:5px 12px;background:#fff
     "C1.3": "Identifier et caractériser la chaîne d'information",
     "C1.4": "Préparer son intervention de maintenance",
     "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
-    "C1.6": "Participer à la mise en œuvre d'un plan de prévention",
+    "C1.6": "Respecter les règles environnementales",
     "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
     "C2.1": "Exécuter des opérations de surveillance et d'inspection",
-    "C2.2": "Réaliser des opérations de maintenance préventive",
+    "C2.2": "Réaliser des opérations de maintenance préventive systématique",
+    "C2.3": "Réaliser des opérations de maintenance préventive conditionnelle",
     "C3.1": "Diagnostiquer les pannes",
-    "C3.2": "Réaliser des opérations de maintenance corrective",
-    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral"
-  };
+    "C3.2": "Dépanner, réparer un composant",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral",
+    "C3.4": "Conseiller l'exploitant du système",
+    "C4.1": "Participer à des travaux de maintenance améliorative sur un système et son environnement",
+    "C4.2": "Participer à des modifications sur un système et son environnement",
+    "C4.3": "Participer à des travaux de modernisation sur un système et son environnement"
+  };   // intitulés identiques au référentiel MSPC de Pronote (vérifié le 08/12/2026)
   var NIVEAUX = [
     { min: 0.8, code: "4", lab: "Très bonne maîtrise", col: "#0a7a2f" },
     { min: 0.6, code: "3", lab: "Maîtrise satisfaisante", col: "#4cbb5a" },
@@ -307,7 +312,7 @@ footer{display:flex;gap:14px;align-items:center;padding:5px 12px;background:#fff
       groupe: (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); }),
       date: new Date().toISOString().slice(0, 10),
       note: (encours && !aj) ? null : note, sur: sur, ajustee: aj,
-      competences: comp.map(function (r) { return { code: r.c, niveau: r.niv.code, taux: r.taux == null ? null : Math.round(r.taux * 100) / 100 }; })
+      competences: comp.map(function (r) { return { code: r.c, lab: r.lab, niveau: r.niv.code, taux: r.taux == null ? null : Math.round(r.taux * 100) / 100 }; })
     };
   }
 
