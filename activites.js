@@ -53,6 +53,15 @@ const CATEGORIES = [
 const ACTIVITES = [
 
   {
+    titre: "Carnet de projet d'amélioration — Titre pro TMI",
+    categorie: "methodes",
+    fichier: "methodes/Carnet_Projet_TMI.html",
+    description: "En binôme : analyse de Pareto sur l'historique du sujet, étude de l'existant, solution et schémas modifiés, bon de commande, étude financière. Données propres à chaque binôme, fiche rendue dans le Drive (CP 9 et CP 10).",
+    classes: ["TMI"],
+    nouveau: true,
+  },
+
+  {
     titre: "Atelier Pareto — Titre pro TMI",
     categorie: "methodes",
     fichier: "methodes/Atelier_Pareto_TMI.html",

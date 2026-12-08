@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet de projet – Titre pro TMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout : poste de travail — sommaire des séances à gauche, fiche de travail à droite (format fiche GMAO) */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --sunk:#f6f8fa; --ink:#16232e; --muted:#566573; --line:#d3dbe2;
+  --accent:#0d5a78; --accent-ink:#ffffff; --mark:#f2b705; --mark-soft:#fdf1c7;
+  --ok:#1d7347; --ok-soft:#e3f3ea; --bad:#b0281f; --bad-soft:#fbe7e5;
+  --barA:#0d5a78; --barB:#6f9db1; --barC:#b8cdd7; --curve:#c2410c;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:5;background:var(--accent);color:var(--accent-ink);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.45rem;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:.72rem;letter-spacing:.08em;opacity:.85}
+.topbar .sp{flex:1}
+.chip{font-size:.85rem;font-weight:600;background:color-mix(in srgb,var(--accent-ink) 14%,transparent);border-radius:4px;padding:4px 10px;white-space:nowrap}
+.chip.note{background:var(--mark);color:#1d1600}
+.navbtn{display:none}
+#zone-eleve{max-width:1240px;margin:12px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+nav.side{align-self:start;position:sticky;top:74px}
+.seance{margin-bottom:18px}
+.seance h3{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between}
+.navlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.navlist button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;
+  padding:9px 10px;border-radius:6px;font-size:.95rem;color:var(--ink);min-height:40px}
+.navlist button:hover{background:var(--surface)}
+.navlist button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.navlist button[aria-current="page"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+.navlist .st{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700}
+.navlist .st.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.navlist .st.lock{border-style:dashed}
+.navlist .pts{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.sidebox{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:.85rem;color:var(--muted);background:var(--sunk)}
+main{min-width:0}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px clamp(16px,4vw,40px);}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 14px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,4.5vw,2.8rem);line-height:1.05;margin:.25em 0 .4em;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.55rem;margin:1.6em 0 .5em;text-wrap:balance;letter-spacing:.01em}
+h2.ex{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-top:3px solid var(--ink);padding-top:14px}
+h2.ex .tag{font-family:var(--f-mono);font-size:.78rem;font-weight:600;background:var(--mark);color:#1d1600;padding:2px 8px;border-radius:3px;letter-spacing:.03em}
+h2.ex .score{margin-left:auto;font-family:var(--f-mono);font-size:.95rem;color:var(--ok)}
+h3{font-size:1.1rem;margin:1.3em 0 .4em}
+p,li{max-width:70ch}
+.lead{font-size:1.12rem;color:var(--ink)}
+.mark{background:linear-gradient(transparent 55%,var(--mark-soft) 55%);font-weight:600}
+.note{border-left:4px solid var(--mark);background:var(--mark-soft);padding:10px 14px;border-radius:0 6px 6px 0;max-width:72ch}
+.note.info{border-color:var(--accent);background:var(--sunk)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px;max-width:72ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:1.2rem;width:30px;height:30px;border-radius:4px;background:var(--ink);color:var(--surface);display:grid;place-items:center}
+.formula{font-family:var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:inline-block;margin:4px 0;font-size:.95rem}
+.tbl-wrap{overflow-x:auto;margin:10px 0;max-width:100%}
+table{border-collapse:collapse;font-size:.92rem;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:middle}
+th{background:var(--sunk);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.88rem}
+tr.tot td{font-weight:700;background:var(--sunk)}
+.gmao td{font-size:.86rem}
+.gmao td:first-child{font-family:var(--f-mono);color:var(--muted)}
+.fld{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.in,select.in,textarea.in{font:inherit;font-family:var(--f-mono);font-size:.92rem;padding:7px 8px;border:1.5px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);max-width:100%;min-height:38px}
+select.in{font-family:var(--f-body)}
+textarea.in{width:100%;font-family:var(--f-body);min-height:120px;line-height:1.5}
+.in:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.in:disabled{opacity:1;background:var(--sunk);color:var(--ink)}
+.is-ok .in{border-color:var(--ok);background:var(--ok-soft)}
+.is-bad .in{border-color:var(--bad);background:var(--bad-soft)}
+.tick{color:var(--ok);font-weight:700}
+.exp{color:var(--bad);font-size:.8rem;font-weight:600;font-family:var(--f-body)}
+fieldset.q{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;max-width:74ch}
+fieldset.q legend{font-weight:700;padding:0 6px}
+fieldset.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-radius:5px;cursor:pointer}
+fieldset.q label:hover{background:var(--sunk)}
+fieldset.q input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px}
+fieldset.q.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+fieldset.q.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.qfb{font-size:.85rem;margin-top:4px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{font:inherit;font-weight:700;padding:10px 18px;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.warn{background:var(--mark);border-color:var(--mark);color:#1d1600}
+.btn:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.locked-msg{font-size:.9rem;color:var(--ok);font-weight:600}
+.hint{margin:10px 0;max-width:72ch}
+.hint summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+.hint div{padding:8px 12px;border-left:3px solid var(--accent);margin-top:6px;background:var(--sunk);border-radius:0 6px 6px 0}
+.chart{width:100%;max-width:680px;height:auto;display:block;margin:10px 0;color:var(--ink)}
+.chart text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+.chart .ax{stroke:var(--muted);stroke-width:1}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .bA{fill:var(--barA)} .chart .bB{fill:var(--barB)} .chart .bC{fill:var(--barC)}
+.chart .cv{fill:none;stroke:var(--curve);stroke-width:2.5}
+.chart .pt{fill:var(--curve)}
+.chart .ref{stroke:var(--mark);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .sm{font-size:11px;fill:var(--muted)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 18px;margin:10px 0}
+.sliders label{display:grid;gap:2px;font-size:.88rem}
+.sliders input[type=range]{width:100%;accent-color:var(--curve);min-height:32px}
+.sliders .v{font-family:var(--f-mono);font-weight:600}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--sunk)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bignote{font-family:var(--f-display);font-weight:700;font-size:3.4rem;line-height:1}
+.bignote small{font-size:1.4rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.qline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;max-width:none;margin:10px 0}
+.qline .qlab{flex:0 1 auto}
+.qbox{margin:14px 0;max-width:76ch}.qbox .qlab{margin:0 0 6px;font-weight:600}
+.eyebrow .ok{color:var(--ok);font-weight:700}
+h2{border-top:1px solid var(--line);padding-top:12px}
+td .fld select.in{max-width:26ch}
+.hist{margin:12px 0}.hist summary{cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0}
+.small{font-size:.88rem}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{position:static;display:none}
+  nav.side.open{display:block}
+  .navbtn{display:inline-block;font:inherit;font-weight:700;background:var(--accent-ink);color:var(--accent);border:0;border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Carnet de projet<small>Titre pro TMI · Projet d'amélioration · CP 9 et CP 10</small></div>
+  <button class="navbtn" id="navbtn" aria-controls="side" aria-expanded="false">Sommaire</button>
+  <span class="sp"></span>
+  <span class="chip note" id="noteChip" hidden></span>
+</header>
+<div id="zone-eleve"></div>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Sommaire"></nav>
+  <main id="main"></main>
+</div>
+
+<script src="https://reyjulien6-hash.github.io/activites/eleve.js"></script>  <!-- version GitHub (adresse complète : marche depuis tous les dossiers) -->
+<script>
+/* =====================================================================
+ *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
+ *  Version 1.1 (option entete : en-tête de la fiche, par défaut « Bac Pro MSPC · Fiche d'évaluation »)
+ *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
+ *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
+ *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
+ *  - travail en binôme / trinôme (option groupe)
+ *  - code professeur (MSMA) vérifié dans la page, jamais écrit en clair
+ *  - mode hors connexion : nom saisi à la main, sauvegarde et rendu par fichier
+ *  Utilisation : voir la compétence « activite-eleve-individuelle » ou « activite-eleve-groupe ».
+ * ===================================================================== */
+(function () {
+  "use strict";
+  if (window.Eleve) return;
+
+  /* ---------- Réglages communs à toutes les activités ---------- */
+  var DEPOT_URL = "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec";
+  var PROF = { salt: "3a293ecd13044548eec5e6ec059e148b", iter: 150000, hash: "fdf9dc3a2f7906cd8eca236796e3e128e5f9cf93589dcb8774862185195799b4" }; // MSMA
+  var PROF_MIN = 15; // minutes de déverrouillage
+  var REFERENTIEL = {
+    "C1.1": "Analyser l'organisation fonctionnelle, structurelle et temporelle d'un système",
+    "C1.2": "Identifier et caractériser la chaîne d'énergie",
+    "C1.3": "Identifier et caractériser la chaîne d'information",
+    "C1.4": "Préparer son intervention de maintenance",
+    "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
+    "C1.6": "Participer à la mise en œuvre d'un plan de prévention",
+    "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
+    "C2.1": "Exécuter des opérations de surveillance et d'inspection",
+    "C2.2": "Réaliser des opérations de maintenance préventive",
+    "C3.1": "Diagnostiquer les pannes",
+    "C3.2": "Réaliser des opérations de maintenance corrective",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral"
+  };
+  var NIVEAUX = [
+    { min: 0.8, code: "4", lab: "Très bonne maîtrise", col: "#0a7a2f" },
+    { min: 0.6, code: "3", lab: "Maîtrise satisfaisante", col: "#4cbb5a" },
+    { min: 0.4, code: "2", lab: "Maîtrise fragile", col: "#f5d000" },
+    { min: 0, code: "1", lab: "Maîtrise insuffisante", col: "#e53225" }
+  ];
+  var STATUTS = { A: { code: "A", lab: "Absent", col: "#1aa3e8" }, D: { code: "D", lab: "Dispensé", col: "#1aa3e8" } };
+  var AUCUNE = { code: "0", lab: "Aucune évaluation", col: "#cdd6de" };
+
+  /* ---------- Petits outils ---------- */
+  var SESS = "eleve-sess", PROFK = "eleve-prof";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function jget(st, k) { try { return JSON.parse(st.getItem(k)); } catch (e) { return null; } }
+  function jset(st, k, v) { try { v == null ? st.removeItem(k) : st.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function fmt(x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function propre(s) { return String(s || "").trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-"); }
+  function nomFichier(e, act) { return [propre(String(e.nom).toUpperCase()), propre(e.prenom), propre(e.classe), propre(act)].join("_") + ".html"; }
+  /* « MBAPTE KOUAKOU Julien » → nom « MBAPTE KOUAKOU », prénom « Julien » */
+  function decoupe(full) {
+    var t = String(full || "").trim().split(/\s+/).filter(Boolean), i = 0;
+    while (i < t.length && t[i] === t[i].toUpperCase() && /\p{L}/u.test(t[i])) i++;
+    if (i === 0) i = 1; if (i >= t.length && t.length > 1) i = t.length - 1;
+    return { nom: t.slice(0, i).join(" "), prenom: t.slice(i).join(" ") };
+  }
+  function b64(str) { var u = new TextEncoder().encode(str), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+  function telecharger(nom, texte, type) {
+    try { var u = URL.createObjectURL(new Blob([texte], { type: type || "text/html" })), a = document.createElement("a");
+      a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); return true; }
+    catch (e) { return false; }
+  }
+  async function appel(corps) {
+    var r;
+    try { r = await fetch(DEPOT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), redirect: "follow" }); }
+    catch (e) { throw new Error("Pas de connexion avec le Drive du professeur : vérifiez l'accès à Internet."); }
+    var j = null; try { j = await r.json(); } catch (e) { }
+    if (!j) throw new Error("Réponse illisible du dépôt : réessayez dans un instant.");
+    if (!j.ok) throw new Error(String(j.erreur || "Demande refusée."));
+    return j;
+  }
+  function niveauDe(taux) { if (taux == null) return AUCUNE; var p = Math.round(taux * 100); for (var i = 0; i < NIVEAUX.length; i++) if (p >= Math.round(NIVEAUX[i].min * 100)) return NIVEAUX[i]; return AUCUNE; }
+
+  /* ---------- Code professeur ---------- */
+  async function hashPw(pw) {
+    var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+    var b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(PROF.salt), iterations: PROF.iter, hash: "SHA-256" }, k, 256);
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  }
+  function profActif() { var t = jget(sessionStorage, PROFK); return !!t && Date.now() - t < PROF_MIN * 60000; }
+
+  /* ---------- État du module ---------- */
+  var C = null;            // configuration de l'activité
+  var S = null;            // session : {code, nomComplet, classe, sousDossiers} | {horsLigne:true, ...}
+  var membres = [];        // groupe : [{nom, prenom, classe, nomComplet}] (élève connecté inclus, en premier)
+  var codes = {};          // nomComplet → code, en mémoire seulement (jamais enregistrés)
+  var sale = false, enCours = false, dernier = null, erreur = "", timer = null;
+
+  function cleLocale() { return "eleve:" + C.activite; }
+  function proprietaire() { return S ? (S.classe + "|" + S.nomComplet) : ""; }
+  function moi() { if (!S) return null; var d = decoupe(S.nomComplet); return { nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: S.nomComplet }; }
+  function paquet() { return { app: "eleve", v: 1, activite: C.activite, date: new Date().toISOString(), membres: membres.map(function (m) { return m.nomComplet; }), etat: C.etat() }; }
+  function ecrireLocal() { jset(localStorage, cleLocale(), { owner: proprietaire(), mtime: Date.now(), paquet: paquet() }); }
+  function appliquer(p) {
+    if (!p || !p.etat) return;
+    if (C.groupe && Array.isArray(p.membres) && S) {
+      membres = [moi()];
+      p.membres.forEach(function (n) { if (n !== S.nomComplet) { var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: S.classe, nomComplet: n }); } });
+    }
+    try { C.restaurer(p.etat); } catch (e) { console.error(e); }
+  }
+  async function sauver(force) {
+    if (!S || S.horsLigne || enCours) return false;
+    if (!sale && !force) return true;
+    enCours = true; var avant = sale; sale = false; barre();
+    var contenu = JSON.stringify(paquet()), cibles = [S.code];
+    if (C.groupe) Object.keys(codes).forEach(function (n) { if (codes[n] !== S.code) cibles.push(codes[n]); });
+    try {
+      for (var i = 0; i < cibles.length; i++) await appel({ action: "sauver", code: cibles[i], fichier: C.activite, contenu: contenu });
+      dernier = new Date(); erreur = ""; enCours = false; barre(); return true;
+    } catch (e) { sale = sale || avant; erreur = e.message; enCours = false; barre(); return false; }
+  }
+
+  async function connexion(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    var j = await appel({ action: "connexion", code: code });
+    S = { code: code, nomComplet: String(j.nom || ""), classe: String(j.classe || ""), sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers.map(String) : [] };
+    codes = {}; codes[S.nomComplet] = code; membres = [moi()];
+    var cloud = null;
+    try { var r = await appel({ action: "charger", code: code, fichier: C.activite }); if (r.contenu) { var p = JSON.parse(r.contenu); if (p && p.etat) cloud = { p: p, t: Date.parse(p.date || r.date) || 0 }; } } catch (e) { }
+    var loc = jget(localStorage, cleLocale());
+    var garderLocal = loc && loc.owner === proprietaire() && (!cloud || loc.mtime > cloud.t);
+    if (garderLocal) { appliquer(loc.paquet); sale = !cloud || loc.mtime > cloud.t; }
+    else { if (loc) jset(localStorage, cleLocale(), null); if (cloud) appliquer(cloud.p); else { try { C.restaurer(null); } catch (e) { } } sale = false; }
+    dernier = cloud ? new Date(cloud.t) : null;
+    jset(sessionStorage, SESS, { code: code, nomComplet: S.nomComplet, classe: S.classe, sousDossiers: S.sousDossiers });
+    ecrireLocal(); barre(); notifier();
+    if (sale) sauver();
+    return { repris: !!cloud && !garderLocal };
+  }
+  async function deconnexion() {
+    if (S && !S.horsLigne) {
+      var ok = await sauver(true);
+      if (!ok && !(await confirmer("Le travail n'a pas pu être enregistré dans le Drive. Quitter quand même ? Il restera seulement sur ce poste."))) return;
+      jset(localStorage, cleLocale(), null);
+    }
+    jset(sessionStorage, SESS, null); jset(sessionStorage, PROFK, null);
+    S = null; membres = []; codes = {}; sale = false;
+    try { C.restaurer(null); } catch (e) { }
+    barre(); notifier(); fenetreConnexion();
+  }
+  function notifier() { try { if (C.identiteChange) C.identiteChange(api.identite()); } catch (e) { console.error(e); } }
+
+  /* ---------- Groupe ---------- */
+  async function ajouterMembre(code) {
+    code = String(code || "").toUpperCase().replace(/\s+/g, "");
+    if (Object.keys(codes).some(function (n) { return codes[n] === code; })) throw new Error("Cet élève fait déjà partie du groupe.");
+    var max = (C.groupe && C.groupe.max) || 3;
+    if (membres.length >= max) throw new Error("Le groupe est complet (" + max + " élèves au plus).");
+    var j = await appel({ action: "connexion", code: code });
+    var n = String(j.nom || ""), cl = String(j.classe || "");
+    if (cl !== S.classe) throw new Error("Ce coéquipier est en " + cl + " : les groupes se font dans la même classe (" + S.classe + ").");
+    codes[n] = code;
+    if (membres.some(function (m) { return m.nomComplet === n; })) { barre(); return; }
+    var d = decoupe(n); membres.push({ nom: d.nom, prenom: d.prenom, classe: cl, nomComplet: n });
+    // la sauvegarde va aussi dans l'espace du coéquipier (uniquement tant que la page est ouverte)
+    sale = true; ecrireLocal(); barre(); notifier(); sauver();
+  }
+
+  /* ---------- Fiche A4 ---------- */
+  function ficheHTML(d) {
+    // d : {activite, titre, eleve:{nom,prenom,classe}, groupe:[noms], parties:[{lab,note,max,detail,C}], sur20, appreciation, ajust:{note,motif}, html, provisoire}
+    var parts = d.parties || [], tot = 0, max = 0, encours = false;
+    parts.forEach(function (p) { if (p.note == null) encours = true; else tot += +p.note; max += +p.max; });
+    var note = d.sur20 && max ? r2(tot * 20 / max) : r2(tot), sur = d.sur20 ? 20 : max;
+    if (d.ajust && d.ajust.note != null && d.ajust.note !== "") note = r2(+d.ajust.note);
+    var codesC = []; parts.forEach(function (p) { (p.C || []).forEach(function (c) { if (codesC.indexOf(c) < 0) codesC.push(c); }); }); codesC.sort();
+    var comp = codesC.map(function (c) {
+      var ps = parts.filter(function (p) { return (p.C || []).indexOf(c) >= 0 && p.note != null; }), W = 0, N = 0;
+      ps.forEach(function (p) { W += +p.max; N += +p.note; });
+      var st = d.statuts && d.statuts[c] && STATUTS[d.statuts[c]], taux = W ? N / W : null;
+      return { c: c, lab: (C && C.referentiel && C.referentiel[c]) || REFERENTIEL[c] || "", taux: taux, niv: st || niveauDe(taux), statut: !!st };
+    });
+    var e = d.eleve || {}, grp = (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); });
+    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(nomFichier(e, d.activite).replace(/\.html$/, "")) + '</title><style>' +
+      '@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:10.5px/1.35 Arial,Helvetica,sans-serif;color:#18222d;margin:0;background:#e9eef2}' +
+      '.page{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:9mm;box-shadow:0 2px 10px rgba(0,0,0,.12)}.bar{max-width:210mm;margin:12px auto 0;text-align:right}' +
+      '.bar button{font:600 14px Arial,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid #0b5cad;background:#0b5cad;color:#fff;cursor:pointer}' +
+      'header{display:flex;gap:10px;border-bottom:2px solid #18222d;padding-bottom:6px;margin-bottom:6px}header .id{flex:1}h1{font-size:16px;margin:0 0 2px}.k{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5a6878}' +
+      '.idt{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;margin-top:5px;font-size:11px}.idt b{font-weight:400;color:#5a6878}.idt span{font-weight:700;border-bottom:1px dotted #9aa8b5}' +
+      '.note{min-width:40mm;border:2.5px solid #0b5cad;border-radius:8px;text-align:center;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;color:#0b5cad}.note .l{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.note .v{font-size:34px;font-weight:800;line-height:1.05}.note .v small{font-size:15px}.note .s{font-size:8.5px;color:#5a6878}' +
+      'h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:7px 0 3px;color:#0b5cad}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd6de;padding:2.5px 5px;text-align:left;vertical-align:top}th{background:#eef2f5;font-size:9.5px}' +
+      'td.n{text-align:center;white-space:nowrap;font-weight:700;font-size:12px;width:16mm}td.c{font-size:9px;color:#3c4a57;width:22mm}ul{margin:0;padding-left:12px;font-size:9px;color:#3c4a57}tr.t td{background:#eef4fb;font-weight:800;font-size:12px}' +
+      '.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}.box{border:1px solid #cdd6de;border-radius:4px;padding:4px 6px;min-height:13mm}.foot{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-top:6px}' +
+      '.leg{font-size:8px;color:#5a6878;margin-top:3px}.grp{background:#f3f0fb;border:1px solid #c9c0ea;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}.adj{background:#fff6d6;border:1px solid #e6c84a;padding:3px 8px;border-radius:4px;margin:4px 0;font-size:10px}img{max-width:100%}' +
+      '@media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}</style></head><body>' +
+      '<div class="bar"><button type="button" onclick="window.print()">Imprimer</button></div><div class="page" id="pg">' +
+      '<header><div class="id"><div class="k">' + esc((C && C.entete) || "Bac Pro MSPC · Fiche d'évaluation") + '</div><h1>' + esc(d.titre || d.activite) + '</h1><div class="idt"><b>Nom</b><span>' + esc(String(e.nom || "").toUpperCase()) + '</span><b>Prénom</b><span>' + esc(e.prenom) + '</span><b>Classe</b><span>' + esc(e.classe) + '</span><b>Date</b><span>' + new Date().toLocaleDateString("fr-FR") + '</span></div></div>' +
+      '<div class="note"><div class="l">Note</div><div class="v">' + (encours && !(d.ajust && d.ajust.note != null && d.ajust.note !== "") ? "…" : fmt(note)) + '<small>/' + sur + '</small></div>' + (encours ? '<div class="s">provisoire</div>' : "") + '</div></header>' +
+      (grp.length ? '<div class="grp">Travail réalisé en ' + (grp.length === 1 ? "binôme" : "trinôme") + ' avec ' + esc(grp.join(" et ")) + '.</div>' : "") +
+      (d.ajust && (d.ajust.note != null && d.ajust.note !== "" || d.ajust.motif) ? '<div class="adj">Ajustement du professeur' + (d.ajust.note != null && d.ajust.note !== "" ? " : note fixée à " + fmt(+d.ajust.note) + " / " + sur : "") + (d.ajust.motif ? " — " + esc(d.ajust.motif) : "") + '.</div>' : "") +
+      '<h2>Notes par partie</h2><table><tr><th>Partie</th><th>Note</th><th>Détail</th><th>Compétences</th></tr>' +
+      parts.map(function (p, i) { return '<tr><td><b>' + (i + 1) + ". " + esc(p.lab) + '</b></td><td class="n">' + (p.note == null ? "…" : fmt(+p.note)) + " / " + p.max + '</td><td><ul>' + (p.detail || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></td><td class="c">' + esc((p.C || []).join(", ")) + '</td></tr>'; }).join("") +
+      '<tr class="t"><td>Total</td><td class="n">' + fmt(r2(tot)) + " / " + max + '</td><td colspan="2">' + (d.sur20 && max !== 20 ? '<span style="font-weight:400;font-size:9.5px">ramené sur 20 : ' + fmt(r2(tot * 20 / (max || 1))) + '</span>' : "") + '</td></tr></table>' +
+      (comp.length ? '<h2>Évaluation des compétences</h2><table><tr><th style="width:12mm">Code</th><th>Compétence</th><th style="width:16mm">Réussite</th><th style="width:48mm">Niveau</th></tr>' +
+        comp.map(function (r) { return '<tr><td><b>' + r.c + '</b></td><td>' + esc(r.lab) + '</td><td class="n" style="font-size:10.5px">' + (r.taux == null || r.statut ? "—" : Math.round(r.taux * 100) + " %") + '</td><td><i class="dot" style="background:' + r.niv.col + '"></i><b>' + r.niv.code + " – " + r.niv.lab + '</b></td></tr>'; }).join("") +
+        '</table><div class="leg">4 Très bonne maîtrise (≥ 80 %) · 3 Maîtrise satisfaisante (60–79 %) · 2 Maîtrise fragile (40–59 %) · 1 Maîtrise insuffisante (&lt; 40 %) · A Absent · D Dispensé · 0 Aucune évaluation</div>' : "") +
+      (d.html || "") +
+      '<div class="foot"><div><h2>Appréciation</h2><div class="box">' + esc(d.appreciation || "") + '</div></div><div><h2>Visa de l\'enseignant</h2><div class="box"></div></div></div></div>' +
+      '<script>(function(){var p=document.getElementById("pg");addEventListener("beforeprint",function(){p.style.zoom="";var h=(297-18)*96/25.4,r=p.scrollHeight/h;if(r>1)p.style.zoom=String(Math.floor(100/r)/100);});addEventListener("afterprint",function(){p.style.zoom="";});})();<\/script>' +
+      (d.donnees ? '<script type="application/json" id="eleve-fiche">' + JSON.stringify(d.donnees).replace(/</g, "\\u003c") + '<\/script>' : "") +
+      '</body></html>';
+  }
+
+  /* ---------- Interface : styles ---------- */
+  function styles() {
+    if (document.getElementById("eleve-css")) return;
+    var s = document.createElement("style"); s.id = "eleve-css";
+    s.textContent = '.ev-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px max(2vw,12px);background:#f3f0fb;border-bottom:1px solid #c9c0ea;font:15px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-bar .ev-who{margin-right:auto}.ev-bar .ev-st{font-size:13px;color:#5a6878}.ev-bar .ev-st.ko{color:#c3352d;font-weight:600}' +
+      '.ev-b{font:600 14px system-ui,"Segoe UI",Arial,sans-serif;min-height:40px;padding:7px 13px;border-radius:7px;border:1px solid #b9b1dc;background:#fff;color:#18222d;cursor:pointer}.ev-b:disabled{opacity:.55;cursor:default}' +
+      '.ev-b.p{background:#5b4bb5;border-color:#5b4bb5;color:#fff}.ev-l{background:none;border:0;color:#5b4bb5;text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0}' +
+      '.ev-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#18222d}' +
+      '.ev-card{background:#fff;border-radius:12px;max-width:500px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}' +
+      '.ev-card h2{margin:0 0 8px;font-size:22px;line-height:1.15}.ev-card p{margin:0 0 10px}.ev-card label{display:block;font-weight:600;font-size:14px;margin-top:6px}' +
+      '.ev-row{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}.ev-in{flex:1;min-width:0;font:18px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:2px solid #5b4bb5;border-radius:8px;min-height:44px}' +
+      '.ev-tx{width:100%;font:16px system-ui,Arial,sans-serif;padding:8px 10px;border:1px solid #b9b1dc;border-radius:8px;min-height:42px}' +
+      '.ev-msg{color:#c3352d;font-weight:600;min-height:1.3em;margin:6px 0 0;font-size:14px}.ev-ok{color:#23804f;font-weight:600}.ev-list{margin:6px 0;padding:0;list-style:none}.ev-list li{padding:6px 0;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
+      '.ev-sm{font-size:13px;color:#5a6878}@media(prefers-color-scheme:dark){.ev-bar{background:#221d3a;border-color:#3d3566;color:#e6e2f5}.ev-bar .ev-st{color:#a9a3c4}.ev-b{background:#1a1730;color:#e6e2f5;border-color:#4a4180}.ev-card{background:#1a1d24;color:#e6e8ee}.ev-in,.ev-tx{background:#12141a;color:#e6e8ee}.ev-sm{color:#a0a6b3}}';
+    document.head.appendChild(s);
+  }
+  function fenetre(html) {
+    var ov = document.createElement("div"); ov.className = "ev-ov"; ov.innerHTML = '<div class="ev-card" role="dialog" aria-modal="true">' + html + "</div>";
+    document.body.appendChild(ov); return ov;
+  }
+  function confirmer(texte) {
+    return new Promise(function (res) {
+      var ov = fenetre("<p>" + esc(texte) + '</p><div class="ev-row"><button class="ev-b p" data-r="1">Oui</button><button class="ev-b" data-r="0">Non</button></div>');
+      ov.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) { ov.remove(); res(b.dataset.r === "1"); } });
+    });
+  }
+
+  /* ---------- Interface : bandeau ---------- */
+  var BAR = null;
+  function barre() {
+    if (!C) return;
+    if (!BAR) { BAR = document.createElement("div"); BAR.className = "ev-bar"; BAR.setAttribute("role", "region"); BAR.setAttribute("aria-label", "Élève");
+      var h = C.barre ? (typeof C.barre === "string" ? document.querySelector(C.barre) : C.barre) : null;
+      if (h) h.appendChild(BAR); else document.body.insertBefore(BAR, document.body.firstChild); }
+    if (!S) { BAR.innerHTML = '<span class="ev-who">' + esc(C.titre || C.activite) + '</span><button class="ev-b p" data-a="login">Se connecter avec mon code</button>'; return; }
+    var noms = membres.map(function (m) { return m.prenom + " " + m.nom; });
+    var who = S.horsLigne ? "Hors connexion · " + esc(noms.join(", ")) + " · " + esc(S.classe)
+      : (C.groupe && membres.length > 1 ? "Groupe : <b>" + esc(noms.join(" · ")) + "</b> · " + esc(S.classe) : "Bonjour <b>" + esc(noms[0]) + "</b> · " + esc(S.classe));
+    var st = S.horsLigne ? "Travail gardé sur ce poste" : enCours ? "Enregistrement…" : erreur ? "Non enregistré : " + esc(erreur) : sale ? "Modifications en attente d'enregistrement" : dernier ? "Enregistré dans le Drive à " + dernier.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "Connecté";
+    var max = (C.groupe && C.groupe.max) || 3;
+    BAR.innerHTML = '<span class="ev-who">' + who + '</span><span class="ev-st' + (erreur && !S.horsLigne ? " ko" : "") + '" role="status">' + st + "</span>" +
+      (C.groupe && !S.horsLigne && membres.length < max ? '<button class="ev-b" data-a="add">Ajouter un coéquipier</button>' : "") +
+      (C.groupe && membres.length > 1 ? '<button class="ev-b" data-a="adj">Ajuster (professeur)</button>' : "") +
+      (S.horsLigne ? '<button class="ev-b" data-a="file-save">Enregistrer dans un fichier</button><label class="ev-b" style="display:inline-flex;align-items:center">Reprendre un fichier<input type="file" accept=".json" data-a="file-load" hidden></label>'
+        : '<button class="ev-b" data-a="save"' + (enCours ? " disabled" : "") + ">Enregistrer maintenant</button>") +
+      '<button class="ev-b p" data-a="rendre">Rendre mon travail</button><button class="ev-b" data-a="out">' + (S.horsLigne ? "Quitter" : "Changer d'élève") + "</button>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ev-bar [data-a]"); if (!b || !C) return;
+    var a = b.dataset.a;
+    if (a === "login") fenetreConnexion(true);
+    else if (a === "save") sauver(true);
+    else if (a === "out") deconnexion();
+    else if (a === "add") fenetreAjout();
+    else if (a === "adj") fenetreAjust();
+    else if (a === "rendre") fenetreRendre();
+    else if (a === "file-save") { var n = membres[0] || {}; telecharger(propre(n.nom) + "_" + propre(n.prenom) + "_" + propre(C.activite) + "_sauvegarde.json", JSON.stringify(paquet()), "application/json"); }
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches('.ev-bar [data-a="file-load"]')) return;
+    var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    var fr = new FileReader(); fr.onload = function () { try { var p = JSON.parse(fr.result); if (p.activite !== C.activite) throw 0; appliquer(p); ecrireLocal(); barre(); } catch (x) { fenetre('<p>Ce fichier n\'est pas une sauvegarde de cette activité.</p><button class="ev-b p" onclick="this.closest(\'.ev-ov\').remove()">Fermer</button>'); } };
+    fr.readAsText(f);
+  });
+
+  /* ---------- Interface : fenêtres ---------- */
+  function fenetreConnexion(manuel) {
+    var ov = fenetre('<h2>' + esc(C.titre || C.activite) + '</h2><p>Identifiez-vous avec votre <b>code de dépôt</b> : celui de la page de dépôt des travaux. Votre travail sera enregistré et vous le retrouverez sur n\'importe quel poste.</p>' +
+      '<form data-f="1"><label for="ev-code">Code de dépôt</label><div class="ev-row"><input class="ev-in" id="ev-code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="••••••" required><button class="ev-b p" type="submit">Se connecter</button></div></form>' +
+      '<p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">' + (manuel ? "Annuler" : "Travailler sans connexion (nom saisi à la main, travail gardé sur ce poste)") + "</button>");
+    var inp = ov.querySelector("#ev-code"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); if (!manuel) fenetreHorsLigne(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Connexion…"; msg.textContent = "";
+      try { await connexion(inp.value); ov.remove(); }
+      catch (err) { msg.textContent = err.message; b.disabled = false; b.textContent = "Se connecter"; inp.select(); }
+    };
+  }
+  function fenetreHorsLigne() {
+    var max = C.groupe ? ((C.groupe.max) || 3) : 1, champs = "";
+    for (var i = 0; i < max; i++) champs += '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend class="ev-sm">' + (i === 0 ? "Élève" : "Coéquipier " + i + " (facultatif)") + '</legend><label>Nom<input class="ev-tx" data-n="' + i + '" data-k="nom"' + (i === 0 ? " required" : "") + '></label><label>Prénom<input class="ev-tx" data-n="' + i + '" data-k="prenom"' + (i === 0 ? " required" : "") + "></label></fieldset>";
+    var ov = fenetre('<h2>Travailler sans connexion</h2><p class="ev-sm">Le travail reste sur ce poste. Pour le rendre, téléchargez la fiche et déposez-la ensuite sur la page de dépôt des travaux.</p><form data-f="1">' + champs +
+      '<label>Classe<input class="ev-tx" id="ev-cl" required></label><div class="ev-row" style="margin-top:12px"><button class="ev-b p" type="submit">Commencer</button><button class="ev-b" type="button" data-x="1">Revenir à la connexion</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); fenetreConnexion(false); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var cl = ov.querySelector("#ev-cl").value.trim(); membres = [];
+      for (var i = 0; i < max; i++) { var n = ov.querySelector('[data-n="' + i + '"][data-k="nom"]').value.trim(), p = ov.querySelector('[data-n="' + i + '"][data-k="prenom"]').value.trim();
+        if (n || p) membres.push({ nom: n.toUpperCase(), prenom: p, classe: cl, nomComplet: (n.toUpperCase() + " " + p).trim() }); }
+      S = { horsLigne: true, nomComplet: membres[0].nomComplet, classe: cl, sousDossiers: [] };
+      var loc = jget(localStorage, cleLocale()); if (loc && loc.owner === proprietaire()) { var keep = membres.slice(); appliquer(loc.paquet); membres = keep; } else { try { C.restaurer(null); } catch (x) { } }
+      ov.remove(); ecrireLocal(); barre(); notifier();
+    };
+  }
+  function fenetreAjout() {
+    var ov = fenetre('<h2>Ajouter un coéquipier</h2><p>Le coéquipier tape lui-même <b>son code de dépôt</b>. Il reste masqué et n\'est pas conservé.</p><form><label for="ev-c2">Code du coéquipier</label><div class="ev-row"><input class="ev-in" id="ev-c2" type="password" autocomplete="off" maxlength="12" required><button class="ev-b p" type="submit">Ajouter</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Fermer</button>');
+    var inp = ov.querySelector("input"), msg = ov.querySelector(".ev-msg"); inp.focus();
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = async function (e) {
+      e.preventDefault(); var b = ov.querySelector("button[type=submit]"); b.disabled = true; msg.textContent = "";
+      try { await ajouterMembre(inp.value); ov.remove(); } catch (err) { msg.textContent = err.message; b.disabled = false; inp.select(); }
+    };
+  }
+  async function demanderProf() {
+    if (profActif()) return true;
+    return new Promise(function (res) {
+      var ov = fenetre('<h2>Code professeur</h2><form><div class="ev-row"><input class="ev-in" type="password" autocomplete="off" required style="text-transform:none"><button class="ev-b p" type="submit">Valider</button></div></form><p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">Annuler</button>');
+      var inp = ov.querySelector("input"); inp.focus();
+      ov.querySelector("[data-x]").onclick = function () { ov.remove(); res(false); };
+      ov.querySelector("form").onsubmit = async function (e) {
+        e.preventDefault(); var h = await hashPw(inp.value);
+        if (h === PROF.hash) { jset(sessionStorage, PROFK, Date.now()); ov.remove(); res(true); }
+        else { ov.querySelector(".ev-msg").textContent = "Code incorrect."; inp.select(); }
+      };
+    });
+  }
+  async function fenetreAjust() {
+    if (!(await demanderProf())) return;
+    var aj = ajust || {};
+    var ov = fenetre('<h2>Ajuster un membre du groupe</h2><p class="ev-sm">Laissez la note vide pour garder la note calculée. Le motif apparaît sur la fiche de l\'élève.</p><form>' +
+      membres.map(function (m, i) { var a = aj[m.nomComplet] || {}; return '<fieldset style="border:1px solid #ddd;border-radius:8px;margin:8px 0;padding:6px 10px"><legend><b>' + esc(m.prenom + " " + m.nom) + '</b></legend><label>Note fixée (sur ' + (C.sur20 ? 20 : "la note maximale") + ')<input class="ev-tx" data-i="' + i + '" data-k="note" inputmode="decimal" value="' + esc(a.note == null ? "" : a.note) + '"></label><label>Motif<input class="ev-tx" data-i="' + i + '" data-k="motif" value="' + esc(a.motif || "") + '" placeholder="ex. absent la moitié de la séance"></label></fieldset>'; }).join("") +
+      '<div class="ev-row"><button class="ev-b p" type="submit">Enregistrer</button><button class="ev-b" type="button" data-x="1">Annuler</button></div></form>');
+    ov.querySelector("[data-x]").onclick = function () { ov.remove(); };
+    ov.querySelector("form").onsubmit = function (e) {
+      e.preventDefault(); var res = {};
+      membres.forEach(function (m, i) { var n = ov.querySelector('[data-i="' + i + '"][data-k="note"]').value.trim().replace(",", "."), mo = ov.querySelector('[data-i="' + i + '"][data-k="motif"]').value.trim();
+        if (n !== "" || mo) res[m.nomComplet] = { note: n === "" || !isFinite(+n) ? null : +n, motif: mo }; });
+      ajust = res; ov.remove(); api.modifie();
+    };
+  }
+  var ajust = null; // ajustements en attente d'intégration dans l'état (lus par etatComplet)
+  async function fenetreRendre() {
+    var raison = ""; try { raison = C.peutRendre ? (C.peutRendre() || "") : ""; } catch (e) { raison = String(e.message || e); }
+    if (raison) { var o = fenetre("<h2>Pas encore</h2><p>" + esc(raison) + '</p><button class="ev-b p" data-x="1">Compris</button>'); o.querySelector("[data-x]").onclick = function () { o.remove(); }; return; }
+    if (S.horsLigne) {
+      var ok = membres.map(function (m) { return telecharger(nomFichier(m, C.activite), ficheDe(m), "text/html"); });
+      var o2 = fenetre("<h2>Fiches téléchargées</h2><p>" + membres.map(function (m) { return esc(nomFichier(m, C.activite)); }).join("<br>") + '</p><p class="ev-sm">Déposez-les sur la page de dépôt des travaux.</p><button class="ev-b p" data-x="1">Fermer</button>');
+      o2.querySelector("[data-x]").onclick = function () { o2.remove(); }; return;
+    }
+    await sauver(true);
+    var etat = membres.map(function (m) { return { m: m, code: codes[m.nomComplet] || null, res: null }; });
+    var ov = fenetre("");
+    function dessine() {
+      var sd = S.sousDossiers || [];
+      ov.firstChild.innerHTML = "<h2>Rendre le travail</h2>" + (membres.length > 1 ? '<p class="ev-sm">Chaque élève reçoit sa fiche dans son propre dossier. Les coéquipiers dont le code n\'est plus en mémoire le retapent ici.</p>' : "") +
+        (sd.length ? '<label for="ev-sd">Dossier</label><select id="ev-sd" class="ev-tx">' + sd.map(function (d) { return "<option>" + esc(d) + "</option>"; }).join("") + '<option value="">(dossier élève)</option></select>' : "") +
+        '<ul class="ev-list">' + etat.map(function (x, i) {
+          return "<li><b>" + esc(x.m.prenom + " " + x.m.nom) + '</b><span class="ev-sm">' + esc(nomFichier(x.m, C.activite)) + "</span>" +
+            (x.res === "ok" ? '<span class="ev-ok">✔ déposée</span>' : x.code ? (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : '<span class="ev-sm">prêt</span>') :
+              '<input class="ev-in" style="max-width:9em;font-size:16px" type="password" autocomplete="off" placeholder="son code" data-i="' + i + '">' + (x.res ? '<span class="ev-msg">' + esc(x.res) + "</span>" : "")) + "</li>";
+        }).join("") + "</ul>" +
+        '<div class="ev-row"><button class="ev-b p" data-go="1">' + (etat.some(function (x) { return x.res && x.res !== "ok"; }) ? "Réessayer" : "Déposer") + '</button><button class="ev-b" data-x="1">' + (etat.every(function (x) { return x.res === "ok"; }) ? "Fermer" : "Annuler") + "</button></div>";
+    }
+    dessine();
+    ov.addEventListener("click", async function (e) {
+      if (e.target.closest("[data-x]")) { ov.remove(); return; }
+      if (!e.target.closest("[data-go]")) return;
+      var sdSel = ov.querySelector("#ev-sd"), sd = sdSel ? sdSel.value : "";
+      ov.querySelectorAll("input[data-i]").forEach(function (i) { var x = etat[+i.dataset.i]; x.saisi = i.value.toUpperCase().replace(/\s+/g, ""); });
+      e.target.disabled = true; e.target.textContent = "Dépôt en cours…";
+      for (var i = 0; i < etat.length; i++) {
+        var x = etat[i]; if (x.res === "ok") continue;
+        try {
+          if (!x.code) {
+            if (!x.saisi) throw new Error("code manquant");
+            var j = await appel({ action: "connexion", code: x.saisi });
+            if (String(j.nom) !== x.m.nomComplet) throw new Error("ce code n'est pas celui de " + x.m.prenom + " " + x.m.nom);
+            x.code = x.saisi; codes[x.m.nomComplet] = x.saisi;
+          }
+          var corps = { action: "deposer", code: x.code, sousDossier: sd, nomFichier: nomFichier(x.m, C.activite), typeMime: "text/html", contenu: b64(ficheDe(x.m)), activite: C.activite, groupe: membres.length > 1 ? membres.map(function (m) { return m.nomComplet; }).join(" + ") : "" };
+          try { await appel(corps); } catch (err) { if (sd && /Sous-dossier introuvable/.test(err.message)) { corps.sousDossier = ""; await appel(corps); } else throw err; }
+          x.res = "ok";
+        } catch (err) { x.res = err.message; }
+      }
+      dessine();
+    });
+  }
+  function ficheDe(m) {
+    var aj = (ajust || {})[m.nomComplet] || null, el = { nom: m.nom, prenom: m.prenom, classe: m.classe };
+    var d = C.fiche({ eleve: el, groupe: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }), ajust: aj }) || {};
+    d.activite = C.activite; d.eleve = { nom: m.nom, prenom: m.prenom, classe: m.classe, nomComplet: m.prenom + " " + m.nom }; d.groupe = membres.map(function (x) { return x.prenom + " " + x.nom; });
+    if (d.sur20 == null) d.sur20 = !!C.sur20; d.ajust = aj; d.titre = d.titre || C.titre;
+    return ficheHTML(d);
+  }
+
+  /* ---------- API publique ---------- */
+  var api = {
+    version: "1.1",
+    init: function (cfg) {
+      C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
+      var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };
+      var restAct = C.restaurer; C.restaurer = function (e) { ajust = e && e.__ajust ? e.__ajust : null; return restAct(e); };
+      styles();
+      var go = function () {
+        var s = jget(sessionStorage, SESS), loc = jget(localStorage, cleLocale());
+        if (s && s.code) {
+          S = s; codes = {}; codes[s.nomComplet] = s.code; membres = [moi()];
+          if (loc && loc.owner === proprietaire()) appliquer(loc.paquet); else connexion(s.code).catch(function () { S = null; barre(); fenetreConnexion(false); });
+          barre(); notifier();
+        } else { barre(); fenetreConnexion(false); }
+        timer = setInterval(function () { if (sale) sauver(); }, 30000);
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && sale) sauver(); });
+        addEventListener("beforeunload", function (e) { if (S && !S.horsLigne && sale) { sauver(); e.preventDefault(); e.returnValue = ""; } });
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    },
+    /** À appeler à chaque changement du travail de l'élève. */
+    modifie: function () { if (!S) return; sale = !S.horsLigne; ecrireLocal(); barre(); },
+    /** Élève connecté et groupe : {connecte, horsLigne, nom, prenom, classe, membres:[{nom,prenom,classe}]} */
+    identite: function () { var m = membres[0] || {}; return { connecte: !!S && !S.horsLigne, horsLigne: !!(S && S.horsLigne), nom: m.nom || "", prenom: m.prenom || "", classe: (S && S.classe) || "", membres: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }) }; },
+    /** Code professeur (MSMA) : ouvre la fenêtre si besoin, renvoie true si déverrouillé (15 min). */
+    prof: { verifier: demanderProf, actif: profActif },
+    niveau: function (taux) { var n = niveauDe(taux); return { code: n.code, lab: n.lab, couleur: n.col }; },
+    referentiel: REFERENTIEL,
+    ficheHTML: function (d) { return ficheHTML(d); },
+    rendre: function () { if (S) fenetreRendre(); else fenetreConnexion(true); },
+    enregistrer: function () { return sauver(true); }
+  };
+  window.Eleve = api;
+})();
+</script>
+<script>
+/* =====================================================================
+   FICHES SUJET du carnet de projet TMI
+   Une entrée par sujet dans SUJETS. Le moteur (carnet.js) lit ces données.
+   Types de questions : mot (texte court comparé), num (nombre), qcm (boutons),
+   sel (liste), txt (justification rédigée, mots-clés), tab (tableau de questions)
+   Champs : id, t, lab, r, tol, o, kw (groupes de mots-clés), min, w (poids), c (compétence),
+            exp (réponse affichée après correction), unit, ph, aide
+   ===================================================================== */
+const SUJETS = {};
+
+SUJETS.r3 = {
+  id: "r3",
+  sys: "RAVOUX 326",
+  titre: "Fiabiliser la préhension des capsules",
+  resume: "Remplacer le convertisseur de vide TOR 8SP2 par un vacuostat numérique à deux sorties et ajouter un filtre de vide, pour réduire les arrêts « Défaut vide » du module 2.",
+  contexte: `Technicien de maintenance dans un laboratoire pharmaceutique, vous devez réduire les arrêts de la ligne RAVOUX 326 : au module 2, la ventouse qui saisit la capsule déclenche de plus en plus souvent le message « Défaut vide ». Le responsable maintenance attend une proposition d'amélioration argumentée et chiffrée.`,
+  docs: "Dossier élève, folios 07, 08, 09, 10 et 14 (d'origine et modifiés), corrigé, documentations constructeurs",
+
+  /* ---------- Étape 1 : historique et Pareto ---------- */
+  hist: {
+    mois: 6, periode: "mai à octobre 2026",
+    // [date, message ou symptôme, cause constatée, action, arrêt (min), type, cause de 2e niveau]
+    lignes: [
+      ["05/05","Défaut vide","Ventouse poreuse","Remplacement ventouse",35,"vide","vent"],
+      ["07/05","Défaut approvisionnement rampe","Vibration trop faible","Réglage du potentiomètre vibreur",20,"rampe"],
+      ["12/05","Défaut vide","Venturi et silencieux encrassés par la poussière de comprimés","Démontage et nettoyage venturi",40,"vide","ventu"],
+      ["15/05","Flacon rempli deux fois","Sensibilité de l'amplificateur de cellule dérivée","Réglage de l'amplificateur",30,"double"],
+      ["19/05","Défaut vide","Seuil du convertisseur de vide déréglé","Réglage du seuil",20,"vide","seuil"],
+      ["22/05","Palette non arrêtée au module 1","Détecteur présence palette desserré","Réglage et resserrage",20,"palette"],
+      ["27/05","Défaut vide","Ventouse usée (lèvre déchirée)","Remplacement ventouse",30,"vide","vent"],
+      ["02/06","Défaut convoyeur","Disjoncteur moteur déclenché, chaîne encrassée","Nettoyage chaîne, réarmement",20,"conv"],
+      ["05/06","Défaut approvisionnement rampe","Fourche optique rampe saturée encrassée","Nettoyage fourche optique",15,"rampe"],
+      ["10/06","Défaut vide","Ventouse poreuse","Remplacement ventouse",40,"vide","vent"],
+      ["13/06","Défaut comptage","Vérin haut de rampe décalé","Réglage position vérin",15,"comptage"],
+      ["17/06","Défaut vide","Venturi encrassé","Nettoyage venturi",35,"vide","ventu"],
+      ["20/06","Chute de pression, sifflement","Raccord instantané fuyard au module 1","Remplacement raccord",30,"fuite"],
+      ["24/06","Défaut vide","Tête de prise mal positionnée","Réglage position basse ventouse",15,"vide","tete"],
+      ["27/06","Défaut approvisionnement rampe","Vitesse de sole trop faible","Réglage vitesse sole sur IHM",25,"rampe"],
+      ["01/07","Défaut vide","Seuil du convertisseur de vide déréglé","Réglage du seuil",25,"vide","seuil"],
+      ["04/07","Flacon rempli deux fois","Cellule barrage désalignée","Réalignement émetteur/récepteur",35,"double"],
+      ["08/07","Défaut vide","Ventouse poreuse","Remplacement ventouse",35,"vide","vent"],
+      ["11/07","Défaut vide","Venturi encrassé","Nettoyage venturi",35,"vide","ventu"],
+      ["15/07","Palette non arrêtée au module 1","Palette posée à l'envers","Repositionnement, rappel opérateur",15,"palette"],
+      ["26/08","Défaut approvisionnement rampe","Comprimés bloqués dans la rampe","Nettoyage rampe",20,"rampe"],
+      ["28/08","Défaut vide","Ventouse usée","Remplacement ventouse",30,"vide","vent"],
+      ["02/09","Défaut convoyeur","Disjoncteur moteur déclenché, friction trop serrée","Réglage limiteur de couple",30,"conv"],
+      ["04/09","Défaut vide","Seuil du convertisseur de vide déréglé","Réglage du seuil",20,"vide","seuil"],
+      ["08/09","Balise rouge inopérante","Lampe HS","Remplacement lampe",15,"balise"],
+      ["10/09","Défaut vide","Venturi encrassé","Nettoyage venturi",30,"vide","ventu"],
+      ["14/09","Défaut approvisionnement rampe","Vibration trop faible","Réglage du potentiomètre vibreur",20,"rampe"],
+      ["16/09","Flacon rempli deux fois","Sensibilité de l'amplificateur de cellule dérivée","Réglage de l'amplificateur",25,"double"],
+      ["18/09","Défaut vide","Ventouse poreuse","Remplacement ventouse",35,"vide","vent"],
+      ["22/09","Défaut comptage","Vérin haut de rampe décalé","Réglage position vérin",15,"comptage"],
+      ["24/09","Défaut vide","Tête de prise mal positionnée","Réglage position basse ventouse",15,"vide","tete"],
+      ["29/09","Chute de pression, sifflement","Tube fendu au module 2","Remplacement tube",20,"fuite"],
+      ["01/10","Défaut vide","Venturi encrassé","Nettoyage venturi",35,"vide","ventu"],
+      ["06/10","Défaut approvisionnement rampe","Fourche optique rampe saturée encrassée","Nettoyage fourche optique",15,"rampe"],
+      ["08/10","Défaut vide","Seuil du convertisseur de vide déréglé","Réglage du seuil",25,"vide","seuil"],
+      ["13/10","Palette non arrêtée au module 2","Détecteur présence palette défectueux","Remplacement détecteur",25,"palette"],
+      ["15/10","Défaut convoyeur","Disjoncteur moteur déclenché","Réarmement, contrôle intensité",25,"conv"],
+      ["20/10","Défaut vide","Ventouse usée","Remplacement ventouse",40,"vide","vent"],
+      ["22/10","Défaut approvisionnement rampe","Vitesse de sole trop faible","Réglage vitesse sole sur IHM",25,"rampe"],
+      ["27/10","Flacon rempli deux fois","Cellule barrage désalignée","Réalignement émetteur/récepteur",30,"double"]
+    ],
+    types: { vide:"Défaut vide", rampe:"Défaut approvisionnement rampe", double:"Flacon rempli deux fois", conv:"Défaut convoyeur",
+             palette:"Palette non arrêtée", fuite:"Fuite pneumatique", comptage:"Défaut comptage", balise:"Lampe balise HS" },
+    courts: { vide:"Vide", rampe:"Rampe", double:"Double rempl.", conv:"Convoyeur", palette:"Palette", fuite:"Fuite pneu.", comptage:"Comptage", balise:"Balise" },
+    ordre: ["vide","rampe","double","conv","palette","fuite","comptage","balise"],
+    consigne: "Regroupez les interventions par <strong>type de défaillance</strong> (les deux messages « Palette non arrêtée » forment un seul type, « Chute de pression, sifflement » est une fuite pneumatique).",
+    seuils: { A:[50,60], B:[85,91], texte:"A jusqu'à environ 50 à 60 %, B jusqu'à 85 à 90 %, C au-delà" },
+    bandeA: [48,58],
+    n2: {
+      type: "vide",
+      critere: "cause constatée",
+      causes: { vent:"Ventouse poreuse ou usée", ventu:"Venturi et silencieux encrassés", seuil:"Seuil du convertisseur déréglé", tete:"Tête de prise mal positionnée" },
+      ordre: ["vent","ventu","seuil","tete"],
+      actions: { vent:"Surveiller le niveau de vide pour remplacer la ventouse avant la panne", ventu:"Filtrer l'air aspiré en amont du venturi",
+                 seuil:"Capteur à seuils affichés et verrouillables", tete:"Réglage mécanique de la tête de prise (hors projet)" }
+    },
+    synthese: { lab:"Le convertisseur de vide actuel ne délivre qu'un signal tout ou rien. Expliquez pourquoi il ne permet pas d'anticiper la panne, et quelle information supplémentaire il faudrait à l'opérateur.",
+      kw:[["tout ou rien","tor","trop tard","deja perdu","bascule","seulement quand","qu'une fois","quand le vide"],["niveau","mesure","second seuil","deuxieme seuil","2 seuils","deux seuils","degrad","pre-alarme","prealarme","avant la panne","anticip","previen"]],
+      exp:"Le contact ne bascule que quand le vide est déjà insuffisant : la capsule est perdue. Il faut mesurer le niveau de vide (ou un second seuil plus exigeant) pour prévenir dès que le vide se dégrade." },
+    conclusion: { kw:[["vide"],["ventouse","venturi","filtre"]], ph:"L'analyse de Pareto des 40 interventions de mai à octobre 2026 montre que…" }
+  },
+
+  /* ---------- Étape 2 : étude de l'existant ---------- */
+  existant: {
+    intro: "Sur les <strong>folios d'origine</strong> (14 pneumatique module 2b, 07 entrées API, 09 sorties API), analysez la chaîne qui saisit la capsule.",
+    questions: [
+      { t:"bloc", lab:"<h3>Folio 14 : le circuit de vide</h3>" },
+      { id:"rep_gen", t:"mot", lab:"Repère du générateur de vide (venturi)", r:["8C"], c:"CP10.1", ph:"repère" },
+      { id:"rep_dist", t:"mot", lab:"Repère de la bobine de l'électrodistributeur qui commande l'aspiration", r:["8YV1"], c:"CP10.1", ph:"repère" },
+      { id:"rep_conv", t:"mot", lab:"Repère du convertisseur de vide actuel", r:["8SP2"], c:"CP10.1", ph:"repère" },
+      { id:"trajet", t:"txt", lab:"Décrivez le trajet de l'<strong>air aspiré</strong>, de la ventouse jusqu'à l'échappement.", min:50,
+        kw:[["ventouse"],["venturi","8c"],["silencieux","8u2","echappement"]], c:"CP10.1",
+        exp:"Ventouse → ligne 82 → orifice d'aspiration du venturi 8C → entraîné avec l'air comprimé → échappement par le silencieux 8U2." },
+      { id:"pos_conv", t:"qcm", lab:"Où le convertisseur de vide 8SP2 est-il piqué ?", o:["Sur la ligne d'air comprimé 81, avant le venturi","Sur la ligne de vide 82, entre le venturi et la ventouse","Sur l'échappement du silencieux 8U2","Directement sur l'électrodistributeur 8D"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Folios 07 et 09 : les signaux de l'automate</h3>" },
+      { id:"fil_pv", t:"num", lab:"Numéro de fil de l'entrée « PRÉSENCE VIDE » (folio 07)", r:118, tol:0, c:"CP10.1", ph:"fil" },
+      { id:"adr_pv", t:"mot", lab:"Adresse automate de l'entrée « PRÉSENCE VIDE »", r:["%I.1.10","I1.10","%I1.10"], c:"CP10.1", ph:"%I…" },
+      { id:"fil_v", t:"num", lab:"Numéro de fil de la sortie « VIDE » (folio 09)", r:240, tol:0, c:"CP10.1", ph:"fil" },
+      { id:"adr_v", t:"mot", lab:"Adresse automate de la sortie « VIDE »", r:["%Q.2.10","Q2.10","%Q2.10"], c:"CP10.1", ph:"%Q…" },
+      { id:"libre_e", t:"sel", lab:"Quelle <strong>entrée libre</strong>, sur le même connecteur, retenez-vous pour la nouvelle information ?", o:["%I.1.10 – fil 118","%I.1.15 – fil 123 (LIBRE)","%Q.2.10 – fil 240","%Q.2.6 – fil 236 (LIBRE)"], r:1, c:"CP10.1" },
+      { id:"libre_s", t:"sel", lab:"Quelle <strong>sortie libre</strong> retenez-vous pour un voyant de pré-alarme ?", o:["%I.1.15 – fil 123 (LIBRE)","%Q.2.10 – fil 240","%Q.2.6 – fil 236 (LIBRE)","%I.1.10 – fil 118"], r:2, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>La chaîne « saisir la capsule »</h3><p>Pour chaque élément, choisissez sa fonction et ce qu'il produit en sortie.</p>" },
+      { t:"tab", cols:["Élément","Repère","Fonction","Sortie"], rows:[
+        ["Sortie API « VIDE »","%Q.2.10, fil 240",{id:"ch_f1",t:"sel",o:"@FCH",r:0,c:"CP10.1"},{id:"ch_s1",t:"sel",o:"@SCH",r:0,c:"CP10.1"}],
+        ["Électrodistributeur","8YV1 (8D)",{id:"ch_f2",t:"sel",o:"@FCH",r:1,c:"CP10.1"},{id:"ch_s2",t:"sel",o:"@SCH",r:1,c:"CP10.1"}],
+        ["Générateur de vide","8C",{id:"ch_f3",t:"sel",o:"@FCH",r:2,c:"CP10.1"},{id:"ch_s3",t:"sel",o:"@SCH",r:2,c:"CP10.1"}],
+        ["Ventouse","8C1",{id:"ch_f4",t:"sel",o:"@FCH",r:3,c:"CP10.1"},{id:"ch_s4",t:"sel",o:"@SCH",r:3,c:"CP10.1"}],
+        ["Convertisseur de vide","8SP2",{id:"ch_f5",t:"sel",o:"@FCH",r:4,c:"CP10.1"},{id:"ch_s5",t:"sel",o:"@SCH",r:4,c:"CP10.1"}],
+        ["Entrée API « PRÉSENCE VIDE »","%I.1.10, fil 118",{id:"ch_f6",t:"sel",o:"@FCH",r:5,c:"CP10.1"},{id:"ch_s6",t:"sel",o:"@SCH",r:5,c:"CP10.1"}]
+      ]},
+      { id:"pourquoi", t:"txt", lab:"Justifiez : pourquoi la technologie actuelle (convertisseur TOR, pas de filtre) provoque-t-elle les trois causes principales du défaut vide ?", min:80,
+        kw:[["filtre","poussiere","encrass"],["seuil","tout ou rien","tor","regl","ventouse"]], c:"CP10.1",
+        exp:"Sans filtre, la poussière de comprimés aspirée encrasse le venturi ; le convertisseur TOR à molette dérive et ne signale l'usure de la ventouse qu'au moment de la panne." }
+    ],
+    listes: {
+      FCH: ["Commander l'aspiration","Distribuer l'air comprimé","Transformer la pression en vide","Saisir la capsule","Détecter la présence de vide","Acquérir l'information"],
+      SCH: ["24 Vcc sur la bobine","Air comprimé vers le venturi (ligne 81)","Dépression (ligne 82)","Effort de préhension","Contact TOR 24 Vcc","Bit d'entrée dans l'automate"]
+    }
+  },
+
+  /* ---------- Étape 3 : solution et schémas modifiés ---------- */
+  solution: {
+    intro: "Comparez votre solution au <strong>cahier des charges</strong> (FC1 à FC8) et aux <strong>folios modifiés</strong> fournis. Le jury vous demandera de justifier chaque choix.",
+    questions: [
+      { t:"bloc", lab:"<h3>Choix des composants</h3>" },
+      { id:"ch_vac", t:"qcm", lab:"Quel capteur remplace le convertisseur 8SP2 ?", o:["Pressostat mécanique à un contact, comme l'existant","Vacuostat numérique 0 à −101 kPa, 2 sorties PNP à seuils indépendants, afficheur, 24 Vcc, M8 4 broches (Festo SPAU)","Vacuostat à sortie analogique 4-20 mA seule","Vacuostat 2 sorties, alimentation 230 Vac"], r:1, c:"CP10.1" },
+      { id:"j_vac", t:"txt", lab:"Justifiez ce choix avec les fonctions du cahier des charges (FC1, FC2, FC4, FC5).", min:80,
+        kw:[["2 sorties","deux sorties","2 seuils","deux seuils","out2","seconde sortie","2e sortie"],["pnp","24","m8","affich"]], c:"CP10.1",
+        exp:"Plage 0 à −101 kPa avec seuil affiché (FC1) ; 2e sortie à seuil indépendant pour la pré-alarme (FC2) ; 24 Vcc, PNP, M8 4 broches comme les autres détecteurs (FC4) ; raccord G1/8 vers tube Ø4 (FC5)." },
+      { id:"ch_filtre", t:"qcm", lab:"Quel filtre retenez-vous ?", o:["Filtre-régulateur d'air comprimé à purge automatique","Filtre de vide en ligne Ø4, élément 5 µm démontable sans outil, cuve transparente (SMC ZFC33-B)","Silencieux supplémentaire sur l'échappement","Aucun filtre : nettoyer le venturi plus souvent"], r:1, c:"CP10.1" },
+      { t:"bloc", lab:"<h3>Réglage des deux seuils</h3><p class=\"small muted\">Vide normal avec capsule : environ −75 à −85 kPa.</p>" },
+      { id:"s1", t:"num", lab:"Seuil OUT1 « présence vide »", unit:"kPa", ph:"−40", c:"CP10.1",
+        chk:(v)=>v<=-30&&v>=-50, exp:"Entre −30 et −50 kPa (corrigé : −40 kPa)" },
+      { id:"s2", t:"num", lab:"Seuil OUT2 « vide nominal »", unit:"kPa", ph:"−60", c:"CP10.1",
+        chk:(v,A)=>v<=-50&&v>=-70&&(isNaN(A.s1)||v<=A.s1-10), exp:"Plus exigeant que OUT1 d'au moins 10 kPa, entre −50 et −70 kPa (corrigé : −60 kPa)" },
+      { t:"tab", cols:["OUT1","OUT2","État du vide"], rows:[
+        ["1","1",{id:"lg11",t:"sel",o:"@ETAT",r:0,c:"CP10.1"}],
+        ["1","0",{id:"lg10",t:"sel",o:"@ETAT",r:1,c:"CP10.1"}],
+        ["0","0",{id:"lg00",t:"sel",o:"@ETAT",r:2,c:"CP10.1"}]
+      ]},
+      { t:"bloc", lab:"<h3>Folio 14 modifié</h3>" },
+      { id:"pos_vac", t:"qcm", lab:"Où place-t-on le nouveau vacuostat ?", o:["Côté venturi, avant le filtre","Sur un té entre le filtre 8Z1 et la ventouse","Sur la ligne d'air comprimé 81"], r:1, c:"CP10.1" },
+      { id:"j_pos", t:"txt", lab:"Justifiez cette position.", min:50,
+        kw:[["ventouse","prise"],["fuite","poreuse","use","filtre","colmat","reel"]], c:"CP10.1",
+        exp:"Côté ventouse, il mesure le vide réel de prise : il voit une ventouse fuyarde comme un filtre colmaté." },
+      { t:"bloc", lab:"<h3>Folios 07, 09 et 10 modifiés</h3><p>Raccordement du vacuostat 4 fils (connecteur M8) et du voyant de pré-alarme H6.</p>" },
+      { t:"tab", cols:["Fil du vacuostat","Fonction","N° de fil","Adresse API"], rows:[
+        ["BN (marron)","+24 Vcc capteurs",{id:"w_bn",t:"num",r:1,tol:0,c:"CP10.1"},"–"],
+        ["BU (bleu)","0 V",{id:"w_bu",t:"num",r:0,tol:0,c:"CP10.1"},"–"],
+        ["BK (noir)","OUT1 « présence vide »",{id:"w_bk",t:"num",r:118,tol:0,c:"CP10.1"},{id:"a_bk",t:"mot",r:["%I.1.10","I1.10","%I1.10"],c:"CP10.1"}],
+        ["WH (blanc)","OUT2 « vide nominal »",{id:"w_wh",t:"num",r:123,tol:0,c:"CP10.1"},{id:"a_wh",t:"mot",r:["%I.1.15","I1.15","%I1.15"],c:"CP10.1"}],
+        ["Voyant H6","Maintenance préhenseur",{id:"w_h6",t:"num",r:236,tol:0,c:"CP10.1"},{id:"a_h6",t:"mot",r:["%Q.2.6","Q2.6","%Q2.6"],c:"CP10.1"}]
+      ]},
+      { id:"err_inv", t:"qcm", lab:"Que se passe-t-il si OUT2 est câblé à la place de OUT1 ?", o:["Rien, les deux sorties sont identiques","Des défauts vide intempestifs dès que le vide passe sous le seuil OUT2","La pré-alarme s'allume en permanence","Le vacuostat est détruit"], r:1, c:"CP10.1" },
+      { id:"err_alim", t:"qcm", lab:"Le vacuostat doit être alimenté par…", o:["le fil 100","le conducteur 1 (+24 Vcc capteurs) et le 0 V, comme les autres détecteurs du folio 07","la sortie %Q.2.6","le 230 V de l'armoire"], r:1, c:"CP10.1" },
+      { id:"j_platine", t:"txt", lab:"Pourquoi valide-t-on la solution sur une platine déportée, sans toucher à la machine ?", min:50,
+        kw:[["machine","production","systeme"],["origine","valider","essai","tester","risque","arret"]], c:"CP10.1",
+        exp:"Pour garder la machine en état d'origine et valider la solution par des essais avant toute intervention, sans arrêter la production." }
+    ],
+    listes: { ETAT: ["Vide nominal : fonctionnement normal","Vide dégradé : pré-alarme","Pas de vide : défaut vide"] }
+  },
+
+  /* ---------- Étape 4 : bon de commande ---------- */
+  commande: {
+    intro: "Rédigez la commande des composants à installer <strong>sur la machine</strong> (pas la platine). Relevez les prix sur fr.rs-online.com, ou reprenez ceux de votre dossier s'ils sont encore valables.",
+    attendus: [
+      { rep:"8SP2", des:"Vacuostat numérique 2 sorties, M8 4 broches", qte:1, pu:141.85 },
+      { rep:"8Z1",  des:"Filtre de vide en ligne Ø4 (dont 1 de rechange)", qte:2, pu:9.23 },
+      { rep:"8C1",  des:"Ventouse à soufflet Ø16 silicone", qte:1, pu:13.50 },
+      { rep:"W8",   des:"Câble M8 femelle 4 broches, 2 m", qte:1, pu:9.77 }
+    ],
+    tva: 20, plafond: 400, plafondFC: "FC7 : matériel ajouté inférieur à 400 € HT", lignes: 6
+  },
+
+  /* ---------- Étape 5 : étude financière ---------- */
+  finance: {
+    intro: "Montrez au responsable que l'amélioration est rentable. Les données de l'entreprise sont <strong>propres à votre binôme</strong> : utilisez celles de votre carnet, pas celles du dossier papier.",
+    params: { perte:[110,115,120,125,130,135], tech:[42,44,45,46,48], pv:[14,15,16,17], gain:[60,65,70,75], mo:[3] },
+    donnees: p => [["Perte de production pendant un arrêt", p.perte+" €/h"],["Coût horaire d'un technicien", p.tech+" €/h"],["Prix d'une ventouse de rechange", p.pv+" € HT"],["Durée d'installation sur la machine", p.mo+" h"],["Réduction attendue des défauts vide", p.gain+" %"],["Ventouses remplacées sur la période", "7 (en 6 mois)"]],
+    // f(x, v) : x = contexte (p paramètres, T totaux Pareto, mat total commande), v = valeurs de l'élève (erreur reportée)
+    items: [
+      { t:"bloc", lab:"<h3>A. Coût actuel de la défaillance</h3>" },
+      { id:"h", lab:"Temps d'arrêt <strong>annuel</strong> dû au défaut vide", unit:"h", f:(x)=>x.T.vide/60*12/x.mois, tol:0.05, c:"CP9.3", aide:"Temps du Pareto (min) ÷ 60, puis ramené à 12 mois." },
+      { id:"cArr", lab:"Coût annuel des arrêts (perte de production + main-d'œuvre)", unit:"€", f:(x,v)=>v.h*(x.p.perte+x.p.tech), tolr:0.005, c:"CP9.3" },
+      { id:"cVent", lab:"Coût annuel des ventouses remplacées", unit:"€", f:(x)=>7*12/x.mois*x.p.pv, tolr:0.005, c:"CP9.3" },
+      { id:"cTot", lab:"Coût annuel total de la défaillance", unit:"€", f:(x,v)=>v.cArr+v.cVent, tolr:0.005, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>B. Coût de l'amélioration</h3>" },
+      { id:"mat", lab:"Coût du matériel (total HT de votre bon de commande)", unit:"€", f:(x)=>x.mat, tol:0.05, c:"CP9.3" },
+      { id:"mo", lab:"Main-d'œuvre d'installation", unit:"€", f:(x)=>x.p.mo*x.p.tech, tol:0.05, c:"CP9.3" },
+      { id:"cAm", lab:"Coût total de l'amélioration", unit:"€", f:(x,v)=>v.mat+v.mo, tol:0.05, c:"CP9.3" },
+      { t:"bloc", lab:"<h3>C. Rentabilité</h3><p><span class=\"formula\">TRI (mois) = coût de l'amélioration ÷ gain annuel × 12</span></p>" },
+      { id:"gain", lab:"Gain annuel attendu", unit:"€", f:(x,v)=>v.cTot*x.p.gain/100, tolr:0.005, c:"CP9.3" },
+      { id:"tri", lab:"Temps de retour sur investissement", unit:"mois", f:(x,v)=>v.cAm/v.gain*12, tol:0.1, c:"CP9.3" },
+      { id:"hEvit", lab:"Heures d'arrêt évitées par an", unit:"h", f:(x,v)=>v.h*x.p.gain/100, tol:0.1, c:"CP9.3" }
+    ],
+    conclusion: { kw:[["€","euro"],["mois"],["vacuostat","filtre"]], ph:"L'installation d'un vacuostat numérique et d'un filtre de vide coûte…",
+      modele:"« L'installation de … coûte … € HT. Elle doit supprimer environ … % des défauts vide, soit … h d'arrêt évitées et … € économisés par an. L'investissement est remboursé en … mois. Nous proposons de valider la commande. »" }
+  },
+
+  /* ---------- Préparation de l'oral (repris plus tard par la trame du diaporama) ---------- */
+  jury: [
+    "Pourquoi le vacuostat est-il placé côté ventouse et non côté venturi ?",
+    "Pourquoi deux seuils ?",
+    "Que se passe-t-il si OUT2 est câblé à la place de OUT1 ?",
+    "Pourquoi ne pas câbler directement sur la machine ?"
+  ]
+};
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   CARNET DE PROJET TMI – moteur (étapes 1 à 5)
+   Les contenus de chaque sujet sont dans SUJETS (sujets.js).
+   ===================================================================== */
+const COMPS = {
+  "CP9.1":"CP 9 · Exploiter l'historique de maintenance : regrouper, calculer les temps d'arrêt",
+  "CP9.2":"CP 9 · Hiérarchiser les défaillances et cibler la cause à traiter",
+  "CP9.3":"CP 9 · Argumenter de façon claire et chiffrée : gains, coût, retour sur investissement",
+  "CP10.1":"CP 10 · Préparer le dossier de modification : analyser l'existant, justifier la solution, schémas",
+  "CP10.2":"CP 10 · Identifier les ressources et rédiger la commande"
+};
+const ETAPES = [
+  {id:"e1", n:1, titre:"Analyse de Pareto", court:"Pareto", dur:"4 h", max:4},
+  {id:"e2", n:2, titre:"Étude de l'existant", court:"Existant", dur:"2 h", max:4},
+  {id:"e3", n:3, titre:"Solution et schémas modifiés", court:"Solution", dur:"2 h", max:4},
+  {id:"e4", n:4, titre:"Bon de commande", court:"Commande", dur:"2 h", max:4},
+  {id:"e5", n:5, titre:"Étude financière", court:"Finance", dur:"2 h", max:4, need:["e1","e4"]}
+];
+
+/* ---------- Outils ---------- */
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { if(v==null) return NaN; const s=String(v).replace(/\s/g,"").replace(/[−–]/g,"-").replace(",",".").replace(/[%€h]|kpa|mois/gi,""); return s===""?NaN:Number(s); };
+const fr = (x,d=1) => Number(x).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const deaccent = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm = s => deaccent(String(s||"")).toLowerCase().replace(/[^a-z0-9]/g,"");
+const r2 = x => Math.round(x*100)/100;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function shuffle(n){ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---------- État (sauvegardé par le module Eleve) ---------- */
+function fresh(){ return {v:1, sujet:"", page:"acc", rep:{}, lock:{}, dur:null, p:null, perm:{}}; }
+let S = fresh();
+const SU = () => SUJETS[S.sujet] || null;
+function save(){ if(window.Eleve) Eleve.modifie(); }
+const R = e => (S.rep[e] = S.rep[e] || {});
+const val = (e,k) => { const r=S.rep[e]; return r && r[k]!=null ? r[k] : ""; };
+const locked = e => !!S.lock[e];
+function moi(){ const id=window.Eleve?Eleve.identite():{}; return (id.connecte||id.horsLigne)?id:null; }
+
+/* ---------- Données propres au binôme ---------- */
+function totaux(su, dur){
+  const T={}, N={}, C={}, CN={};
+  su.hist.ordre.forEach(t=>{T[t]=0;N[t]=0;});
+  su.hist.n2.ordre.forEach(c=>{C[c]=0;CN[c]=0;});
+  su.hist.lignes.forEach((l,i)=>{ T[l[5]]+=dur[i]; N[l[5]]++; if(l[5]===su.hist.n2.type){ C[l[6]]+=dur[i]; CN[l[6]]++; } });
+  return {T,N,C,CN,tot:dur.reduce((s,x)=>s+x,0)};
+}
+function genereDonnees(su){
+  const base=su.hist.lignes.map(l=>l[4]); let dur=base;
+  for(let essai=0; essai<3000; essai++){
+    const d=base.map(x=>Math.max(10, x+pick([-5,0,0,5])));
+    const t=totaux(su,d), o=su.hist.ordre, c=su.hist.n2.ordre;
+    let ok=o.every((k,i)=>i===0||t.T[o[i-1]]>t.T[k]) && c.every((k,i)=>i===0||t.C[c[i-1]]>t.C[k]);
+    const pA=t.T[o[0]]/t.tot*100; ok=ok && pA>=su.hist.bandeA[0] && pA<=su.hist.bandeA[1];
+    ok=ok && d.filter((x,i)=>x!==base[i]).length>=8 && t.T[o[0]]!==totaux(su,base).T[o[0]];
+    if(ok){ dur=d; break; }
+  }
+  const p={}; Object.keys(su.finance.params).forEach(k=>p[k]=pick(su.finance.params[k]));
+  const perm={}; const L=Object.assign({},su.existant.listes||{},su.solution.listes||{});
+  Object.keys(L).forEach(k=>perm[k]=shuffle(L[k].length));
+  [...su.existant.questions,...su.solution.questions].flatMap(q=>q.t==="tab"?q.rows.flat().filter(x=>typeof x==="object"):[q]).forEach(q=>{ if((q.t==="qcm"||q.t==="sel")&&Array.isArray(q.o)) perm["q_"+q.id]=shuffle(q.o.length); });
+  perm.types=shuffle(su.hist.ordre.length); perm.causes=shuffle(su.hist.n2.ordre.length); perm.actions=shuffle(su.hist.n2.ordre.length);
+  return {dur,p,perm};
+}
+function pareto(){ // résultats exacts du binôme
+  const su=SU(), t=totaux(su,S.dur), o=su.hist.ordre; let c=0;
+  const rows=o.map((k,i)=>{ const p=t.T[k]/t.tot*100; c+=p; return {k,i,n:t.N[k],t:t.T[k],p,c}; });
+  const c2=su.hist.n2.ordre.map(k=>({k,n:t.CN[k],t:t.C[k]}));
+  return {rows,c2,tot:t.tot,ntot:su.hist.lignes.length,T:t.T};
+}
+function classesOK(i,c,s){ const r=[]; if(i===0) return ["A"]; if(c<=s.A[1]) r.push("A"); if(c>s.A[0]&&c<=s.B[1]) r.push("B"); if(c>s.B[0]) r.push("C"); return r; }
+
+/* ---------- Correction ---------- */
+function txtItems(e,q,extra){
+  const t=String(val(e,q.id)||"").trim(), low=deaccent(t.toLowerCase());
+  const kwOk=(q.kw||[]).every(g=>g.some(w=>low.includes(deaccent(w.toLowerCase()))));
+  const it=[{k:q.id+"#1",w:q.w||1,ok:t.length>=(q.min||60),exp:"Réponse trop courte : rédige au moins une phrase complète",c:q.c},
+            {k:q.id+"#2",w:q.w||1,ok:kwOk&&(!extra||extra(t)),exp:q.exp?("Attendu : "+q.exp):"Il manque des éléments attendus",c:q.c}];
+  return it;
+}
+function optsOf(q){ const su=SU(); if(typeof q.o==="string"&&q.o[0]==="@"){ const k=q.o.slice(1); const L=(su.existant.listes||{})[k]||(su.solution.listes||{})[k]; return {L,perm:S.perm[k]||L.map((_,i)=>i)}; } return {L:q.o,perm:S.perm["q_"+q.id]||q.o.map((_,i)=>i)}; }
+function qItems(e,q,ctx){
+  const v=val(e,q.id);
+  if(q.t==="txt") return txtItems(e,q);
+  if(q.t==="mot"){ const ok=v!==""&&q.r.some(a=>norm(a)===norm(v)); return [{k:q.id,w:q.w||1,ok,exp:"→ "+q.r[0],c:q.c}]; }
+  if(q.t==="num"){ const n=num(v); let ok, exp;
+    if(q.chk){ ok=!isNaN(n)&&q.chk(n,ctx||{}); exp=q.exp; }
+    else { ok=!isNaN(n)&&Math.abs(n-q.r)<=(q.tol||0)+1e-9; exp="→ "+q.r+(q.unit?" "+q.unit:""); }
+    return [{k:q.id,w:q.w||1,ok,exp,c:q.c}]; }
+  if(q.t==="qcm"||q.t==="sel"){ const {L}=optsOf(q); const ok=v!==""&&Number(v)===q.r; return [{k:q.id,w:q.w||1,ok,exp:"→ "+L[q.r],c:q.c}]; }
+  if(q.t==="tab") return q.rows.flatMap(r=>r.filter(x=>typeof x==="object").flatMap(x=>qItems(e,x,ctx)));
+  return [];
+}
+function ctxNums(e){ const o={}; Object.keys(S.rep[e]||{}).forEach(k=>o[k]=num(S.rep[e][k])); return o; }
+
+const ITEMS = {
+  e1(){ const su=SU(), P=pareto(), it=[];
+    P.rows.forEach((r,i)=>{ const a=k=>val("e1",k+i);
+      it.push({k:"ty"+i,w:1,ok:a("ty")===r.k,exp:"→ "+su.hist.types[r.k],c:"CP9.1"});
+      it.push({k:"nb"+i,w:1,ok:num(a("nb"))===r.n,exp:"→ "+r.n,c:"CP9.1"});
+      it.push({k:"mi"+i,w:1,ok:num(a("mi"))===r.t,exp:"→ "+r.t+" min",c:"CP9.1"});
+      it.push({k:"pc"+i,w:.5,ok:Math.abs(num(a("pc"))-r.p)<=0.5,exp:"→ "+fr(r.p)+" %",c:"CP9.1"});
+      it.push({k:"cu"+i,w:.5,ok:Math.abs(num(a("cu"))-r.c)<=0.6,exp:"→ "+fr(r.c)+" %",c:"CP9.1"});
+      const okC=classesOK(i,r.c,su.hist.seuils);
+      it.push({k:"cl"+i,w:.5,ok:okC.includes(a("cl")),exp:"→ "+okC.join(" ou "),c:"CP9.2"}); });
+    it.push({k:"nbT",w:1,ok:num(val("e1","nbT"))===P.ntot,exp:"→ "+P.ntot,c:"CP9.1"});
+    it.push({k:"miT",w:1,ok:num(val("e1","miT"))===P.tot,exp:"→ "+P.tot+" min",c:"CP9.1"});
+    P.c2.forEach((r,i)=>{ const a=k=>val("e1",k+i);
+      it.push({k:"ca"+i,w:1,ok:a("ca")===r.k,exp:"→ "+su.hist.n2.causes[r.k],c:"CP9.2"});
+      it.push({k:"cn"+i,w:.5,ok:num(a("cn"))===r.n,exp:"→ "+r.n,c:"CP9.2"});
+      it.push({k:"cm"+i,w:.5,ok:num(a("cm"))===r.t,exp:"→ "+r.t+" min",c:"CP9.2"});
+      it.push({k:"ac"+i,w:.5,ok:a("ac")===r.k,exp:"→ "+su.hist.n2.actions[r.k],c:"CP9.2"}); });
+    it.push(...txtItems("e1",{id:"synth",min:80,c:"CP9.3",w:2,kw:su.hist.synthese.kw,exp:su.hist.synthese.exp}));
+    it.push(...txtItems("e1",{id:"concl",min:120,c:"CP9.3",w:2,kw:su.hist.conclusion.kw,exp:"cite le type de classe A, son %, ses causes principales"},t=>/\d/.test(t)&&/%/.test(t)));
+    return it; },
+  e2(){ const A=ctxNums("e2"); return SU().existant.questions.flatMap(q=>qItems("e2",q,A)); },
+  e3(){ const A=ctxNums("e3"); return SU().solution.questions.flatMap(q=>qItems("e3",q,A)); },
+  e4(){ const su=SU(), cm=su.commande, L=lignesCmd(), it=[];
+    cm.attendus.forEach(a=>{ const l=L.find(x=>norm(x.rep)===norm(a.rep));
+      it.push({k:"rep_"+a.rep,w:1,ok:!!l,exp:"Ligne manquante : "+a.rep+" – "+a.des,c:"CP10.2"});
+      it.push({k:"qte_"+a.rep,w:1,ok:!!l&&l.qte===a.qte,exp:"→ quantité "+a.qte,c:"CP10.2"});
+      it.push({k:"ref_"+a.rep,w:.5,ok:!!l&&l.ref.length>=4&&l.four.length>=2,exp:"Référence et fournisseur à renseigner",c:"CP10.2"});
+      it.push({k:"pu_"+a.rep,w:.5,ok:!!l&&l.pu>0,exp:"Prix unitaire à renseigner",c:"CP10.2"}); });
+    const remplies=L.filter(l=>l.rep||l.qte||l.pu);
+    it.push({k:"totl",w:1,ok:remplies.length>0&&remplies.every(l=>Math.abs(l.tot-l.qte*l.pu)<=0.02),exp:"Total de ligne = quantité × prix unitaire",c:"CP10.2"});
+    const ht=remplies.reduce((s,l)=>s+l.qte*l.pu,0);
+    it.push({k:"ht",w:1,ok:Math.abs(num(val("e4","ht"))-ht)<=0.05,exp:"→ "+fr(ht,2)+" €",c:"CP10.2"});
+    it.push({k:"tva",w:1,ok:Math.abs(num(val("e4","tva"))-ht*cm.tva/100)<=0.05,exp:"→ "+fr(ht*cm.tva/100,2)+" €",c:"CP10.2"});
+    it.push({k:"ttc",w:1,ok:Math.abs(num(val("e4","ttc"))-ht*(1+cm.tva/100))<=0.05,exp:"→ "+fr(ht*(1+cm.tva/100),2)+" €",c:"CP10.2"});
+    const fcOk=ht<cm.plafond?"0":"1"; it.push({k:"fc",w:1,ok:val("e4","fc")===fcOk,exp:"→ "+(fcOk==="0"?"Oui":"Non")+" ("+fr(ht,2)+" € HT)",c:"CP10.2"});
+    return it; },
+  e5(){ const x=ctxFin(), v=finStud(x), it=[];
+    SU().finance.items.filter(q=>q.id).forEach(q=>{ const exp=q.f(x,v.mix), s=num(val("e5",q.id)); const tol=q.tolr?Math.abs(exp)*q.tolr:q.tol;
+      it.push({k:q.id,w:1,ok:!isNaN(s)&&Math.abs(s-exp)<=tol+1e-9,exp:"→ "+fr(exp,q.unit==="h"||q.unit==="mois"?1:2)+" "+q.unit,c:q.c}); });
+    it.push(...txtItems("e5",{id:"concl",min:150,c:"CP9.3",w:2,kw:SU().finance.conclusion.kw,exp:"coût, gain annuel, retour en mois, heures évitées, proposition"},t=>/\d/.test(t)));
+    return it; }
+};
+function lignesCmd(){ const n=SU().commande.lignes, L=[]; for(let i=0;i<n;i++){ const g=k=>val("e4",k+i);
+  L.push({rep:String(g("rp")).trim(),des:String(g("ds")).trim(),ref:String(g("rf")).trim(),four:String(g("fo")).trim(),qte:num(g("qt"))||0,pu:num(g("pu"))||0,tot:num(g("tl"))}); } return L; }
+function matCmd(){ return lignesCmd().filter(l=>l.rep||l.qte||l.pu).reduce((s,l)=>s+l.qte*l.pu,0); }
+function ctxFin(){ return {p:S.p, T:pareto().T, mat:matCmd(), mois:SU().hist.mois}; }
+function finStud(x){ // valeurs exactes et valeurs « erreur reportée »
+  const ex={}, mix={}; SU().finance.items.filter(q=>q.id).forEach(q=>{ ex[q.id]=q.f(x,ex); const s=num(val("e5",q.id)); mix[q.id]=isNaN(s)?ex[q.id]:s; });
+  return {ex,mix};
+}
+function items(e){ try{ return ITEMS[e](); }catch(err){ console.error(err); return []; } }
+function score(e){ if(!locked(e)) return 0; const it=items(e), W=it.reduce((s,x)=>s+x.w,0), G=it.reduce((s,x)=>s+(x.ok?x.w:0),0); return W?G/W*ETAPES.find(x=>x.id===e).max:0; }
+const total = () => ETAPES.reduce((s,x)=>s+score(x.id),0);
+const maxTotal = ETAPES.reduce((s,x)=>s+x.max,0);
+
+/* ---------- Champs ---------- */
+let CUR={};
+function resMap(e){ if(!locked(e)) return null; const m={}; items(e).forEach(x=>m[x.k]=x); return m; }
+function stc(e,k){ const r=CUR[e]; if(!r||!r[k]) return ""; return r[k].ok?" is-ok":" is-bad"; }
+function fb(e,k){ const r=CUR[e]; if(!r||!r[k]) return ""; return r[k].ok?'<span class="tick" aria-label="juste">✓</span>':'<span class="exp">'+esc(r[k].exp)+'</span>'; }
+const dis = e => locked(e)?" disabled":"";
+function inp(e,k,w=7,ph="",mode="decimal"){ return `<span class="fld${stc(e,k)}"><input class="in" data-e="${e}" data-k="${k}" inputmode="${mode}" autocomplete="off" style="width:${w}ch" value="${esc(val(e,k))}" placeholder="${esc(ph)}" aria-label="${esc(ph||k)}"${dis(e)}>${fb(e,k)}</span>`; }
+function selH(e,k,opts,lab=""){ const v=val(e,k); return `<span class="fld${stc(e,k)}"><select class="in" data-e="${e}" data-k="${k}" aria-label="${esc(lab||k)}"${dis(e)}><option value="">— choisir —</option>${opts.map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?" selected":""}>${esc(o[1])}</option>`).join("")}</select>${fb(e,k)}</span>`; }
+function txtH(e,k,ph){ const r=CUR[e]; let f=""; if(r){ f=[1,2].map(i=>{const x=r[k+"#"+i]; return x?(x.ok?'<div class="tick small">✓ '+(i===1?"Réponse rédigée":"Éléments attendus présents")+'</div>':'<div class="exp">✗ '+esc(x.exp)+'</div>'):""}).join(""); }
+  return `<textarea class="in" data-e="${e}" data-k="${k}" placeholder="${esc(ph||"")}"${dis(e)}>${esc(val(e,k))}</textarea>${f}`; }
+function qH(e,q){
+  if(q.t==="bloc") return q.lab;
+  if(q.t==="tab") return `<div class="tbl-wrap"><table><thead><tr>${q.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${q.rows.map(r=>`<tr>${r.map(x=>`<td>${typeof x==="object"?qIn(e,x):esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if(q.t==="qcm"){ const v=val(e,q.id), r=CUR[e]&&CUR[e][q.id], c=r?(r.ok?" is-ok":" is-bad"):"";
+    const {perm}=optsOf(q);
+    return `<fieldset class="q${c}"><legend>${q.lab}</legend>${perm.map(i=>`<label><input type="radio" name="${e}-${q.id}" data-e="${e}" data-k="${q.id}" value="${i}"${String(i)===String(v)?" checked":""}${dis(e)}><span>${esc(q.o[i])}</span></label>`).join("")}${r?`<div class="qfb">${r.ok?'<span class="tick">✓ Juste</span>':'<span class="exp">'+esc(r.exp)+'</span>'}</div>`:""}</fieldset>`; }
+  if(q.t==="txt") return `<div class="qbox"><p class="qlab">${q.lab}</p>${txtH(e,q.id,q.ph)}</div>`;
+  return `<p class="qline"><span class="qlab">${q.lab}</span> ${qIn(e,q)}</p>`;
+}
+function qIn(e,q){
+  if(q.t==="mot") return inp(e,q.id,9,q.ph||"","text");
+  if(q.t==="num") return inp(e,q.id,7,q.ph||"")+(q.unit?" "+esc(q.unit):"");
+  if(q.t==="sel"){ const {L,perm}=optsOf(q); return selH(e,q.id,perm.map(i=>[i,L[i]]),q.lab||q.id); }
+  return "";
+}
+function head(e){ const E=ETAPES.find(x=>x.id===e), l=locked(e);
+  return `<div class="eyebrow"><span>Étape ${E.n} sur 5</span><span>Durée conseillée : ${E.dur}</span><span>Notée sur ${E.max}</span>${l?`<span class="ok">Validée : ${fr(score(e),2)} / ${E.max}</span>`:""}</div><h1>${esc(E.titre)}</h1>`; }
+function foot(e){
+  if(locked(e)) return `<div class="btnrow"><span class="locked-msg">✓ Étape validée. Les corrections sont affichées à côté de vos réponses : notez-les, elles serviront pour le diaporama.</span><button class="btn" data-reouvrir="${e}">Rouvrir l'étape (formateur)</button></div>`;
+  return `<div class="btnrow"><button class="btn primary" data-valider="${e}">Valider l'étape</button><span class="small muted" id="vmsg-${e}">Une fois validée, l'étape est corrigée et ne peut plus être modifiée (seul le formateur peut la rouvrir).</span></div>`; }
+function needBox(e){ const E=ETAPES.find(x=>x.id===e); const m=(E.need||[]).filter(x=>!locked(x)); if(!m.length) return "";
+  return `<div class="note">Cette étape utilise les résultats de ${m.map(x=>"l'étape « "+esc(ETAPES.find(y=>y.id===x).titre)+" »").join(" et ")}. Validez-${m.length>1?"les":"la"} d'abord.</div><div class="btnrow">${m.map(x=>`<button class="btn primary" data-go="${x}">Aller à « ${esc(ETAPES.find(y=>y.id===x).titre)} »</button>`).join("")}</div>`; }
+
+/* ---------- Diagramme de Pareto ---------- */
+const SVG_FICHE_CSS="text{font-family:Arial,sans-serif;font-size:12px;fill:#16232e}.ax{stroke:#566573}.grid{stroke:#d3dbe2}.bA{fill:#0d5a78}.cv{fill:none;stroke:#c2410c;stroke-width:2.5}.pt{fill:#c2410c}.sm{font-size:11px;fill:#566573}";
+function paretoSVG(cats,cum,o={}){
+  const W=720,H=330,ml=54,mr=52,mt=18,mb=70,pw=W-ml-mr,ph=H-mt-mb;
+  const maxT=Math.max(...cats.map(c=>c.t||0),1), step=maxT>250?100:maxT>120?50:20, top=Math.ceil(maxT/step)*step, n=cats.length||1, band=pw/n, bw=band*0.72;
+  let s=o.fiche?`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:175mm;height:auto"><style>${SVG_FICHE_CSS}</style>`:`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramme de Pareto">`;
+  for(let v=0;v<=top;v+=step){ const y=mt+ph-v/top*ph; s+=`<line class="grid" x1="${ml}" x2="${ml+pw}" y1="${y}" y2="${y}"/><text x="${ml-6}" y="${y+4}" text-anchor="end">${v}</text>`; }
+  for(let p=0;p<=100;p+=20){ const y=mt+ph-p/100*ph; s+=`<text x="${ml+pw+6}" y="${y+4}" class="sm">${p} %</text>`; }
+  cats.forEach((c,i)=>{ const h=(c.t||0)/top*ph, x=ml+i*band+(band-bw)/2, y=mt+ph-h; s+=`<rect class="bA" x="${x}" y="${y}" width="${bw}" height="${h}"/>`;
+    if(c.t) s+=`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" class="sm">${c.t}</text>`;
+    const words=String(c.short||"").split(" "), l1=words.slice(0,2).join(" "), l2=words.slice(2).join(" ");
+    s+=`<text x="${ml+i*band+band/2}" y="${mt+ph+15}" text-anchor="middle" class="sm">${esc(l1)}</text>`; if(l2) s+=`<text x="${ml+i*band+band/2}" y="${mt+ph+28}" text-anchor="middle" class="sm">${esc(l2)}</text>`; });
+  s+=`<line class="ax" x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}"/><line class="ax" x1="${ml+pw}" x2="${ml+pw}" y1="${mt}" y2="${mt+ph}"/><line class="ax" x1="${ml}" x2="${ml+pw}" y1="${mt+ph}" y2="${mt+ph}"/>`;
+  s+=`<text x="${ml}" y="${H-6}" class="sm">Temps d'arrêt (min) à gauche · % cumulé à droite</text>`;
+  if(cum){ let d=`M ${ml} ${mt+ph}`; const pts=[]; cum.forEach((v,i)=>{ const vv=isNaN(num(v))?0:Math.max(0,Math.min(100,num(v))); const x=ml+(i+1)*band, y=mt+ph-vv/100*ph; d+=` L ${x} ${y}`; pts.push([x,y,vv]); });
+    s+=`<path class="cv" d="${d}"/>`; pts.forEach(p=>{ s+=`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4"/><text x="${p[0]-4}" y="${p[1]-8}" text-anchor="end" class="sm">${fr(p[2],0)} %</text>`; }); }
+  return s+"</svg>";
+}
+function diagEleve(fiche){ const su=SU(); const n=su.hist.ordre.length; const cats=[], cum=[];
+  for(let i=0;i<n;i++){ const k=val("e1","ty"+i); cats.push({short:k?((su.hist.courts||{})[k]||su.hist.types[k]):"?",t:num(val("e1","mi"+i))||0}); cum.push(val("e1","cu"+i)); }
+  if(!cats.some(c=>c.t)) return fiche?"":'<p class="small muted">Le diagramme se dessine à partir de votre tableau.</p>';
+  return paretoSVG(cats,cum,{fiche}); }
+
+/* ---------- Pages ---------- */
+function pageE1(){ const su=SU(), H=su.hist, e="e1";
+  const rows=H.lignes.map((l,i)=>`<tr><td>${i+1}</td><td>${l[0]}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td><td class="n">${S.dur[i]}</td></tr>`).join("");
+  const optT=S.perm.types.map(i=>[H.ordre[i],H.types[H.ordre[i]]]);
+  const optC=S.perm.causes.map(i=>[H.n2.ordre[i],H.n2.causes[H.n2.ordre[i]]]);
+  const optA=S.perm.actions.map(i=>[H.n2.ordre[i],H.n2.actions[H.n2.ordre[i]]]);
+  const ABC=[["A","A"],["B","B"],["C","C"]];
+  return `${head(e)}
+<p class="lead">Vous refaites, sur l'historique de <strong>votre</strong> machine, l'analyse apprise dans l'Atelier Pareto. Elle désigne la défaillance que votre amélioration doit traiter.</p>
+<div class="note"><strong>Attention :</strong> les durées de votre carnet sont <strong>propres à votre binôme</strong> et diffèrent légèrement du dossier papier et du corrigé. Travaillez uniquement avec le tableau ci-dessous.</div>
+<details class="hist" open><summary>Historique GMAO : ${H.lignes.length} interventions, ${esc(H.periode)} (${H.mois} mois)</summary><div class="tbl-wrap"><table class="gmao"><thead><tr><th>N°</th><th>Date</th><th>Message IHM ou symptôme</th><th>Cause constatée</th><th>Action réalisée</th><th class="n">Arrêt (min)</th></tr></thead><tbody>${rows}</tbody></table></div></details>
+<h2>1. Tableau de Pareto</h2>
+<p>${H.consigne} Classez par temps d'arrêt décroissant. Seuils des classes : ${esc(H.seuils.texte)}.</p>
+<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Type de défaillance</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th class="n">%</th><th class="n">% cumulé</th><th>Classe</th></tr></thead><tbody>
+${H.ordre.map((_,i)=>`<tr><td class="n">${i+1}</td><td>${selH(e,"ty"+i,optT,"type rang "+(i+1))}</td><td class="n">${inp(e,"nb"+i,4,"nb")}</td><td class="n">${inp(e,"mi"+i,5,"min")}</td><td class="n">${inp(e,"pc"+i,6,"%")}</td><td class="n">${inp(e,"cu"+i,6,"%")}</td><td>${selH(e,"cl"+i,ABC,"classe rang "+(i+1))}</td></tr>`).join("")}
+<tr class="tot"><td></td><td>Total</td><td class="n">${inp(e,"nbT",4,"nb")}</td><td class="n">${inp(e,"miT",5,"min")}</td><td class="n">100 %</td><td></td><td></td></tr></tbody></table></div>
+<h2>2. Diagramme</h2><div id="diag">${diagEleve()}</div>
+<p class="small muted">Ce diagramme est construit avec vos valeurs. Gardez-le : il ira dans votre diaporama.</p>
+<h2>3. Second niveau : causes du type classé 1er</h2>
+<p>Gardez seulement les lignes du type de classe A et regroupez-les par <strong>${esc(H.n2.critere)}</strong>, par temps d'arrêt décroissant. Pour chaque cause, choisissez l'action qui la supprimerait.</p>
+<div class="tbl-wrap"><table><thead><tr><th class="n">Rang</th><th>Cause</th><th class="n">Nombre</th><th class="n">Arrêt (min)</th><th>Action possible</th></tr></thead><tbody>
+${H.n2.ordre.map((_,i)=>`<tr><td class="n">${i+1}</td><td>${selH(e,"ca"+i,optC,"cause rang "+(i+1))}</td><td class="n">${inp(e,"cn"+i,4,"nb")}</td><td class="n">${inp(e,"cm"+i,5,"min")}</td><td>${selH(e,"ac"+i,optA,"action rang "+(i+1))}</td></tr>`).join("")}</tbody></table></div>
+<h2>4. Synthèse</h2>
+<div class="qbox"><p class="qlab">${esc(H.synthese.lab)}</p>${txtH(e,"synth")}</div>
+<div class="qbox"><p class="qlab"><strong>Conclusion pour le responsable maintenance</strong> : citez le type de classe A, son pourcentage, ses causes principales et ce que l'amélioration doit faire.</p>${txtH(e,"concl",H.conclusion.ph)}</div>
+${foot(e)}`; }
+
+function pageQ(e,bloc){ const su=SU();
+  return `${head(e)}<p class="lead">${bloc.intro}</p>
+<div class="note info">Vous avez le dossier, les folios modifiés et le corrigé : l'enjeu n'est pas de recopier mais de <strong>comprendre pour justifier</strong>. Les réponses rédigées sont celles que le jury vous demandera à l'oral.</div>
+${bloc.questions.map(q=>qH(e,q)).join("")}${foot(e)}`; }
+
+function pageE4(){ const su=SU(), cm=su.commande, e="e4";
+  const rows=[]; for(let i=0;i<cm.lignes;i++) rows.push(`<tr><td>${inp(e,"rp"+i,6,"repère","text")}</td><td>${inp(e,"ds"+i,24,"désignation","text")}</td><td>${inp(e,"rf"+i,12,"référence","text")}</td><td>${inp(e,"fo"+i,10,"fournisseur","text")}</td><td class="n">${inp(e,"qt"+i,3,"qté")}</td><td class="n">${inp(e,"pu"+i,7,"€")}</td><td class="n">${inp(e,"tl"+i,8,"€")}</td></tr>`);
+  const r=CUR[e]; const fbLines = r ? cm.attendus.map(a=>["rep_","qte_","ref_","pu_"].map(p=>r[p+a.rep]).filter(x=>x&&!x.ok).map(x=>`<li class="exp">${esc(a.rep)} : ${esc(x.exp)}</li>`).join("")).join("") : "";
+  const ecarts = locked(e) ? cm.attendus.map(a=>{ const l=lignesCmd().find(x=>norm(x.rep)===norm(a.rep)); return l&&l.pu>0&&Math.abs(l.pu-a.pu)/a.pu>0.1?`<li>${esc(a.rep)} : ${fr(l.pu,2)} € au lieu d'environ ${fr(a.pu,2)} € dans le dossier. Vérifiez la référence ou le conditionnement (prix au sachet ?).</li>`:""; }).join("") : "";
+  return `${head(e)}<p class="lead">${cm.intro}</p>
+<ul class="small"><li>Une ligne par composant, avec son <strong>repère</strong> sur le schéma modifié.</li><li>Attention aux articles vendus par sachet : ramenez le prix à l'unité.</li><li>Pensez à la pièce de rechange prévue par votre solution.</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th>Repère</th><th>Désignation</th><th>Référence fournisseur</th><th>Fournisseur</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>${rows.join("")}
+<tr class="tot"><td colspan="6">Total HT</td><td class="n">${inp(e,"ht",8,"€")}</td></tr>
+<tr class="tot"><td colspan="6">TVA ${cm.tva} %</td><td class="n">${inp(e,"tva",8,"€")}</td></tr>
+<tr class="tot"><td colspan="6">Total TTC</td><td class="n">${inp(e,"ttc",8,"€")}</td></tr></tbody></table></div>
+${r&&r.totl&&!r.totl.ok?`<p class="exp">✗ ${esc(r.totl.exp)}</p>`:""}${fbLines?`<ul>${fbLines}</ul>`:""}${ecarts?`<div class="note"><strong>Prix à vérifier</strong> (non pénalisé)<ul>${ecarts}</ul></div>`:""}
+<p class="qline"><span class="qlab">La commande respecte-t-elle le cahier des charges (${esc(cm.plafondFC)}) ?</span> ${selH(e,"fc",[["0","Oui"],["1","Non"]],"respect du plafond")}</p>
+${foot(e)}`; }
+
+function pageE5(){ const su=SU(), F=su.finance, e="e5"; const nb=needBox(e); if(nb) return head(e)+nb;
+  return `${head(e)}<p class="lead">${F.intro}</p>
+<div class="tbl-wrap"><table><thead><tr><th>Donnée de l'entreprise (votre binôme)</th><th class="n">Valeur</th></tr></thead><tbody>${F.donnees(S.p).map(d=>`<tr><td>${esc(d[0])}</td><td class="n">${esc(d[1])}</td></tr>`).join("")}
+<tr><td>Temps d'arrêt du type classé 1er (votre Pareto corrigé)</td><td class="n">${pareto().rows[0].t} min sur ${su.hist.mois} mois</td></tr>
+<tr><td>Total HT de votre bon de commande</td><td class="n">${fr(matCmd(),2)} €</td></tr></tbody></table></div>
+${F.items.map(q=>q.t==="bloc"?q.lab:`<p class="qline"><span class="qlab">${q.lab}</span> ${inp(e,q.id,9,q.unit)} ${esc(q.unit)}${q.aide?`<br><span class="small muted">${esc(q.aide)}</span>`:""}</p>`).join("")}
+<p class="small muted">Si une valeur est fausse, la suivante est corrigée à partir de <strong>votre</strong> valeur (erreur reportée).</p>
+<h3>D. Conclusion pour le responsable maintenance</h3>
+<p class="small">Modèle : ${esc(F.conclusion.modele)}</p>
+${txtH(e,"concl",F.conclusion.ph)}
+${foot(e)}`; }
+
+function pageAcc(){ const id=moi(), su=SU();
+  const liste=Object.values(SUJETS);
+  const choix=`<p><label for="f-sujet"><strong>Votre sujet</strong></label><br><select class="in" id="f-sujet" data-sujet="1"${su?" disabled":""}><option value="">— choisir —</option>${["RAVOUX 326","Ecolpap M340","Meca System EMF 25"].map(sy=>`<optgroup label="${esc(sy)}">${liste.filter(x=>x.sys===sy).map(x=>`<option value="${x.id}"${x.id===S.sujet?" selected":""}>${esc(x.titre)}</option>`).join("")}</optgroup>`).join("")}</select>${su?' <button class="btn" data-changer="1">Changer de sujet (formateur)</button>':""}</p>`;
+  const membres=id?id.membres.map(m=>m.prenom+" "+m.nom.toUpperCase()):[];
+  if(!id) return `<div class="eyebrow"><span>Projet d'amélioration · Titre pro TMI</span></div><h1>Carnet de projet</h1>
+<p class="lead">Ce carnet vous guide, en binôme, de l'analyse des pannes jusqu'à la commande du matériel. Votre travail est enregistré dans le Drive de votre formateur et vous le retrouvez sur n'importe quel poste.</p>
+<div class="note info">Connectez-vous avec votre <strong>code de dépôt</strong>, puis ajoutez votre coéquipier avec <strong>son</strong> code (bouton « Ajouter un coéquipier » en haut).</div>
+<div class="btnrow"><button class="btn primary" data-login="1">Se connecter avec mon code</button></div>`;
+  return `<div class="eyebrow"><span>Projet d'amélioration · Titre pro TMI</span></div><h1>Carnet de projet</h1>
+<p class="lead">${membres.length>1?"Binôme : <strong>"+esc(membres.join(" et "))+"</strong>.":"Bonjour <strong>"+esc(membres[0]||"")+"</strong>. Ajoutez votre coéquipier avec son code (bouton « Ajouter un coéquipier » en haut) <strong>avant</strong> de commencer."}</p>
+${choix}
+${su?`<div class="card"><div class="small muted">${esc(su.sys)}</div><h3 style="margin:.1em 0 .4em">${esc(su.titre)}</h3><p>${esc(su.resume)}</p><p class="small">${esc(su.contexte)}</p><p class="small muted">Documents à avoir sous la main : ${esc(su.docs)}.</p></div>
+<h2>Les 5 étapes de l'étude</h2><ol class="steps">${ETAPES.map(E=>`<li><span><strong>${esc(E.titre)}</strong> · ${E.dur} · ${locked(E.id)?`<span class="tick">validée ${fr(score(E.id),1)} / ${E.max}</span>`:"à faire"}</span></li>`).join("")}</ol>
+<div class="note">Vous avez tout le dossier, corrigés compris. Le carnet utilise des <strong>données propres à votre binôme</strong> (durées, coûts) : recopier le corrigé donne des résultats faux. Servez-vous du corrigé pour <strong>comprendre</strong>, puis justifiez avec vos mots.</div>
+<div class="btnrow"><button class="btn primary" data-go="${S.page&&S.page!=="acc"?S.page:"e1"}">${Object.keys(S.rep).length?"Continuer":"Commencer l'étape 1"}</button></div>`
+  :`<p class="small muted">Choisissez le sujet que votre formateur vous a attribué. Seuls les sujets prêts apparaissent dans la liste.</p>`}`; }
+
+function pageRendre(){ const id=moi(), tot=total();
+  return `<div class="eyebrow"><span>Fin de l'étude</span></div><h1>Rendre la fiche des étapes 1 à 5</h1>
+<div class="grid2"><div class="card"><div class="small muted">Binôme</div><strong>${id?esc(id.membres.map(m=>m.prenom+" "+m.nom.toUpperCase()).join(" · ")):""}</strong><div class="small">${esc(SU()?SU().sys+" · "+SU().titre:"")}</div></div>
+<div class="card"><div class="small muted">Note des étapes 1 à 5</div><div class="bignote">${fr(tot/maxTotal*20,1)} <small>/ 20</small></div></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>Étape</th><th class="n">Points</th><th class="n">Barème</th></tr></thead><tbody>${ETAPES.map(E=>`<tr><td>${E.n}. ${esc(E.titre)}${locked(E.id)?"":' <span class="exp">non validée</span>'}</td><td class="n">${fr(score(E.id),2)}</td><td class="n">${E.max}</td></tr>`).join("")}</tbody></table></div>
+<p>Chaque stagiaire du binôme reçoit sa propre fiche dans son dossier. Votre coéquipier devra retaper son code au moment du dépôt si la page a été rechargée. Vous pouvez rendre à nouveau plus tard : la nouvelle fiche remplace l'ancienne.</p>
+<div class="btnrow"><button class="btn primary" data-rendre="1">Rendre mon travail</button></div>`; }
+
+const PAGES = { acc:pageAcc, e1:pageE1, e2:()=>pageQ("e2",SU().existant), e3:()=>pageQ("e3",SU().solution), e4:pageE4, e5:pageE5, rendre:pageRendre };
+
+/* ---------- Rendu ---------- */
+function nav(){ if(!SU()) return "";
+  return `<ul class="navlist"><li><button data-go="acc"${S.page==="acc"?' aria-current="page"':""}><span class="st"></span><span>Accueil du projet</span><span></span></button></li>
+${ETAPES.map(E=>{ const l=locked(E.id), bl=(E.need||[]).some(x=>!locked(x)); return `<li><button data-go="${E.id}"${S.page===E.id?' aria-current="page"':""}><span class="st${l?" done":""}${bl?" lock":""}">${l?"✓":E.n}</span><span>${esc(E.titre)}</span><span class="pts">${l?fr(score(E.id),1):"–"}/${E.max}</span></button></li>`; }).join("")}
+<li><button data-go="rendre"${S.page==="rendre"?' aria-current="page"':""}><span class="st"></span><span>Rendre la fiche</span><span></span></button></li></ul>
+<div class="sidebox">Étapes suivantes (après la commande) : simulateur de câblage, documentation, diaporama et oral blanc.</div>`; }
+function render(){
+  const main=document.getElementById("main"), side=document.getElementById("side"), nc=document.getElementById("noteChip"), id=moi();
+  const pg=(!id||!SU())?"acc":(PAGES[S.page]?S.page:"acc");
+  CUR={}; if(SU()) ETAPES.forEach(E=>CUR[E.id]=resMap(E.id));
+  main.innerHTML=`<article class="sheet">${PAGES[pg]()}</article>`+(pg!=="acc"&&SU()?navBas(pg):"");
+  side.innerHTML=id?nav():"";
+  if(id&&SU()){ nc.hidden=false; nc.textContent=`Étapes 1-5 : ${fr(total()/maxTotal*20,1)} / 20`; } else nc.hidden=true;
+}
+function navBas(pg){ const ordre=["acc",...ETAPES.map(E=>E.id),"rendre"], i=ordre.indexOf(pg), p=ordre[i-1], n=ordre[i+1];
+  const lab=k=>k==="acc"?"Accueil":k==="rendre"?"Rendre la fiche":ETAPES.find(E=>E.id===k).titre;
+  return `<div class="btnrow">${p?`<button class="btn" data-go="${p}">← ${esc(lab(p))}</button>`:""}<span style="flex:1"></span>${n?`<button class="btn" data-go="${n}">${esc(lab(n))} →</button>`:""}</div>`; }
+function go(p){ S.page=p; save(); render(); document.getElementById("side").classList.remove("open"); window.scrollTo({top:0}); }
+
+/* ---------- Événements ---------- */
+document.addEventListener("input",onField); document.addEventListener("change",onField);
+function onField(ev){ const el=ev.target; if(!el.closest||!el.closest("#main")) return;
+  if(el.dataset.sujet&&ev.type==="change"){ choisirSujet(el.value); return; }
+  const e=el.dataset.e, k=el.dataset.k; if(!e||!k||locked(e)) return; if(el.type==="radio"&&!el.checked) return;
+  R(e)[k]=el.value; save();
+  if(e==="e1"&&(/^(ty|mi|cu)\d/.test(k))){ const d=document.getElementById("diag"); if(d) d.innerHTML=diagEleve(); }
+}
+function choisirSujet(id){ if(!SUJETS[id]) return; const su=SUJETS[id]; const g=genereDonnees(su);
+  S.sujet=id; S.dur=g.dur; S.p=g.p; S.perm=g.perm; S.rep={}; S.lock={}; S.page="acc"; save(); render(); }
+let pendingV=null, pendingT=null;
+document.addEventListener("click",async ev=>{
+  const t=ev.target.closest("button"); if(!t||!t.closest("#main,#side,.topbar")) return;
+  if(t.id==="navbtn"){ const s=document.getElementById("side"); const o=s.classList.toggle("open"); t.setAttribute("aria-expanded",String(o)); return; }
+  if(t.dataset.go){ go(t.dataset.go); return; }
+  if(t.dataset.login||t.dataset.rendre){ Eleve.rendre(); return; }
+  if(t.dataset.changer){ if(await Eleve.prof.verifier()){ S.sujet=""; S.rep={}; S.lock={}; S.dur=null; S.p=null; S.perm={}; save(); render(); } return; }
+  if(t.dataset.reouvrir){ if(await Eleve.prof.verifier()){ delete S.lock[t.dataset.reouvrir]; save(); render(); } return; }
+  if(t.dataset.valider){ const e=t.dataset.valider;
+    if(pendingV!==e){ pendingV=e; t.textContent="Confirmer : nous ne pourrons plus modifier"; t.classList.add("warn"); t.classList.remove("primary");
+      const m=document.getElementById("vmsg-"+e); if(m) m.textContent="Vérifiez une dernière fois vos réponses, puis confirmez.";
+      clearTimeout(pendingT); pendingT=setTimeout(()=>{ if(pendingV===e){ pendingV=null; t.textContent="Valider l'étape"; t.classList.remove("warn"); t.classList.add("primary"); } },6000); return; }
+    pendingV=null; S.lock[e]=Date.now(); save(); const y=window.scrollY; render(); window.scrollTo({top:y}); return; }
+});
+
+/* ---------- Fiche et bilan ---------- */
+function partiesFiche(){ const parts=[];
+  ETAPES.forEach(E=>{ const it=items(E.id), W=it.reduce((s,x)=>s+x.w,0)||1, l=locked(E.id); const cs=[...new Set(it.map(x=>x.c))].sort();
+    cs.forEach(c=>{ const sub=it.filter(x=>x.c===c), pos=sub.reduce((s,x)=>s+x.w,0)/W*E.max, got=l?sub.reduce((s,x)=>s+(x.ok?x.w:0),0)/W*E.max:0;
+      parts.push({lab:"Étape "+E.n+" · "+E.titre+(cs.length>1?" ("+c+")":""),note:r2(got),max:r2(pos),C:[c],detail:[l?sub.filter(x=>x.ok).length+" élément(s) juste(s) sur "+sub.length:"Étape non validée : comptée 0"]}); }); });
+  return parts; }
+function htmlFiche(){ const su=SU(); if(!su) return "";
+  const t=(e,k)=>esc(String(val(e,k)||"").trim()||"(non rédigé)");
+  const txts=[["e1","synth","Étape 1 · Synthèse"],["e1","concl","Étape 1 · Conclusion du Pareto"]]
+    .concat(su.existant.questions.filter(q=>q.t==="txt").map(q=>["e2",q.id,"Étape 2 · "+q.lab.replace(/<[^>]+>/g,"")]))
+    .concat(su.solution.questions.filter(q=>q.t==="txt").map(q=>["e3",q.id,"Étape 3 · "+q.lab.replace(/<[^>]+>/g,"")]))
+    .concat([["e5","concl","Étape 5 · Conclusion financière"]]);
+  const F=su.finance.items.filter(q=>q.id).map(q=>`<tr><td>${q.lab.replace(/<[^>]+>/g,"")}</td><td>${esc(val("e5",q.id))} ${esc(q.unit)}</td></tr>`).join("");
+  return `<h2>Sujet</h2><p>${esc(su.sys)} · ${esc(su.titre)}</p>`+
+    (diagEleve(true)?`<h2>Diagramme de Pareto du binôme</h2>${diagEleve(true)}`:"")+
+    txts.map(x=>`<h2>${esc(x[2])}</h2><div class="box">${t(x[0],x[1])}</div>`).join("")+
+    `<h2>Étude financière (valeurs du binôme)</h2><table><tr><th>Calcul</th><th>Résultat</th></tr>${F}</table>`; }
+function bilan(){ if(!SU()) return {sujet:""}; return {sujet:S.sujet, titre:SU().titre, note20:r2(total()/maxTotal*20), etapes:Object.fromEntries(ETAPES.map(E=>[E.id,{valide:locked(E.id),points:r2(score(E.id)),max:E.max,rempli:Object.keys(S.rep[E.id]||{}).length}])), page:S.page, maj:new Date().toISOString()}; }
+
+/* ---------- Branchement du module élève ---------- */
+Eleve.init({
+  activite:"Carnet-Projet-TMI",
+  titre:"Carnet de projet d'amélioration – Étapes 1 à 5",
+  entete:"Titre pro TMI · Fiche d'évaluation",
+  sur20:true, groupe:{max:3}, barre:"#zone-eleve", referentiel:COMPS,
+  etat:()=>({v:1,sujet:S.sujet,page:S.page,rep:S.rep,lock:S.lock,dur:S.dur,p:S.p,perm:S.perm,bilan:bilan()}),
+  restaurer:e=>{ S=e&&e.v?{v:1,sujet:e.sujet||"",page:e.page||"acc",rep:e.rep||{},lock:e.lock||{},dur:e.dur||null,p:e.p||null,perm:e.perm||{}}:fresh(); if(S.sujet&&(!SUJETS[S.sujet]||!S.dur)) S=fresh(); render(); },
+  peutRendre:()=>SU()&&ETAPES.some(E=>locked(E.id))?"":"Validez au moins une étape avant de rendre la fiche.",
+  fiche:()=>({titre:"Carnet de projet – "+(SU()?SU().titre:""),parties:partiesFiche(),appreciation:"",html:htmlFiche(),donnees:{bilan:bilan(),rep:S.rep,p:S.p}}),
+  identiteChange:()=>render()
+});
+render();
+</script>
+</body>
+</html>
