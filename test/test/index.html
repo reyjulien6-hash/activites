@@ -388,24 +388,26 @@
     var ks = Object.keys(acts).filter(function(k){ return correspond(k, ids); });
     var rendus = ks.filter(function(k){ return acts[k].statut === 'rendue'; });
     var notes = rendus.map(function(k){
-      return { k: k, lab: court(k, ids) || acts[k].titre || k, titre: acts[k].titre || k, note: acts[k].note, sur: acts[k].sur || 20 };
+      return { k: k, lab: court(k, ids) || acts[k].titre || k, titre: acts[k].titre || k, note: acts[k].note, sur: acts[k].sur || 20, partiel: acts[k].partiel || null };
     }).sort(naturel);
     var n = a.parties || 0;
     var etat = rendus.length && (!n || rendus.length >= n) ? 'rendue' : (ks.length ? 'encours' : 'afaire');
     return { etat: etat, notes: notes, nbRendus: rendus.length, parties: n };
   }
-  function noteTxt(n){ return n.note == null ? 'note en attente' : fmt(n.note) + ' / ' + n.sur; }
+  // Fiche provisoire : points des parties déjà notées, en attendant la note finale
+  function provTxt(n){ return n.partiel ? fmt(n.partiel.pts) + ' / ' + fmt(n.partiel.max) + ' prov.' : 'en attente'; }
+  function noteTxt(n){ return n.note == null ? (n.partiel ? 'provisoire : ' + fmt(n.partiel.pts) + ' / ' + fmt(n.partiel.max) + ' sur les parties déjà notées, note finale en attente' : 'note en attente') : fmt(n.note) + ' / ' + n.sur; }
   function blocEtat(st){
     if (!st) return '';
     var lab = { afaire: 'À faire', encours: 'En cours', rendue: 'Rendue' }[st.etat];
     if (st.parties) lab += ' · ' + st.nbRendus + ' / ' + st.parties + ' rendu' + (st.nbRendus > 1 ? 's' : '');
     var h = '<div class="etat e-' + st.etat + '"><span class="pt"></span>' + lab;
     if (st.notes.length === 1 && !st.parties) {
-      h += st.notes[0].note == null ? '<span class="nt"><small>note en attente</small></span>'
+      h += st.notes[0].note == null ? '<span class="nt" title="' + echap(noteTxt(st.notes[0])) + '"><small>' + provTxt(st.notes[0]) + '</small></span>'
                                      : '<span class="nt">' + fmt(st.notes[0].note) + '<small> / ' + st.notes[0].sur + '</small></span>';
     } else if (st.notes.length) {
       h += '<span class="sousnotes' + (st.notes.length > 4 ? ' deux' : '') + '">' + st.notes.map(function(n){
-        return '<span title="' + echap(n.titre + ' : ' + noteTxt(n)) + '"><span>' + echap(n.lab) + '</span><span>' + (n.note == null ? 'en attente' : noteTxt(n)) + '</span></span>'; }).join('') + '</span>';
+        return '<span title="' + echap(n.titre + ' : ' + noteTxt(n)) + '"><span>' + echap(n.lab) + '</span><span>' + (n.note == null ? provTxt(n) : noteTxt(n)) + '</span></span>'; }).join('') + '</span>';
     }
     return h + '</div>';
   }
