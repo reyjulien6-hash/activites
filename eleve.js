@@ -3,6 +3,8 @@
  *  Version 1.1 (option entete : en-tête de la fiche, par défaut « Bac Pro MSPC · Fiche d'évaluation »)
  *  Version 1.2 (bloc « fiche-pronote » ajouté à chaque fiche : note + niveau par compétence, pour la saisie dans Pronote ;
  *               options titreCourt et referentielPronote)
+ *  Version 1.3 (connexion partagée avec le portail : une seule saisie du code pour le portail et toutes les activités,
+ *               déconnexion automatique après 30 min sans activité, « Changer d'élève » déconnecte partout)
  *  - connexion par code de dépôt (onglet « Élèves » de la feuille de dépôt)
  *  - sauvegarde automatique dans le Drive du professeur + reprise sur tout poste
  *  - « Rendre mon travail » : fiche HTML A4 déposée dans Devoirs_Eleves / classe / NOM Prénom
@@ -19,6 +21,7 @@
   var DEPOT_URL = "https://script.google.com/macros/s/AKfycbxNTMneV0GWSVsynyYkbIWXW1ljpRL7v_kAsZ7vLkn0_KUz867m5ZRIn3HVRC7DGca4/exec";
   var PROF = { salt: "3a293ecd13044548eec5e6ec059e148b", iter: 150000, hash: "fdf9dc3a2f7906cd8eca236796e3e128e5f9cf93589dcb8774862185195799b4" }; // MSMA
   var PROF_MIN = 15; // minutes de déverrouillage
+  var SESSION_MIN = 30; // minutes sans activité avant déconnexion automatique (portail + activités)
   var REFERENTIEL = {
     "C1.1": "Analyser l'organisation fonctionnelle, structurelle et temporelle d'un système",
     "C1.2": "Identifier et caractériser la chaîne d'énergie",
@@ -78,6 +81,23 @@
     if (!j.ok) throw new Error(String(j.erreur || "Demande refusée."));
     return j;
   }
+  /* ---------- Session partagée (portail + activités, même site) ----------
+     Rangée dans localStorage sous SESS : {code, nomComplet, classe, sousDossiers, t} — t = dernière activité.
+     Elle expire après SESSION_MIN minutes sans activité, sur le portail comme dans les activités. */
+  function sessionLue() {
+    var s = jget(localStorage, SESS);
+    if (!s || !s.code) return null;
+    if (!s.t || Date.now() - s.t > SESSION_MIN * 60000) { jset(localStorage, SESS, null); return null; }
+    return s;
+  }
+  function sessionEcrire(o) { o.t = Date.now(); jset(localStorage, SESS, o); }
+  var dernierTouche = 0;
+  function touche() {
+    if (!S || S.horsLigne) return;
+    var n = Date.now(); if (n - dernierTouche < 15000) return; dernierTouche = n;
+    var s = jget(localStorage, SESS);
+    if (s && s.code === S.code) { s.t = n; jset(localStorage, SESS, s); }
+  }
   function niveauDe(taux) { if (taux == null) return AUCUNE; var p = Math.round(taux * 100); for (var i = 0; i < NIVEAUX.length; i++) if (p >= Math.round(NIVEAUX[i].min * 100)) return NIVEAUX[i]; return AUCUNE; }
 
   /* ---------- Code professeur ---------- */
@@ -132,7 +152,7 @@
     if (garderLocal) { appliquer(loc.paquet); sale = !cloud || loc.mtime > cloud.t; }
     else { if (loc) jset(localStorage, cleLocale(), null); if (cloud) appliquer(cloud.p); else { try { C.restaurer(null); } catch (e) { } } sale = false; }
     dernier = cloud ? new Date(cloud.t) : null;
-    jset(sessionStorage, SESS, { code: code, nomComplet: S.nomComplet, classe: S.classe, sousDossiers: S.sousDossiers });
+    sessionEcrire({ code: code, nomComplet: S.nomComplet, classe: S.classe, sousDossiers: S.sousDossiers }); dernierTouche = Date.now();
     ecrireLocal(); barre(); notifier();
     if (sale) sauver();
     return { repris: !!cloud && !garderLocal };
@@ -142,11 +162,33 @@
       var ok = await sauver(true);
       if (!ok && !(await confirmer("Le travail n'a pas pu être enregistré dans le Drive. Quitter quand même ? Il restera seulement sur ce poste."))) return;
       jset(localStorage, cleLocale(), null);
+      var s = jget(localStorage, SESS); if (s && s.code === S.code) jset(localStorage, SESS, null); // déconnecte aussi le portail
     }
-    jset(sessionStorage, SESS, null); jset(sessionStorage, PROFK, null);
+    jset(sessionStorage, PROFK, null);
     S = null; membres = []; codes = {}; sale = false;
     try { C.restaurer(null); } catch (e) { }
     barre(); notifier(); fenetreConnexion();
+  }
+  /* Fin de session décidée ailleurs (30 min sans activité, « Me déconnecter » sur le portail, autre élève connecté) */
+  var finEnCours = false;
+  async function finSession(raison) {
+    if (!S || S.horsLigne || finEnCours) return;
+    finEnCours = true;
+    var ok = await sauver(true);
+    if (ok) jset(localStorage, cleLocale(), null);       // travail en sécurité dans le Drive : rien ne reste sur le poste
+    jset(sessionStorage, PROFK, null);
+    S = null; membres = []; codes = {}; sale = false; erreur = "";
+    try { C.restaurer(null); } catch (e) { }
+    finEnCours = false;
+    barre(); notifier();
+    fenetreConnexion(false, raison + (ok ? "" : " Le travail non enregistré reste sur ce poste : reconnectez-vous pour le reprendre."));
+  }
+  function verifierSession() {
+    if (!S || S.horsLigne || finEnCours) return;
+    var s = jget(localStorage, SESS);
+    if (!s || !s.code) return finSession("Vous avez été déconnecté.");
+    if (s.code !== S.code) return finSession("Un autre élève s'est connecté sur ce poste.");
+    if (!s.t || Date.now() - s.t > SESSION_MIN * 60000) { jset(localStorage, SESS, null); return finSession("Déconnexion automatique après " + SESSION_MIN + " minutes sans activité."); }
   }
   function notifier() { try { if (C.identiteChange) C.identiteChange(api.identite()); } catch (e) { console.error(e); } }
 
@@ -298,8 +340,8 @@
   });
 
   /* ---------- Interface : fenêtres ---------- */
-  function fenetreConnexion(manuel) {
-    var ov = fenetre('<h2>' + esc(C.titre || C.activite) + '</h2><p>Identifiez-vous avec votre <b>code de dépôt</b> : celui de la page de dépôt des travaux. Votre travail sera enregistré et vous le retrouverez sur n\'importe quel poste.</p>' +
+  function fenetreConnexion(manuel, info) {
+    var ov = fenetre('<h2>' + esc(C.titre || C.activite) + '</h2>' + (info ? '<p class="ev-sm" style="background:#fff6d6;border:1px solid #e6c84a;border-radius:6px;padding:6px 8px;color:#5a4a00">' + esc(info) + '</p>' : '') + '<p>Identifiez-vous avec votre <b>code de dépôt</b> : celui de la page de dépôt des travaux. Votre travail sera enregistré et vous le retrouverez sur n\'importe quel poste.</p>' +
       '<form data-f="1"><label for="ev-code">Code de dépôt</label><div class="ev-row"><input class="ev-in" id="ev-code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="••••••" required><button class="ev-b p" type="submit">Se connecter</button></div></form>' +
       '<p class="ev-msg" role="status"></p><button class="ev-l" data-x="1">' + (manuel ? "Annuler" : "Travailler sans connexion (nom saisi à la main, travail gardé sur ce poste)") + "</button>");
     var inp = ov.querySelector("#ev-code"), msg = ov.querySelector(".ev-msg"); inp.focus();
@@ -418,27 +460,29 @@
 
   /* ---------- API publique ---------- */
   var api = {
-    version: "1.1",
+    version: "1.3",
     init: function (cfg) {
       C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
       var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };
       var restAct = C.restaurer; C.restaurer = function (e) { ajust = e && e.__ajust ? e.__ajust : null; return restAct(e); };
       styles();
       var go = function () {
-        var s = jget(sessionStorage, SESS), loc = jget(localStorage, cleLocale());
+        var s = sessionLue(), loc = jget(localStorage, cleLocale());
         if (s && s.code) {
-          S = s; codes = {}; codes[s.nomComplet] = s.code; membres = [moi()];
+          S = { code: s.code, nomComplet: s.nomComplet, classe: s.classe, sousDossiers: s.sousDossiers || [] }; codes = {}; codes[s.nomComplet] = s.code; membres = [moi()];
           if (loc && loc.owner === proprietaire()) appliquer(loc.paquet); else connexion(s.code).catch(function () { S = null; barre(); fenetreConnexion(false); });
           barre(); notifier();
         } else { barre(); fenetreConnexion(false); }
-        timer = setInterval(function () { if (sale) sauver(); }, 30000);
+        timer = setInterval(function () { if (sale) sauver(); verifierSession(); }, 30000);
+        ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { addEventListener(ev, touche, { passive: true, capture: true }); });
+        addEventListener("storage", function (e) { if (e.key === SESS) verifierSession(); });
         document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && sale) sauver(); });
         addEventListener("beforeunload", function (e) { if (S && !S.horsLigne && sale) { sauver(); e.preventDefault(); e.returnValue = ""; } });
       };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
     },
     /** À appeler à chaque changement du travail de l'élève. */
-    modifie: function () { if (!S) return; sale = !S.horsLigne; ecrireLocal(); barre(); },
+    modifie: function () { if (!S) return; sale = !S.horsLigne; ecrireLocal(); barre(); touche(); },
     /** Élève connecté et groupe : {connecte, horsLigne, nom, prenom, classe, membres:[{nom,prenom,classe}]} */
     identite: function () { var m = membres[0] || {}; return { connecte: !!S && !S.horsLigne, horsLigne: !!(S && S.horsLigne), nom: m.nom || "", prenom: m.prenom || "", classe: (S && S.classe) || "", membres: membres.map(function (x) { return { nom: x.nom, prenom: x.prenom, classe: x.classe }; }) }; },
     /** Code professeur (MSMA) : ouvre la fenêtre si besoin, renvoie true si déverrouillé (15 min). */
