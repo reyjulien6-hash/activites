@@ -76,4 +76,4 @@ Pied de page
   tokens    text-subtle, fs-sm
 ```
 
-Écrans : S01 choix de classe, S02 accueil, S03 recherche, S04 fiche activité.
+Écrans : S01 choix de classe, S02 accueil, S03 recherche, S04 fiche activité, S05 Mon espace (connexion par code, statuts et notes sur les cartes, rangées À faire et Mes travaux rendus), S06 espace professeur (tableau de suivi).
