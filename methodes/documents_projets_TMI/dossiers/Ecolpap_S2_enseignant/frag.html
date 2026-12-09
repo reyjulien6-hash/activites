@@ -1,0 +1,1063 @@
+<h1
+id="dossier-enseignant-et-technique-détecteurs-inductifs-sur-le-vérin-de-compactage-ecolpap-m340">Dossier
+enseignant et technique – Détecteurs inductifs sur le vérin de
+compactage (Ecolpap M340)</h1>
+<p>Nov 9, 2026 · @REY</p>
+<h2 id="synthèse-du-projet-et-préparation-enseignant">Synthèse du projet
+et préparation enseignant</h2>
+<p>Les élèves remplacent les trois interrupteurs à galet du vérin de
+compactage (7S0, 7S2, 7S1) par des détecteurs inductifs M18
+Telemecanique XS618B1PAM12, ce qui traite 76,3 % du temps d'arrêt de la
+machine.</p>
+<p>Document associé : Dossier élève – Détecteurs inductifs sur le vérin
+de compactage (Ecolpap M340).</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unité certificative</td>
+<td>U33 – Participation à un projet d'amélioration continue</td>
+</tr>
+<tr class="even">
+<td>Activité / tâche</td>
+<td>A4 – A4T1 Maintenance améliorative (fiabilité, sans changer la
+fonction)</td>
+</tr>
+<tr class="odd">
+<td>Compétence principale</td>
+<td>C4.1, mobilisant C1.2, C1.3, C1.4, C1.7, C3.3</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h en binôme</td>
+</tr>
+<tr class="odd">
+<td>Support d'étude</td>
+<td>Folio 11 (entrées TOR), folio 24 (bornier XH), schéma hydraulique p.
+3.4.2, défauts p. 2.2.12 et 2.2.13</td>
+</tr>
+<tr class="even">
+<td>Support de réalisation</td>
+<td>Platine 230 V / 24 V cc et banc de détection déportés (aucune
+intervention sur la machine)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À préparer avant la séance 1</strong></p>
+<ul>
+<li><p>Photocopier le folio 11, le folio 24 et la page hydraulique 3.4.2
+en A3 (un jeu par binôme), feutre rouge.</p></li>
+<li><p>Fournir les documentations constructeurs : détecteurs inductifs
+Telemecanique XS6 / XS1 et au moins une autre marque (ifm, Sick), brides
+XSZB, câbles M12 XZCP.</p></li>
+<li><p>Commander le matériel de la liste de commande (délai fournisseur
+: 1 à 2 semaines).</p></li>
+<li><p>Préparer le banc de détection : glissière de 300 mm avec réglet,
+chariot portant une came en acier de 30 × 30 × 5 mm, interrupteur à
+galet S10 de récupération (ou XCMD2102L2 neuf) pour la comparaison,
+cales d'épaisseur 4, 5 et 6 mm.</p></li>
+<li><p>Prévoir pour l'essai E6 une plaque de carton et une plaque
+d'aluminium de même taille que la came.</p></li>
+<li><p>Vérifier le poste de câblage : prise 230 V protégée par
+différentiel 30 mA, multimètre.</p></li>
+</ul>
+<p><strong>Points de vigilance</strong></p>
+<ul>
+<li><p>La came d'origine qui actionne les galets doit être en acier. Si
+elle est en aluminium ou en inox, la portée réelle chute (facteur de
+correction d'environ 0,4 pour l'aluminium) : prévoir la came rapportée
+en acier S235 incluse dans le chiffrage (5 € par détecteur).</p></li>
+<li><p>XS618B1PAM12 : M18, portée nominale Sn = 8 mm, montage noyable,
+sortie PNP NO, 12–24 V cc, connecteur M12, IP68. Portée de travail
+garantie Sa = 0,81 × 8 = 6,5 mm : régler entre 4 et 6 mm.</p></li>
+<li><p>Brochage M12 : 1 BN = +24 V, 3 BU = 0 V, 4 BK = sortie ; broche 2
+non utilisée.</p></li>
+<li><p>Les entrées du module BMX DDI 1602 sont en logique positive 24 V
+cc : la sortie doit être PNP.</p></li>
+<li><p>Les interrupteurs d'origine n'ont que deux fils ; chaque
+détecteur en demande trois. Le 0 V est pris sur le repère 83 par trois
+nouvelles bornes XH 22a, 24a et 26a.</p></li>
+<li><p>Le programme n'est pas modifié : les détecteurs NO remplacent des
+contacts NO, adresse par adresse.</p></li>
+<li><p>Les références et prix RS sont ceux relevés en novembre 2026 ;
+actualisez-les au moment de la commande.</p></li>
+</ul>
+<h2 id="corrigé-de-lanalyse-de-pareto">Corrigé de l'analyse de
+Pareto</h2>
+<p>Trois types de défaillances, tous dus aux interrupteurs à galet du
+compacteur, représentent 76,3 % des 930 min d'arrêt (classe A). Le
+diagramme est en annexe.</p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 11%" />
+<col style="width: 10%" />
+<col style="width: 7%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Défaut capteur milieu (7S2)</td>
+<td>7</td>
+<td>255</td>
+<td>27,4</td>
+<td>27,4</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Fin de course haut ou bas défaillant (7S0, 7S1)</td>
+<td>7</td>
+<td>230</td>
+<td>24,7</td>
+<td>52,2</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>Briquettes trop minces (7S2 déplacé)</td>
+<td>5</td>
+<td>225</td>
+<td>24,2</td>
+<td>76,3</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Bourrage déchiqueteuse</td>
+<td>2</td>
+<td>50</td>
+<td>5,4</td>
+<td>81,7</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Température four</td>
+<td>2</td>
+<td>50</td>
+<td>5,4</td>
+<td>87,1</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Pressostat 7SP</td>
+<td>1</td>
+<td>30</td>
+<td>3,2</td>
+<td>90,3</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Soudure film</td>
+<td>1</td>
+<td>25</td>
+<td>2,7</td>
+<td>93,0</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Patinage tapis à bande</td>
+<td>1</td>
+<td>20</td>
+<td>2,2</td>
+<td>95,2</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Vérin tiroir</td>
+<td>1</td>
+<td>15</td>
+<td>1,6</td>
+<td>96,8</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Défaut air</td>
+<td>1</td>
+<td>15</td>
+<td>1,6</td>
+<td>98,4</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Défaut chargeur</td>
+<td>1</td>
+<td>10</td>
+<td>1,1</td>
+<td>99,5</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Voyant</td>
+<td>1</td>
+<td>5</td>
+<td>0,5</td>
+<td>100,0</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>30</td>
+<td>930</td>
+<td>100</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pièges attendus : l'intervention n° 11 porte le message « Vérin
+hydraulique » mais la cause est le pressostat 7SP, pas un interrupteur à
+galet ; l'intervention n° 14 (détecteur 3B1 du vérin tiroir) est un
+détecteur, mais sur un autre poste. Accepter un regroupement en deux
+types (« 7S2 » et « 7S0 / 7S1 ») s'il est justifié : la classe A reste
+la même.</p>
+<p><strong>Second niveau : situations des défaillances de classe A (19
+interventions, 710 min)</strong></p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Nombre</th>
+<th>Arrêt (min)</th>
+<th>Réponse apportée par l'amélioration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Levier desserré ou déréglé par les vibrations, molette tournée (n°
+1, 4, 8, 10, 15, 16, 22, 24, 26, 28)</td>
+<td>10</td>
+<td>390</td>
+<td>Détecteur filété bloqué par deux écrous : plus de levier ni de
+molette</td>
+</tr>
+<tr class="even">
+<td>Galet encrassé ou grippé par les bandelettes (n° 3, 13, 18, 30)</td>
+<td>4</td>
+<td>120</td>
+<td>Détection sans contact, insensible au papier</td>
+</tr>
+<tr class="odd">
+<td>Galet usé ou levier tordu (n° 5, 7, 19)</td>
+<td>3</td>
+<td>115</td>
+<td>Aucune pièce mobile, aucun choc avec la came</td>
+</tr>
+<tr class="even">
+<td>Contact collé ou câble écrasé (n° 12, 21)</td>
+<td>2</td>
+<td>85</td>
+<td>Sortie statique ; câble M12 remplaçable sans outil</td>
+</tr>
+</tbody>
+</table>
+<p>Réponse attendue à la question de synthèse : la came frappe le galet
+à chaque course ; le levier est serré sur l'axe par une vis qui se
+desserre avec les vibrations, le galet s'use ou se grippe avec la sciure
+de papier, les bandelettes se coincent entre la came et le galet et le
+contact mécanique s'use. Le point de commutation se déplace ou
+l'information disparaît. Le nouveau détecteur doit détecter sans
+contact, sans pièce mobile, être fixé de façon rigide (filetage et
+contre-écrou), ne pas réagir au papier (détection des métaux) et avoir
+une LED d'état.</p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image1.png"
+style="width:6in;height:3.05455in"
+alt="Diagramme de Pareto du sujet 2" /></p>
+<h2 id="folio-11-et-page-hydraulique-3.4.2-modifiés">Folio 11 et page
+hydraulique 3.4.2 modifiés</h2>
+<p>Les trois détecteurs gardent les repères 7S0, 7S2, 7S1, les adresses
+%I0.1.11 à %I0.1.13 et les bornes XH 21 à XH 26 ; seuls le composant, le
+troisième fil (0 V) et le support changent. Les deux pages modifiées
+sont en annexe et dans le fichier à imprimer.</p>
+<p>Modifications à tracer en rouge sur le folio 11 (indice C) :</p>
+<ol type="1">
+<li><p>Barrer les contacts 7S0 (%I0.1.11, Fchvh), 7S2 (%I0.1.12, Fcmvh)
+et 7S1 (%I0.1.13, Fcbvh).</p></li>
+<li><p>Dessiner trois symboles de détecteur inductif 3 fils PNP NO
+(XS618B1PAM12).</p></li>
+<li><p>Raccordement par câble M12 XZCPA1141L5 : BN (broche 1) sur 84 par
+XH 21, XH 23, XH 25 ; BK (broche 4) sur XH 22, XH 24, XH 26 vers les
+entrées ; BU (broche 3) sur 83 par trois nouvelles bornes XH 22a, XH
+24a, XH 26a pontées sur le peigne 83.</p></li>
+<li><p>Noter « M18, Sn 8 mm, noyable, distance de réglage 4 à 6 mm, came
+acier ».</p></li>
+</ol>
+<p>Folio 24 : ajouter les bornes XH 22a, XH 24a et XH 26a (83 Machine,
+0,75 mm² bleu foncé).</p>
+<p>Modifications sur la page hydraulique 3.4.2 (indice D) : barrer les
+trois symboles d'interrupteurs à galet le long du vérin 7C et dessiner à
+la place les symboles de détecteurs inductifs, avec la mention «
+XS618B1PAM12, distance 4 à 6 mm ».</p>
+<p>Erreurs fréquentes : détecteur NPN choisi ; détecteur capacitif (il
+réagirait au papier) ; détecteur M8 ou M12 à portée trop faible (1,5 à 4
+mm) pour les tolérances du plateau ; fil 0 V oublié ; une seule borne 0
+V pour trois détecteurs sans justification ; repères 7S0, 7S2, 7S1
+supprimés ; came en aluminium conservée.</p>
+<p><strong>Fichier à imprimer (A4 paysage) :</strong>
+Ecolpap_S2_schemas_modifies.pdf (envoyé avec ce dossier).</p>
+<h2 id="platine-et-banc-de-détection-déportés">Platine et banc de
+détection déportés</h2>
+<p>Le dossier de fabrication tient en 3 folios A4 paysage : implantation
+de la platine et du banc de détection avec nomenclature, schéma
+électrique développé, tableau de raccordement (16 liaisons) avec le
+brochage M12 et les réglages.</p>
+<p><strong>Fichier à imprimer :</strong> Ecolpap_S2_platine_deportee.pdf
+(envoyé avec ce dossier ; images en annexe).</p>
+<p>Sur la platine, les voyants verts H1, H2 et H3 montrent l'état que
+liraient les entrées %I0.1.11, %I0.1.12 et %I0.1.13 ; le voyant blanc H4
+montre l'état de l'interrupteur à galet S10 monté à côté pour la
+comparaison. G1, Q1 et F1 fournissent le 24 V cc qui, sur la machine,
+vient de l'alimentation capteurs de l'automate. Le chariot glisse sur la
+glissière graduée et fait passer la came devant les trois détecteurs,
+comme le plateau de compactage.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 40%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Borne X2</th>
+<th>Fil</th>
+<th>Raccordement</th>
+<th>Section / couleur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1-2</td>
+<td>L / N</td>
+<td>Fiche → Q1 → G1</td>
+<td>1,5 mm² noir / bleu</td>
+</tr>
+<tr class="even">
+<td>3 (PE)</td>
+<td>PE</td>
+<td>Fiche → G1, plaque</td>
+<td>1,5 mm² vert-jaune</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>24V (84)</td>
+<td>F1 → BN des 3 détecteurs, S10</td>
+<td>0,75 mm² rouge</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0V (83)</td>
+<td>G1 –V → BU des 3 détecteurs, H1 à H4</td>
+<td>0,75 mm² bleu foncé</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>%I0.1.11</td>
+<td>7S0' BK → H1</td>
+<td>câble M12 / 0,75 mm² noir</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>%I0.1.12</td>
+<td>7S2' BK → H2</td>
+<td>câble M12 / 0,75 mm² noir</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>%I0.1.13</td>
+<td>7S1' BK → H3</td>
+<td>câble M12 / 0,75 mm² noir</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>S10</td>
+<td>Contact NO du galet → H4</td>
+<td>0,75 mm² noir</td>
+</tr>
+</tbody>
+</table>
+<p>Contrôles avant mise sous tension : continuité, absence de
+court-circuit entre 24V et 0V, polarité BN / BU, PE de la plaque et de
+G1, serrage des brides et de la came.</p>
+<h2 id="liste-de-commande-platine-et-banc-de-détection">Liste de
+commande – platine et banc de détection</h2>
+<p>La platine et le banc reviennent à environ 490 € HT hors articles
+sans prix affiché ; les trois détecteurs, leurs câbles et leurs brides
+seront ensuite installés sur la machine.</p>
+<p><strong>Détecteurs – à commander</strong></p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 30%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+<col style="width: 7%" />
+<col style="width: 11%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7S0, 7S2, 7S1</td>
+<td>Détecteur inductif M18, Sn 8 mm, noyable, PNP NO, M12</td>
+<td>Telemecanique XS618B1PAM12</td>
+<td>444-3293</td>
+<td>3</td>
+<td>69,20 €</td>
+<td>207,60 €</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Câble M12 femelle droit 4 broches, 5 m, PVC</td>
+<td>Telemecanique XZCPA1141L5</td>
+<td>749-7098</td>
+<td>3</td>
+<td>39,30 €</td>
+<td>117,90 €</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>Bride de fixation pour détecteur Ø 18</td>
+<td>Telemecanique XSZB118</td>
+<td>302-5872</td>
+<td>3</td>
+<td>9,90 €</td>
+<td>29,70 €</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Came acier S235 30 × 30 × 5 et visserie</td>
+<td>atelier</td>
+<td>—</td>
+<td>3</td>
+<td>5,00 €</td>
+<td>15,00 €</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Sous-total détecteurs</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>370,20 €</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Électrique</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 30%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td>Alimentation rail DIN 230 V~ / 24 V cc 2,5 A, 60 W</td>
+<td>Mean Well HDR-60-24</td>
+<td>145-7873</td>
+<td>1</td>
+<td>à relever</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Q1</td>
+<td>Disjoncteur 1P+N 2 A courbe C</td>
+<td>Schneider Resi9 R9EFC602W</td>
+<td>865-505</td>
+<td>1</td>
+<td>23,90 €</td>
+<td>23,90 €</td>
+</tr>
+<tr class="odd">
+<td>F1</td>
+<td>Borne porte-fusible + fusible 1 A</td>
+<td>Phoenix UT 4-HESI / Mersen</td>
+<td>627-1630 / 630-826</td>
+<td>1</td>
+<td>24,39 € + 5,76 €</td>
+<td>30,15 €</td>
+</tr>
+<tr class="even">
+<td>H1 à H3</td>
+<td>Voyant LED vert 24 V Ø22</td>
+<td>Schneider XB5AVB3</td>
+<td>609-6243</td>
+<td>3</td>
+<td>14,92 €</td>
+<td>44,76 €</td>
+</tr>
+<tr class="odd">
+<td>H4</td>
+<td>Voyant LED blanc 24 V Ø22</td>
+<td>Schneider XB5AVB1</td>
+<td>à relever</td>
+<td>1</td>
+<td>≈ 15 €</td>
+<td>≈ 15,00 €</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Boîte à boutons 4 trous Ø22</td>
+<td>Schneider XALD04</td>
+<td>stock atelier</td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>X2</td>
+<td>Bornes Wago 2002-1201 et 2002-1407</td>
+<td>Wago</td>
+<td>507-6535 / 758-1698</td>
+<td>—</td>
+<td>stock</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Sous-total électrique</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>≈ 114 € + G1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Banc de détection (stock atelier)</strong></p>
+<table>
+<colgroup>
+<col style="width: 86%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Désignation</th>
+<th>Qté</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Glissière profilée 300 mm avec réglet gradué et chariot</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Interrupteur à galet XCMD2102L2 (S10, récupération ou neuf)</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Équerre support des brides, plaque perforée 600 × 400, rail DIN,
+goulotte, fils 0,75 et 1,5 mm²</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Cales d'épaisseur 4, 5, 6 et 7 mm ; plaques carton et aluminium 30 ×
+30</td>
+<td>1 jeu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Documentation constructeur</strong></p>
+<table>
+<colgroup>
+<col style="width: 69%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Détecteur Telemecanique XS618B1PAM12</td>
+<td>Fiche produit RS</td>
+</tr>
+<tr class="even">
+<td>Bride XSZB118</td>
+<td>Fiche produit RS</td>
+</tr>
+<tr class="odd">
+<td>Câble M12 XZCPA1141L5</td>
+<td>Fiche produit RS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="corrigé-de-létude-financière">Corrigé de l'étude financière</h2>
+<p>L'amélioration coûte environ 505 € HT et rapporte 1 586 € par an :
+elle est remboursée en environ 3,8 mois.</p>
+<p><strong>A. Coût actuel des défaillances de classe A</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 48%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Calcul</th>
+<th>Détail</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temps d'arrêt annuel</td>
+<td>710 min sur 12 mois</td>
+<td>11,83 h/an</td>
+</tr>
+<tr class="even">
+<td>Coût des arrêts</td>
+<td>11,83 h × (120 + 45) €/h</td>
+<td>1 952,50 €/an</td>
+</tr>
+<tr class="odd">
+<td>Pertes de film et de papier</td>
+<td>5 incidents « briquettes trop minces » × 6 €</td>
+<td>30,00 €/an</td>
+</tr>
+<tr class="even">
+<td>Coût total des défaillances</td>
+<td>1 952,50 + 30,00</td>
+<td>1 982,50 €/an</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Coût de l'amélioration sur la machine</strong></p>
+<table>
+<colgroup>
+<col style="width: 60%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Détail</th>
+<th>Montant HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Détecteurs XS618B1PAM12, RS 444-3293</td>
+<td>3 × 69,20 €</td>
+<td>207,60 €</td>
+</tr>
+<tr class="even">
+<td>Câbles M12 XZCPA1141L5, RS 749-7098</td>
+<td>3 × 39,30 €</td>
+<td>117,90 €</td>
+</tr>
+<tr class="odd">
+<td>Brides XSZB118, RS 302-5872</td>
+<td>3 × 9,90 €</td>
+<td>29,70 €</td>
+</tr>
+<tr class="even">
+<td>Cames acier et visserie</td>
+<td>3 × 5,00 €</td>
+<td>15,00 €</td>
+</tr>
+<tr class="odd">
+<td>Main-d'œuvre d'installation et de réglage</td>
+<td>3 h × 45 €</td>
+<td>135,00 €</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td></td>
+<td>505,20 €</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C. Rentabilité</strong></p>
+<ul>
+<li><p>Gain annuel attendu : 80 % × 1 982,50 € = 1 586,00 €/an.</p></li>
+<li><p>Temps de retour sur investissement : 505,20 / 1 586,00 × 12 = 3,8
+mois.</p></li>
+</ul>
+<p>Éléments de conclusion attendus : investissement modéré ; environ 9,5
+h d'arrêt évitées par an ; plus de briquettes trop minces ni de blocage
+au poste de soudage ; plus de réglage de levier après chaque nettoyage ;
+LED d'état pour le diagnostic ; matériel ajouté (370,20 € HT) conforme à
+FC9.</p>
+<p>Bon de commande corrigé (machine) : total HT 370,20 € ; TVA 20 %
+74,04 € ; total TTC 444,24 €.</p>
+<p>Tolérance de correction : accepter un écart de ± 10 % si l'élève a
+choisi un autre détecteur conforme (ifm, Sick, Omron M18 PNP NO), à
+condition que la méthode soit juste. Un ensemble à plus de 400 € HT ne
+respecte pas FC9.</p>
+<h2 id="réglages-et-corrigé-des-essais">Réglages et corrigé des
+essais</h2>
+<p>Sur le banc, les détecteurs commutent toujours à la même position,
+ignorent le papier et ne demandent aucun réglage après blocage des
+écrous : c'est ce que les interrupteurs à galet ne faisaient pas.</p>
+<p><strong>Réglages</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 39%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Point</th>
+<th>Valeur retenue</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Portée nominale Sn</td>
+<td>8 mm (XS618, noyable)</td>
+<td>Donnée constructeur</td>
+</tr>
+<tr class="even">
+<td>Portée de travail garantie Sa</td>
+<td>0,81 × 8 = 6,5 mm</td>
+<td>Détection garantie en température et en tension</td>
+</tr>
+<tr class="odd">
+<td>Distance came – détecteur</td>
+<td>5 mm (tolérance 4 à 6 mm)</td>
+<td>Marge sous Sa pour le jeu du plateau</td>
+</tr>
+<tr class="even">
+<td>Position de commutation</td>
+<td>Repérée au réglet = position d'actionnement du galet S10</td>
+<td>Même fonction (FC1, FC7)</td>
+</tr>
+<tr class="odd">
+<td>Blocage</td>
+<td>Deux écrous de part et d'autre de la bride</td>
+<td>Réglage stable (FC2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultats attendus</strong> (valeurs typiques ; à relever sur
+votre banc avant la séance 5)</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 18%" />
+<col style="width: 44%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Résultat attendu</th>
+<th>Interprétation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Came loin des détecteurs</td>
+<td>H1, H2, H3 éteints, LED jaunes éteintes</td>
+<td>Sorties au repos (NO)</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Approche lente devant 7S2'</td>
+<td>Enclenchement à une position repérée au réglet ; LED jaune et H2
+allumés ; 24 V sur X2:13</td>
+<td>Seuil conforme (FC1)</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Éloignement lent</td>
+<td>Déclenchement décalé d'environ 1 mm</td>
+<td>Hystérésis normale (≤ 15 %)</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>20 passages</td>
+<td>20 / 20 pour chaque détecteur</td>
+<td>Répétabilité (FC1, FC2)</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Bandelettes de papier</td>
+<td>Détecteurs : détection inchangée. S10 : galet décalé ou bloqué, H4
+n'est plus fiable</td>
+<td>Principe sans contact (FC3)</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Carton puis aluminium</td>
+<td>Carton : aucune détection. Aluminium : détection seulement vers 3
+mm, pas à 5 mm</td>
+<td>Seuls les métaux sont détectés ; la came doit être en acier
+(FC5)</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>Distance portée à 7 mm</td>
+<td>Détection absente ou aléatoire</td>
+<td>7 mm &gt; Sa : la distance de 4 à 6 mm est justifiée</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fiche de consignes attendue (exemple)</strong></p>
+<ul>
+<li><p>Distance came – détecteur : 5 mm (cale) ; ne pas dépasser 6
+mm.</p></li>
+<li><p>Contrôle visuel : la LED jaune de chaque détecteur s'allume quand
+le plateau passe devant ; sinon, vérifier la distance, la came et le
+câble.</p></li>
+<li><p>Alarme « Défaut capt. milieu compacteur » ou « Vérin hydraulique
+» : observer les LED avant de démonter quoi que ce soit ; une LED qui ne
+s'allume jamais indique un câble ou un détecteur à remplacer.</p></li>
+<li><p>Nettoyage : soufflette ou chiffon ; ne pas desserrer les écrous
+de la bride.</p></li>
+<li><p>Remplacement : même référence, connecteur M12 sans outil,
+recopier la distance avec la cale.</p></li>
+</ul>
+<h2 id="grille-dévaluation-par-compétences">Grille d'évaluation par
+compétences</h2>
+<p>La grille couvre les 6 compétences mobilisées ; cochez un niveau par
+indicateur (NM non maîtrisé, I insuffisant, S satisfaisant, TS très
+satisfaisant).</p>
+<p>Élève : ............................ Date : .......... Évaluateur :
+............................</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 52%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence</th>
+<th>Indicateur d'évaluation</th>
+<th>NM</th>
+<th>I</th>
+<th>S</th>
+<th>TS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C4.1 Maintenance améliorative</td>
+<td>Le Pareto est juste (regroupement par cause, n° 11 écarté, %
+cumulés, classes ABC)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les situations de classe A sont analysées et la cause commune
+(technologie mécanique à galet dans un poste poussiéreux et vibrant) est
+identifiée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C4.1</td>
+<td>La solution répond au cahier des charges sans modifier la fonction
+d'origine ni le programme</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les essais E1 à E7 sont réalisés et concluants</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.2 Chaîne d'énergie</td>
+<td>Le vérin 7C, sa course et les positions haute, milieu et basse sont
+situés ; l'alimentation 24 V cc est correctement câblée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.3 Chaîne d'information</td>
+<td>Les adresses %I0.1.11 à %I0.1.13, la nature des contacts et la
+logique positive des entrées sont identifiées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.3</td>
+<td>Les principes à galet et inductif sont expliqués ; le folio 11 et la
+page 3.4.2 modifiés sont justes</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.4 Préparer l'intervention</td>
+<td>Le détecteur choisi est justifié (M18, Sn, PNP NO, 24 V cc, M12, IP,
+LED) et la distance de réglage calculée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.4</td>
+<td>L'étude financière est juste (coût des défaillances, coût de
+l'amélioration, TRI)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.4</td>
+<td>Le bon de commande est complet et exploitable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.7 Risques</td>
+<td>La consignation électrique est rédigée et appliquée ; les risques
+mécaniques du banc sont pris en compte</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.7</td>
+<td>Le contrôle du câblage est demandé avant toute mise sous
+tension</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C3.3 Rendre compte</td>
+<td>Le dossier est complet, soigné, avec un vocabulaire technique
+correct</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C3.3</td>
+<td>La présentation orale est structurée et les réponses aux questions
+sont argumentées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critères de réussite minimaux (niveau S)</strong></p>
+<ul>
+<li><p>Les trois défaillances liées aux interrupteurs à galet
+identifiées en classe A (76,3 % du temps d'arrêt) et rattachées à la
+technologie mécanique.</p></li>
+<li><p>Détecteurs inductifs PNP NO sur les mêmes entrées, 0 V ajouté,
+distance de réglage inférieure à Sa.</p></li>
+<li><p>TRI calculé à moins de 12 mois avec une méthode juste.</p></li>
+<li><p>Essais E2, E4 et E5 conformes.</p></li>
+<li><p>Aucune mise sous tension sans autorisation.</p></li>
+</ul>
+<p>Appréciation globale :
+............................................................................................................</p>
+<h2 id="annexes-pareto-schémas-modifiés-et-dossier-platine">Annexes :
+Pareto, schémas modifiés et dossier platine</h2>
+<p>Diagramme de Pareto corrigé, folio 11 et page 3.4.2 modifiés, puis
+les 3 folios du dossier platine, dans l'ordre.</p>
+<p><strong>Diagramme de Pareto corrigé</strong></p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image2.png"
+style="width:6in;height:3.05455in"
+alt="Diagramme de Pareto du sujet 2 : défaillances des interrupteurs à galet en classe A (76,3 %)" /></p>
+<p><strong>Folio 11 – Entrées TOR automate (indice C)</strong></p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image3.png"
+style="width:6in;height:4.24133in"
+alt="Folio 11 modifié : 7S0, 7S2, 7S1 remplacés par des détecteurs inductifs" /></p>
+<p><strong>Page 3.4.2 – Schéma hydraulique (indice D)</strong></p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image4.png"
+style="width:6in;height:4.24133in"
+alt="Page hydraulique 3.4.2 modifiée : détecteurs inductifs le long du vérin 7C" /></p>
+<p><strong>Platine – Folio 1, implantation</strong></p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image5.png"
+style="width:6in;height:4.24415in"
+alt="Platine sujet 2 – implantation de la platine et du banc de détection" /></p>
+<p><strong>Platine – Folio 2, schéma électrique développé</strong></p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image6.png"
+style="width:6in;height:4.24415in"
+alt="Platine sujet 2 – schéma électrique développé" /></p>
+<p><strong>Platine – Folio 3, raccordement et réglages</strong></p>
+<p><img src="dossiers/Ecolpap_S2_enseignant/media/image7.png"
+style="width:6in;height:4.24415in"
+alt="Platine sujet 2 – tableau de raccordement et réglages" /></p>

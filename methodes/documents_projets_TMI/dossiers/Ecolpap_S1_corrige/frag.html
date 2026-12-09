@@ -1,0 +1,761 @@
+<h1
+id="corrigé-du-dossier-élève-pressostat-électronique-sur-la-centrale-hydraulique-ecolpap-m340">Corrigé
+du dossier élève – Pressostat électronique sur la centrale hydraulique
+(Ecolpap M340)</h1>
+<p>Nov 9, 2026 · @REY</p>
+<p>Document réservé à l'enseignant : réponses attendues question par
+question, dans l'ordre du dossier élève, avec les tolérances de
+correction.</p>
+<h2 id="travail-1-analyse-de-pareto">Travail 1 : analyse de Pareto</h2>
+<p>Le compacteur bloqué en bas, le cycle de compactage non lancé et les
+briquettes molles représentent 845 min sur 1 105, soit 76,5 % du temps
+d'arrêt : ce sont les trois défaillances de classe A, toutes dues au
+pressostat 7SP.</p>
+<p><strong>Questions 1 à 4 : tableau de Pareto</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 11%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Compacteur bloqué en bas (7SP ne commute pas)</td>
+<td>8</td>
+<td>320</td>
+<td>29,0</td>
+<td>29,0</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Cycle de compactage non lancé (7SP)</td>
+<td>5</td>
+<td>275</td>
+<td>24,9</td>
+<td>53,8</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>Briquettes molles (7SP commute trop tôt)</td>
+<td>5</td>
+<td>250</td>
+<td>22,6</td>
+<td>76,5</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Bourrage déchiqueteuse</td>
+<td>2</td>
+<td>50</td>
+<td>4,5</td>
+<td>81,0</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Soudure film</td>
+<td>2</td>
+<td>50</td>
+<td>4,5</td>
+<td>85,5</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Fuite hydraulique</td>
+<td>1</td>
+<td>45</td>
+<td>4,1</td>
+<td>89,6</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Patinage tapis à bande</td>
+<td>2</td>
+<td>35</td>
+<td>3,2</td>
+<td>92,8</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Fin de course 7S0 encrassé</td>
+<td>1</td>
+<td>25</td>
+<td>2,3</td>
+<td>95,0</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Température four</td>
+<td>1</td>
+<td>25</td>
+<td>2,3</td>
+<td>97,3</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Vérin poussoir</td>
+<td>1</td>
+<td>15</td>
+<td>1,4</td>
+<td>98,6</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Défaut chargeur</td>
+<td>1</td>
+<td>10</td>
+<td>0,9</td>
+<td>99,5</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Voyant</td>
+<td>1</td>
+<td>5</td>
+<td>0,5</td>
+<td>100,0</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>30</strong></td>
+<td><strong>1 105</strong></td>
+<td><strong>100 %</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Un élève qui range l'intervention n° 13 (« Vérin hydraulique »,
+compacteur en position haute) avec les défaillances de 7SP obtient 345
+min pour ce type : accepter s'il explique au second niveau que la cause
+est le galet 7S0. Le diagramme corrigé est inséré en fin de section.</p>
+<p><strong>Question 5 : situations des défaillances de classe A (18
+interventions, 845 min)</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Lien avec la technologie du pressostat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seuil dérivé vers le haut : ne commute plus à 95 bar (n° 1, 5, 10,
+12, 17, 19, 22, 23, 27, 30)</td>
+<td>10</td>
+<td>475</td>
+<td>Le ressort et la membrane vieillissent : le seuil remonte vers la
+pression de tarage</td>
+</tr>
+<tr class="even">
+<td>Seuil dérivé vers le bas : commute trop tôt (n° 3, 8, 14, 20,
+26)</td>
+<td>5</td>
+<td>250</td>
+<td>Même mécanisme dans l'autre sens : la briquette n'est pas assez
+pressée</td>
+</tr>
+<tr class="odd">
+<td>Contact oxydé ou usé (n° 4, 15)</td>
+<td>2</td>
+<td>80</td>
+<td>Contact mécanique sollicité à chaque compactage</td>
+</tr>
+<tr class="even">
+<td>Molette de réglage desserrée (n° 7)</td>
+<td>1</td>
+<td>40</td>
+<td>Réglage par vis, sensible aux vibrations</td>
+</tr>
+</tbody>
+</table>
+<p>Conclusion attendue : les 18 interventions viennent de la technologie
+même du pressostat mécanique (ressort, vis de réglage, contact). Le
+régler plus souvent ne règle rien : il faut un capteur dont le seuil ne
+dérive pas.</p>
+<p><strong>Question de synthèse</strong></p>
+<p>La pression agit sur une membrane opposée à un ressort réglé par une
+vis ; un contact bascule quand la force due à la pression dépasse celle
+du ressort. Avec le temps, le ressort se fatigue, la vis tourne et la
+membrane durcit : le seuil se déplace vers le haut (le pressostat ne
+commute plus, le compacteur reste en bas) ou vers le bas (il commute
+trop tôt, la briquette est molle). Le nouveau pressostat doit avoir un
+<strong>seuil numérique stable</strong>, une <strong>sortie statique
+PNP</strong>, un <strong>afficheur</strong> de la pression réelle et un
+<strong>réglage verrouillable</strong>.</p>
+<p><img src="dossiers/Ecolpap_S1_corrige/media/image1.png"
+style="width:6in;height:3.05455in"
+alt="Diagramme de Pareto corrigé – Ecolpap sujet 1" /></p>
+<h2 id="travail-2-étude-des-schémas">Travail 2 : étude des schémas</h2>
+<p>La solution attendue remplace 7SP par un pressostat électronique ifm
+PN7271 raccordé en 3 fils, sortie OUT1 PNP NO sur la même entrée
+%I0.1.7, réglé à 95 bar avec retour à 90 bar.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Folio 11 : 7SP sur %I0.1.7 (voie 8 du module BMX DDI 1602, borne
+8), « Pressostat hydraulique », mnémonique Prhy. Contact NO qui se ferme
+à la montée en pression. Raccordement 2 fils : fil 84 (24 V) sur XH 13
+(7SP:bn), fil 92 sur XH 14 (7SP:bu) → XC 30 → XA 39 → borne 8. Folio 24
+: conducteurs 1 mm² bleu (84 machine) et 0,75 mm² bleu foncé
+(92).</p></li>
+<li><p>Page 3.4.2 : 7SP est raccordé sur la ligne A, entre le
+distributeur 7D et la chambre du vérin 7C qui fait descendre le piston
+(compactage). Le limiteur 7R fixe la pression maximale (100 bar) et
+protège la pompe ; le manomètre 7G, isolé par le robinet 7Q, affiche la
+pression. Tarage de la centrale : 100 bar (centrale de 130 bar maxi), p.
+2.3.0.</p></li>
+<li><p>Principe mécanique attendu : la pression pousse une membrane ou
+un piston contre un ressort ; la vis (molette) règle la précontrainte du
+ressort ; au seuil, un levier fait basculer un contact. Le seuil dérive
+(fatigue du ressort, vis qui tourne sous les vibrations, membrane qui
+durcit) et le contact s'use (plusieurs milliers de manœuvres par
+mois).</p></li>
+<li><p>Principe électronique attendu : une cellule (piézorésistive ou à
+couche mince) transforme la pression en signal électrique ;
+l'électronique compare la mesure au seuil réglé et commande une sortie à
+transistor PNP ; l'afficheur montre la pression. Pas de pièce mobile ni
+de contact : le seuil reste stable.</p></li>
+<li><p>Chaîne d'information :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 15%" />
+<col style="width: 23%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Information d'entrée</th>
+<th>Information de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pressostat de la centrale</td>
+<td>7SP (B7SP)</td>
+<td>Détecter l'appui du compacteur</td>
+<td>Pression dans la ligne A ≥ 95 bar</td>
+<td>Signal 24 V cc (contact NO, puis sortie PNP)</td>
+</tr>
+<tr class="even">
+<td>Entrée API</td>
+<td>%I0.1.7 (Prhy)</td>
+<td>Acquérir l'information</td>
+<td>Signal 24 V cc</td>
+<td>Bit %I0.1.7</td>
+</tr>
+<tr class="odd">
+<td>Programme (grafcet de compactage)</td>
+<td>—</td>
+<td>Arrêter la descente, lancer le maintien de 3 s ou le cycle de
+compactage (avec 7S2)</td>
+<td>Bit Prhy, bit Fcmvh, étape active</td>
+<td>Ordres de montée ou de descente du vérin</td>
+</tr>
+<tr class="even">
+<td>Message IHM si l'information manque</td>
+<td>Alarme « Vérin hydraulique »</td>
+<td>Informer l'opérateur</td>
+<td>Fin de course non atteinte dans le temps imparti</td>
+<td>Message affiché, arrêt dans l'état</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix des composants</strong></p>
+<ol start="6" type="1">
+<li><p>ifm PN7271 : plage 0–250 bar (supérieure aux 130 bar de la
+centrale), deux sorties programmables dont OUT1 réglée en PNP NO,
+alimentation 18–30 V cc, connecteur M12, IP65 / IP67, afficheur 4
+digits, menu verrouillable. Vérifier sur la notice que le raccord
+process est en G1/4. Le Telemecanique XMLR250 (556,20 € HT) convient
+techniquement mais dépasse le budget de FC9 avec son câble et son
+adaptateur.</p></li>
+<li><p>Câble XZCPA1141L5 (M12 femelle droit, 4 broches, 5 m) : broche 1
+BN = +24 V, broche 2 WH = OUT2, broche 3 BU = 0 V, broche 4 BK = OUT1.
+Adaptateur G1/4 avec joint pour le bloc de la centrale.</p></li>
+</ol>
+<p><strong>C. Modification des schémas</strong> – les pages corrigées
+sont insérées en fin de section.</p>
+<ol start="8" type="1">
+<li><p>Folio 11 : contact 7SP barré ; symbole du détecteur 3 fils B7SP ;
+BN sur 84 (XH 13), BK sur XH 14 → %I0.1.7, BU sur 83 par XH 14a ; WH
+isolé ; réglages SP1 = 95 bar, rP1 = 90 bar.</p></li>
+<li><p>Folio 24 : borne XH 14a ajoutée, pontée sur le peigne
+83.</p></li>
+<li><p>Page 3.4.2 : 7SP barré, B7SP raccordé au même point de la ligne
+A, avec ses réglages.</p></li>
+<li><p>Cartouche : indice C (folio 11) ou D (page 3.4.2), date, «
+Remplacement de 7SP par un pressostat électronique ».</p></li>
+</ol>
+<p><strong>Erreurs fréquentes :</strong> sortie NPN ; plage 0–100 bar ;
+0 V oublié ; OUT2 câblée sur l'entrée ; SP1 au-dessus de 100 bar (le
+pressostat ne commuterait jamais) ; repère 7SP abandonné.</p>
+<p><strong>Folio 11 corrigé (indice C)</strong></p>
+<p><img src="dossiers/Ecolpap_S1_corrige/media/image2.png"
+style="width:6in;height:4.24133in"
+alt="Folio 11 modifié – B7SP en 3 fils" /></p>
+<p><strong>Page 3.4.2 corrigée (indice D)</strong></p>
+<p><img src="dossiers/Ecolpap_S1_corrige/media/image3.png"
+style="width:6in;height:4.24133in"
+alt="Schéma hydraulique 3.4.2 modifié – B7SP" /></p>
+<h2 id="travail-3-étude-financière-et-commande">Travail 3 : étude
+financière et commande</h2>
+<p><strong>Coût annuel des défaillances (classe A)</strong></p>
+<table>
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 38%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Calcul</th>
+<th>Montant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Durée d'arrêt classe A</td>
+<td>845 min = 14,08 h</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Coût des arrêts</td>
+<td>14,08 h × (120 + 45) €/h</td>
+<td>2 323,75 €</td>
+</tr>
+<tr class="odd">
+<td>Briquettes molles à recycler</td>
+<td>5 lots × 6 €</td>
+<td>30,00 €</td>
+</tr>
+<tr class="even">
+<td><strong>Total annuel</strong></td>
+<td></td>
+<td><strong>2 353,75 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coût de l'amélioration</strong></p>
+<table>
+<colgroup>
+<col style="width: 69%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Montant HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pressostat ifm PN7271</td>
+<td>420,41 €</td>
+</tr>
+<tr class="even">
+<td>Câble M12 XZCPA1141L5</td>
+<td>39,30 €</td>
+</tr>
+<tr class="odd">
+<td>Adaptateur G1/4 + joint</td>
+<td>6,00 €</td>
+</tr>
+<tr class="even">
+<td>Matériel</td>
+<td>465,71 €</td>
+</tr>
+<tr class="odd">
+<td>Main-d'œuvre : 2 h × 45 €/h</td>
+<td>90,00 €</td>
+</tr>
+<tr class="even">
+<td><strong>Coût total</strong></td>
+<td><strong>555,71 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gain et retour sur investissement</strong></p>
+<ul>
+<li><p>Gain annuel attendu (80 %) : 2 353,75 × 0,80 = <strong>1 883,00
+€</strong>.</p></li>
+<li><p>TRI = 555,71 / 1 883,00 × 12 = <strong>3,5
+mois</strong>.</p></li>
+<li><p>Temps d'arrêt évité : 14,08 × 0,80 = <strong>11,3 h par
+an</strong>.</p></li>
+</ul>
+<p><strong>Conclusion attendue :</strong> l'investissement est remboursé
+en moins de 4 mois, bien en dessous de l'objectif d'un an fixé au cahier
+des charges (FC9). Le projet est rentable.</p>
+<p><strong>Bon de commande attendu</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 7%" />
+<col style="width: 14%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Désignation</th>
+<th>Fournisseur / réf.</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>PU HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pressostat électronique 0–250 bar, PNP, M12</td>
+<td>ifm PN7271</td>
+<td>596-899</td>
+<td>1</td>
+<td>420,41 €</td>
+<td>420,41 €</td>
+</tr>
+<tr class="even">
+<td>Câble M12 femelle droit 4 broches, 5 m</td>
+<td>Telemecanique XZCPA1141L5</td>
+<td>749-7098</td>
+<td>1</td>
+<td>39,30 €</td>
+<td>39,30 €</td>
+</tr>
+<tr class="odd">
+<td>Adaptateur G1/4 + joint</td>
+<td>magasin</td>
+<td>—</td>
+<td>1</td>
+<td>6,00 €</td>
+<td>6,00 €</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total HT</strong></td>
+<td><strong>465,71 €</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>TVA 20 %</td>
+<td>93,14 €</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total TTC</strong></td>
+<td><strong>558,85 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tolérance d'évaluation : un écart de ±10 % sur les prix est accepté
+si l'élève cite sa source et sa date de consultation.</p>
+<h2 id="travail-4-réalisation-sur-platine-et-essais">Travail 4 :
+réalisation sur platine et essais</h2>
+<p><strong>Consignation attendue (platine)</strong></p>
+<ol type="1">
+<li><p>Fiche de consignation remplie et signée par
+l'enseignant.</p></li>
+<li><p>Ouvrir le disjoncteur Q1 de la platine, le condamner (cadenas
+personnel).</p></li>
+<li><p>Vérifier l'absence de tension 24 V cc avec le VAT entre les
+bornes de X1.</p></li>
+<li><p>Fermer la vanne VM1 de l'air de test et purger le circuit ;
+vérifier 0 bar sur le manomètre M1.</p></li>
+</ol>
+<p><strong>Analyse des risques attendue</strong></p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 25%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risque</th>
+<th>Situation</th>
+<th>Mesure de prévention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Électrique (24 V cc, 230 V primaire)</td>
+<td>Câblage, mesures</td>
+<td>Consignation, VAT, alimentation 230 V dans un boîtier fermé</td>
+</tr>
+<tr class="even">
+<td>Pression (air 6 bar)</td>
+<td>Raccordement du pressostat</td>
+<td>Purge avant démontage, lunettes de protection</td>
+</tr>
+<tr class="odd">
+<td>Pression hydraulique (machine)</td>
+<td>Intervention réelle sur la centrale</td>
+<td>Hors périmètre élève : centrale à l'arrêt, pression nulle sur 7G,
+intervention de l'enseignant</td>
+</tr>
+<tr class="even">
+<td>Projection de fluide</td>
+<td>Démontage de 7SP sur machine</td>
+<td>Gants nitrile, bac de rétention</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Câblage (10 liaisons, folio 3 du dossier
+platine)</strong></p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 17%" />
+<col style="width: 18%" />
+<col style="width: 25%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>De</th>
+<th>Vers</th>
+<th>Fonction</th>
+<th>Contrôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Fiche L</td>
+<td>Q1 – 1</td>
+<td>Phase 230 V</td>
+<td>Continuité</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Fiche N</td>
+<td>Q1 – N</td>
+<td>Neutre</td>
+<td>Continuité</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Fiche PE</td>
+<td>G1 PE, plaque</td>
+<td>Terre</td>
+<td>Continuité PE</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Q1 – 2 / N</td>
+<td>G1 L / N</td>
+<td>Alimentation G1</td>
+<td>Continuité</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>G1 +V</td>
+<td>F1 → X2:4</td>
+<td>24 V (84)</td>
+<td>24 V mesurés</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>G1 –V</td>
+<td>X2:5</td>
+<td>0 V (83)</td>
+<td>Pas de court-circuit 24 V / 0 V</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>B7SP BN (1)</td>
+<td>X2:4</td>
+<td>+24 V capteur</td>
+<td>Afficheur allumé</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>B7SP BU (3)</td>
+<td>X2:5</td>
+<td>0 V capteur</td>
+<td>Polarité correcte</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>B7SP BK (4)</td>
+<td>X2:12 → H1</td>
+<td>OUT1 (image de %I0.1.7)</td>
+<td>H1 au seuil SP1</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>B7SP WH (2)</td>
+<td>X2:13 → H2</td>
+<td>OUT2 (essai)</td>
+<td>H2 au seuil SP2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Essais attendus</strong></p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 39%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Résultat attendu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Mise sous tension, pression nulle</td>
+<td>H3 allumé, afficheur à 0 bar, H1 et H2 éteints</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Montée lente de la pression avec R1 (SP1 provisoire = minimum de la
+plage)</td>
+<td>H1 s'allume à SP1 ; écart entre B7SP et M1 inférieur à 0,3 bar ; 24
+V mesurés sur X2:12</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Descente lente</td>
+<td>H1 s'éteint à rP1 et non à SP1 : l'écart est l'hystérésis</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>20 montées et descentes</td>
+<td>20 commutations correctes sur 20</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Coupure puis retour du 24 V (Q1)</td>
+<td>Réglages conservés</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Menu verrouillé, essai de modification</td>
+<td>Réglage impossible sans déverrouillage</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>Saisie des réglages définitifs</td>
+<td>SP1 = 95 bar, rP1 = 90 bar relus dans le menu</td>
+</tr>
+</tbody>
+</table>
+<p>Essai complémentaire possible : débrancher le connecteur M12 sous
+pression ; H1 s'éteint, comme l'ancien contact ouvert (l'API verrait un
+défaut).</p>
+<p><strong>Conclusion attendue :</strong> FC1 à FC8 sont vérifiées sur
+platine. Les seuils de 95 bar / 90 bar ne peuvent pas être testés à
+l'air : la vérification finale se fait sur machine (lecture de
+l'afficheur pendant le compactage) ou sur un banc hydraulique
+didactique.</p>
+<p><strong>Fiche de consignes attendue (exemple)</strong></p>
+<ul>
+<li><p>Pressostat 7SP (ifm PN7271) : SP1 = 95 bar, rP1 = 90 bar, sortie
+OUT1 PNP NO, menu verrouillé.</p></li>
+<li><p>Contrôle mensuel : comparer l'afficheur avec 7G pendant un
+compactage (écart &lt; 5 bar).</p></li>
+<li><p>Si l'afficheur indique moins de 95 bar en fin de descente :
+contrôler le tarage de 7R et le niveau d'huile, ne pas baisser
+SP1.</p></li>
+<li><p>Ne pas modifier les seuils sans l'accord du service
+maintenance.</p></li>
+</ul>
+<h2 id="restitution-orale-attendus">Restitution orale : attendus</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Partie</th>
+<th>L'élève doit dire…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Problème</td>
+<td>1 105 min d'arrêt par an, dont 76,5 % (845 min) liés au pressostat
+7SP</td>
+</tr>
+<tr class="even">
+<td>Cause</td>
+<td>Le pressostat mécanique dérive (ressort, molette) et son contact
+s'use</td>
+</tr>
+<tr class="odd">
+<td>Solution</td>
+<td>Un pressostat électronique PN7271 sur la même entrée %I0.1.7, sans
+changer le programme</td>
+</tr>
+<tr class="even">
+<td>Coût et gain</td>
+<td>555,71 € pour 1 883 € de gain annuel ; TRI de 3,5 mois</td>
+</tr>
+<tr class="odd">
+<td>Preuve</td>
+<td>Essais E1 à E7 sur platine conformes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Questions possibles du jury</strong></p>
+<ol type="1">
+<li><p>Pourquoi le compacteur restait-il bloqué en bas ? → 7SP ne
+commutait pas, l'API n'arrêtait pas la descente et l'alarme « Vérin
+hydraulique » mettait la machine en arrêt dans l'état.</p></li>
+<li><p>Pourquoi ne pas simplement régler l'ancien pressostat plus
+souvent ? → Le réglage dérive à nouveau et le contact reste usé ; on
+traite le symptôme, pas la cause.</p></li>
+<li><p>Pourquoi une sortie PNP ? → Le module BMX DDI 1602 est à logique
+positive : il attend du +24 V sur l'entrée.</p></li>
+<li><p>Pourquoi régler à 95 bar et pas à 100 bar ? → Le limiteur 7R est
+taré à 100 bar : la pression n'atteint jamais tout à fait cette valeur ;
+le seuil doit être en dessous.</p></li>
+<li><p>Que faire si l'afficheur indique 80 bar en fin de compactage ? →
+Rechercher la cause côté hydraulique (tarage de 7R, pompe, fuite
+interne) ; ne pas baisser le seuil pour masquer le défaut.</p></li>
+</ol>

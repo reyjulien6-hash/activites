@@ -1,0 +1,1030 @@
+<h1
+id="dossier-enseignant-et-technique-détecteurs-de-caisses-à-suppression-darrière-plan-meca-system-emf-25">Dossier
+enseignant et technique – Détecteurs de caisses à suppression
+d'arrière-plan (Meca System EMF 25)</h1>
+<p>Nov 8, 2026 · @REY</p>
+<h2 id="synthèse-du-projet-et-préparation-enseignant">Synthèse du projet
+et préparation enseignant</h2>
+<p>Les élèves remplacent les détecteurs photoélectriques de proximité
+S16 et S17 par des détecteurs à suppression d'arrière-plan XUK8AKSNM12,
+ce qui traite 76,8 % du temps d'arrêt de la machine.</p>
+<p>Document associé : <a
+href="#lire=MecaSystem_S3_eleve">Dossier élève –
+Détecteurs de caisses à suppression d'arrière-plan (Meca System EMF
+25)</a>.</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unité certificative</td>
+<td>U33 – Participation à un projet d'amélioration continue</td>
+</tr>
+<tr class="even">
+<td>Activité / tâche</td>
+<td>A4 – A4T1 Maintenance améliorative (fiabilité, sans changer la
+fonction)</td>
+</tr>
+<tr class="odd">
+<td>Compétence principale</td>
+<td>C4.1, mobilisant C1.2, C1.3, C1.4, C1.7, C3.3</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h en binôme</td>
+</tr>
+<tr class="odd">
+<td>Support d'étude</td>
+<td>Folio 06 (entrées module emplacement 1), nomenclature folios 13 à
+16, implantation p. 6, affectation des entrées p. 32</td>
+</tr>
+<tr class="even">
+<td>Support de réalisation</td>
+<td>Platine 230 V / 24 V cc et banc de détection déportés (aucune
+intervention sur la machine)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À préparer avant la séance 1</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Photocopier le folio 06, les
+folios 13 à 16 et l'implantation p. 6 en A3 (un jeu par binôme), feutre
+rouge.</label></p></li>
+<li><p><label><input type="checkbox" />Fournir les documentations
+constructeurs : détecteurs Telemecanique XUK (notice d'apprentissage),
+câbles M12 XZCP, et une fiche de principe « proximité » / « suppression
+d'arrière-plan ».</label></p></li>
+<li><p><label><input type="checkbox" />Commander le matériel de la liste
+de commande (délai fournisseur : 1 à 2 semaines).</label></p></li>
+<li><p><label><input type="checkbox" />Récupérer un détecteur de
+proximité d'origine (ou équivalent réglable par potentiomètre) pour
+l'essai comparatif.</label></p></li>
+<li><p><label><input type="checkbox" />Construire le banc : planche de 1
+m avec réglet, support des détecteurs à une extrémité, plaque inox 300 ×
+300 déplaçable, échantillons de caisses grise, bleue foncée et
+noire.</label></p></li>
+<li><p><label><input type="checkbox" />Vérifier le poste de câblage :
+prise 230 V protégée par différentiel 30 mA,
+multimètre.</label></p></li>
+</ul>
+<p><strong>Points de vigilance</strong></p>
+<ul>
+<li><p>Schneider présente le XUK8AKSNM12 dans sa gamme « photo-electric
+laser sensor » : vérifier la classe d'émission sur la notice et
+interdire de regarder le faisceau de face.</p></li>
+<li><p>Brochage M12 : 1 BN = +24 V, 3 BU = 0 V, 4 BK = sortie ; le rôle
+de la broche 2 (WH) et le choix PNP/NPN, NO/NF dépendent du modèle :
+vérifier la notice avant de distribuer le corrigé.</p></li>
+<li><p>Les entrées du module TSX DMZ 28 DR sont en logique positive 24 V
+cc : le détecteur doit être en sortie PNP.</p></li>
+<li><p>Les références et prix RS sont indicatifs (relevés en novembre
+2026) ; actualisez-les au moment de la commande.</p></li>
+</ul>
+<h2 id="corrigé-de-lanalyse-de-pareto">Corrigé de l'analyse de
+Pareto</h2>
+<p>Trois types de fausses détections dues à S16 et S17 représentent 76,8
+% des 820 min d'arrêt (classe A). Le diagramme est inséré en fin de
+section.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fausse attente caisse (S16)</td>
+<td>10</td>
+<td>260</td>
+<td>31,7</td>
+<td>31,7</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Pièces déposées sans caisse (S16)</td>
+<td>5</td>
+<td>250</td>
+<td>30,5</td>
+<td>62,2</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>Faux bourrage en sortie (S17)</td>
+<td>4</td>
+<td>120</td>
+<td>14,6</td>
+<td>76,8</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Défaut disjoncteur</td>
+<td>2</td>
+<td>50</td>
+<td>6,1</td>
+<td>82,9</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Défaut aspiration</td>
+<td>3</td>
+<td>45</td>
+<td>5,5</td>
+<td>88,4</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Défaut pousseur</td>
+<td>2</td>
+<td>35</td>
+<td>4,3</td>
+<td>92,7</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Bourrage réel en sortie (guide)</td>
+<td>1</td>
+<td>25</td>
+<td>3,0</td>
+<td>95,7</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Défaut air</td>
+<td>1</td>
+<td>15</td>
+<td>1,8</td>
+<td>97,6</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Défaut bras</td>
+<td>1</td>
+<td>15</td>
+<td>1,8</td>
+<td>99,4</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Colonne lumineuse</td>
+<td>1</td>
+<td>5</td>
+<td>0,6</td>
+<td>100,0</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>30</strong></td>
+<td><strong>820</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Pièges attendus : l'intervention n° 29 est un vrai bourrage (guide
+desserré), à séparer des faux bourrages de S17 ; l'intervention n° 21
+(lentille encrassée) reste dans les fausses attentes mais n'est pas due
+au principe de détection. Accepter un découpage B/C différent s'il est
+justifié.</p>
+<p><strong>Second niveau : situations des défaillances de classe A (19
+interventions, 630 min)</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Nombre</th>
+<th>Arrêt (min)</th>
+<th>Réponse apportée par l'amélioration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fond inox détecté alors qu'il n'y a pas de caisse (S16)</td>
+<td>5</td>
+<td>250</td>
+<td>Le fond, au-delà de la distance réglée, est ignoré</td>
+</tr>
+<tr class="even">
+<td>Caisse foncée ou nouveau lot non détecté (S16)</td>
+<td>6</td>
+<td>165</td>
+<td>Détection par la distance, presque indépendante de la couleur</td>
+</tr>
+<tr class="odd">
+<td>Reflet de la paroi inox détecté (S17)</td>
+<td>4</td>
+<td>120</td>
+<td>Paroi au-delà de la distance réglée, ignorée</td>
+</tr>
+<tr class="even">
+<td>Non précisé (S16)</td>
+<td>3</td>
+<td>80</td>
+<td>Même mécanisme probable</td>
+</tr>
+<tr class="odd">
+<td>Lentille encrassée (S16)</td>
+<td>1</td>
+<td>15</td>
+<td>Non traité : nettoyage préventif</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Réponse attendue à la question de synthèse :</strong> un
+détecteur de proximité commute quand la quantité de lumière renvoyée
+dépasse un seuil. Une caisse noire renvoie peu de lumière : elle n'est
+pas vue. Si l'on augmente la sensibilité pour la voir, le fond inox
+brillant, même plus loin, renvoie assez de lumière pour être « vu » sans
+caisse. Il faut mesurer la <strong>distance</strong> de l'objet
+(triangulation), et non la quantité de lumière renvoyée.</p>
+<p><img src="dossiers/MecaSystem_S3_enseignant/media/image1.png"
+style="width:6in;height:3.36in"
+alt="Diagramme de Pareto du sujet 3 : fausses détections de S16 et S17 en classe A (76,8 %)" /></p>
+<h2 id="folio-06-modifié-entrées-api-module-emplacement-1">Folio 06
+modifié : entrées API module emplacement 1</h2>
+<p>S16 et S17 gardent leurs repères, leurs adresses (I1.05, I1.06) et
+leur raccordement 3 fils 24V / 0V / sortie ; seuls la désignation, la
+référence et la connectique M12 changent.</p>
+<p><strong>Modifications à tracer en rouge sur le folio 06 d'origine
+:</strong></p>
+<ol type="1">
+<li><p>Barrer « D.P.E. DE PROXIMITE » sur les lignes 06 (I1.05, S16) et
+07 (I1.06, S17).</p></li>
+<li><p>Écrire « DÉTECTEUR À SUPPRESSION D'ARRIÈRE-PLAN XUK8AKSNM12 » et
+entourer les symboles S16 et S17.</p></li>
+<li><p>Indiquer le raccordement par câble M12 XZCP1141L5 : fil BN
+(broche 1) sur 24V, fil BU (broche 3) sur 0V, fil BK (broche 4) sur la
+borne d'entrée ; sortie PNP, contact NO.</p></li>
+<li><p>Noter le réglage : apprentissage sur la caisse, distance
+d'environ 400 mm, fond à plus de 600 mm.</p></li>
+<li><p>Mettre à jour la nomenclature du folio 16 (S16 et S17 :
+Telemecanique XUK8AKSNM12 + câble XZCP1141L5 + équerre).</p></li>
+</ol>
+<p><strong>Implantation attendue (croquis de l'élève) :</strong> S16
+fixé sur le bâti au poste de chargement, faisceau horizontal visant la
+paroi longue de la caisse (410 mm), à environ 400 mm ; la paroi inox
+opposée du bâti doit se trouver au-delà de 600 mm ou hors de l'axe du
+faisceau. S17 en sortie, visant la caisse en travers du convoyeur à
+palettes.</p>
+<p><strong>Erreurs fréquentes :</strong> détecteur NPN choisi
+(incompatible avec les entrées en logique positive) ; câble à 3 broches
+sans la broche 4 ; réglage fait sur la caisse grise seulement ; fond
+placé dans la zone de détection ; repères S16/S17 renommés.</p>
+<h2 id="folio-dorigine-modifié-indice-a">Folio d'origine modifié (indice
+A)</h2>
+<p>Le folio 06 est repris tel quel, avec les modifications superposées
+en rouge. L'image est insérée en fin de document.</p>
+<p><strong>Fichier à imprimer (A4) :</strong>
+MecaSystem_S3_Folio_06_modifie.pdf (envoyé avec ce dossier).</p>
+<h2 id="platine-et-banc-de-détection-déportés">Platine et banc de
+détection déportés</h2>
+<p>Le dossier de fabrication tient en 3 folios A4 paysage : implantation
+de la platine et du banc à l'échelle 1:3 avec nomenclature, schéma
+électrique développé, tableau de raccordement avec le brochage M12 et
+les réglages (10 liaisons).</p>
+<p><strong>Fichier à imprimer :</strong> S3_platine_detection.pdf
+(envoyé avec ce dossier ; images en fin de document).</p>
+<p>Sur la platine, les voyants verts H1 et H2 montrent l'état que
+liraient les entrées I1.05 et I1.06 ; le voyant blanc H3 montre l'état
+du détecteur d'origine S16', monté à côté de S16 sur le banc pour la
+comparaison. G1, Q1 et F1 fournissent le 24 V cc qui, sur la machine,
+vient de l'alimentation capteurs de l'automate.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 8%" />
+<col style="width: 51%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Borne X2</th>
+<th>Fil</th>
+<th>Raccordement</th>
+<th>Section / couleur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1-2</td>
+<td>L / N</td>
+<td>Fiche → Q1 → G1</td>
+<td>1,5 mm² noir / bleu</td>
+</tr>
+<tr class="even">
+<td>3 (PE)</td>
+<td>PE</td>
+<td>Fiche → G1, plaque</td>
+<td>1,5 mm² vert-jaune</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>24V</td>
+<td>F1 → S16 BN, S17 BN, S16' BN</td>
+<td>0,75 mm² rouge</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>0V</td>
+<td>G1 –V → S16 BU, S17 BU, S16' BU, H1, H2, H3</td>
+<td>0,75 mm² bleu foncé</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>I1.05</td>
+<td>S16 BK → H1</td>
+<td>0,75 mm² noir</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>I1.06</td>
+<td>S17 BK → H2</td>
+<td>0,75 mm² noir</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>–</td>
+<td>S16' BK → H3</td>
+<td>0,75 mm² noir</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contrôles avant mise sous tension :</strong> continuité,
+absence de court-circuit entre 24V et 0V, polarité des fils BN et BU, PE
+de la plaque et de G1, fixation des détecteurs sur le banc.</p>
+<h2 id="liste-de-commande-platine-et-banc-déportés">Liste de commande –
+platine et banc déportés</h2>
+<p>La platine complète revient à environ 580 € HT hors articles sans
+prix affiché ; les deux détecteurs représentent l'essentiel de la
+dépense, le reste peut être repris de la platine d'un autre sujet.</p>
+<p><strong>Détection – à commander</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 27%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 7%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S16, S17</td>
+<td>Détecteur photoélectrique à suppression d'arrière-plan, portée 1 m,
+M12, 24 V cc</td>
+<td>Telemecanique XUK8AKSNM12</td>
+<td><a
+href="https://ie.rs-online.com/web/p/photoelectric-sensors/3948999">394-8999</a></td>
+<td>2</td>
+<td>196,32 €</td>
+<td>392,64 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Câble M12 femelle droit 4 broches, 5 m</td>
+<td>Telemecanique XZCP1141L5</td>
+<td>à relever</td>
+<td>2</td>
+<td>≈ 19,50 €</td>
+<td>≈ 39,00 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Équerre de fixation pour XUK</td>
+<td>Telemecanique XUZA118 (à vérifier selon notice)</td>
+<td>à relever</td>
+<td>2</td>
+<td>≈ 14 €</td>
+<td>≈ 28,00 €</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Sous-total détection</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 460 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Électrique</strong></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 30%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td>Alimentation rail DIN 230 V~ / 24 V cc 2,5 A, 60 W</td>
+<td>Mean Well HDR-60-24</td>
+<td><a
+href="https://fr.rs-online.com/web/p/alimentations-rail-din/1457873">145-7873</a></td>
+<td>1</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Q1</td>
+<td>Disjoncteur 1P+N 2 A courbe C</td>
+<td>Schneider Resi9 R9EFC602W</td>
+<td><a
+href="https://fr.rs-online.com/web/p/disjoncteurs/0865505">865-505</a></td>
+<td>1</td>
+<td>23,90 €</td>
+<td>23,90 €</td>
+</tr>
+<tr class="odd">
+<td>F1</td>
+<td>Borne porte-fusible + fusible 1 A</td>
+<td>Phoenix UT 4-HESI / Mersen</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/6271630">627-1630</a>
+/ <a
+href="https://fr.rs-online.com/web/p/fusibles-cartouches/0630826">630-826</a></td>
+<td>1</td>
+<td>24,39 € + 5,76 €</td>
+<td>30,15 €</td>
+</tr>
+<tr class="even">
+<td>H1, H2</td>
+<td>Voyant LED vert 24 V Ø22</td>
+<td>Schneider XB5AVB3</td>
+<td><a
+href="https://fr.rs-online.com/web/p/voyants-lumineux/6096243">609-6243</a></td>
+<td>2</td>
+<td>14,92 €</td>
+<td>29,84 €</td>
+</tr>
+<tr class="odd">
+<td>H3</td>
+<td>Voyant LED blanc 24 V Ø22</td>
+<td>Schneider XB5AVB1</td>
+<td>à relever</td>
+<td>1</td>
+<td>≈ 15 €</td>
+<td>≈ 15 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Boîte à boutons 3 trous Ø22</td>
+<td>Schneider XALD03</td>
+<td><a
+href="https://fr.rs-online.com/web/p/boites-a-boutons/3308436">330-8436</a></td>
+<td>1</td>
+<td>20,48 €</td>
+<td>20,48 €</td>
+</tr>
+<tr class="odd">
+<td>X2</td>
+<td>Bornes Wago 2002-1201 et 2002-1407</td>
+<td>Wago</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/5076535">507-6535</a>
+/ <a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/7581698">758-1698</a></td>
+<td>–</td>
+<td>stock</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Sous-total électrique</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 119 €</strong> + G1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Banc et divers (stock atelier)</strong></p>
+<table>
+<colgroup>
+<col style="width: 87%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Désignation</th>
+<th>Qté</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Détecteur de proximité d'origine S16' (ou équivalent réglable par
+potentiomètre)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Planche 1 m avec réglet, support de détecteurs</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Plaque inox 300 × 300 sur pied déplaçable</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Échantillons de caisses grise, bleue foncée, noire</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Plaque perforée 600 × 400, rail DIN, goulotte, fils 0,75 et 1,5
+mm²</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Documentation constructeur</strong></p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Détecteur Telemecanique XUK8AKSNM12 (S16, S17)</td>
+<td><a
+href="https://ie.rs-online.com/web/p/photoelectric-sensors/3948999">Fiche
+produit RS</a> ; <a
+href="https://telemecaniquesensors.com/ca/fr/product/reference/XUK8AKSNM12">fiche
+produit Telemecanique Sensors</a></td>
+</tr>
+<tr class="even">
+<td>Alimentation Mean Well HDR-60 (G1)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/alimentations-rail-din/1457873">Fiche
+produit RS</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="corrigé-de-létude-financière">Corrigé de l'étude financière</h2>
+<p>L'amélioration coûte environ 595 € HT et rapporte 1 770 € par an :
+elle est remboursée en environ 4 mois.</p>
+<p><strong>A. Coût actuel des défaillances de classe A</strong></p>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 40%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Calcul</th>
+<th>Détail</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temps d'arrêt annuel</td>
+<td>630 min sur 12 mois</td>
+<td>10,50 h/an</td>
+</tr>
+<tr class="even">
+<td>Coût des arrêts</td>
+<td>10,50 h × (160 + 45) €/h</td>
+<td>2 152,50 €/an</td>
+</tr>
+<tr class="odd">
+<td>Pièces rebutées</td>
+<td>5 incidents × 4 pièces × 3 €</td>
+<td>60,00 €/an</td>
+</tr>
+<tr class="even">
+<td><strong>Coût total des défaillances</strong></td>
+<td>2 152,50 + 60,00</td>
+<td><strong>2 212,50 €/an</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Coût de l'amélioration sur la machine</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 20%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Détail</th>
+<th>Montant HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Détecteurs XUK8AKSNM12 (S16, S17), RS 394-8999</td>
+<td>2 × 196,32 €</td>
+<td>392,64 €</td>
+</tr>
+<tr class="even">
+<td>Câbles M12 XZCP1141L5</td>
+<td>2 × 19,50 €</td>
+<td>39,00 €</td>
+</tr>
+<tr class="odd">
+<td>Équerres de fixation</td>
+<td>2 × 14,00 €</td>
+<td>28,00 €</td>
+</tr>
+<tr class="even">
+<td>Main-d'œuvre d'installation et de réglage</td>
+<td>3 h × 45 €</td>
+<td>135,00 €</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>594,64 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>C. Rentabilité</strong></p>
+<ul>
+<li><p>Gain annuel attendu : 80 % × 2 212,50 € = <strong>1 770,00
+€/an</strong>.</p></li>
+<li><p>Temps de retour sur investissement : 594,64 / 1 770,00 × 12 =
+<strong>4,0 mois</strong>.</p></li>
+</ul>
+<p><strong>Éléments de conclusion attendus :</strong> investissement
+modéré ; environ 8,4 h d'arrêt évitées par an ; plus de pièces déposées
+sans caisse (sécurité du produit et propreté du poste) ; plus de réglage
+à refaire à chaque changement de lot de caisses ; matériel ajouté
+(459,64 € HT) conforme à FC8.</p>
+<p><strong>Bon de commande corrigé (machine) :</strong> total HT 459,64
+€ ; TVA 20 % 91,93 € ; total TTC 551,57 €.</p>
+<p><strong>Tolérance de correction :</strong> accepter un écart de ± 10
+% si l'élève a relevé des prix différents (câbles et équerres à
+actualiser), à condition que la méthode soit juste.</p>
+<h2 id="réglages-et-corrigé-des-essais">Réglages et corrigé des
+essais</h2>
+<p>Réglé par apprentissage sur une caisse à 400 mm, le détecteur neuf
+voit les trois couleurs de caisse et ignore le fond inox ; le détecteur
+d'origine ne peut pas faire les deux à la fois.</p>
+<p><strong>Réglages</strong></p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 48%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Détecteur</th>
+<th>Réglage</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S16, S17 neufs</td>
+<td>Apprentissage sur la caisse grise à 400 mm (procédure de la notice),
+sortie PNP NO</td>
+<td>Distance de commutation placée entre la caisse et le fond (FC3)</td>
+</tr>
+<tr class="even">
+<td>S16' d'origine</td>
+<td>Potentiomètre réglé pour voir la caisse grise, puis réglé pour voir
+la caisse noire</td>
+<td>Montre le conflit sensibilité / fond</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultats attendus</strong> (valeurs typiques ; à relever sur
+votre banc avant la séance 5)</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 22%" />
+<col style="width: 17%" />
+<col style="width: 20%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>S16 neuf (H1)</th>
+<th>S16' d'origine (H3)</th>
+<th>Interprétation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Aucune caisse, fond inox à 600 mm</td>
+<td>Éteint</td>
+<td>Éteint ou allumé selon le réglage</td>
+<td>Le neuf ignore le fond (FC2)</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Caisse grise à 400 mm</td>
+<td>20/20</td>
+<td>20/20</td>
+<td>Les deux voient une caisse claire</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Caisse bleue foncée</td>
+<td>20/20</td>
+<td>Détection irrégulière</td>
+<td>Le neuf ne dépend pas de la couleur (FC1)</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>Caisse noire</td>
+<td>20/20</td>
+<td>Non détectée (ou détectée seulement si le fond l'est aussi)</td>
+<td>Conflit sensibilité / fond du détecteur d'origine</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Aucune caisse, fond à 550 mm</td>
+<td>Éteint</td>
+<td>Souvent allumé</td>
+<td>Marge du neuf par rapport au fond</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Plaque approchée lentement</td>
+<td>Commutation vers 450 à 500 mm (juste au-delà de la caisse
+apprise)</td>
+<td>Variable selon la surface</td>
+<td>Distance de commutation réglée (FC3)</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>S17 : caisse noire présente puis absente</td>
+<td>H2 allumé puis éteint</td>
+<td>–</td>
+<td>Plus de faux bourrage (FC1, FC2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fiche de consignes attendue (exemple)</strong></p>
+<ul>
+<li><p>Chaque semaine : nettoyer la lentille de S16 et S17 avec un
+chiffon sec (sciure).</p></li>
+<li><p>Après un changement de lot de caisses : présenter une caisse de
+chaque couleur et vérifier la LED de sortie et l'absence d'alarme
+20.</p></li>
+<li><p>Si la détection est incorrecte : refaire l'apprentissage sur une
+caisse à la position de chargement (procédure de la notice affichée près
+du poste).</p></li>
+<li><p>Ne jamais régler S16 à vide : une détection du fond provoquerait
+une dépose sans caisse.</p></li>
+<li><p>Remplacement : même référence, raccordement M12 sans outil ;
+refaire l'apprentissage.</p></li>
+</ul>
+<h2 id="grille-dévaluation-par-compétences">Grille d'évaluation par
+compétences</h2>
+<p>La grille couvre les 6 compétences mobilisées ; cochez un niveau par
+indicateur (NM non maîtrisé, I insuffisant, S satisfaisant, TS très
+satisfaisant).</p>
+<p>Élève : ............................ Date : .......... Évaluateur :
+............................</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 52%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence</th>
+<th>Indicateur d'évaluation</th>
+<th>NM</th>
+<th>I</th>
+<th>S</th>
+<th>TS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C4.1 Maintenance améliorative</td>
+<td>Le Pareto est juste (regroupement par cause, vrai bourrage séparé, %
+cumulés, classes ABC)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les situations des défaillances de classe A sont analysées et la
+cause commune (principe de détection par quantité de lumière) est
+identifiée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C4.1</td>
+<td>La solution répond au cahier des charges sans modifier la fonction
+d'origine ni le programme</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les essais comparatifs E1 à E7 sont réalisés et concluants</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.2 Chaîne d'énergie</td>
+<td>L'alimentation 24 V cc des détecteurs est identifiée et correctement
+câblée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.3 Chaîne d'information</td>
+<td>Les adresses I1.05 et I1.06, la nature des contacts et la logique
+positive des entrées sont identifiées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.3</td>
+<td>Les principes de détection (proximité, suppression d'arrière-plan)
+sont expliqués ; le folio 06 modifié est juste</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.4 Préparer l'intervention</td>
+<td>Le détecteur choisi est justifié (portée, PNP NO, 24 V cc, M12, IP,
+apprentissage)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.4</td>
+<td>L'étude financière est juste (coût des défaillances, coût de
+l'amélioration, TRI)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.4</td>
+<td>Le bon de commande est complet et exploitable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.7 Risques</td>
+<td>La procédure de consignation est rédigée et appliquée ; le faisceau
+n'est jamais regardé de face</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.7</td>
+<td>Le contrôle du câblage est demandé avant toute mise sous
+tension</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C3.3 Rendre compte</td>
+<td>Le dossier est complet, soigné, avec un vocabulaire technique
+correct</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C3.3</td>
+<td>La présentation orale est structurée et les réponses aux questions
+sont argumentées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critères de réussite minimaux (niveau S)</strong></p>
+<ul>
+<li><p>Fausses attentes, déposes sans caisse et faux bourrages
+identifiés en classe A (76,8 % du temps d'arrêt) et rattachés au
+principe de détection.</p></li>
+<li><p>Détecteur à suppression d'arrière-plan, sortie PNP NO, sur les
+mêmes entrées I1.05 et I1.06.</p></li>
+<li><p>TRI calculé à moins de 12 mois avec une méthode juste.</p></li>
+<li><p>Essais E1, E4 et E5 conformes avec le détecteur neuf.</p></li>
+<li><p>Aucune mise sous tension sans autorisation.</p></li>
+</ul>
+<p>Appréciation globale :
+..........................................................................................</p>
+<h2 id="annexes-folio-modifié-et-dossier-platine">Annexes : folio
+modifié et dossier platine</h2>
+<p>Image du folio 06 modifié (indice A) et des 3 folios du dossier
+platine, dans l'ordre.</p>
+<p><strong>Folio 06 – Entrées API module emplacement 1</strong></p>
+<p><img src="dossiers/MecaSystem_S3_enseignant/media/image2.png"
+style="width:5.80171in;height:8.2in"
+alt="Folio 06 modifié : S16 et S17 remplacés par des détecteurs à suppression d&#39;arrière-plan XUK8AKSNM12" /></p>
+<p><strong>Platine – Folio 1, implantation</strong></p>
+<p><img src="dossiers/MecaSystem_S3_enseignant/media/image3.png"
+style="width:6in;height:4.24621in"
+alt="Platine sujet 3 – implantation de la platine et du banc de détection" /></p>
+<p><strong>Platine – Folio 2, schéma électrique développé</strong></p>
+<p><img src="dossiers/MecaSystem_S3_enseignant/media/image4.png"
+style="width:6in;height:4.24621in"
+alt="Platine sujet 3 – alimentation 24 V cc, détecteurs S16, S17, S16&#39; et voyants" /></p>
+<p><strong>Platine – Folio 3, raccordement et réglages</strong></p>
+<p><img src="dossiers/MecaSystem_S3_enseignant/media/image5.png"
+style="width:6in;height:4.24621in"
+alt="Platine sujet 3 – tableau de raccordement, brochage M12 et réglages" /></p>

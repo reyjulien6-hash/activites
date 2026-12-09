@@ -1,0 +1,1102 @@
+<h1
+id="dossier-élève-fiabiliser-le-traitement-de-lair-comprimé-meca-system-emf-25">Dossier
+élève – Fiabiliser le traitement de l'air comprimé (Meca System EMF
+25)</h1>
+<p>Nov 8, 2026 · @REY</p>
+<h2 id="présentation-du-projet">Présentation du projet</h2>
+<p>Vous allez réduire les arrêts de l'encaisseuse Meca System en
+remplaçant le filtre à purge manuelle de l'alimentation pneumatique par
+un ensemble de filtration à purge automatique.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diplôme</td>
+<td>Bac Pro MSPC – Unité U33, Bloc 4 « Amélioration continue »</td>
+</tr>
+<tr class="even">
+<td>Système support</td>
+<td>Encaisseuse multiformats Meca System EMF 25 V2</td>
+</tr>
+<tr class="odd">
+<td>Type d'intervention</td>
+<td>Maintenance améliorative (A4T1) : fiabiliser sans changer la
+fonction</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h (6 séances de 4 h)</td>
+</tr>
+<tr class="odd">
+<td>Organisation</td>
+<td>Binôme</td>
+</tr>
+<tr class="even">
+<td>Réalisation</td>
+<td>Schémas modifiés sur les folios d'origine ; montage sur platine
+électropneumatique déportée uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Nom(s) des élèves : ............................................
+Classe : .......... Date de début : ..........</p>
+<p><strong>Consigne de sécurité :</strong> aucune intervention n'est
+réalisée sur la machine. Toute la partie pratique se fait sur la platine
+déportée, montée hors pression et hors tension. La mise en air et la
+mise sous tension sont faites par l'enseignant ou par un élève autorisé,
+après contrôle du montage. Portez des lunettes de protection dès que le
+circuit est sous pression.</p>
+<h2 id="contexte-et-situation-professionnelle">Contexte et situation
+professionnelle</h2>
+<p>Vous êtes technicien de maintenance dans une entreprise de
+logistique. L'encaisseuse Meca System EMF 25 range des pièces en bois
+dans des caisses plastiques à la cadence de 900 encaissages par heure.
+La plupart de ses mouvements sont pneumatiques : pousseur, bloqueurs,
+butées, vérin de prise produits, rotation et aspiration par ventouse
+(générateur de vide).</p>
+<p>L'air arrive du réseau de l'usine à 6 bar (débit constant de 20
+m³/h). Il traverse une vanne verrouillable, un filtre à purge manuelle
+FIL, le régulateur REG1, le pressostat P01 et l'électrovanne générale
+EV01 (folio 17). La cuve du filtre doit être vidée chaque jour à la main
+; quand la purge est oubliée, l'eau passe dans les distributeurs et les
+vérins. L'automate affiche alors des alarmes <strong>21 « Défaut
+pousseur »</strong>, <strong>22 « Défaut vérin prise produit »</strong>
+ou <strong>2 « Défaut air »</strong>.</p>
+<p>Le responsable maintenance constate que ces arrêts se multiplient. Il
+vous confie trois missions :</p>
+<ol type="1">
+<li><p>Analyser l'historique des pannes des 12 derniers mois (méthode de
+Pareto).</p></li>
+<li><p>Proposer une amélioration technique et la reporter sur les
+schémas d'origine.</p></li>
+<li><p>Chiffrer l'amélioration, rédiger la commande, puis valider la
+solution sur une platine d'essai.</p></li>
+</ol>
+<p><strong>Documents ressources :</strong> dossier technique Meca System
+EMF 25 V2 (schéma pneumatique folios 17 à 19, nomenclature pneumatique
+folios 20 à 22, schéma électrique folios 04, 07 et 10, caractéristiques
+de l'équipement p. 3, affichage des défauts p. 11), documentations
+constructeurs fournies par l'enseignant (filtres SMC AF et AFM, tableaux
+de débit).</p>
+<h2 id="historique-des-pannes-novembre-2025-à-octobre-2026">Historique
+des pannes (novembre 2025 à octobre 2026)</h2>
+<p>La GMAO a enregistré 30 interventions correctives sur la machine en
+12 mois (arrêt en juillet et août). Les durées correspondent au temps
+d'arrêt de production.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 23%" />
+<col style="width: 16%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Date</th>
+<th>Message IHM ou symptôme</th>
+<th>Cause constatée</th>
+<th>Action réalisée</th>
+<th>Arrêt (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>04/11/2025</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Distributeur EV02/EV03 collé, eau dans le corps</td>
+<td>Démontage, nettoyage, séchage</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>13/11/2025</td>
+<td>Défaut air (alarme 2) à la reprise du matin</td>
+<td>Cuve du filtre FIL pleine d'eau, purge non faite</td>
+<td>Purge, réarmement</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>20/11/2025</td>
+<td>Défaut disjoncteur (alarme 1)</td>
+<td>DMT03 déclenché</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>27/11/2025</td>
+<td>Défaut vérin prise produit (alarme 22)</td>
+<td>Vérin lent en montée, eau à l'échappement</td>
+<td>Purge du circuit, nettoyage du silencieux</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>09/12/2025</td>
+<td>Attente caisse (alarme 20)</td>
+<td>Détecteur S16 déréglé</td>
+<td>Réglage</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>16/12/2025</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Silencieux d'échappement EV03 colmaté par une émulsion
+huile-eau</td>
+<td>Remplacement du silencieux</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>06/01/2026</td>
+<td>Défaut air (alarme 2) pendant les mouvements simultanés</td>
+<td>Élément filtrant du filtre FIL colmaté</td>
+<td>Remplacement de l'élément filtrant</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>15/01/2026</td>
+<td>Défaut vérin prise produit (alarme 22)</td>
+<td>Distributeur EV07/EV08 collé, traces d'oxydation</td>
+<td>Remplacement du distributeur</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>22/01/2026</td>
+<td>Défaut aspiration (alarme 19)</td>
+<td>Ventouse fendue</td>
+<td>Remplacement de la ventouse</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>29/01/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Vérin pousseur grippé, joints gonflés par l'eau</td>
+<td>Remplacement du jeu de joints</td>
+<td>75</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>05/02/2026</td>
+<td>Bourrage en sortie (alarme 18)</td>
+<td>Caisse décalée sur la palette</td>
+<td>Remise en place</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>12/02/2026</td>
+<td>Défaut air (alarme 2)</td>
+<td>Cuve du filtre FIL pleine d'eau</td>
+<td>Purge, réarmement</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>26/02/2026</td>
+<td>Défaut vérin prise produit (alarme 22)</td>
+<td>Régulateur REG3 bloqué par des particules</td>
+<td>Démontage et nettoyage de REG3</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>05/03/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Distributeur EV02 collé, eau dans le tiroir</td>
+<td>Nettoyage, séchage</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>12/03/2026</td>
+<td>Défaut bras (alarme 16)</td>
+<td>Limiteur de couple débrayé</td>
+<td>Réenclenchement</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>19/03/2026</td>
+<td>Défaut vérin prise produit (alarme 22)</td>
+<td>Eau dans le vérin, montée saccadée</td>
+<td>Purge, réglage des limiteurs de débit</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>26/03/2026</td>
+<td>Défaut aspiration (alarme 19)</td>
+<td>Silencieux du générateur de vide colmaté</td>
+<td>Nettoyage</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>02/04/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Détecteur S18 desserré</td>
+<td>Réglage et serrage</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>09/04/2026</td>
+<td>Défaut air (alarme 2)</td>
+<td>Élément filtrant du filtre FIL colmaté</td>
+<td>Remplacement de l'élément filtrant</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>07/05/2026</td>
+<td>Défaut disjoncteur (alarme 1)</td>
+<td>DMT01 déclenché</td>
+<td>Réarmement</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>12/05/2026</td>
+<td>Défaut vérin prise produit (alarme 22)</td>
+<td>Distributeur EV07 collé, eau</td>
+<td>Nettoyage, séchage</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>21/05/2026</td>
+<td>Attente caisse (alarme 20)</td>
+<td>Détecteur S16 encrassé</td>
+<td>Nettoyage</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>28/05/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Eau dans le distributeur EV03</td>
+<td>Nettoyage, séchage</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>04/06/2026</td>
+<td>Défaut aspiration (alarme 19)</td>
+<td>Ventouse fendue</td>
+<td>Remplacement</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>11/06/2026</td>
+<td>Défaut air (alarme 2)</td>
+<td>Purge non faite, eau entraînée vers EV01</td>
+<td>Purge, séchage d'EV01</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>15/09/2026</td>
+<td>Défaut vérin prise produit (alarme 22) après l'arrêt d'été</td>
+<td>Joints collés, rouille dans le distributeur EV07</td>
+<td>Nettoyage, graissage</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>22/09/2026</td>
+<td>Colonne lumineuse : feu rouge éteint</td>
+<td>Lampe hors service</td>
+<td>Remplacement</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>01/10/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Silencieux d'échappement colmaté</td>
+<td>Remplacement du silencieux</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>08/10/2026</td>
+<td>Défaut bras (alarme 16)</td>
+<td>Limiteur de couple débrayé</td>
+<td>Réenclenchement</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>15/10/2026</td>
+<td>Défaut air (alarme 2)</td>
+<td>Cuve du filtre FIL pleine d'eau</td>
+<td>Purge, réarmement</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travail-demandé-1-analyse-de-pareto-4-h">Travail demandé 1 :
+analyse de Pareto (4 h)</h2>
+<p><strong>Objectif :</strong> identifier les défaillances qui
+pénalisent le plus la production, puis leur cause commune.</p>
+<ol type="1">
+<li><p>Regroupez les 30 interventions par type de défaillance (message
+affiché). Pour chaque type, calculez le nombre d'occurrences et le temps
+d'arrêt total.</p></li>
+<li><p>Classez les types par temps d'arrêt décroissant, puis calculez le
+pourcentage et le pourcentage cumulé.</p></li>
+<li><p>Tracez le diagramme de Pareto (histogramme des temps d'arrêt et
+courbe des pourcentages cumulés) sur papier ou sur tableur.</p></li>
+<li><p>Identifiez les classes A, B et C (A jusqu'à environ 80 %, B
+jusqu'à environ 95 %, C au-delà).</p></li>
+<li><p>Pour les défaillances de classe A, faites un second regroupement
+selon la cause constatée (eau, particules, filtre colmaté, cuve pleine,
+autre…) et concluez sur la cause commune.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 12%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td></td>
+<td></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cause constatée (défaillances de classe A)</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Lien avec la qualité de l'air</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question de synthèse :</strong> expliquez comment l'eau et
+les particules contenues dans l'air comprimé peuvent provoquer à la fois
+des défauts de vérins et des défauts de pression. Quelles fonctions le
+nouveau matériel de traitement de l'air devra-t-il assurer ?</p>
+<h2 id="cahier-des-charges-de-lamélioration">Cahier des charges de
+l'amélioration</h2>
+<p>L'amélioration doit fournir un air sec et propre aux distributeurs,
+aux vérins et au générateur de vide sans modifier la fonction «
+alimenter la machine en air à 6 bar ».</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 22%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction attendue</th>
+<th>Critère</th>
+<th>Niveau exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FC1 Évacuer l'eau sans intervention humaine</td>
+<td>Type de purge</td>
+<td>Automatique ; plus aucune purge manuelle quotidienne</td>
+</tr>
+<tr class="even">
+<td>FC2 Retenir les particules solides</td>
+<td>Finesse de filtration</td>
+<td>5 µm</td>
+</tr>
+<tr class="odd">
+<td>FC3 Retenir le brouillard d'eau et d'huile</td>
+<td>Finesse de séparation</td>
+<td>0,3 µm ou mieux, en aval du filtre 5 µm</td>
+</tr>
+<tr class="even">
+<td>FC4 Assurer le débit de la machine</td>
+<td>Débit admissible</td>
+<td>Supérieur à la consommation de la machine (voir p. 3 du
+dossier)</td>
+</tr>
+<tr class="odd">
+<td>FC5 S'adapter au réseau</td>
+<td>Raccordement et pression</td>
+<td>Taraudage G3/8, pression maximale ≥ 10 bar</td>
+</tr>
+<tr class="even">
+<td>FC6 Respecter la machine</td>
+<td>Fonction et sécurité d'origine</td>
+<td>REG1, REG2, P01, EV01 et programme inchangés ; pression de service 6
+bar</td>
+</tr>
+<tr class="odd">
+<td>FC7 Faciliter la maintenance</td>
+<td>Contrôle visuel</td>
+<td>Cuves transparentes, éléments filtrants remplaçables sans outillage
+spécial</td>
+</tr>
+<tr class="even">
+<td>FC8 Limiter le coût</td>
+<td>Matériel ajouté sur la machine</td>
+<td>Inférieur à 250 € HT</td>
+</tr>
+<tr class="odd">
+<td>FC9 Limiter l'arrêt de production</td>
+<td>Durée d'installation</td>
+<td>Inférieure à 2 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de réalisation :</strong></p>
+<ul>
+<li><p>les modifications sont tracées en rouge sur une copie du folio 17
+d'origine, avec les repères de la machine (FIL, REG1, REG2, P01, EV01…)
+; rouge barré pour ce qui est supprimé ;</p></li>
+<li><p>le montage est réalisé uniquement sur la platine
+électropneumatique déportée fournie ;</p></li>
+<li><p>les nouveaux composants respectent la norme de repérage du
+dossier Meca System (exemple : FIL1, FIL2) ;</p></li>
+<li><p>les sens de passage des filtres et l'évacuation des purges vers
+un bac de récupération sont respectés.</p></li>
+</ul>
+<h2 id="travail-demandé-2-étude-des-schémas-4-h">Travail demandé 2 :
+étude des schémas (4 h)</h2>
+<p><strong>Objectif :</strong> analyser l'alimentation pneumatique de la
+machine, choisir les composants, puis reporter la solution sur le folio
+d'origine.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Sur le folio 17, surlignez le trajet de l'air du réseau jusqu'à
+l'électrovanne générale EV01, puis jusqu'au générateur de vide. Nommez
+chaque appareil traversé et donnez sa fonction. Relevez le type de purge
+et le raccordement du filtre FIL (nomenclature folio 20).</p></li>
+<li><p>Sur les folios 18 et 19, listez les vérins et leurs distributeurs
+(repère, type monostable ou bistable, sortie API d'après le folio 07).
+Expliquez pourquoi un distributeur à tiroir et un vérin craignent l'eau
+et les particules.</p></li>
+<li><p>Sur les folios 04 et 10, repérez les deux contacts du pressostat
+P01. Indiquez leurs bornes, ce qu'ils commandent et ce qui se passe
+quand la pression chute sous le seuil de réglage.</p></li>
+<li><p>D'après la page 3 du dossier, quelle est la consommation d'air de
+la machine ? Convertissez-la en litres par minute (l/min).</p></li>
+<li><p>Complétez la chaîne d'énergie pneumatique de la fonction «
+pousser les produits » :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Énergie d'entrée</th>
+<th>Énergie de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vanne verrouillable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Filtre</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Régulateur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Électrovanne générale</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Distributeur du pousseur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Vérin pousseur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix des composants</strong></p>
+<ol start="6" type="1">
+<li><p>À partir des documentations constructeurs fournies, choisissez un
+filtre 5 µm à purge automatique qui remplacera FIL. Justifiez votre
+choix (finesse, débit, raccordement, pression maximale, type de
+purge).</p></li>
+<li><p>Choisissez un séparateur de brouillard (filtre submicronique) à
+purge automatique à placer en aval. Expliquez pourquoi il doit être
+placé après le filtre 5 µm et non avant.</p></li>
+</ol>
+<p><strong>C. Modification des schémas (en couleur, sur une copie du
+folio 17)</strong></p>
+<ol start="8" type="1">
+<li><p>Barrez le filtre FIL et dessinez à sa place les deux nouveaux
+filtres FIL1 et FIL2 en série, avec leurs purges automatiques (symboles
+normalisés), leurs références et l'évacuation vers un bac de
+récupération.</p></li>
+<li><p>Justifiez l'emplacement retenu par rapport au piquage vers REG2
+et le générateur de vide.</p></li>
+<li><p>Mettez à jour la nomenclature pneumatique (folio 20).</p></li>
+</ol>
+<h2 id="travail-demandé-3-étude-financière-et-commande-4-h">Travail
+demandé 3 : étude financière et commande (4 h)</h2>
+<p><strong>Objectif :</strong> montrer que l'amélioration est rentable,
+puis rédiger la commande du matériel.</p>
+<p><strong>Données de l'entreprise</strong></p>
+<table>
+<colgroup>
+<col style="width: 52%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perte de production pendant un arrêt</td>
+<td>160 €/h</td>
+</tr>
+<tr class="even">
+<td>Coût horaire d'un technicien (présent pendant tout l'arrêt)</td>
+<td>45 €/h</td>
+</tr>
+<tr class="odd">
+<td>Pièces de rechange consommées sur les défaillances de classe A
+(relevé GMAO)</td>
+<td>distributeur EV07 145 € ; jeu de joints du vérin pousseur 38 € ; 2
+éléments filtrants à 18 € ; 2 silencieux à 9 €</td>
+</tr>
+<tr class="even">
+<td>Purge manuelle du filtre prévue au plan de maintenance</td>
+<td>5 min par jour, 200 jours de production par an</td>
+</tr>
+<tr class="odd">
+<td>Durée d'installation estimée sur la machine</td>
+<td>2 h</td>
+</tr>
+<tr class="even">
+<td>Gain attendu sur les arrêts et les pièces de classe A</td>
+<td>80 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. Coût actuel</strong></p>
+<ol type="1">
+<li><p>À partir de votre Pareto, calculez le temps d'arrêt annuel dû aux
+défaillances de classe A (en heures).</p></li>
+<li><p>Calculez le coût annuel des arrêts (perte de production +
+main-d'œuvre).</p></li>
+<li><p>Calculez le coût annuel des pièces de rechange
+consommées.</p></li>
+<li><p>Calculez le coût annuel de la purge manuelle (temps
+technicien).</p></li>
+</ol>
+<p><strong>B. Coût de l'amélioration</strong></p>
+<ol start="5" type="1">
+<li><p>Relevez les prix des composants choisis sur le site RS Components
+(fr.rs-online.com) : référence fabricant, code RS, prix HT. Ajoutez
+l'entretoise de liaison modulaire et deux raccords G3/8.</p></li>
+<li><p>Calculez le coût total de l'amélioration (matériel + main-d'œuvre
+d'installation).</p></li>
+</ol>
+<p><strong>C. Rentabilité</strong></p>
+<ol start="7" type="1">
+<li><p>Calculez le gain annuel attendu (80 % du coût des arrêts et des
+pièces, plus la totalité du temps de purge manuelle supprimé).</p></li>
+<li><p>Calculez le temps de retour sur investissement (en mois)
+:</p></li>
+</ol>
+<p>TRI\ (mois) = \frac{\text{coût de l'amélioration}}{\text{gain
+annuel}} \times 12</p>
+<ol start="9" type="1">
+<li><p>Rédigez une conclusion de 3 à 5 lignes destinée au responsable
+maintenance. Citez aussi le coût d'entretien annuel du nouveau matériel
+(éléments filtrants).</p></li>
+</ol>
+<p><strong>D. Bon de commande</strong></p>
+<ol start="10" type="1">
+<li><p>Complétez le bon de commande ci-dessous pour les composants à
+installer sur la machine.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repère</th>
+<th>Désignation</th>
+<th>Référence fournisseur</th>
+<th>Fournisseur</th>
+<th>Qté</th>
+<th>Prix unitaire HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Total HT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>TVA 20 %</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Total TTC</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Demandeur : ................... Date : .......... Visa responsable :
+...........</p>
+<h2 id="travail-demandé-4-réalisation-sur-platine-et-essais-8-h">Travail
+demandé 4 : réalisation sur platine et essais (8 h)</h2>
+<p><strong>Objectif :</strong> monter l'alimentation pneumatique
+améliorée sur la platine déportée, la raccorder à un vérin d'essai et
+valider le fonctionnement.</p>
+<p><strong>A. Préparation et sécurité</strong></p>
+<ol type="1">
+<li><p>Rédigez la procédure de consignation pneumatique et électrique de
+la platine (vanne verrouillable, mise à l'échappement, contrôle de
+l'absence de pression au manomètre, fiche 230 V).</p></li>
+<li><p>Listez les risques (air comprimé, fouettement d'un tube,
+projection, mouvement du vérin, électrique 230 V et 24 V~) et les EPI
+adaptés.</p></li>
+<li><p>Vérifiez la conformité du matériel reçu par rapport au bon de
+commande.</p></li>
+</ol>
+<p><strong>B. Montage et câblage</strong> (d'après le dossier platine
+fourni par l'enseignant : folio 1 implantation, folio 2 schéma
+pneumatique et électrique, folio 3 tableau de raccordement)</p>
+<ol start="4" type="1">
+<li><p>Montez la partie pneumatique hors pression : vanne VAN, manomètre
+MA, filtres FIL1 et FIL2 (liaison modulaire), manomètre MB, régulateur
+REG1, pressostat P01, électrovanne EV01, distributeur EV02/EV03,
+limiteurs RD01 et RD02, vérin d'essai. Raccordez les purges au
+bac.</p></li>
+<li><p>Câblez la partie électrique hors tension : Q1, T1 230/24 V~, F1,
+commutateur S1 « Mise en air » (il simule les relais KA01/KA02), boutons
+S2 « Aller » et S3 « Retour » (ils simulent les sorties Q2.01 et Q2.02),
+voyant H1 « image I5.01 ». Cochez chaque liaison du folio 3.</p></li>
+<li><p>Repérez les fils et les tubes avec les repères de la
+machine.</p></li>
+<li><p>Faites contrôler votre montage par l'enseignant avant toute mise
+en air ou sous tension.</p></li>
+</ol>
+<p><strong>C. Mise en service et essais</strong></p>
+<ol start="8" type="1">
+<li><p>Après autorisation, détendez REG1, ouvrez progressivement VAN,
+puis réglez REG1 à 6 bar.</p></li>
+<li><p>Réalisez les essais et complétez le tableau :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 31%" />
+<col style="width: 30%" />
+<col style="width: 13%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Valeur relevée</th>
+<th>Voyant H1</th>
+<th>Conforme ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>VAN ouverte, REG1 réglé</td>
+<td>Pressions MA / MB / aval REG1 (bar) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>S1 fermé, vérin en mouvements continus (S2 / S3)</td>
+<td>Écart de pression MA – MB (bar) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>10 ml d'eau injectés en amont de FIL1 par l'enseignant, puis 20
+cycles</td>
+<td>Eau visible dans la cuve, puis évacuée ?</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>VAN fermée (circuit mis à l'échappement)</td>
+<td>Les purges s'ouvrent-elles ?</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>REG1 diminué progressivement</td>
+<td>Pression d'allumage de H1 (bar) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>REG1 remonté à 6 bar</td>
+<td>Pression d'extinction de H1 (bar) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>S1 ouvert</td>
+<td>Le vérin peut-il encore bouger ?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="10" type="1">
+<li><p>Concluez : l'amélioration répond-elle aux fonctions FC1 à FC7 du
+cahier des charges ?</p></li>
+<li><p>Rédigez une fiche de consignes pour l'opérateur et le technicien
+: que faut-il contrôler chaque semaine sur l'ensemble de filtration, et
+quand faut-il remplacer les éléments filtrants ?</p></li>
+</ol>
+<h2 id="restitution-et-compétences-évaluées-4-h">Restitution et
+compétences évaluées (4 h)</h2>
+<p>Vous présentez votre projet à l'oral (10 min + 5 min de questions) et
+remettez votre dossier complété.</p>
+<p><strong>Contenu attendu du dossier :</strong> tableau et diagramme de
+Pareto, analyse des causes, folio 17 modifié, justification des choix,
+étude financière, bon de commande, procédure de consignation, tableau de
+raccordement coché, compte rendu d'essais, fiche de consignes.</p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence du référentiel MSPC</th>
+<th>Ce qui est observé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1.2 Identifier et caractériser la chaîne d'énergie</td>
+<td>Alimentation pneumatique analysée et modifiée (folio 17),
+consommation d'air calculée</td>
+</tr>
+<tr class="even">
+<td>C1.3 Identifier et caractériser la chaîne d'information</td>
+<td>Contacts du pressostat P01 (folios 04 et 10) et entrée I5.01
+identifiés</td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer son intervention de maintenance</td>
+<td>Choix des composants, étude financière, bon de commande</td>
+</tr>
+<tr class="even">
+<td>C1.7 Identifier et maîtriser les risques</td>
+<td>Consignation pneumatique et électrique, EPI, contrôle avant mise en
+air</td>
+</tr>
+<tr class="odd">
+<td>C3.3 Communiquer, rendre compte</td>
+<td>Dossier soigné, présentation orale claire</td>
+</tr>
+<tr class="even">
+<td>C4.1 Participer à des travaux de maintenance améliorative</td>
+<td>Pareto juste, solution conforme, essais concluants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning indicatif</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lecture du dossier, analyse de Pareto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Étude et modification du schéma pneumatique</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Étude financière et bon de commande</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Préparation, consignation, montage de la platine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Mise en air, essais, fiche de consignes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Finalisation du dossier et présentation orale</td>
+</tr>
+</tbody>
+</table>

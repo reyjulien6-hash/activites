@@ -1,0 +1,1469 @@
+<h1
+id="dossier-enseignant-et-technique-variateur-de-vitesse-sur-le-convoyeur-caisses-meca-system-emf-25">Dossier
+enseignant et technique – Variateur de vitesse sur le convoyeur caisses
+(Meca System EMF 25)</h1>
+<p>Nov 8, 2026 · @REY</p>
+<h2 id="synthèse-du-projet-et-préparation-enseignant">Synthèse du projet
+et préparation enseignant</h2>
+<p>Les élèves remplacent le démarrage direct du convoyeur caisses
+(contacteur KM03) par un variateur de vitesse ATV320, ce qui traite 76,6
+% du temps d'arrêt de la machine.</p>
+<p>Document associé : <a
+href="#lire=MecaSystem_S1_eleve">Dossier élève –
+Variateur de vitesse sur le convoyeur caisses (Meca System EMF
+25)</a>.</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unité certificative</td>
+<td>U33 – Participation à un projet d'amélioration continue</td>
+</tr>
+<tr class="even">
+<td>Activité / tâche</td>
+<td>A4 – A4T1 Maintenance améliorative (fiabilité, sans changer la
+fonction)</td>
+</tr>
+<tr class="odd">
+<td>Compétence principale</td>
+<td>C4.1, mobilisant C1.2, C1.3, C1.4, C1.7, C3.3</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h en binôme</td>
+</tr>
+<tr class="odd">
+<td>Support d'étude</td>
+<td>Folios 03, 05, 09 et 10 du dossier électrique Meca System EMF 25 V2,
+affichage des défauts p. 11, affectations p. 32-33</td>
+</tr>
+<tr class="even">
+<td>Support de réalisation</td>
+<td>Platine déportée 400 V avec moteur d'essai (aucune intervention sur
+la machine)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À préparer avant la séance 1</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Photocopier les folios 03, 05, 09
+et 10 en A3 (un jeu par binôme) et prévoir des feutres rouge, magenta et
+orange.</label></p></li>
+<li><p><label><input type="checkbox" />Fournir les documentations
+constructeurs : variateur ATV320 (guide d'installation et de
+programmation), disjoncteur GV2 avec tableau d'association, relais
+RXM.</label></p></li>
+<li><p><label><input type="checkbox" />Commander le matériel de la liste
+de commande (délai fournisseur : 1 à 2 semaines).</label></p></li>
+<li><p><label><input type="checkbox" />Préparer la plaque perforée 600 ×
+400, les rails et les goulottes avant la séance 4.</label></p></li>
+<li><p><label><input type="checkbox" />Prévoir un moteur asynchrone
+d'essai 0,25 kW 400 V, fixé sur un support, avec un capot sur
+l'arbre.</label></p></li>
+<li><p><label><input type="checkbox" />Vérifier le poste de câblage :
+prise 3P+N+T 16 A protégée par différentiel 30 mA, VAT et EPI
+disponibles.</label></p></li>
+</ul>
+<p><strong>Points de vigilance</strong></p>
+<ul>
+<li><p>La platine est alimentée en 400 V : la mise sous tension et les
+mesures sont réservées à un élève habilité (BR ou équivalent selon
+l'établissement) ou à l'enseignant.</p></li>
+<li><p>Le variateur garde une tension dangereuse après coupure : imposer
+15 min d'attente et une VAT avant toute intervention.</p></li>
+<li><p>La commande de la machine est en 24 V~ (bobines KM et
+électrovannes) alors que les entrées de l'automate sont en 24 V cc : le
+relais KA03 est donc choisi avec une bobine 24 V~.</p></li>
+<li><p>Arrêt d'urgence : avec KM03, la coupure du commun des sorties par
+KA01/KA02 arrêtait le moteur en roue libre ; avec le variateur, la chute
+de KA03 provoque un arrêt sur rampe (2 s). Faire discuter ce point ; une
+variante consiste à câbler un contact de KA01 et de KA02 sur l'entrée
+STO (à valider avec le responsable sécurité).</p></li>
+<li><p>Les repères de bornes (24V, DI1, STO, P24, R1A/R1B/R1C) et les
+codes de paramètres sont ceux de la gamme ATV320 ; vérifiez-les sur la
+notice du modèle livré.</p></li>
+<li><p>Les références et prix RS sont indicatifs (relevés en novembre
+2026) ; actualisez-les au moment de la commande.</p></li>
+</ul>
+<h2 id="corrigé-de-lanalyse-de-pareto">Corrigé de l'analyse de
+Pareto</h2>
+<p>Deux types de défaillances liés au démarrage direct du convoyeur
+caisses représentent 76,6 % des 803 min d'arrêt (classe A). Le diagramme
+est inséré en fin de section.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 11%" />
+<col style="width: 10%" />
+<col style="width: 7%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Déclenchement DMT03 (convoyeur caisses)</td>
+<td>10</td>
+<td>420</td>
+<td>52,3</td>
+<td>52,3</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Caisse ou pièces déplacées par le convoyeur caisses</td>
+<td>7</td>
+<td>195</td>
+<td>24,3</td>
+<td>76,6</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>Défaut aspiration</td>
+<td>5</td>
+<td>73</td>
+<td>9,1</td>
+<td>85,7</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Défaut pousseur</td>
+<td>2</td>
+<td>35</td>
+<td>4,4</td>
+<td>90,0</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Attente caisse (détecteur S16)</td>
+<td>2</td>
+<td>30</td>
+<td>3,7</td>
+<td>93,8</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>Défaut bras</td>
+<td>2</td>
+<td>30</td>
+<td>3,7</td>
+<td>97,5</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>Défaut air</td>
+<td>1</td>
+<td>15</td>
+<td>1,9</td>
+<td>99,4</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>Colonne lumineuse</td>
+<td>1</td>
+<td>5</td>
+<td>0,6</td>
+<td>100,0</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>30</strong></td>
+<td><strong>803</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Le découpage B/C peut varier selon la convention de la classe ;
+accepter toute justification cohérente. Piège attendu : les 10 alarmes «
+Défaut disjoncteur » ne concernent que DMT03 ; un élève qui regroupe par
+message obtient le même total mais doit justifier avec la colonne «
+Cause constatée ».</p>
+<p><strong>Second niveau : circonstances des défaillances de classe A
+(17 interventions, 615 min)</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Circonstance constatée</th>
+<th>Nombre</th>
+<th>Arrêt (min)</th>
+<th>Réponse apportée par l'amélioration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DMT03 déclenché après démarrages répétés, moteur chaud</td>
+<td>4</td>
+<td>190</td>
+<td>Courant de démarrage limité par les rampes, protection thermique
+électronique</td>
+</tr>
+<tr class="even">
+<td>DMT03 déclenché sans circonstance notée</td>
+<td>5</td>
+<td>185</td>
+<td>Même mécanisme ; le code défaut du variateur précisera désormais la
+cause</td>
+</tr>
+<tr class="odd">
+<td>DMT03 déclenché après blocage d'une caisse</td>
+<td>1</td>
+<td>45</td>
+<td>Redémarrage progressif, limitation de courant du variateur</td>
+</tr>
+<tr class="even">
+<td>Caisse ou pièces déplacées à l'arrêt</td>
+<td>5</td>
+<td>140</td>
+<td>Décélération sur rampe de 2 s</td>
+</tr>
+<tr class="odd">
+<td>Caisse ou pièces déplacées au démarrage</td>
+<td>2</td>
+<td>55</td>
+<td>Accélération sur rampe de 2 s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Réponse attendue à la question de synthèse :</strong> le
+démarrage direct applique d'un coup tout le couple et un courant de 5 à
+7 fois In ; répété, il échauffe le moteur et fait déclencher DMT03.
+L'arrêt par coupure est brutal et la caisse continue sur sa lancée. Il
+faut pouvoir régler la durée d'accélération et de décélération
+(rampes).</p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image1.png"
+style="width:6in;height:3.36in"
+alt="Diagramme de Pareto du sujet 1 : DMT03 et caisses déplacées en classe A (76,6 %)" /></p>
+<h2 id="folio-03-modifié-schéma-de-puissance">Folio 03 modifié : schéma
+de puissance</h2>
+<p>Le variateur U03 remplace KM03 entre DMT03 et le bornier moteur XP1 ;
+DMT03 est recalibré pour protéger la ligne d'entrée du variateur.</p>
+<p><strong>Modifications à tracer en rouge sur le folio 03 d'origine
+:</strong></p>
+<ol type="1">
+<li><p>Barrer les trois pôles de KM03 (colonne du convoyeur caisses) et
+le renvoi (09-N).</p></li>
+<li><p>Barrer le calibre « 0,63/1 A » de DMT03 et écrire « GV2ME07
+1,6–2,5 A, Ir ≈ 2,1 A ».</p></li>
+<li><p>Dessiner le variateur U03 alimenté par L113, L114, L115 (bornes
+L1, L2, L3) ; ses bornes U, V, W reprennent L116, L117, L118 vers XP1 ;
+raccorder sa borne PE.</p></li>
+<li><p>Représenter W03 (câble blindé 4G1,5) entre U03 et XP1, blindage
+relié à la terre aux deux extrémités.</p></li>
+<li><p>Ajouter le potentiomètre R03 (2,2 kΩ) sur les bornes 10V, AI1 et
+COM de U03.</p></li>
+<li><p>Mettre à jour la nomenclature (U03, R03, W03, DMT03).</p></li>
+</ol>
+<p>Plaque de M03 relevée sur le folio : 400/230 V, 0,8/1,4 A, 0,25 kW.
+Le variateur assure la protection thermique du moteur : DMT03 ne protège
+plus que la ligne d'entrée de U03 (courant de ligne d'environ 2,1 A à
+380 V pour un ATV320U04N4C).</p>
+<h2 id="folios-09-et-10-modifiés-commande-et-signalisation">Folios 09 et
+10 modifiés : commande et signalisation</h2>
+<p>KA03 reprend exactement la place et les fils de la bobine KM03 ;
+seuls le circuit de marche du variateur et le contact de défaut R1 sont
+nouveaux, et le programme de l'automate reste inchangé.</p>
+<p><strong>Folio 09 – Sorties API (module emplacement 4)</strong></p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 10%" />
+<col style="width: 14%" />
+<col style="width: 10%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant</th>
+<th>Repère</th>
+<th>Bornes</th>
+<th>Fils</th>
+<th>Remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bobine du relais RXM2LB2B7 24 V~ (remplace la bobine KM03)</td>
+<td>KA03</td>
+<td>A1-A2</td>
+<td>Q4.07 / 20</td>
+<td>Même ligne 29, commun 19 de la sortie</td>
+</tr>
+<tr class="even">
+<td>Contact NO de marche variateur (nouveau)</td>
+<td>KA03</td>
+<td>11-14</td>
+<td>24V / DI1 de U03</td>
+<td>Alimenté par la source 24 V interne de U03</td>
+</tr>
+<tr class="odd">
+<td>Entrée de sécurité</td>
+<td>U03</td>
+<td>STO – P24</td>
+<td>—</td>
+<td>Pont d'usine conservé</td>
+</tr>
+</tbody>
+</table>
+<p>Mettre à jour le tableau des contacts sous la bobine : KA03 NO 11-14
+→ (03) ; barrer les renvois de KM03 vers le folio 03.</p>
+<p><strong>Folio 10 – Entrées API (module emplacement 5)</strong></p>
+<p>Sur la machine, les contacts NF des trois disjoncteurs moteurs sont
+câblés en parallèle sur I5.00 : l'entrée vaut 0 quand tout est armé et
+passe à 1 dès qu'un disjoncteur déclenche (alarme 1). Le contact de
+défaut du variateur doit donc suivre la même logique : on utilise le
+contact R1B–R1C (fermé en défaut ou hors tension) en parallèle.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 39%" />
+<col style="width: 14%" />
+<col style="width: 29%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contact</th>
+<th>Bornes</th>
+<th>Montage</th>
+<th>Adresse API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DMT01, DMT02, DMT03 NF (inchangés)</td>
+<td>21-22</td>
+<td>Parallèle</td>
+<td>I5.00</td>
+</tr>
+<tr class="even">
+<td>U03 relais R1 (nouveau)</td>
+<td>R1C – R1B</td>
+<td>En parallèle avec les NF des DMT</td>
+<td>I5.00</td>
+</tr>
+</tbody>
+</table>
+<p>Compléter la désignation : « DISJONCTEURS MOTEURS 01 A 03 + DÉFAUT
+VARIATEUR U03 ».</p>
+<p><strong>Logique de signalisation (sans modification du
+programme)</strong></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 12%" />
+<col style="width: 8%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>DMT03</th>
+<th>U03</th>
+<th>R1B-R1C</th>
+<th>I5.00</th>
+<th>Effet sur la machine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Armé</td>
+<td>Sous tension, sans défaut</td>
+<td>Ouvert</td>
+<td>0</td>
+<td>Fonctionnement normal</td>
+</tr>
+<tr class="even">
+<td>Armé</td>
+<td>En défaut (surcharge, phase…)</td>
+<td>Fermé</td>
+<td>1</td>
+<td>Alarme 1 « Défaut disjoncteur », code détaillé sur l'afficheur de
+U03</td>
+</tr>
+<tr class="odd">
+<td>Déclenché</td>
+<td>Hors tension</td>
+<td>Fermé</td>
+<td>1</td>
+<td>Alarme 1 « Défaut disjoncteur » (comme aujourd'hui)</td>
+</tr>
+</tbody>
+</table>
+<p>Relais R1 laissé à son affectation d'usine (« défaut variateur ») : à
+vérifier dans le menu des sorties du variateur livré. Erreur fréquente :
+câbler R1A–R1C en série, comme pour une entrée « disjoncteur armé » ;
+ici cela masquerait les défauts.</p>
+<h2 id="folios-dorigine-modifiés-indice-a">Folios d'origine modifiés
+(indice A)</h2>
+<p>Les trois folios Meca System EMF 25 V2 sont repris tels quels, avec
+les modifications superposées en couleur : rouge pour la puissance et
+les composants ajoutés, magenta pour la marche du variateur (KA03 →
+DI1), orange pour le signal de défaut (R1 → I5.00), rouge barré pour ce
+qui est supprimé. Les images sont insérées en fin de document.</p>
+<p><strong>Fichier à imprimer (A4) :</strong>
+MecaSystem_S1_Folios_03-09-10_modifies.pdf (envoyé avec ce dossier).</p>
+<h2 id="platine-déportée-implantation-câblage-et-contrôles">Platine
+déportée : implantation, câblage et contrôles</h2>
+<p>Le dossier de fabrication de la platine tient en 3 folios A4 paysage
+: implantation à l'échelle 1:3 avec nomenclature, schéma électrique
+développé (puissance 400 V et commande 24 V~), tableau de raccordement
+fil à fil à cocher (25 liaisons).</p>
+<p><strong>Fichier à imprimer :</strong> S1_platine_variateur.pdf
+(envoyé avec ce dossier ; images en fin de document).</p>
+<p>Repères de fils identiques à la machine : L7 à L9, L113 à L118, 19
+(24 V~), 20 (0 V~), Q4.07, I5.00. Sur la platine, S1 remplace la sortie
+Q4.07 de l'automate et le voyant rouge H1 montre l'état que lirait
+l'entrée I5.00 (allumé = alarme 1). T1, Q1 et F1 fournissent le 24 V~
+qui, sur la machine, vient des transformateurs du folio 02.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 8%" />
+<col style="width: 44%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Borne X2</th>
+<th>Fil</th>
+<th>Raccordement</th>
+<th>Section / couleur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>L7</td>
+<td>Fiche XP L1 → DMT03 1 (et Q1 L)</td>
+<td>1,5 mm² noir</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>L8</td>
+<td>Fiche XP L2 → DMT03 3</td>
+<td>1,5 mm² noir</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>L9</td>
+<td>Fiche XP L3 → DMT03 5</td>
+<td>1,5 mm² noir</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>N</td>
+<td>Fiche XP N → Q1 N</td>
+<td>1,5 mm² bleu</td>
+</tr>
+<tr class="odd">
+<td>5 (PE)</td>
+<td>PE</td>
+<td>Fiche XP → U03 PE, T1, plaque</td>
+<td>1,5 mm² vert-jaune</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>L116</td>
+<td>U03 U → moteur U1 (W03)</td>
+<td>câble blindé</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>L117</td>
+<td>U03 V → moteur V1 (W03)</td>
+<td>câble blindé</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>L118</td>
+<td>U03 W → moteur W1 (W03)</td>
+<td>câble blindé</td>
+</tr>
+<tr class="odd">
+<td>9 (PE)</td>
+<td>PE</td>
+<td>U03 PE → moteur PE, blindage W03</td>
+<td>vert-jaune</td>
+</tr>
+<tr class="even">
+<td>10-11 (pontées)</td>
+<td>19</td>
+<td>F1 → S1 13, DMT03 21, U03 R1C</td>
+<td>0,75 mm² rouge</td>
+</tr>
+<tr class="odd">
+<td>12-13 (pontées)</td>
+<td>20</td>
+<td>T1 0 V → KA03 A2, H1 X2</td>
+<td>0,75 mm² bleu foncé</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contrôles avant mise sous tension :</strong> continuité de
+chaque fil, absence de court-circuit entre L7, L8, L9, N et PE et entre
+19 et 20, serrage des bornes, PE de la plaque, de U03 et du moteur,
+blindage de W03 repris aux deux extrémités, couplage étoile du moteur
+d'essai, pont STO – P24 présent, réglage Ir de DMT03 (environ 2,1 A),
+aucune liaison entre le COM de U03 et le 0 V~ de T1.</p>
+<h2 id="liste-de-commande-platine-déportée-complète">Liste de commande –
+platine déportée complète</h2>
+<p>La platine complète revient à environ 1 087 € HT chez RS Components,
+hors transformateur et articles sans prix affiché ; elle descend à
+environ 840 € HT si l'on réutilise la platine d'un sujet RAVOUX (Q1,
+boîte à boutons, bornier, fils, rail, goulottes).</p>
+<p><strong>Électrique</strong></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 27%" />
+<col style="width: 17%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U03</td>
+<td>Variateur Altivar 320 compact 0,37 kW, 380–500 V tri</td>
+<td>Schneider ATV320U04N4C</td>
+<td><a
+href="https://fr.rs-online.com/web/p/variateurs-de-frequence/1253237">125-3237</a></td>
+<td>1</td>
+<td>500,94 €</td>
+<td>500,94 €</td>
+</tr>
+<tr class="even">
+<td>DMT03</td>
+<td>Disjoncteur moteur magnéto-thermique 1,6–2,5 A</td>
+<td>Schneider GV2ME07</td>
+<td><a
+href="https://fr.rs-online.com/web/p/protections-moteur/3950267">395-0267</a></td>
+<td>1</td>
+<td>73,75 €</td>
+<td>73,75 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Bloc de contacts auxiliaires 1F+1O pour GV2</td>
+<td>Schneider GVAN11</td>
+<td><a
+href="https://fr.rs-online.com/web/p/contacts-auxiliaires/3950122">395-0122</a></td>
+<td>1</td>
+<td>12,72 €</td>
+<td>12,72 €</td>
+</tr>
+<tr class="even">
+<td>KA03</td>
+<td>Relais 2 RT, bobine 24 V~</td>
+<td>Schneider RXM2LB2B7</td>
+<td><a
+href="https://befr.rs-online.com/web/p/electromechanical-interface-relays/2696005">269-6005</a></td>
+<td>1</td>
+<td>4,39 €</td>
+<td>4,39 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Embase pour relais RXM 2 RT</td>
+<td>Schneider RXZE2M114M</td>
+<td><a
+href="https://fr.rs-online.com/web/p/supports-relais/8841326">884-1326</a></td>
+<td>1</td>
+<td>7,18 €</td>
+<td>7,18 €</td>
+</tr>
+<tr class="even">
+<td>R03</td>
+<td>Potentiomètre 2,2 kΩ Ø22 pour variateur</td>
+<td>Schneider SZ1RV1202</td>
+<td><a
+href="https://fr.rs-online.com/web/p/potentiometres/9224977">922-4977</a></td>
+<td>1</td>
+<td>71,32 €</td>
+<td>71,32 €</td>
+</tr>
+<tr class="odd">
+<td>S1</td>
+<td>Commutateur 2 positions fixes Ø22, 1 NO</td>
+<td>Schneider XB5AD21</td>
+<td><a
+href="https://fr.rs-online.com/web/p/boutons-tournants/6096035">609-6035</a></td>
+<td>1</td>
+<td>22,36 €</td>
+<td>22,36 €</td>
+</tr>
+<tr class="even">
+<td>H1</td>
+<td>Voyant LED rouge 24 V Ø22</td>
+<td>Schneider XB5AVB4</td>
+<td>à relever (vert XB5AVB3 : 609-6243)</td>
+<td>1</td>
+<td>≈ 14,92 €</td>
+<td>≈ 14,92 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Boîte à boutons 3 trous Ø22</td>
+<td>Schneider XALD03</td>
+<td><a
+href="https://fr.rs-online.com/web/p/boites-a-boutons/3308436">330-8436</a></td>
+<td>1</td>
+<td>20,48 €</td>
+<td>20,48 €</td>
+</tr>
+<tr class="even">
+<td>Q1</td>
+<td>Disjoncteur 1P+N 2 A courbe C</td>
+<td>Schneider Resi9 R9EFC602W</td>
+<td><a
+href="https://fr.rs-online.com/web/p/disjoncteurs/0865505">865-505</a></td>
+<td>1</td>
+<td>23,90 €</td>
+<td>23,90 €</td>
+</tr>
+<tr class="odd">
+<td>T1</td>
+<td>Transformateur 230/24 V~ 63 VA</td>
+<td>Schneider ABL6TS06B</td>
+<td>608-6397 (plus stocké par RS)</td>
+<td>1</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>F1</td>
+<td>Borne porte-fusible 5×20 sur rail</td>
+<td>Phoenix Contact UT 4-HESI</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/6271630">627-1630</a></td>
+<td>1 sachet de 5</td>
+<td>24,39 €</td>
+<td>24,39 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Fusible 5×20 1 A rapide</td>
+<td>Mersen</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fusibles-cartouches/0630826">630-826</a></td>
+<td>1 boîte de 10</td>
+<td>5,76 €</td>
+<td>5,76 €</td>
+</tr>
+<tr class="even">
+<td>X2</td>
+<td>Borne de passage 2,5 mm², grise</td>
+<td>Wago 2002-1201</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/5076535">507-6535</a></td>
+<td>2 sachets de 10</td>
+<td>8,60 €</td>
+<td>17,20 €</td>
+</tr>
+<tr class="odd">
+<td>X2:5, 9</td>
+<td>Borne de terre 2,5 mm²</td>
+<td>Wago 2002-1407</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/7581698">758-1698</a></td>
+<td>1 sachet de 10</td>
+<td>44,27 €</td>
+<td>44,27 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Plaque d'extrémité grise</td>
+<td>Wago 2002-1291</td>
+<td><a
+href="https://fr.rs-online.com/web/p/accessoires-borniers/5076557">507-6557</a></td>
+<td>1 sachet de 10</td>
+<td>4,88 €</td>
+<td>4,88 €</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Sous-total électrique</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 848 €</strong> + T1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Câbles et raccordement</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 32%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W03</td>
+<td>Câble blindé 4G1,5, tresse cuivre étamé</td>
+<td>Lapp ÖLFLEX CLASSIC 110 CY 1135404</td>
+<td><a
+href="https://fr.rs-online.com/web/p/cables-de-controle/8124558">812-4558</a></td>
+<td>3 m (bobine de 50 m chez RS)</td>
+<td>≈ 8,71 €/m</td>
+<td>≈ 26,13 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Presse-étoupe CEM M16 (reprise de blindage)</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/presse-etoupes/8354119">835-4119</a></td>
+<td>2</td>
+<td>10,85 €</td>
+<td>21,70 €</td>
+</tr>
+<tr class="odd">
+<td>XP</td>
+<td>Fiche mâle 3P+N+T 16 A 400 V IP44</td>
+<td>Scame 213.1637</td>
+<td><a
+href="https://fr.rs-online.com/web/p/connecteurs-de-puissance-industriels/7249085">724-9085</a></td>
+<td>1</td>
+<td>27,76 €</td>
+<td>27,76 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Fil H05V-K 0,75 mm² noir, bobine 100 m</td>
+<td>Helukabel 29097</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fils-de-cablage/0361896">361-896</a></td>
+<td>1</td>
+<td>26,36 €</td>
+<td>26,36 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Fil H05V-K 0,75 mm² rouge, bobine 100 m</td>
+<td>Helukabel 29101</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fils-de-cablage/0361902">361-902</a></td>
+<td>1</td>
+<td>24,71 €</td>
+<td>24,71 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Fil 1,5 mm² vert-jaune, bobine 100 m</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fils-de-cablage/9028401">902-8401</a></td>
+<td>1</td>
+<td>67,63 €</td>
+<td>67,63 €</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Sous-total câbles</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 194 €</strong> + fils bleus et 1,5 mm² noir</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mécanique</strong></p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 27%" />
+<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 13%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>–</td>
+<td>Rail DIN 35 × 7,5 perforé, 1 m</td>
+<td>Phoenix Contact</td>
+<td><a
+href="https://fr.rs-online.com/web/p/rails-din/6485722">648-5722</a></td>
+<td>1</td>
+<td>7,67 €</td>
+<td>7,67 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Goulotte à fentes 40 × 40, 1 m, grise</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/goulottes-et-chaines-porte-cables/8793725">879-3725</a></td>
+<td>1 lot de 4</td>
+<td>36,22 €</td>
+<td>36,22 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Plaque de montage perforée 600 × 400</td>
+<td>Legrand XL³ ou plaque atelier</td>
+<td>distributeur</td>
+<td>1</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>Moteur asynchrone d'essai 0,25 kW 400 V Y, sur support, capot
+d'arbre</td>
+<td>–</td>
+<td>stock atelier</td>
+<td>1</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Points d'attention</strong></p>
+<ul>
+<li><p><strong>Transformateur :</strong> ABL6TS06B n'est plus stocké par
+RS ; tout transformateur 230/24 V~ de 35 à 63 VA convient (par exemple
+RS PRO 35 VA sur rail DIN, code 805-5314, prix à relever).</p></li>
+<li><p><strong>Relais KA03 :</strong> RXM2LB2B7 (gamme RXM Easy) se
+monte sur l'embase RXZE2M114M ; vérifier la compatibilité sur la fiche
+Schneider. RXM2AB2B7 convient aussi.</p></li>
+<li><p><strong>Câble blindé :</strong> RS ne le vend qu'en bobine de 50
+m ; achetez la longueur utile chez un distributeur local ou utilisez une
+chute d'atelier ; le prix au mètre (8,71 €) sert à l'étude
+financière.</p></li>
+<li><p><strong>Installation sur la machine :</strong> le second jeu à
+commander est U03 + DMT03 + KA03 et embase + R03 + 5 m de câble +
+presse-étoupes, soit 722,83 € HT (le bloc GVAN11 de l'ancien DMT03 est
+récupéré).</p></li>
+</ul>
+<p><strong>Documentation constructeur</strong></p>
+<table>
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variateur Schneider ATV320U04N4C (U03)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/variateurs-de-frequence/1253237">Fiche
+produit RS</a> ; guide d'installation et de programmation ATV320 sur
+se.com</td>
+</tr>
+<tr class="even">
+<td>Disjoncteur moteur GV2ME07 (DMT03)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/protections-moteur/3950267">Fiche
+produit RS</a> ; tableau d'association variateur / protection
+Schneider</td>
+</tr>
+<tr class="odd">
+<td>Relais RXM2LB2B7 et embase (KA03)</td>
+<td><a
+href="https://befr.rs-online.com/web/p/electromechanical-interface-relays/2696005">Relais</a>
+· <a
+href="https://fr.rs-online.com/web/p/supports-relais/8841326">Embase</a></td>
+</tr>
+<tr class="even">
+<td>Potentiomètre SZ1RV1202 (R03)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/potentiometres/9224977">Fiche
+produit RS</a></td>
+</tr>
+<tr class="odd">
+<td>Câble ÖLFLEX CLASSIC 110 CY (W03)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/cables-de-controle/8124558">Fiche
+produit RS</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="corrigé-de-létude-financière">Corrigé de l'étude financière</h2>
+<p>L'amélioration coûte environ 993 € HT et rapporte environ 1 737 € par
+an : elle est remboursée en un peu moins de 7 mois.</p>
+<p><strong>A. Coût actuel des défaillances de classe A</strong></p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 37%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Calcul</th>
+<th>Détail</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temps d'arrêt annuel</td>
+<td>615 min sur 12 mois</td>
+<td>10,25 h/an</td>
+</tr>
+<tr class="even">
+<td>Coût des arrêts</td>
+<td>10,25 h × (160 + 45) €/h</td>
+<td>2 101,25 €/an</td>
+</tr>
+<tr class="odd">
+<td>Pièces rebutées</td>
+<td>7 incidents × 10 €</td>
+<td>70,00 €/an</td>
+</tr>
+<tr class="even">
+<td><strong>Coût total des défaillances</strong></td>
+<td>2 101,25 + 70,00</td>
+<td><strong>2 171,25 €/an</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Coût de l'amélioration sur la machine</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 58%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Détail</th>
+<th>Montant HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variateur ATV320U04N4C (U03), RS 125-3237</td>
+<td>1 × 500,94 €</td>
+<td>500,94 €</td>
+</tr>
+<tr class="even">
+<td>Disjoncteur moteur GV2ME07 (DMT03), RS 395-0267</td>
+<td>1 × 73,75 €</td>
+<td>73,75 €</td>
+</tr>
+<tr class="odd">
+<td>Relais RXM2LB2B7 + embase RXZE2M114M (KA03)</td>
+<td>4,39 € + 7,18 €</td>
+<td>11,57 €</td>
+</tr>
+<tr class="even">
+<td>Potentiomètre SZ1RV1202 (R03), RS 922-4977</td>
+<td>1 × 71,32 €</td>
+<td>71,32 €</td>
+</tr>
+<tr class="odd">
+<td>Câble blindé 4G1,5 (W03)</td>
+<td>5 m × 8,71 €</td>
+<td>43,55 €</td>
+</tr>
+<tr class="even">
+<td>Presse-étoupes CEM M16</td>
+<td>2 × 10,85 €</td>
+<td>21,70 €</td>
+</tr>
+<tr class="odd">
+<td>Main-d'œuvre d'installation</td>
+<td>6 h × 45 €</td>
+<td>270,00 €</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>992,83 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>C. Rentabilité</strong></p>
+<ul>
+<li><p>Gain annuel attendu : 80 % × 2 171,25 € = <strong>1 737,00
+€/an</strong>.</p></li>
+<li><p>Temps de retour sur investissement : 992,83 / 1 737,00 × 12 =
+<strong>6,9 mois</strong>.</p></li>
+</ul>
+<p><strong>Éléments de conclusion attendus :</strong> investissement
+modéré au regard du gain ; environ 8,2 h d'arrêt évitées par an ; moins
+de pièces rebutées et de manutention ; diagnostic facilité par le code
+défaut du variateur ; matériel ajouté (722,83 € HT) conforme à FC8.</p>
+<p><strong>Bon de commande corrigé (machine) :</strong> total HT 722,83
+€ ; TVA 20 % 144,57 € ; total TTC 867,40 €.</p>
+<p><strong>Tolérance de correction :</strong> accepter un écart de ± 10
+% si l'élève a relevé des prix fournisseurs différents, à condition que
+la méthode soit juste.</p>
+<h2 id="réglages-du-variateur-et-corrigé-des-essais">Réglages du
+variateur et corrigé des essais</h2>
+<p>Avec des rampes de 2 s et une plage de 20 à 50 Hz, le moteur démarre
+et s'arrête sans à-coup, et le voyant H1 s'allume sur tout défaut de
+DMT03 ou du variateur.</p>
+<p><strong>Réglages de départ du variateur U03</strong> (codes de la
+gamme ATV320, à vérifier dans le guide de programmation du modèle
+livré)</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 34%" />
+<col style="width: 18%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Paramètre</th>
+<th>Valeur</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bFr</td>
+<td>Fréquence standard moteur</td>
+<td>50 Hz</td>
+<td>Réseau européen</td>
+</tr>
+<tr class="even">
+<td>tCC</td>
+<td>Type de commande</td>
+<td>2 fils (2C)</td>
+<td>Contact maintenu de KA03 sur DI1</td>
+</tr>
+<tr class="odd">
+<td>tCt</td>
+<td>Type de commande 2 fils</td>
+<td>Transition (trn)</td>
+<td>Pas de redémarrage au retour de tension si l'ordre est resté
+présent</td>
+</tr>
+<tr class="even">
+<td>nPr</td>
+<td>Puissance nominale moteur</td>
+<td>Plaque (0,25 kW pour M03)</td>
+<td>Modèle moteur</td>
+</tr>
+<tr class="odd">
+<td>UnS</td>
+<td>Tension nominale moteur</td>
+<td>400 V</td>
+<td>Couplage étoile conservé</td>
+</tr>
+<tr class="even">
+<td>nCr</td>
+<td>Courant nominal moteur</td>
+<td>Plaque (0,8 A pour M03)</td>
+<td>Modèle moteur</td>
+</tr>
+<tr class="odd">
+<td>nSP</td>
+<td>Vitesse nominale moteur</td>
+<td>Plaque</td>
+<td>Modèle moteur</td>
+</tr>
+<tr class="even">
+<td>ItH</td>
+<td>Protection thermique moteur</td>
+<td>= nCr</td>
+<td>Remplace le thermique de l'ancien DMT03 (FC3)</td>
+</tr>
+<tr class="odd">
+<td>ACC / dEC</td>
+<td>Rampes d'accélération et de décélération</td>
+<td>2 s</td>
+<td>FC1</td>
+</tr>
+<tr class="even">
+<td>Stt</td>
+<td>Type d'arrêt normal</td>
+<td>Sur rampe (rMP)</td>
+<td>Arrêt sans à-coup</td>
+</tr>
+<tr class="odd">
+<td>LSP / HSP</td>
+<td>Petite / grande vitesse</td>
+<td>20 Hz / 50 Hz</td>
+<td>FC2</td>
+</tr>
+<tr class="even">
+<td>Fr1</td>
+<td>Canal de consigne</td>
+<td>AI1</td>
+<td>Potentiomètre R03</td>
+</tr>
+<tr class="odd">
+<td>r1</td>
+<td>Affectation relais R1</td>
+<td>Défaut (FLt, usine)</td>
+<td>FC5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultats attendus</strong> (valeurs typiques avec un moteur
+d'essai de 0,25 kW à vide ; à relever sur votre matériel avant la séance
+5)</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 13%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Valeur attendue</th>
+<th>Voyant H1</th>
+<th>Interprétation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Mise sous tension, S1 ouvert</td>
+<td>Afficheur « rdY »</td>
+<td>Éteint</td>
+<td>Variateur prêt, I5.00 = 0</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>S1 fermé</td>
+<td>Accélération 1,5 à 2,5 s</td>
+<td>Éteint</td>
+<td>Démarrage progressif (FC1)</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>S1 ouvert</td>
+<td>Décélération 1,5 à 2,5 s</td>
+<td>Éteint</td>
+<td>Arrêt progressif (FC1)</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>R03 du minimum au maximum</td>
+<td>20 Hz → 50 Hz</td>
+<td>Éteint</td>
+<td>Vitesse réglable (FC2)</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Marche à 50 Hz</td>
+<td>Courant inférieur à In plaque, sans pointe au démarrage</td>
+<td>Éteint</td>
+<td>Plus de surintensité au démarrage (FC3)</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Bouton test de DMT03</td>
+<td>U03 hors tension, moteur à l'arrêt</td>
+<td>Allumé</td>
+<td>Alarme 1 sur la machine (FC5)</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>DMT03 réarmé, défaut simulé (phase moteur débranchée hors tension
+par l'enseignant)</td>
+<td>Code défaut affiché (par exemple OPF)</td>
+<td>Allumé</td>
+<td>Défaut variateur signalé (FC5)</td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td>Retour de tension avec S1 ouvert</td>
+<td>Pas de redémarrage</td>
+<td>Éteint</td>
+<td>Pas de redémarrage intempestif (FC7)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fiche de consignes attendue (exemple)</strong></p>
+<ul>
+<li><p>Alarme 1 « Défaut disjoncteur » : vérifier d'abord DMT01, DMT02,
+DMT03 ; si tous sont armés, lire l'afficheur de U03 et noter le code
+dans la GMAO.</p></li>
+<li><p>Code de surcharge moteur : vérifier qu'aucune caisse n'est
+bloquée et que le convoyeur tourne librement, puis acquitter.</p></li>
+<li><p>Afficheur éteint et DMT03 déclenché : ne pas réarmer avant
+d'avoir recherché un court-circuit.</p></li>
+<li><p>Toute intervention dans l'armoire : consigner, attendre 15 min,
+vérifier l'absence de tension.</p></li>
+<li><p>Entretien : dépoussiérer le variateur et contrôler son
+ventilateur une fois par an.</p></li>
+</ul>
+<h2 id="grille-dévaluation-par-compétences">Grille d'évaluation par
+compétences</h2>
+<p>La grille couvre les 6 compétences mobilisées ; cochez un niveau par
+indicateur (NM non maîtrisé, I insuffisant, S satisfaisant, TS très
+satisfaisant).</p>
+<p>Élève : ............................ Date : .......... Évaluateur :
+............................</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 52%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence</th>
+<th>Indicateur d'évaluation</th>
+<th>NM</th>
+<th>I</th>
+<th>S</th>
+<th>TS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C4.1 Maintenance améliorative</td>
+<td>Le Pareto est juste (regroupement par cause, classement, % cumulés,
+classes ABC)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les circonstances des défaillances de classe A sont analysées et la
+cause commune (démarrage direct) est identifiée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C4.1</td>
+<td>La solution répond au cahier des charges sans modifier la fonction
+d'origine ni le programme</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les essais E1 à E8 sont réalisés et concluants</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.2 Chaîne d'énergie</td>
+<td>La chaîne de puissance existante est décrite correctement (folio
+03)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.2</td>
+<td>Le folio 03 modifié est juste (U03 entre DMT03 et XP1, DMT03
+recalibré, W03 blindé, R03, aucun contacteur en aval)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.3 Chaîne d'information</td>
+<td>Les entrées/sorties concernées (Q4.07, I5.00), la coupure par
+KA01/KA02 et la logique NF en parallèle sont identifiées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.3</td>
+<td>Les folios 09 et 10 modifiés sont justes (KA03 24 V~ sur Q4.07,
+circuit DI1 sur le 24V de U03, R1B-R1C en parallèle, repères)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer l'intervention</td>
+<td>Les composants choisis sont justifiés par rapport au cahier des
+charges (tension, puissance, courants, tension de bobine)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.4</td>
+<td>L'étude financière est juste (coût des défaillances, coût de
+l'amélioration, TRI)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.4</td>
+<td>Le bon de commande est complet et exploitable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.7 Risques</td>
+<td>La procédure de consignation 400 V est rédigée et appliquée, avec
+l'attente de décharge du variateur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.7</td>
+<td>Le contrôle du câblage est demandé avant toute mise sous tension ;
+EPI portés</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C3.3 Rendre compte</td>
+<td>Le dossier est complet, soigné, avec un vocabulaire technique
+correct</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C3.3</td>
+<td>La présentation orale est structurée et les réponses aux questions
+sont argumentées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critères de réussite minimaux (niveau S)</strong></p>
+<ul>
+<li><p>Déclenchements DMT03 et déplacements de caisses identifiés en
+classe A (76,6 % du temps d'arrêt) et rattachés au démarrage
+direct.</p></li>
+<li><p>Variateur placé entre DMT03 et le moteur sans contacteur en aval
+; contact R1B-R1C câblé en parallèle sur I5.00.</p></li>
+<li><p>TRI calculé à moins de 12 mois avec une méthode juste.</p></li>
+<li><p>Essais E2, E3 et E6 conformes sur la platine.</p></li>
+<li><p>Aucune mise sous tension sans autorisation ; attente de 15 min
+respectée avant intervention sur le variateur.</p></li>
+</ul>
+<p>Appréciation globale :
+..........................................................................................</p>
+<h2 id="annexes-folios-modifiés-et-dossier-platine">Annexes : folios
+modifiés et dossier platine</h2>
+<p>Images des folios d'origine modifiés (indice A) et des 3 folios du
+dossier platine, dans l'ordre.</p>
+<p><strong>Folio 03 – Puissance moteurs</strong></p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image2.png"
+style="width:6in;height:4.24346in"
+alt="Folio 03 modifié : KM03 barré, variateur U03 entre DMT03 et XP1, DMT03 GV2ME07, W03 blindé, R03, marche KA03 → DI1" /></p>
+<p><strong>Folio 09 – Sorties API</strong></p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image3.png"
+style="width:5.80171in;height:8.2in"
+alt="Folio 09 modifié : bobine KM03 remplacée par le relais KA03 24 V~ sur Q4.07" /></p>
+<p><strong>Folio 10 – Entrées API</strong></p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image4.png"
+style="width:5.80171in;height:8.2in"
+alt="Folio 10 modifié : contact R1B-R1C de U03 en parallèle avec les NF des disjoncteurs sur I5.00" /></p>
+<p><strong>Platine – Folio 1, implantation</strong></p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image5.png"
+style="width:6in;height:4.24621in"
+alt="Platine sujet 1 – implantation 600 × 400 à l&#39;échelle 1:3" /></p>
+<p><strong>Platine – Folio 2, schéma électrique développé</strong></p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image6.png"
+style="width:6in;height:4.24621in"
+alt="Platine sujet 1 – schéma puissance 400 V et commande 24 V~" /></p>
+<p><strong>Platine – Folio 3, tableau de raccordement</strong></p>
+<p><img src="dossiers/MecaSystem_S1_enseignant/media/image7.png"
+style="width:6in;height:4.24621in"
+alt="Platine sujet 1 – tableau de raccordement fil à fil, 25 liaisons" /></p>

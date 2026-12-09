@@ -1,0 +1,1554 @@
+<h1
+id="dossier-enseignant-et-technique-fiabiliser-la-préhension-des-capsules-ravoux-326">Dossier
+enseignant et technique – Fiabiliser la préhension des capsules (Ravoux
+326)</h1>
+<p>Nov 4, 2026 · @REY</p>
+<h2 id="synthèse-du-projet-et-préparation-enseignant">Synthèse du projet
+et préparation enseignant</h2>
+<p>Les élèves remplacent le convertisseur de vide TOR 8SP2 par un
+vacuostat numérique à deux sorties et ajoutent un filtre de vide, ce qui
+traite 52 % du temps d'arrêt de la machine.</p>
+<p>Documents associés : dossier élève Doc et son corrigé Doc.</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unité certificative</td>
+<td>U33 – Participation à un projet d'amélioration continue</td>
+</tr>
+<tr class="even">
+<td>Activité / tâche</td>
+<td>A4 – A4T1 Maintenance améliorative (fiabilité, sans changer la
+fonction)</td>
+</tr>
+<tr class="odd">
+<td>Compétence principale</td>
+<td>C4.1, mobilisant C1.2, C1.3, C1.4, C1.7, C2.3, C3.3</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h en binôme</td>
+</tr>
+<tr class="odd">
+<td>Support d'étude</td>
+<td>Folios 07, 08, 09, 10 et 14 du dossier RAVOUX 326 20 01</td>
+</tr>
+<tr class="even">
+<td>Support de réalisation</td>
+<td>Platine déportée (aucune intervention sur la machine)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À préparer avant la séance 1</strong></p>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />Photocopier les folios 07, 08,
+09, 10 et 14 en A3 (un jeu par binôme) et des feutres
+rouges.</label></p></li>
+<li><p><label><input type="checkbox" />Fournir les documentations
+constructeurs du vacuostat, du filtre de vide et du venturi
+retenus.</label></p></li>
+<li><p><label><input type="checkbox" />Commander le matériel de la
+nomenclature (délai fournisseur : 1 à 2 semaines).</label></p></li>
+<li><p><label><input type="checkbox" />Assembler ou vérifier la platine
+déportée (plaque, rail DIN, goulottes) avant la séance
+4.</label></p></li>
+<li><p><label><input type="checkbox" />Prévoir une ventouse usagée ou
+entaillée et un pointeau de réglage pour simuler les
+fuites.</label></p></li>
+<li><p><label><input type="checkbox" />Vérifier l'alimentation en air 6
+bar du poste de câblage.</label></p></li>
+</ul>
+<p><strong>Points de vigilance</strong></p>
+<ul>
+<li><p>Les adresses %I et %Q sont déduites de l'ordre des voies sur les
+folios 07 à 09 ; vérifiez-les sur le programme de l'API M340 avant de
+distribuer le corrigé.</p></li>
+<li><p>Les références fournisseurs et les prix sont indicatifs ;
+actualisez-les au moment de la commande.</p></li>
+<li><p>Les seuils de vide proposés sont des valeurs de départ ;
+ajustez-les selon le venturi et la ventouse réellement montés.</p></li>
+</ul>
+<h2 id="corrigé-de-lanalyse-de-pareto">Corrigé de l'analyse de
+Pareto</h2>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image1.png"
+style="width:6in;height:2.98214in"
+alt="historique GMAO fictif · 40 interventions, mai à octobre 2026" /></p>
+<p>historique GMAO fictif · 40 interventions, mai à octobre 2026</p>
+<p>Classe A : défaut vide (52,4 %). Classe B : approvisionnement rampe,
+double remplissage, convoyeur (jusqu'à 85 %). Classe C : les quatre
+derniers types. Le découpage B/C peut varier selon la convention de la
+classe ; accepter toute justification cohérente.</p>
+<p><strong>Second niveau : causes du défaut vide (18 interventions, 540
+min)</strong></p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cause constatée</th>
+<th>Nombre</th>
+<th>Arrêt (min)</th>
+<th>Réponse apportée par l'amélioration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ventouse poreuse ou usée</td>
+<td>7</td>
+<td>245</td>
+<td>Pré-alarme : remplacement planifié avant la panne</td>
+</tr>
+<tr class="even">
+<td>Venturi et silencieux encrassés</td>
+<td>5</td>
+<td>175</td>
+<td>Filtre de vide 8Z1 en amont du venturi</td>
+</tr>
+<tr class="odd">
+<td>Seuil du convertisseur déréglé</td>
+<td>4</td>
+<td>90</td>
+<td>Vacuostat numérique : seuils affichés et verrouillables</td>
+</tr>
+<tr class="even">
+<td>Tête de prise mal positionnée</td>
+<td>2</td>
+<td>30</td>
+<td>Non traitée : réglage mécanique (notice p. 43)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Réponse attendue à la question de synthèse :</strong> un
+signal tout ou rien ne passe à 0 qu'une fois le vide insuffisant, donc
+trop tard. Il faut une mesure du niveau de vide, ou un second seuil plus
+exigeant, pour signaler la dégradation avant la panne.</p>
+<h2 id="folio-14-modifié-schéma-pneumatique">Folio 14 modifié : schéma
+pneumatique</h2>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image2.png"
+style="width:6in;height:2.90178in"
+alt="folio 14 modifié · chaîne de préhension, 2 composants ajoutés ou remplacés" /></p>
+<p>folio 14 modifié · chaîne de préhension, 2 composants ajoutés ou
+remplacés</p>
+<p><strong>Modifications à tracer en rouge sur le folio 14 d'origine
+:</strong></p>
+<ol type="1">
+<li><p>Barrer le convertisseur de vide 8SP2 (B9) existant.</p></li>
+<li><p>Couper la ligne de vide entre le venturi 8C et la ventouse ;
+insérer le filtre 8Z1 côté venturi.</p></li>
+<li><p>Placer un té entre le filtre et la ventouse, puis raccorder le
+nouveau vacuostat 8SP2 sur ce té (symbole de pressostat électronique,
+avec renvoi vers le folio 07).</p></li>
+<li><p>Ajouter le repère 8Z1 dans la nomenclature du folio.</p></li>
+</ol>
+<p>Placer le vacuostat côté ventouse permet de détecter une ventouse
+fuyarde comme un filtre colmaté : dans les deux cas, le vide de prise
+baisse.</p>
+<h2 id="folios-07-09-et-10-modifiés-raccordements-électriques">Folios
+07, 09 et 10 modifiés : raccordements électriques</h2>
+<p>Le vacuostat reprend le fil 118 de l'ancien convertisseur et occupe
+l'entrée libre fil 123 ; le voyant de pré-alarme utilise la sortie libre
+fil 236.</p>
+<p><strong>Folio 07 – Entrées API (connecteur A, BMX DDI
+3202K)</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Broche M8 vacuostat 8SP2</th>
+<th>Couleur</th>
+<th>Fonction</th>
+<th>Fil</th>
+<th>Borne</th>
+<th>Adresse API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>BN (marron)</td>
+<td>+24 Vcc capteurs (comme les autres détecteurs du folio 07)</td>
+<td>1</td>
+<td>X1:1</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>BU (bleu)</td>
+<td>0 V</td>
+<td>0</td>
+<td>X1:0</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>BK (noir)</td>
+<td>OUT1 « Présence vide » (inchangée)</td>
+<td>118</td>
+<td>X1:118</td>
+<td>%I.1.10</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>WH (blanc)</td>
+<td>OUT2 « Vide nominal » (nouvelle)</td>
+<td>123</td>
+<td>X1:123</td>
+<td>%I.1.15</td>
+</tr>
+</tbody>
+</table>
+<p>Renommer la voie « LIBRE 123 » en « VIDE NOMINAL » sur le folio.</p>
+<p><strong>Folio 09 – Sorties API (option)</strong></p>
+<table>
+<colgroup>
+<col style="width: 54%" />
+<col style="width: 10%" />
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant ajouté</th>
+<th>Repère</th>
+<th>Fil</th>
+<th>Borne</th>
+<th>Adresse API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voyant orange Ø22 24 Vcc « Maintenance préhenseur »</td>
+<td>H6</td>
+<td>236</td>
+<td>X1:236</td>
+<td>%Q.2.6</td>
+</tr>
+</tbody>
+</table>
+<p>H6 se câble entre la sortie %Q.2.6 et le 0 V. Renommer « LIBRE 236 »
+en « VOYANT MAINT. PREHENSEUR ».</p>
+<p><strong>Folio 10 – Bornier X1</strong></p>
+<ul>
+<li><p>Bornes 123 et 236 existantes : câbler les départs vers 8SP2 et
+H6.</p></li>
+<li><p>Ajouter une borne 0 V pour le retour de H6 si aucune n'est
+disponible dans le groupe sorties.</p></li>
+</ul>
+<p><strong>Logique de pré-alarme (extension programmation
+facultative)</strong></p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 17%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>%I.1.10 OUT1</th>
+<th>%I.1.15 OUT2</th>
+<th>État du vide</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>Pas de vide</td>
+<td>Défaut vide si aspiration commandée (existant)</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>Vide dégradé</td>
+<td>Pré-alarme : H6 allumé, message IHM « Contrôler ventouse et filtre
+»</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>Vide nominal</td>
+<td>Fonctionnement normal</td>
+</tr>
+</tbody>
+</table>
+<p>La pré-alarme n'est évaluée que pendant la prise de capsule (sortie
+VIDE %Q.2.10 active, temporisation 0,5 s) pour éviter les signalisations
+parasites.</p>
+<h2 id="folios-dorigine-modifiés-indice-a">Folios d'origine modifiés
+(indice A)</h2>
+<p>Les quatre folios RAVOUX 326 20 01 sont repris tels quels, avec les
+modifications superposées en couleur : rouge pour l'alimentation et les
+ajouts, magenta pour OUT1 (fil 118, %I.1.10), orange pour OUT2 (fil 123,
+%I.1.15), rouge barré pour ce qui est supprimé.</p>
+<p><strong>Fichier à imprimer (A4 paysage) :</strong>
+Ravoux_S1_schemas_modifies.pdf</p>
+<p><strong>Folio 14 – Pneumatique module 2b</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image3.png"
+style="width:6in;height:4.23809in"
+alt="Folio 14 modifié : filtre 8Z1 ajouté, 8SP2 remplacé par un vacuostat numérique" /></p>
+<p><strong>Folio 07 – Entrées API</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image4.png"
+style="width:6in;height:4.23809in"
+alt="Folio 07 modifié : 8SP2 alimenté sur 1 et 0, OUT1 vers %I.1.10, OUT2 vers %I.1.15" /></p>
+<p><strong>Folio 09 – Sorties API</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image5.png"
+style="width:6in;height:4.23809in"
+alt="Folio 09 modifié : voyant H6 sur la sortie %Q.2.6, fil 236" /></p>
+<p><strong>Folio 10 – Bornier X1</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image6.png"
+style="width:5.79206in;height:8.2in"
+alt="Folio 10 modifié : bornes 1, 0, 118, 123 et 236 repérées" /></p>
+<h2 id="platine-déportée-implantation-et-câblage-pdf">Platine déportée :
+implantation et câblage (PDF)</h2>
+<p>Le dossier de fabrication de la platine tient en 4 folios A4 paysage
+: implantation illustrée à l'échelle 1:3, schéma électrique développé,
+schéma pneumatique ISO 1219 avec tableau des tubes, tableau de
+raccordement fil à fil à cocher.</p>
+<p><strong>Fichier à imprimer :</strong>
+Ravoux_S1_platine_deportee.pdf</p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image7.png"
+style="width:6in;height:4.24176in"
+alt="Folio 1 – implantation de la platine 600 × 400 mm" /></p>
+<p><strong>Folio 2 – Schéma de câblage électrique</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image8.png"
+style="width:6in;height:4.24176in"
+alt="Folio 2 – schéma électrique développé de la platine" /></p>
+<p><strong>Folio 3 – Schéma de câblage pneumatique</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image9.png"
+style="width:6in;height:4.24176in"
+alt="Folio 3 – schéma pneumatique ISO 1219 et tableau des tubes" /></p>
+<p><strong>Folio 4 – Tableau de raccordement fil à fil</strong></p>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image10.png"
+style="width:6in;height:4.24176in"
+alt="Folio 4 – tableau de raccordement fil à fil" /></p>
+<p>Repères de fils identiques à la machine : 1 (+24 Vcc), 0 (0 V), 118
+(OUT1), 123 (OUT2), 236 (H6), 240 (8YV1). Les illustrations montrent
+l'aspect type des composants ; remplacez-les par des photos du matériel
+reçu si besoin.</p>
+<h2 id="platine-déportée-schéma-pneumatique">Platine déportée : schéma
+pneumatique</h2>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image11.png"
+style="width:6in;height:3.76786in"
+alt="platine déportée · schéma pneumatique, 8 composants" /></p>
+<p>platine déportée · schéma pneumatique, 8 composants</p>
+<p><strong>Implantation conseillée (plaque ≈ 600 × 400 mm) :</strong>
+bande haute pour 0V1, 8YV1, 8C et 8Z1 ; support de ventouse au centre, à
+hauteur de main ; boîte à boutons (S1, H1, H6) à droite ; rail DIN bas
+pour Q1, G1, F1, KA1 et le bornier X2.</p>
+<p><strong>Pour les essais :</strong> le pointeau 0Z1 est fermé en
+fonctionnement normal. L'ouvrir progressivement simule une ventouse
+poreuse (E3). Pour E5, obstruer partiellement l'entrée du filtre
+(élément filtrant usé ou pastille de papier).</p>
+<h2 id="platine-déportée-schéma-électrique-et-bornier">Platine déportée
+: schéma électrique et bornier</h2>
+<p><img src="dossiers/Ravoux_S1_enseignant/media/image12.png"
+style="width:6in;height:3.84821in"
+alt="platine déportée · schéma électrique développé 24 Vcc, 4 branches" /></p>
+<p>platine déportée · schéma électrique développé 24 Vcc, 4 branches</p>
+<p>La logique à relais remplace le programme de l'API sur la platine :
+le voyant vert H1 correspond à l'entrée %I.1.10, la bobine KA1 à
+l'entrée %I.1.15, et le voyant orange H6 à la sortie %Q.2.6 de la
+machine.</p>
+<p><strong>Bornier X2 (repères identiques à la machine)</strong></p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 7%" />
+<col style="width: 47%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Borne X2</th>
+<th>Fil</th>
+<th>Raccordement</th>
+<th>Section / couleur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>L</td>
+<td>Cordon secteur → Q1</td>
+<td>1,5 mm² marron</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>N</td>
+<td>Cordon secteur → Q1</td>
+<td>1,5 mm² bleu</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>PE</td>
+<td>Cordon → G1, plaque</td>
+<td>1,5 mm² vert-jaune</td>
+</tr>
+<tr class="even">
+<td>4-5 (pontées)</td>
+<td>1</td>
+<td>F1 (+24 Vcc) → S1:13, 8SP2 BN</td>
+<td>0,75 mm² rouge</td>
+</tr>
+<tr class="odd">
+<td>6-7-8 (pontées)</td>
+<td>0</td>
+<td>G1 (0 V) → 8YV1 A2, KA1 A2, H1/H6 X2, 8SP2 BU</td>
+<td>0,75 mm² bleu</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>118</td>
+<td>8SP2 BK (OUT1) → H1 X1, KA1 11</td>
+<td>0,75 mm² noir</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>123</td>
+<td>8SP2 WH (OUT2) → KA1 A1</td>
+<td>0,75 mm² noir</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>236</td>
+<td>KA1 12 → H6 X1</td>
+<td>0,75 mm² noir</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>240</td>
+<td>S1:14 → 8YV1 A1</td>
+<td>0,75 mm² noir</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contrôles avant mise sous tension :</strong> continuité de
+chaque fil, absence de court-circuit entre 1 et 0, serrage des bornes,
+raccordement PE de la plaque, protection Q1 et F1 en place.</p>
+<h2 id="liste-de-commande-platine-déportée-complète">Liste de commande –
+platine déportée complète</h2>
+<p>La platine complète revient à environ 790 € HT chez RS Components
+(prix relevés le Nov 5, 2026), hors 4 articles sans prix affiché ; une
+partie du montant vient des conditionnements (sachets, bobines) qui
+laissent du stock pour d'autres projets.</p>
+<p>Les liens pointent vers fr.rs-online.com à partir du code RS : si une
+page ne s'ouvre pas, saisissez le code RS dans la recherche du site.
+Prix marqués ≈ : relevés sur RS Royaume-Uni en £ et convertis (1 £ ≈
+1,17 €), à confirmer.</p>
+<p><strong>Pneumatique</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 33%" />
+<col style="width: 14%" />
+<col style="width: 12%" />
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8SP2</td>
+<td>Vacuostat numérique 0 à −1 bar, 2 sorties PNP/NPN, afficheur, M8 4
+broches, G1/8</td>
+<td>Festo SPAU-V1R-W-G18FD-L-PNLK-PNVBA-M8U (8001235)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/vacuostats/1752207">175-2207</a></td>
+<td>1</td>
+<td>141,85 €</td>
+<td>141,85 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Raccord droit G1/8 mâle → tube Ø4 (pour 8SP2)</td>
+<td>Festo QS-G1/8-4 (186095)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/1216176">121-6176</a></td>
+<td>1 sachet de 10</td>
+<td>≈ 25,00 €</td>
+<td>≈ 25,00 €</td>
+</tr>
+<tr class="odd">
+<td>W8</td>
+<td>Câble M8 femelle droit 4 broches, PUR, 2 m</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/cables-capteurs-actionneurs/2825363">282-5363</a></td>
+<td>1</td>
+<td>9,77 €</td>
+<td>9,77 €</td>
+</tr>
+<tr class="even">
+<td>8Z1</td>
+<td>Filtre de vide en ligne Ø4, 5 µm, cuve transparente, avec
+équerre</td>
+<td>SMC ZFC33-B</td>
+<td><a
+href="https://fr.rs-online.com/web/p/filtres-a-vide/1759943">175-9943</a></td>
+<td>2</td>
+<td>9,23 €</td>
+<td>18,46 €</td>
+</tr>
+<tr class="odd">
+<td>8C</td>
+<td>Générateur de vide, buse 0,5 mm, −88 kPa, silencieux intégré,
+raccords Ø6</td>
+<td>SMC ZH05BSA-06-06</td>
+<td><a
+href="https://fr.rs-online.com/web/p/generateurs-de-vide/2315358">231-5358</a></td>
+<td>1</td>
+<td>30,34 €</td>
+<td>30,34 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Réduction enfichable tige Ø6 → tube Ø4 (ports P et V de 8C)</td>
+<td>SMC KQ2R04-06A</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/0364628">364-628</a></td>
+<td>1 sachet de 10</td>
+<td>19,00 €</td>
+<td>19,00 €</td>
+</tr>
+<tr class="odd">
+<td>8C1</td>
+<td>Ventouse à soufflet Ø16, silicone, M5 mâle</td>
+<td>SMC ZP3-T16BS-A5</td>
+<td><a
+href="https://fr.rs-online.com/web/p/ventouses/0895659">895-659</a></td>
+<td>2</td>
+<td>≈ 13,50 €</td>
+<td>≈ 27,00 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Raccord femelle M5 → tube Ø4 (sur la ventouse)</td>
+<td>SMC KQ2F04-M5A</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/8403918">840-3918</a></td>
+<td>1 sachet de 10</td>
+<td>31,02 €</td>
+<td>31,02 €</td>
+</tr>
+<tr class="odd">
+<td>8YV1</td>
+<td>Électrovanne 3/2 NF 24 Vcc, montage sur embase (livrée avec joint et
+vis, sans embase), prise L, LED + antiparasite</td>
+<td>SMC V114-5LOU</td>
+<td><a
+href="https://fr.rs-online.com/web/p/electrodistributeurs/7013220">701-3220</a></td>
+<td>1</td>
+<td>≈ 32,40 €</td>
+<td>≈ 32,40 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Embase individuelle (sous-plaque) aluminium, orifices M5, pour
+8YV1</td>
+<td>SMC V100-74-1</td>
+<td><a
+href="https://fr.rs-online.com/web/p/embases-pneumatiques/7013227">701-3227</a></td>
+<td>1</td>
+<td>6,28 €</td>
+<td>6,28 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Connecteur prise L avec fil 1 m (pour 8YV1)</td>
+<td>SMC SY100-30-4A-10</td>
+<td><a
+href="https://fr.rs-online.com/web/p/accessoires-pneumatiques/7013000">701-3000</a></td>
+<td>1</td>
+<td>2,96 €</td>
+<td>2,96 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Raccord mâle M5 → tube Ø4 (orifices 1 et 2 de l'embase de 8YV1)</td>
+<td>SMC KQ2H04-M5A</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/7715068">771-5068</a></td>
+<td>1 sachet de 5</td>
+<td>≈ 13,90 €</td>
+<td>≈ 13,90 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Silencieux M5 (orifice 3 de l'embase de 8YV1)</td>
+<td>SMC AN05-M5</td>
+<td><a
+href="https://fr.rs-online.com/web/p/silencieux-pneumatiques/8508754">850-8754</a></td>
+<td>1</td>
+<td>3,14 €</td>
+<td>3,14 €</td>
+</tr>
+<tr class="even">
+<td>0V1</td>
+<td>Vanne 3 voies à mise à l'échappement, cadenassable, G1/4</td>
+<td>SMC VHS20-F02A</td>
+<td><a
+href="https://fr.rs-online.com/web/p/vannes-manuelles/8903275">890-3275</a></td>
+<td>1</td>
+<td>non affiché (réappro)</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Raccord mâle G1/4 → tube Ø6 (entrée et sortie de 0V1)</td>
+<td>SMC KQ2H06-G02A</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/9171003">917-1003</a></td>
+<td>1 sachet de 10</td>
+<td>27,19 €</td>
+<td>27,19 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Union droite Ø6 → Ø4 (fin de T1, entrée 8YV1)</td>
+<td>SMC KQB2H04-06</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/2702987">270-2987</a></td>
+<td>1</td>
+<td>3,58 €</td>
+<td>3,58 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Té égal Ø4 (piquages 8SP2 et 0Z1)</td>
+<td>SMC KQ2T04-00A</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pneumatiques/7715752">771-5752</a></td>
+<td>1 sachet de 5</td>
+<td>19,34 €</td>
+<td>19,34 €</td>
+</tr>
+<tr class="even">
+<td>0Z1</td>
+<td>Régleur de débit bidirectionnel Ø4 (fuite simulée)</td>
+<td>Festo GRO-QS-4 (193972)</td>
+<td><a
+href="https://fr.rs-online.com/web/p/regleurs-de-debit/2022974">202-2974</a></td>
+<td>1</td>
+<td>23,96 €</td>
+<td>23,96 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Tube polyuréthane Ø4 noir, 20 m</td>
+<td>SMC TU0425B-20</td>
+<td><a
+href="https://fr.rs-online.com/web/p/tuyaux-d-air/7213994">721-3994</a></td>
+<td>1</td>
+<td>9,27 €</td>
+<td>9,27 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Tube polyuréthane Ø6 bleu, 20 m</td>
+<td>SMC TU0604BU-20</td>
+<td><a
+href="https://fr.rs-online.com/web/p/tuyaux-d-air/6862671">686-2671</a></td>
+<td>1</td>
+<td>20,16 €</td>
+<td>20,16 €</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Sous-total pneumatique</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 465 €</strong> + 0V1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Électrique</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 30%" />
+<col style="width: 17%" />
+<col style="width: 12%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td>Disjoncteur 1P+N 2 A courbe C, 3 kA</td>
+<td>Schneider Resi9 R9EFC602W</td>
+<td><a
+href="https://fr.rs-online.com/web/p/disjoncteurs/0865505">865-505</a></td>
+<td>1</td>
+<td>23,90 €</td>
+<td>23,90 €</td>
+</tr>
+<tr class="even">
+<td>G1</td>
+<td>Alimentation rail DIN 230 Vac / 24 Vcc 2,5 A, 60 W</td>
+<td>Mean Well HDR-60-24</td>
+<td><a
+href="https://fr.rs-online.com/web/p/alimentations-rail-din/1457873">145-7873</a></td>
+<td>1</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>F1</td>
+<td>Borne porte-fusible 5×20 sur rail</td>
+<td>Phoenix Contact UT 4-HESI (5X20) 3046032</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/6271630">627-1630</a></td>
+<td>1 sachet de 5</td>
+<td>24,39 €</td>
+<td>24,39 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Fusible 5×20 1 A rapide, verre</td>
+<td>Mersen MI5SF25V1/100</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fusibles-cartouches/0630826">630-826</a></td>
+<td>1 boîte de 10</td>
+<td>5,76 €</td>
+<td>5,76 €</td>
+</tr>
+<tr class="odd">
+<td>KA1</td>
+<td>Relais 2 RT, bobine 24 Vcc, 8 A</td>
+<td>Finder 40.52.9.024.4000</td>
+<td><a
+href="https://fr.rs-online.com/web/p/relais-de-puissance/2494437">249-4437</a></td>
+<td>1</td>
+<td>6,85 €</td>
+<td>6,85 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Embase rail DIN à vis pour relais série 40.52</td>
+<td>Finder 95.05</td>
+<td><a
+href="https://fr.rs-online.com/web/p/supports-de-relais/4009130">400-9130</a></td>
+<td>1</td>
+<td>8,21 €</td>
+<td>8,21 €</td>
+</tr>
+<tr class="odd">
+<td>X2</td>
+<td>Borne de passage 2,5 mm², ressort push-in, grise</td>
+<td>Wago 2002-1201</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/5076535">507-6535</a></td>
+<td>2 sachets de 10</td>
+<td>8,60 €</td>
+<td>17,20 €</td>
+</tr>
+<tr class="even">
+<td>X2:3</td>
+<td>Borne de terre (PE) 2,5 mm²</td>
+<td>Wago 2002-1407</td>
+<td><a
+href="https://fr.rs-online.com/web/p/borniers-rail-din/7581698">758-1698</a></td>
+<td>1 sachet de 10</td>
+<td>44,27 €</td>
+<td>44,27 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Plaque d'extrémité grise</td>
+<td>Wago 2002-1291</td>
+<td><a
+href="https://fr.rs-online.com/web/p/accessoires-borniers/5076557">507-6557</a></td>
+<td>1 sachet de 10</td>
+<td>4,88 €</td>
+<td>4,88 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Ponts enfichables 2 et 3 pôles (X2:4-5 et X2:6-7-8)</td>
+<td>Wago 2002-402 et 2002-403</td>
+<td>réf. fabricant</td>
+<td>1 de chaque</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Butées d'arrêt rail DIN</td>
+<td>Wago 249-116</td>
+<td>réf. fabricant</td>
+<td>2</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Rail DIN 35 × 7,5 perforé, acier, 1 m</td>
+<td>Phoenix Contact</td>
+<td><a
+href="https://fr.rs-online.com/web/p/rails-din/6485722">648-5722</a></td>
+<td>1</td>
+<td>7,67 €</td>
+<td>7,67 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Goulotte à fentes 40 × 40, 1 m, grise</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/goulottes-et-chaines-porte-cables/8793725">879-3725</a></td>
+<td>1 lot de 4</td>
+<td>36,22 €</td>
+<td>36,22 €</td>
+</tr>
+<tr class="even">
+<td>S1</td>
+<td>Bouton poussoir vert affleurant Ø22, 1 NO</td>
+<td>Schneider XB5AA31</td>
+<td><a
+href="https://fr.rs-online.com/web/p/boutons-poussoirs/6096007">609-6007</a></td>
+<td>1</td>
+<td>12,19 €</td>
+<td>12,19 €</td>
+</tr>
+<tr class="odd">
+<td>H1</td>
+<td>Voyant vert LED 24 V Ø22</td>
+<td>Schneider XB5AVB3</td>
+<td><a
+href="https://fr.rs-online.com/web/p/voyants-lumineux/6096243">609-6243</a></td>
+<td>1</td>
+<td>14,92 €</td>
+<td>14,92 €</td>
+</tr>
+<tr class="even">
+<td>H6</td>
+<td>Voyant orange LED 24 V Ø22</td>
+<td>Schneider XB5AVB55</td>
+<td><a
+href="https://fr.rs-online.com/web/p/voyants-lumineux/0759276">759-276</a></td>
+<td>1</td>
+<td>19,90 €</td>
+<td>19,90 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Boîte à boutons 3 trous Ø22, grise</td>
+<td>Schneider XALD03</td>
+<td><a
+href="https://fr.rs-online.com/web/p/boites-a-boutons/3308436">330-8436</a></td>
+<td>1</td>
+<td>20,48 €</td>
+<td>20,48 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Fil H05V-K 0,75 mm² noir, bobine 100 m</td>
+<td>Helukabel 29097</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fils-de-cablage/0361896">361-896</a></td>
+<td>1</td>
+<td>26,36 €</td>
+<td>26,36 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Fil H05V-K 0,75 mm² rouge, bobine 100 m</td>
+<td>Helukabel 29101</td>
+<td><a
+href="https://fr.rs-online.com/web/p/fils-de-cablage/0361902">361-902</a></td>
+<td>1</td>
+<td>24,71 €</td>
+<td>24,71 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Fil H05V-K 0,75 mm² bleu foncé</td>
+<td>même gamme</td>
+<td>à relever</td>
+<td>1</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Sous-total électrique</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 298 €</strong> + G1, ponts, fil bleu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mécanique et consommables</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 31%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rep.</th>
+<th>Désignation</th>
+<th>Réf. fabricant</th>
+<th>Code RS</th>
+<th>Qté</th>
+<th>Prix HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>–</td>
+<td>Profilé aluminium 20 × 20, rainure 5, 1 m (support ventouse)</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/tubes-et-profiles-de-structures/1873274">187-3274</a></td>
+<td>1</td>
+<td>14,19 €</td>
+<td>14,19 €</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Équerres de fixation profilé 20, rainure 5</td>
+<td>RS PRO</td>
+<td><a
+href="https://fr.rs-online.com/web/p/raccords-pour-elements-de-structure/1809136">180-9136</a></td>
+<td>1 sachet de 10</td>
+<td>10,87 €</td>
+<td>10,87 €</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Plaque de montage perforée 600 × 400</td>
+<td>Legrand XL³ 3PLUP04060 (ou plaque atelier)</td>
+<td>distributeur Legrand</td>
+<td>1</td>
+<td>à relever</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>Cordon secteur 3G1,5 avec fiche 2P+T, embouts de câblage, repères de
+fils, colliers, vis M5 et écrous cage</td>
+<td>–</td>
+<td>stock atelier</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>Capsules et flacons d'essai</td>
+<td>Ravoux 326 20 01</td>
+<td>prélevés sur la machine</td>
+<td>2</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Sous-total mécanique</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 25 €</strong> + plaque</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total connu : ≈ 788 € HT</strong>, à compléter par 0V1, G1,
+les ponts Wago et le fil bleu (environ 60 à 80 € de plus selon les prix
+du jour).</p>
+<p><strong>Points d'attention</strong></p>
+<ul>
+<li><p><strong>Délais :</strong> le vacuostat Festo (175-2207) est
+annoncé à partir du 14/12/2026 et la vanne VHS20 est en
+réapprovisionnement. Commandez-les en premier. Alternative au vacuostat
+: SMC ZSE20B-L-01 (<a
+href="https://fr.rs-online.com/web/p/vacuostats/0458534">458-534</a>),
+mais son câble est un connecteur SMC spécifique et non un M8.</p></li>
+<li><p><strong>Diamètres de tube :</strong> le venturi retenu a des
+raccords Ø6 ; les deux réductions KQ2R04-06A gardent les tubes T2 et T3
+en Ø4 comme sur le folio 3. T1 reste en Ø6 jusqu'à l'union
+KQB2H04-06.</p></li>
+<li><p><strong>Goulotte :</strong> le folio 1 indique 30 × 40 ; la
+référence retenue est en 40 × 40 (même emprise à 10 mm près).</p></li>
+<li><p><strong>Essais :</strong> le second filtre et la seconde ventouse
+servent aux essais E4 (ventouse entaillée) et E5 (filtre
+obstrué).</p></li>
+<li><p><strong>Installation ultérieure sur la machine :</strong> prévoir
+un second jeu vacuostat + câble M8 + filtre + ventouse, soit environ 185
+€ HT (détail dans le corrigé financier ci-dessous) ; les raccords sont
+déjà couverts par les sachets.</p></li>
+<li><p><strong>Technic-Achat :</strong> leur site n'a pas pu être
+consulté depuis cet environnement et aucune fiche produit n'est indexée.
+Leur catalogue est surtout électrique : comparez avec les références
+fabricant de Q1, G1, KA1, X2, S1, H1, H6 et de la boîte XALD03.</p></li>
+</ul>
+<p><strong>Documentation constructeur</strong></p>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Composant</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vacuostat Festo SPAU (8SP2)</td>
+<td><a
+href="https://docs.rs-online.com/ded3/0900766b816ab508.pdf">Données
+techniques FR</a> · <a
+href="https://docs.rs-online.com/00d1/0900766b816a22a0.pdf">Fiche de
+spécifications</a> · <a
+href="https://docs.rs-online.com/04c0/0900766b8164f0bb.pdf">Catalogue
+capteurs Festo</a></td>
+</tr>
+<tr class="even">
+<td>Filtre de vide SMC ZFC33-B (8Z1)</td>
+<td><a href="https://docs.rs-online.com/53d1/A700000014224351.pdf">Fiche
+technique FR</a> · <a
+href="https://docs.rs-online.com/f798/0900766b8166ed89.pdf">Fiche série
+ZFC</a></td>
+</tr>
+<tr class="odd">
+<td>Venturi SMC ZH05BSA-06-06 (8C)</td>
+<td><a href="https://docs.rs-online.com/c2f0/A700000008232434.pdf">Fiche
+technique</a> · <a
+href="https://docs.rs-online.com/8161/A700000008232430.pdf">Fiche série
+ZH</a> · <a
+href="https://docs.rs-online.com/4d07/A700000015025926.pdf">Manuel
+ZH</a> · <a
+href="https://docs.rs-online.com/41fe/A700000015024782.pdf">Catalogue
+SMC matériel de vide</a></td>
+</tr>
+<tr class="even">
+<td>Ventouse SMC ZP3-T16BS-A5 (8C1)</td>
+<td><a href="https://docs.rs-online.com/5b4f/A700000016081868.pdf">Fiche
+technique</a></td>
+</tr>
+<tr class="odd">
+<td>Électrovanne SMC V114 (8YV1)</td>
+<td><a href="https://docs.rs-online.com/b8ed/0900766b813f1194.pdf">Fiche
+série V100</a> · <a
+href="https://docs.rs-online.com/db8d/0900766b80dedbc9.pdf">Connecteur
+SY100-30-4A</a></td>
+</tr>
+<tr class="even">
+<td>Vanne SMC VHS20 (0V1)</td>
+<td><a href="https://docs.rs-online.com/ee3b/0900766b81431849.pdf">Fiche
+technique</a> · <a
+href="https://docs.rs-online.com/655a/A700000014361220.pdf">Manuel
+(orifices de cadenassage)</a></td>
+</tr>
+<tr class="odd">
+<td>Régleur Festo GRO-QS-4 (0Z1)</td>
+<td><a
+href="https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/FR_FR/193972.pdf">Fiche
+Festo FR</a> · <a
+href="https://docs.rs-online.com/59c8/A700000006935139.pdf">Fiche
+RS</a></td>
+</tr>
+<tr class="even">
+<td>Alimentation Mean Well HDR-60 (G1)</td>
+<td><a
+href="https://files.trcelectronics.com/datasheets/hdr60.pdf">Fiche
+technique</a></td>
+</tr>
+<tr class="odd">
+<td>Relais Finder série 40 (KA1)</td>
+<td><a
+href="https://pdf.directindustry.com/pdf/finder-spa-con-unico-socio/serie-40/1657-718388.html">Catalogue
+série 40</a></td>
+</tr>
+<tr class="even">
+<td>Porte-fusible Phoenix UT 4-HESI (F1)</td>
+<td><a
+href="https://www.phoenixcontact.com/fr/produits/3046032/pdf">Fiche
+produit</a></td>
+</tr>
+<tr class="odd">
+<td>Boîte à boutons Schneider XALD03</td>
+<td><a
+href="https://res.cloudinary.com/sonepar-fr/raw/upload/s--7mmr81IJ--/v1/documents/1887/XALD03_FICHE_1.pdf">Fiche
+produit</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="corrigé-de-létude-financière">Corrigé de l'étude financière</h2>
+<p>L'amélioration coûte environ 319 € et rapporte environ 2 226 € par an
+: elle est remboursée en moins de 2 mois.</p>
+<p><strong>A. Coût actuel du « Défaut vide »</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 48%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Calcul</th>
+<th>Détail</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temps d'arrêt annuel</td>
+<td>540 min sur 6 mois = 9 h, soit 9 × 2</td>
+<td>18 h/an</td>
+</tr>
+<tr class="even">
+<td>Coût des arrêts</td>
+<td>18 h × (120 + 45) €/h</td>
+<td>2 970 €/an</td>
+</tr>
+<tr class="odd">
+<td>Coût des ventouses</td>
+<td>7 ventouses en 6 mois, soit 14 × 15 €</td>
+<td>210 €/an</td>
+</tr>
+<tr class="even">
+<td><strong>Coût total de la défaillance</strong></td>
+<td>2 970 + 210</td>
+<td><strong>3 180 €/an</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Coût de l'amélioration sur la machine</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 20%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Détail</th>
+<th>Montant HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vacuostat Festo SPAU (8SP2), RS 175-2207</td>
+<td>1 × 141,85 €</td>
+<td>141,85 €</td>
+</tr>
+<tr class="even">
+<td>Filtre de vide SMC ZFC33-B (8Z1) + 1 de rechange, RS 175-9943</td>
+<td>2 × 9,23 €</td>
+<td>18,46 €</td>
+</tr>
+<tr class="odd">
+<td>Ventouse SMC ZP3-T16BS-A5 (8C1), RS 895-659</td>
+<td>1 × 13,50 €</td>
+<td>13,50 €</td>
+</tr>
+<tr class="even">
+<td>Câble M8 4 broches 2 m, RS 282-5363</td>
+<td>1 × 9,77 €</td>
+<td>9,77 €</td>
+</tr>
+<tr class="odd">
+<td>Main-d'œuvre d'installation</td>
+<td>3 h × 45 €</td>
+<td>135,00 €</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>318,58 €</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>C. Rentabilité</strong></p>
+<ul>
+<li><p>Gain annuel attendu : 70 % × 3 180 € = <strong>2 226
+€/an</strong>.</p></li>
+<li><p>Temps de retour sur investissement : 318,58 / 2 226 × 12 =
+<strong>1,7 mois</strong> (environ 7 semaines).</p></li>
+</ul>
+<p><strong>Éléments de conclusion attendus :</strong> investissement
+faible au regard du gain ; amélioration de la disponibilité (environ
+12,6 h d'arrêt évitées par an) ; passage d'une maintenance corrective à
+une maintenance conditionnelle grâce à la pré-alarme.</p>
+<p><strong>Approfondissement possible :</strong> intégrer le coût de la
+nouvelle maintenance conditionnelle (nettoyage du filtre 5 min/mois, 4
+éléments filtrants/an), soit environ 77 €/an, ce qui laisse un gain net
+d'environ 2 150 €/an.</p>
+<p><strong>Tolérance de correction :</strong> accepter un écart de ± 10
+% si l'élève a relevé des prix fournisseurs différents, à condition que
+la méthode soit juste.</p>
+<h2 id="réglages-et-corrigé-des-essais">Réglages et corrigé des
+essais</h2>
+<p>Avec OUT1 réglé à −40 kPa et OUT2 à −60 kPa, le voyant orange
+s'allume seul dès que le vide de prise se dégrade, avant l'apparition du
+défaut.</p>
+<p><strong>Réglages de départ du vacuostat 8SP2</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 35%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paramètre</th>
+<th>OUT1 « Présence vide »</th>
+<th>OUT2 « Vide nominal »</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mode</td>
+<td>Hystérésis, contact NO</td>
+<td>Hystérésis, contact NO</td>
+</tr>
+<tr class="even">
+<td>Seuil d'enclenchement</td>
+<td>−40 kPa</td>
+<td>−60 kPa</td>
+</tr>
+<tr class="odd">
+<td>Hystérésis</td>
+<td>5 kPa</td>
+<td>5 kPa</td>
+</tr>
+<tr class="even">
+<td>Type de sortie</td>
+<td>PNP</td>
+<td>PNP</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultats attendus</strong> (valeurs typiques avec un venturi
+alimenté à 6 bar ; à relever sur votre matériel avant la séance 5)</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 25%" />
+<col style="width: 19%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Vide affiché</th>
+<th>Voyant vert H1</th>
+<th>Voyant orange H6</th>
+<th>Interprétation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Aspiration sans capsule</td>
+<td>−5 à −15 kPa</td>
+<td>Éteint</td>
+<td>Éteint</td>
+<td>Défaut vide sur la machine (normal)</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Capsule saisie, ventouse neuve</td>
+<td>−75 à −85 kPa</td>
+<td>Allumé</td>
+<td>Éteint</td>
+<td>Fonctionnement nominal</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Fuite simulée (pointeau entrouvert)</td>
+<td>−45 à −55 kPa</td>
+<td>Allumé</td>
+<td>Allumé</td>
+<td>Pré-alarme : la prise fonctionne encore</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>Ventouse usagée ou entaillée</td>
+<td>−20 à −35 kPa</td>
+<td>Éteint</td>
+<td>Éteint</td>
+<td>Défaut vide</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Filtre partiellement obstrué</td>
+<td>−45 à −60 kPa, temps d'établissement allongé</td>
+<td>Allumé</td>
+<td>Allumé</td>
+<td>Pré-alarme : nettoyer le filtre</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Arrêt de l'aspiration</td>
+<td>0 kPa</td>
+<td>Éteint</td>
+<td>Éteint</td>
+<td>Retour au repos</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fiche de maintenance conditionnelle attendue
+(exemple)</strong></p>
+<ul>
+<li><p>Voyant orange allumé : terminer la campagne en cours, puis
+contrôler et nettoyer le filtre 8Z1.</p></li>
+<li><p>Si le voyant reste allumé après nettoyage : remplacer la ventouse
+8C1.</p></li>
+<li><p>Si le défaut persiste : vérifier la position de la tête de prise
+et le venturi 8C.</p></li>
+<li><p>Contrôle visuel du filtre : une fois par mois ; remplacement de
+l'élément filtrant : tous les 3 mois ou si colmaté.</p></li>
+</ul>
+<h2 id="grille-dévaluation-par-compétences">Grille d'évaluation par
+compétences</h2>
+<p>La grille couvre les 7 compétences mobilisées ; cochez un niveau par
+indicateur (NM non maîtrisé, I insuffisant, S satisfaisant, TS très
+satisfaisant).</p>
+<p>Élève : ............................ Date : .......... Évaluateur :
+............................</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 52%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence</th>
+<th>Indicateur d'évaluation</th>
+<th>NM</th>
+<th>I</th>
+<th>S</th>
+<th>TS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C4.1 Maintenance améliorative</td>
+<td>Le Pareto est juste (regroupement, classement, % cumulés, classes
+ABC)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les causes de la défaillance de classe A sont identifiées et
+hiérarchisées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C4.1</td>
+<td>La solution répond au cahier des charges sans modifier la fonction
+d'origine</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4.1</td>
+<td>Les essais E1 à E6 sont réalisés et concluants</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.2 Chaîne d'énergie</td>
+<td>Le circuit de vide existant est décrit correctement (folio 14)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.2</td>
+<td>Le folio 14 modifié est juste (filtre, vacuostat côté ventouse,
+repères)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.3 Chaîne d'information</td>
+<td>Les entrées/sorties concernées et les voies libres sont
+identifiées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.3</td>
+<td>Les folios 07, 09 et 10 modifiés sont justes (fils, bornes,
+adresses, couleurs)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer l'intervention</td>
+<td>Les composants choisis sont justifiés par rapport au cahier des
+charges</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.4</td>
+<td>L'étude financière est juste (coût de la défaillance, coût de
+l'amélioration, TRI)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.4</td>
+<td>Le bon de commande est complet et exploitable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C1.7 Risques</td>
+<td>La procédure de consignation de la platine est rédigée et
+appliquée</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C1.7</td>
+<td>Le contrôle du câblage est demandé avant toute mise sous
+énergie</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C2.3 Maintenance conditionnelle</td>
+<td>Les seuils sont réglés et justifiés</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C2.3</td>
+<td>La fiche de suivi de la pré-alarme est pertinente</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C3.3 Rendre compte</td>
+<td>Le dossier est complet, soigné, avec un vocabulaire technique
+correct</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C3.3</td>
+<td>La présentation orale est structurée et les réponses aux questions
+sont argumentées</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critères de réussite minimaux (niveau S)</strong></p>
+<ul>
+<li><p>Défaut vide identifié en classe A (environ 52 % du temps d'arrêt)
+et ses 4 causes retrouvées.</p></li>
+<li><p>Vacuostat raccordé avec OUT1 sur le fil 118 et OUT2 sur une
+entrée libre.</p></li>
+<li><p>TRI calculé à moins de 3 mois avec une méthode juste.</p></li>
+<li><p>Essais E2 et E3 conformes sur la platine.</p></li>
+</ul>
+<p>Appréciation globale :
+....................................................................</p>

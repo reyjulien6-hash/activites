@@ -1,0 +1,1073 @@
+<h1
+id="dossier-élève-détecteurs-de-caisses-à-suppression-darrière-plan-meca-system-emf-25">Dossier
+élève – Détecteurs de caisses à suppression d'arrière-plan (Meca System
+EMF 25)</h1>
+<p>Nov 8, 2026 · @REY</p>
+<h2 id="présentation-du-projet">Présentation du projet</h2>
+<p>Vous allez réduire les arrêts de l'encaisseuse Meca System en
+remplaçant les deux détecteurs photoélectriques de présence caisse S16
+et S17 par des détecteurs à suppression d'arrière-plan.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diplôme</td>
+<td>Bac Pro MSPC – Unité U33, Bloc 4 « Amélioration continue »</td>
+</tr>
+<tr class="even">
+<td>Système support</td>
+<td>Encaisseuse multiformats Meca System EMF 25 V2</td>
+</tr>
+<tr class="odd">
+<td>Type d'intervention</td>
+<td>Maintenance améliorative (A4T1) : fiabiliser sans changer la
+fonction</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h (6 séances de 4 h)</td>
+</tr>
+<tr class="odd">
+<td>Organisation</td>
+<td>Binôme</td>
+</tr>
+<tr class="even">
+<td>Réalisation</td>
+<td>Schémas modifiés sur les folios d'origine ; câblage et essais sur
+platine et banc de détection déportés uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Nom(s) des élèves : ............................................
+Classe : .......... Date de début : ..........</p>
+<p><strong>Consigne de sécurité :</strong> aucune intervention n'est
+réalisée sur la machine. Toute la partie pratique se fait sur la platine
+déportée, câblée hors tension. La platine est alimentée en 230 V par
+fiche : la mise sous tension est faite par l'enseignant ou par un élève
+autorisé, après contrôle du câblage.</p>
+<h2 id="contexte-et-situation-professionnelle">Contexte et situation
+professionnelle</h2>
+<p>Vous êtes technicien de maintenance dans une entreprise de
+logistique. L'encaisseuse Meca System EMF 25 range des pièces en bois
+dans des caisses plastiques (410 × 310 × 160 mm), à la cadence de 900
+encaissages par heure. Le bâti et les guides de la machine sont en
+inox.</p>
+<p>Au poste de chargement, le détecteur S16 (entrée I1.05) indique à
+l'automate qu'une caisse est en place : sans lui, l'automate attend
+(alarme <strong>20 « Attente caisse »</strong>) ; avec lui, le bras
+dépose les pièces. En sortie, le détecteur S17 (entrée I1.06) surveille
+les bourrages (alarme <strong>18 « Bourrage en sortie »</strong>). Ces
+deux détecteurs sont des détecteurs photoélectriques « de proximité »
+(folio 06).</p>
+<p>Depuis que l'entreprise utilise des caisses de plusieurs couleurs
+(grises, bleues et noires), les fausses alarmes se multiplient et des
+pièces ont même été déposées alors qu'aucune caisse n'était en place. Le
+responsable maintenance vous confie trois missions :</p>
+<ol type="1">
+<li><p>Analyser l'historique des pannes des 12 derniers mois (méthode de
+Pareto).</p></li>
+<li><p>Proposer une amélioration technique et la reporter sur les
+schémas d'origine.</p></li>
+<li><p>Chiffrer l'amélioration, rédiger la commande, puis valider la
+solution sur une platine et un banc d'essai.</p></li>
+</ol>
+<p><strong>Documents ressources :</strong> dossier technique Meca System
+EMF 25 V2 (schéma électrique folio 06 « entrées module emplacement 1 »,
+nomenclature folios 13 à 16, implantation générale p. 6, affichage des
+défauts p. 11, affectation des entrées p. 32), documentations
+constructeurs fournies par l'enseignant (détecteurs photoélectriques
+Telemecanique XU, câbles M12).</p>
+<h2 id="historique-des-pannes-novembre-2025-à-octobre-2026">Historique
+des pannes (novembre 2025 à octobre 2026)</h2>
+<p>La GMAO a enregistré 30 interventions correctives sur la machine en
+12 mois (arrêt en juillet et août). Les durées correspondent au temps
+d'arrêt de production. Un même message peut avoir des causes différentes
+: lisez la colonne « Cause constatée ».</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 24%" />
+<col style="width: 20%" />
+<col style="width: 16%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Date</th>
+<th>Message IHM ou symptôme</th>
+<th>Cause constatée</th>
+<th>Action réalisée</th>
+<th>Arrêt (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>04/11/2025</td>
+<td>Attente caisse (alarme 20), caisse bleue présente</td>
+<td>Détecteur S16 ne voit pas la caisse foncée</td>
+<td>Réglage de la sensibilité de S16</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>13/11/2025</td>
+<td>Pièces tombées au sol, aucune caisse en place</td>
+<td>S16 a détecté le bâti inox en l'absence de caisse</td>
+<td>Ramassage, tri des pièces, réglage de S16</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>20/11/2025</td>
+<td>Défaut aspiration (alarme 19)</td>
+<td>Ventouse fendue</td>
+<td>Remplacement de la ventouse</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>27/11/2025</td>
+<td>Bourrage en sortie (alarme 18), aucune caisse bloquée</td>
+<td>S17 détecte la paroi inox du convoyeur</td>
+<td>Réglage de S17</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>09/12/2025</td>
+<td>Attente caisse (alarme 20), caisse noire présente</td>
+<td>S16 ne voit pas la caisse</td>
+<td>Nettoyage et réglage de S16</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>16/12/2025</td>
+<td>Défaut disjoncteur (alarme 1)</td>
+<td>DMT03 déclenché</td>
+<td>Réarmement</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>06/01/2026</td>
+<td>Attente caisse (alarme 20)</td>
+<td>Réglage de S16 perdu après livraison d'un lot de caisses bleues</td>
+<td>Réglage de S16</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>15/01/2026</td>
+<td>Colonne lumineuse : feu vert éteint</td>
+<td>Lampe hors service</td>
+<td>Remplacement</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>22/01/2026</td>
+<td>Pièces déposées sans caisse</td>
+<td>S16 détecte le fond inox</td>
+<td>Ramassage, réglage de S16</td>
+<td>55</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>29/01/2026</td>
+<td>Bourrage en sortie (alarme 18) intempestif</td>
+<td>S17 détecte un reflet</td>
+<td>Réglage de S17</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>05/02/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Détecteur S18 desserré</td>
+<td>Réglage et serrage</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>12/02/2026</td>
+<td>Attente caisse (alarme 20)</td>
+<td>S16 ne détecte pas la caisse</td>
+<td>Réglage de S16</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>26/02/2026</td>
+<td>Défaut air (alarme 2)</td>
+<td>Cuve du filtre pleine d'eau</td>
+<td>Purge</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>05/03/2026</td>
+<td>Pièces tombées au sol, caisse absente</td>
+<td>S16 activé par le fond inox éclairé</td>
+<td>Ramassage, réglage de S16</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>12/03/2026</td>
+<td>Attente caisse (alarme 20), caisse bleue présente</td>
+<td>S16 ne voit pas la caisse foncée</td>
+<td>Réglage de S16</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>19/03/2026</td>
+<td>Bourrage en sortie (alarme 18) intempestif</td>
+<td>S17 détecte un reflet sur la paroi inox</td>
+<td>Réglage de S17</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>26/03/2026</td>
+<td>Défaut aspiration (alarme 19)</td>
+<td>Silencieux du générateur de vide colmaté</td>
+<td>Nettoyage</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>02/04/2026</td>
+<td>Attente caisse (alarme 20)</td>
+<td>S16 ne détecte pas la caisse</td>
+<td>Réglage de S16</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>09/04/2026</td>
+<td>Défaut bras (alarme 16)</td>
+<td>Limiteur de couple débrayé</td>
+<td>Réenclenchement</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>07/05/2026</td>
+<td>Pièces déposées sans caisse</td>
+<td>S16 détecte le fond inox</td>
+<td>Ramassage, réglage de S16</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>12/05/2026</td>
+<td>Attente caisse (alarme 20)</td>
+<td>S16 encrassé par la sciure</td>
+<td>Nettoyage de la lentille</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>21/05/2026</td>
+<td>Bourrage en sortie (alarme 18) intempestif</td>
+<td>S17 détecte un reflet</td>
+<td>Réglage de S17</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>28/05/2026</td>
+<td>Défaut disjoncteur (alarme 1)</td>
+<td>DMT03 déclenché</td>
+<td>Réarmement</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>04/06/2026</td>
+<td>Attente caisse (alarme 20), caisse noire présente</td>
+<td>S16 ne voit pas la caisse foncée</td>
+<td>Réglage de S16</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>11/06/2026</td>
+<td>Défaut aspiration (alarme 19)</td>
+<td>Ventouse usée</td>
+<td>Remplacement</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>15/09/2026</td>
+<td>Attente caisse (alarme 20) après changement de lot de caisses</td>
+<td>S16 ne voit pas les nouvelles caisses</td>
+<td>Réglage de S16</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>22/09/2026</td>
+<td>Pièces déposées sans caisse</td>
+<td>S16 détecte le fond inox</td>
+<td>Ramassage, réglage de S16</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>01/10/2026</td>
+<td>Défaut pousseur (alarme 21)</td>
+<td>Vérin pousseur lent, limiteur déréglé</td>
+<td>Réglage</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>08/10/2026</td>
+<td>Bourrage en sortie (alarme 18), caisse coincée</td>
+<td>Guide de sortie desserré</td>
+<td>Réglage et serrage du guide</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>15/10/2026</td>
+<td>Attente caisse (alarme 20)</td>
+<td>S16 ne détecte pas la caisse</td>
+<td>Réglage de S16</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travail-demandé-1-analyse-de-pareto-4-h">Travail demandé 1 :
+analyse de Pareto (4 h)</h2>
+<p><strong>Objectif :</strong> identifier les défaillances qui
+pénalisent le plus la production, puis leur cause commune.</p>
+<ol type="1">
+<li><p>Regroupez les 30 interventions par type de défaillance. Attention
+: regroupez selon la cause constatée (une alarme « Bourrage en sortie »
+peut être fausse ou réelle). Pour chaque type, calculez le nombre
+d'occurrences et le temps d'arrêt total.</p></li>
+<li><p>Classez les types par temps d'arrêt décroissant, puis calculez le
+pourcentage et le pourcentage cumulé.</p></li>
+<li><p>Tracez le diagramme de Pareto (histogramme des temps d'arrêt et
+courbe des pourcentages cumulés) sur papier ou sur tableur.</p></li>
+<li><p>Identifiez les classes A, B et C (A jusqu'à environ 80 %, B
+jusqu'à environ 95 %, C au-delà).</p></li>
+<li><p>Pour les défaillances de classe A, faites un second regroupement
+selon la situation rencontrée (caisse foncée, fond inox sans caisse,
+reflet, lentille encrassée, non précisé…) et concluez sur la cause
+commune.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 12%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td></td>
+<td></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation (défaillances de classe A)</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Lien avec le principe de détection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question de synthèse :</strong> expliquez pourquoi un même
+détecteur photoélectrique de proximité peut à la fois « ne pas voir »
+une caisse noire et « voir » une caisse qui n'existe pas. Quelle
+grandeur le nouveau détecteur devrait-il mesurer pour ne plus dépendre
+de la couleur de l'objet ?</p>
+<h2 id="cahier-des-charges-de-lamélioration">Cahier des charges de
+l'amélioration</h2>
+<p>L'amélioration doit fiabiliser la détection des caisses au chargement
+(S16) et en sortie (S17) sans modifier les fonctions « autoriser la
+dépose » et « surveiller les bourrages ».</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 23%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction attendue</th>
+<th>Critère</th>
+<th>Niveau exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FC1 Détecter toute caisse</td>
+<td>Couleurs grise, bleue et noire</td>
+<td>20 détections sur 20 essais pour chaque couleur</td>
+</tr>
+<tr class="even">
+<td>FC2 Ignorer le fond de la machine</td>
+<td>Bâti inox en l'absence de caisse</td>
+<td>Aucune détection, fond à 600 mm du détecteur</td>
+</tr>
+<tr class="odd">
+<td>FC3 Régler la zone de détection</td>
+<td>Distance de commutation</td>
+<td>Réglable, caisse détectée à 400 mm ± 100 mm</td>
+</tr>
+<tr class="even">
+<td>FC4 S'adapter à la partie commande</td>
+<td>Raccordement</td>
+<td>3 fils, sortie PNP NO, 24 V cc, entrées I1.05 et I1.06
+existantes</td>
+</tr>
+<tr class="odd">
+<td>FC5 Faciliter le remplacement</td>
+<td>Connectique</td>
+<td>Connecteur M12</td>
+</tr>
+<tr class="even">
+<td>FC6 Respecter la machine</td>
+<td>Fonction d'origine</td>
+<td>Programme API et adresses inchangés</td>
+</tr>
+<tr class="odd">
+<td>FC7 Résister à l'environnement</td>
+<td>Poussière de bois</td>
+<td>Indice de protection IP65 au minimum</td>
+</tr>
+<tr class="even">
+<td>FC8 Limiter le coût</td>
+<td>Matériel ajouté sur la machine</td>
+<td>Inférieur à 600 € HT pour les deux détecteurs et leurs
+accessoires</td>
+</tr>
+<tr class="odd">
+<td>FC9 Limiter l'arrêt de production</td>
+<td>Durée d'installation</td>
+<td>Inférieure à 3 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de réalisation :</strong></p>
+<ul>
+<li><p>les modifications sont tracées en rouge sur une copie du folio 06
+d'origine, avec les repères de la machine (S16, S17, I1.05, I1.06, 24V,
+0V) ; rouge barré pour ce qui est supprimé ;</p></li>
+<li><p>le câblage et les essais sont réalisés uniquement sur la platine
+et le banc de détection déportés ;</p></li>
+<li><p>les repères S16 et S17 sont conservés ;</p></li>
+<li><p>le détecteur d'origine est conservé sur le banc pour un essai
+comparatif.</p></li>
+</ul>
+<h2 id="travail-demandé-2-étude-des-schémas-4-h">Travail demandé 2 :
+étude des schémas (4 h)</h2>
+<p><strong>Objectif :</strong> analyser la détection actuelle des
+caisses, choisir les nouveaux détecteurs, puis reporter la solution sur
+le folio d'origine.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Sur le folio 06, relevez pour S16 et S17 : l'adresse API, la
+désignation, la nature du contact (NO ou NF) et les bornes de
+raccordement (24V, 0V, sortie).</p></li>
+<li><p>Dans la nomenclature (folios 13 à 16), relevez la désignation et
+la référence d'origine de ces détecteurs.</p></li>
+<li><p>Expliquez le principe d'un détecteur photoélectrique de proximité
+(par réflexion sur l'objet). Montrez, à l'aide d'un croquis, pourquoi la
+quantité de lumière renvoyée dépend de la couleur et de la brillance de
+l'objet et du fond qui se trouve derrière.</p></li>
+<li><p>Recherchez dans la documentation le principe d'un détecteur à
+suppression d'arrière-plan (mesure par triangulation). Expliquez
+pourquoi il ne dépend presque plus de la couleur de l'objet.</p></li>
+<li><p>Complétez la chaîne d'information de la fonction « autoriser la
+dépose des pièces » :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Information d'entrée</th>
+<th>Information de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Détecteur présence caisse au chargement</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Entrée API</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Programme (grafcet)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Message IHM si la caisse manque</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix des composants</strong></p>
+<ol start="6" type="1">
+<li><p>À partir des documentations constructeurs fournies, choisissez un
+détecteur à suppression d'arrière-plan compatible avec la machine.
+Justifiez votre choix (portée, type de sortie, tension, connectique,
+indice de protection, mode de réglage).</p></li>
+<li><p>Choisissez les accessoires : câble M12 de longueur adaptée et
+équerre de fixation. Relevez les couleurs des fils du câble et leur
+fonction.</p></li>
+</ol>
+<p><strong>C. Modification des schémas (en couleur, sur une copie du
+folio 06)</strong></p>
+<ol start="8" type="1">
+<li><p>Barrez la désignation « D.P.E. DE PROXIMITE » de S16 et S17 et
+écrivez la nouvelle désignation et la référence ; indiquez les couleurs
+de fils sur les bornes 24V, 0V et sortie.</p></li>
+<li><p>Mettez à jour la nomenclature (folio 16) pour S16 et
+S17.</p></li>
+<li><p>Sur un croquis de l'implantation (p. 6), placez S16 face à la
+caisse au poste de chargement et indiquez la distance de réglage et la
+position du fond inox.</p></li>
+</ol>
+<h2 id="travail-demandé-3-étude-financière-et-commande-4-h">Travail
+demandé 3 : étude financière et commande (4 h)</h2>
+<p><strong>Objectif :</strong> montrer que l'amélioration est rentable,
+puis rédiger la commande du matériel.</p>
+<p><strong>Données de l'entreprise</strong></p>
+<table>
+<colgroup>
+<col style="width: 72%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perte de production pendant un arrêt</td>
+<td>160 €/h</td>
+</tr>
+<tr class="even">
+<td>Coût horaire d'un technicien (présent pendant tout l'arrêt)</td>
+<td>45 €/h</td>
+</tr>
+<tr class="odd">
+<td>Pièces rebutées par incident « pièces déposées sans caisse »</td>
+<td>4 pièces à 3 €</td>
+</tr>
+<tr class="even">
+<td>Durée d'installation estimée sur la machine</td>
+<td>3 h</td>
+</tr>
+<tr class="odd">
+<td>Gain attendu (réduction des pannes de classe A)</td>
+<td>80 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. Coût actuel des défaillances de classe A</strong></p>
+<ol type="1">
+<li><p>À partir de votre Pareto, calculez le temps d'arrêt annuel dû aux
+défaillances de classe A (en heures).</p></li>
+<li><p>Calculez le coût annuel des arrêts (perte de production +
+main-d'œuvre).</p></li>
+<li><p>Calculez le coût annuel des pièces rebutées.</p></li>
+<li><p>Déduisez-en le coût annuel total des défaillances de classe
+A.</p></li>
+</ol>
+<p><strong>B. Coût de l'amélioration</strong></p>
+<ol start="5" type="1">
+<li><p>Relevez les prix des composants choisis sur le site RS Components
+(fr.rs-online.com) : référence fabricant, code RS, prix HT, pour deux
+détecteurs, deux câbles et deux équerres.</p></li>
+<li><p>Calculez le coût total de l'amélioration (matériel + main-d'œuvre
+d'installation).</p></li>
+</ol>
+<p><strong>C. Rentabilité</strong></p>
+<ol start="7" type="1">
+<li><p>Calculez le gain annuel attendu.</p></li>
+<li><p>Calculez le temps de retour sur investissement (en mois)
+:</p></li>
+</ol>
+<p>TRI\ (mois) = \frac{\text{coût de l'amélioration}}{\text{gain
+annuel}} \times 12</p>
+<ol start="9" type="1">
+<li><p>Rédigez une conclusion de 3 à 5 lignes destinée au responsable
+maintenance.</p></li>
+</ol>
+<p><strong>D. Bon de commande</strong></p>
+<ol start="10" type="1">
+<li><p>Complétez le bon de commande ci-dessous pour les composants à
+installer sur la machine.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repère</th>
+<th>Désignation</th>
+<th>Référence fournisseur</th>
+<th>Fournisseur</th>
+<th>Qté</th>
+<th>Prix unitaire HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total HT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>TVA 20 %</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total TTC</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Demandeur : ................... Date : .......... Visa responsable :
+...........</p>
+<h2 id="travail-demandé-4-réalisation-sur-platine-et-essais-8-h">Travail
+demandé 4 : réalisation sur platine et essais (8 h)</h2>
+<p><strong>Objectif :</strong> câbler les nouveaux détecteurs sur la
+platine déportée, les régler sur le banc de détection et comparer leur
+comportement à celui du détecteur d'origine.</p>
+<p><strong>A. Préparation et sécurité</strong></p>
+<ol type="1">
+<li><p>Rédigez la procédure de consignation de la platine (alimentation
+230 V par fiche).</p></li>
+<li><p>Listez les risques (électrique 230 V et 24 V cc, rayonnement
+lumineux du détecteur, manutention des caisses) et les EPI
+adaptés.</p></li>
+<li><p>Vérifiez la conformité du matériel reçu par rapport au bon de
+commande.</p></li>
+</ol>
+<p><strong>B. Câblage</strong> (d'après le dossier platine fourni par
+l'enseignant : folio 1 implantation, folio 2 schéma électrique, folio 3
+tableau de raccordement et réglages)</p>
+<ol start="4" type="1">
+<li><p>Câblez hors tension : disjoncteur Q1, alimentation G1 24 V cc,
+fusible F1, bornier X2, détecteurs S16 et S17 neufs (câbles M12),
+détecteur d'origine S16' pour la comparaison, voyants H1 « image I1.05
+», H2 « image I1.06 » et H3 « S16' d'origine ». Cochez chaque liaison du
+folio 3.</p></li>
+<li><p>Repérez chaque fil avec les numéros de la machine (24V, 0V,
+I1.05, I1.06).</p></li>
+<li><p>Faites contrôler votre câblage par l'enseignant avant toute mise
+sous tension.</p></li>
+</ol>
+<p><strong>C. Réglage et essais</strong></p>
+<ol start="7" type="1">
+<li><p>Sur le banc, placez la plaque inox à 600 mm des détecteurs et une
+caisse grise à 400 mm. Réglez S16 neuf par apprentissage (notice
+constructeur) ; réglez S16' d'origine au mieux avec son
+potentiomètre.</p></li>
+<li><p>Réalisez les essais et complétez le tableau :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 46%" />
+<col style="width: 17%" />
+<col style="width: 12%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>S16 neuf (H1)</th>
+<th>S16' d'origine (H3)</th>
+<th>Conforme ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Mise sous tension, aucune caisse, fond inox à 600 mm</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Caisse grise à 400 mm (20 passages)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Caisse bleue foncée à 400 mm (20 passages)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>Caisse noire à 400 mm (20 passages)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Aucune caisse, fond inox rapproché à 550 mm</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Plaque inox approchée lentement</td>
+<td>Distance de commutation (mm) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>S17 : caisse noire présente, puis absente devant la paroi inox</td>
+<td>H2 :</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="9" type="1">
+<li><p>Concluez : l'amélioration répond-elle aux fonctions FC1 à FC7 du
+cahier des charges ?</p></li>
+<li><p>Rédigez une fiche de consignes pour l'opérateur et le technicien
+: comment vérifier et refaire le réglage des détecteurs après un
+changement de lot de caisses ou un nettoyage ?</p></li>
+</ol>
+<h2 id="restitution-et-compétences-évaluées-4-h">Restitution et
+compétences évaluées (4 h)</h2>
+<p>Vous présentez votre projet à l'oral (10 min + 5 min de questions) et
+remettez votre dossier complété.</p>
+<p><strong>Contenu attendu du dossier :</strong> tableau et diagramme de
+Pareto, analyse des situations, folio 06 modifié, croquis
+d'implantation, justification des choix, étude financière, bon de
+commande, procédure de consignation, tableau de raccordement coché,
+compte rendu d'essais comparatifs, fiche de consignes.</p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence du référentiel MSPC</th>
+<th>Ce qui est observé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1.2 Identifier et caractériser la chaîne d'énergie</td>
+<td>Alimentation 24 V cc des détecteurs identifiée et câblée</td>
+</tr>
+<tr class="even">
+<td>C1.3 Identifier et caractériser la chaîne d'information</td>
+<td>Détecteurs S16 et S17, entrées I1.05 et I1.06, principe de détection
+analysés ; folio 06 modifié</td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer son intervention de maintenance</td>
+<td>Choix des composants, étude financière, bon de commande</td>
+</tr>
+<tr class="even">
+<td>C1.7 Identifier et maîtriser les risques</td>
+<td>Consignation, EPI, contrôle avant mise sous tension</td>
+</tr>
+<tr class="odd">
+<td>C3.3 Communiquer, rendre compte</td>
+<td>Dossier soigné, présentation orale claire</td>
+</tr>
+<tr class="even">
+<td>C4.1 Participer à des travaux de maintenance améliorative</td>
+<td>Pareto juste, solution conforme, essais comparatifs concluants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning indicatif</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lecture du dossier, analyse de Pareto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Étude du principe de détection et modification du folio 06</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Étude financière et bon de commande</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Préparation, consignation, câblage de la platine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Réglage, essais comparatifs, fiche de consignes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Finalisation du dossier et présentation orale</td>
+</tr>
+</tbody>
+</table>

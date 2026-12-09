@@ -1,0 +1,1133 @@
+<h1
+id="dossier-élève-fiabiliser-le-contrôle-flacon-plein-ravoux-326">Dossier
+élève – Fiabiliser le contrôle « flacon plein » (Ravoux 326)</h1>
+<p>Nov 5, 2026 · @REY</p>
+<h2 id="présentation-du-projet">Présentation du projet</h2>
+<p>Vous allez supprimer les doubles remplissages de flacons en
+remplaçant la cellule « flacon plein » S3 (émetteur, récepteur et
+amplificateur à potentiomètre) par une cellule barrage à amplificateur
+intégré, réglage par apprentissage et sortie d'alarme
+d'encrassement.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diplôme</td>
+<td>Bac Pro MSPC – Unité U33, Bloc 4 « Amélioration continue »</td>
+</tr>
+<tr class="even">
+<td>Système support</td>
+<td>Machine de conditionnement de comprimés RAVOUX 326 20 01</td>
+</tr>
+<tr class="odd">
+<td>Type d'intervention</td>
+<td>Maintenance améliorative (A4T1) : remplacer un composant pour
+fiabiliser, sans changer la fonction</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h (6 séances de 4 h)</td>
+</tr>
+<tr class="odd">
+<td>Organisation</td>
+<td>Binôme</td>
+</tr>
+<tr class="even">
+<td>Réalisation</td>
+<td>Schémas modifiés sur les folios d'origine ; câblage sur platine
+déportée uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Nom(s) des élèves : ............................................
+Classe : .......... Date de début : ..........</p>
+<p><strong>Consigne de sécurité :</strong> aucune intervention n'est
+réalisée sur la machine. Toute la partie pratique se fait sur la platine
+déportée, câblée hors tension. La platine est alimentée en 230 V par
+fiche (24 V cc en aval de l'alimentation G1) : la mise sous tension est
+faite par l'enseignant ou par un élève autorisé, après contrôle du
+câblage.</p>
+<h2 id="contexte-et-situation-professionnelle">Contexte et situation
+professionnelle</h2>
+<p>Vous êtes technicien de maintenance dans un laboratoire
+pharmaceutique. Au module 1 de la RAVOUX 326, une rampe déverse 16
+comprimés dans chaque flacon de verre de 31 ml présenté par une
+palette.</p>
+<p>Avant le remplissage, une cellule barrage S3 contrôle le flacon : si
+le faisceau traverse le flacon, l'automate reçoit l'information
+<strong>« FLACON VIDE »</strong> (fil 113, entrée %I.1.5) et lance le
+remplissage. Si le faisceau est coupé par les comprimés, le flacon est
+considéré comme plein et la palette est libérée sans remplissage.</p>
+<p>La cellule actuelle se compose d'un émetteur et d'un récepteur reliés
+à un amplificateur S3 placé dans l'armoire, dont la sensibilité se règle
+par potentiomètre. Quand ce réglage dérive, deux défauts apparaissent
+:</p>
+<ul>
+<li><p>un flacon déjà plein est vu vide et <strong>rempli deux
+fois</strong> (32 comprimés : lot bloqué par le contrôle qualité)
+;</p></li>
+<li><p>un flacon vide est vu plein et part <strong>sans être
+rempli</strong> (alarme « flacon rempli » intempestive).</p></li>
+</ul>
+<p>Le responsable maintenance vous confie trois missions :</p>
+<ol type="1">
+<li><p>Analyser l'historique des pannes des 12 derniers mois (méthode de
+Pareto).</p></li>
+<li><p>Proposer une amélioration technique et la reporter sur les
+schémas d'origine.</p></li>
+<li><p>Chiffrer l'amélioration, rédiger la commande, puis valider la
+solution sur une platine d'essai.</p></li>
+</ol>
+<p><strong>Documents ressources :</strong> dossier technique RAVOUX 326
+20 01 (folios 04, 07, 08 et 10, tableau des défauts p. 40, liste des
+réglages p. 42, pièces détachées p. 52), documentations constructeurs
+fournies par l'enseignant.</p>
+<h2 id="historique-des-pannes-novembre-2025-à-octobre-2026">Historique
+des pannes (novembre 2025 à octobre 2026)</h2>
+<p>La GMAO a enregistré 34 interventions correctives sur la machine en
+12 mois. Les durées correspondent au temps d'arrêt de production.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 14%" />
+<col style="width: 21%" />
+<col style="width: 17%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Date</th>
+<th>Symptôme constaté</th>
+<th>Organe en cause</th>
+<th>Cause constatée</th>
+<th>Action réalisée</th>
+<th>Arrêt (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>04/11/2025</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Sensibilité de l'amplificateur dérivée</td>
+<td>Réglage du potentiomètre de l'amplificateur</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12/11/2025</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Approvisionnement rampe</td>
+<td>Vibration trop faible</td>
+<td>Réglage du potentiomètre vibreur</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>20/11/2025</td>
+<td>Défaut vide</td>
+<td>Préhension capsule (vide)</td>
+<td>Ventouse poreuse</td>
+<td>Remplacement ventouse</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>27/11/2025</td>
+<td>Alarme « flacon rempli » sur flacon vide</td>
+<td>Cellule flacon plein S3</td>
+<td>Lentilles émetteur/récepteur encrassées (poussière de
+comprimés)</td>
+<td>Nettoyage des lentilles</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>05/12/2025</td>
+<td>Défaut convoyeur</td>
+<td>Convoyeur</td>
+<td>Disjoncteur moteur déclenché, chaîne encrassée</td>
+<td>Nettoyage chaîne, réarmement</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>11/12/2025</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Sensibilité de l'amplificateur dérivée</td>
+<td>Réglage du potentiomètre de l'amplificateur</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>18/12/2025</td>
+<td>Palette non arrêtée au module 1</td>
+<td>Détecteur présence palette</td>
+<td>Détecteur desserré</td>
+<td>Réglage et resserrage</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>08/01/2026</td>
+<td>Alarme « flacon rempli » sur flacon vide</td>
+<td>Cellule flacon plein S3</td>
+<td>Émetteur et récepteur désalignés (support choqué)</td>
+<td>Réalignement et resserrage du support</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>15/01/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Approvisionnement rampe</td>
+<td>Fourche optique rampe saturée encrassée</td>
+<td>Nettoyage fourche optique</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>22/01/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Sensibilité de l'amplificateur dérivée</td>
+<td>Réglage du potentiomètre de l'amplificateur</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>29/01/2026</td>
+<td>Défaut comptage</td>
+<td>Vérin haut de rampe</td>
+<td>Vérin haut de rampe décalé</td>
+<td>Réglage position vérin</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>05/02/2026</td>
+<td>Alarme « flacon rempli » sur flacon vide</td>
+<td>Cellule flacon plein S3</td>
+<td>Lentilles émetteur/récepteur encrassées (poussière de
+comprimés)</td>
+<td>Nettoyage des lentilles</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>12/02/2026</td>
+<td>Défaut vide</td>
+<td>Préhension capsule (vide)</td>
+<td>Venturi encrassé</td>
+<td>Nettoyage venturi</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>19/02/2026</td>
+<td>Défaut convoyeur</td>
+<td>Convoyeur</td>
+<td>Friction trop serrée</td>
+<td>Réglage limiteur de couple</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>05/03/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Sensibilité de l'amplificateur dérivée</td>
+<td>Réglage du potentiomètre de l'amplificateur</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>12/03/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Approvisionnement rampe</td>
+<td>Vitesse de sole trop faible</td>
+<td>Réglage vitesse sole sur IHM</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>19/03/2026</td>
+<td>Chute de pression, sifflement</td>
+<td>Circuit pneumatique</td>
+<td>Raccord instantané fuyard au module 1</td>
+<td>Remplacement raccord</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>26/03/2026</td>
+<td>Alarme « flacon rempli » sur flacon vide</td>
+<td>Cellule flacon plein S3</td>
+<td>Câble du récepteur pincé, faux contact</td>
+<td>Remplacement du câble et de la boîte de jonction</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>09/04/2026</td>
+<td>Palette non arrêtée au module 2</td>
+<td>Détecteur présence palette</td>
+<td>Détecteur présence palette défectueux</td>
+<td>Remplacement détecteur</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>16/04/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Sensibilité de l'amplificateur dérivée</td>
+<td>Réglage du potentiomètre de l'amplificateur</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>23/04/2026</td>
+<td>Défaut vide</td>
+<td>Préhension capsule (vide)</td>
+<td>Ventouse usée</td>
+<td>Remplacement ventouse</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>07/05/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Approvisionnement rampe</td>
+<td>Comprimés bloqués dans la rampe</td>
+<td>Nettoyage rampe</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>21/05/2026</td>
+<td>Alarme « flacon rempli » sur flacon vide</td>
+<td>Cellule flacon plein S3</td>
+<td>Lentilles émetteur/récepteur encrassées (poussière de
+comprimés)</td>
+<td>Nettoyage des lentilles</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>04/06/2026</td>
+<td>Défaut convoyeur</td>
+<td>Convoyeur</td>
+<td>Disjoncteur moteur déclenché</td>
+<td>Réarmement, contrôle intensité</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>18/06/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Émetteur et récepteur désalignés (support choqué)</td>
+<td>Réalignement et resserrage du support</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>02/07/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Approvisionnement rampe</td>
+<td>Vibration trop faible</td>
+<td>Réglage du potentiomètre vibreur</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>09/07/2026</td>
+<td>Défaut comptage</td>
+<td>Vérin haut de rampe</td>
+<td>Vérin haut de rampe décalé</td>
+<td>Réglage position vérin</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>27/08/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule flacon plein S3</td>
+<td>Sensibilité de l'amplificateur dérivée</td>
+<td>Réglage du potentiomètre de l'amplificateur</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>03/09/2026</td>
+<td>Palette non arrêtée au module 1</td>
+<td>Détecteur présence palette</td>
+<td>Palette posée à l'envers</td>
+<td>Repositionnement, rappel opérateur</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>10/09/2026</td>
+<td>Défaut vide</td>
+<td>Préhension capsule (vide)</td>
+<td>Seuil du convertisseur de vide déréglé</td>
+<td>Réglage du seuil</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>17/09/2026</td>
+<td>Alarme « flacon rempli » sur flacon vide</td>
+<td>Cellule flacon plein S3</td>
+<td>Lentilles émetteur/récepteur encrassées (poussière de
+comprimés)</td>
+<td>Nettoyage des lentilles</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>01/10/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Approvisionnement rampe</td>
+<td>Fourche optique rampe saturée encrassée</td>
+<td>Nettoyage fourche optique</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>08/10/2026</td>
+<td>Balise rouge inopérante</td>
+<td>Balise lumineuse</td>
+<td>Lampe HS</td>
+<td>Remplacement lampe</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>22/10/2026</td>
+<td>Défaut convoyeur</td>
+<td>Convoyeur</td>
+<td>Disjoncteur moteur déclenché, chaîne encrassée</td>
+<td>Nettoyage chaîne, réarmement</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travail-demandé-1-analyse-de-pareto-4-h">Travail demandé 1 :
+analyse de Pareto (4 h)</h2>
+<p><strong>Objectif :</strong> identifier l'organe qui pénalise le plus
+la production, puis la cause principale de ses défaillances.</p>
+<ol type="1">
+<li><p>Regroupez les 34 interventions par <strong>organe en
+cause</strong>. Pour chaque organe, calculez le nombre d'interventions
+et le temps d'arrêt total.</p></li>
+<li><p>Classez les organes par temps d'arrêt décroissant, puis calculez
+le pourcentage et le pourcentage cumulé.</p></li>
+<li><p>Tracez le diagramme de Pareto (histogramme des temps d'arrêt et
+courbe des pourcentages cumulés) sur papier ou sur tableur.</p></li>
+<li><p>Identifiez les classes A, B et C (A jusqu'à environ 50 %, B
+jusqu'à 80 à 90 %, C au-delà).</p></li>
+<li><p>Pour l'organe de classe A, faites un second regroupement par
+<strong>cause constatée</strong> et concluez sur les causes à
+traiter.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+<col style="width: 10%" />
+<col style="width: 16%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Organe en cause</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cause de défaillance de l'organe de classe A</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Action possible pour la supprimer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="6" type="1">
+<li><p><strong>Question de synthèse :</strong> le réglage par
+potentiomètre de l'amplificateur actuel est la première cause de panne.
+Expliquez pourquoi un tel réglage dérive avec le temps. Quelles
+fonctions devrait offrir une nouvelle cellule pour éviter le réglage
+manuel et prévenir l'encrassement avant la panne ?</p></li>
+</ol>
+<h2 id="cahier-des-charges-de-lamélioration">Cahier des charges de
+l'amélioration</h2>
+<p>L'amélioration doit supprimer les causes principales des défaillances
+de la cellule S3 sans modifier la fonction « contrôler que le flacon est
+vide avant remplissage ».</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction attendue</th>
+<th>Critère</th>
+<th>Niveau exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FC1 Détecter un flacon vide</td>
+<td>Principe</td>
+<td>Cellule barrage (émetteur + récepteur), lumière rouge visible</td>
+</tr>
+<tr class="even">
+<td>FC2 Supprimer le réglage par potentiomètre</td>
+<td>Réglage du seuil</td>
+<td>Amplificateur intégré au récepteur, seuil fixé par apprentissage
+(Teach-in)</td>
+</tr>
+<tr class="odd">
+<td>FC3 Prévenir avant la panne</td>
+<td>Information « encrassement / désalignement »</td>
+<td>Une 2ᵉ sortie TOR d'alarme de réserve de fonctionnement</td>
+</tr>
+<tr class="even">
+<td>FC4 Faciliter l'alignement</td>
+<td>Aide au réglage</td>
+<td>Indicateur d'alignement visible sur le récepteur</td>
+</tr>
+<tr class="odd">
+<td>FC5 S'adapter à la partie commande</td>
+<td>Alimentation et signaux</td>
+<td>24 Vcc, sorties PNP, connecteur M12 démontable</td>
+</tr>
+<tr class="even">
+<td>FC6 Respecter la machine</td>
+<td>Fonction d'origine</td>
+<td>Signal « FLACON VIDE » conservé sur le fil 113 (%I.1.5)</td>
+</tr>
+<tr class="odd">
+<td>FC7 Limiter le coût</td>
+<td>Matériel ajouté sur la machine</td>
+<td>Inférieur à 600 € HT</td>
+</tr>
+<tr class="even">
+<td>FC8 Limiter l'arrêt de production</td>
+<td>Durée d'installation</td>
+<td>Inférieure à 2 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de réalisation :</strong></p>
+<ul>
+<li><p>les modifications sont tracées en couleur sur des copies des
+folios d'origine, avec les repères de la machine (S3, fil 113, X1…) :
+rouge pour les ajouts et l'alimentation, magenta pour la sortie Q1,
+orange pour la sortie d'alarme Q2, rouge barré pour ce qui est supprimé
+;</p></li>
+<li><p>le câblage est réalisé uniquement sur la platine déportée fournie
+;</p></li>
+<li><p>les nouveaux composants respectent la norme de repérage du
+dossier RAVOUX.</p></li>
+</ul>
+<h2 id="travail-demandé-2-étude-des-schémas-4-h">Travail demandé 2 :
+étude des schémas (4 h)</h2>
+<p><strong>Objectif :</strong> analyser la chaîne d'information de la
+fonction « contrôler le flacon », puis reporter la solution sur les
+folios d'origine.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Sur le folio 04 (commande), repérez l'amplificateur S3,
+l'émetteur et le récepteur. Relevez les numéros des fils qui relient
+l'amplificateur à l'émetteur et au récepteur, et les fils d'alimentation
+de l'amplificateur.</p></li>
+<li><p>Relevez le numéro du fil de sortie de S3 et son renvoi de folio.
+Sur le folio 07, retrouvez l'adresse automate de l'information « FLACON
+VIDE ».</p></li>
+<li><p>Sur le folio 10, repérez les bornes X1 utilisées par le détecteur
+flacon vide. Le fil 113 passe-t-il par le bornier ? Pourquoi ?</p></li>
+<li><p>Relevez sur les folios 07 et 08 les entrées notées « LIBRE »
+utilisables pour l'amélioration.</p></li>
+<li><p>Complétez la chaîne d'information de la fonction :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Signal ou énergie d'entrée</th>
+<th>Signal ou énergie de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Émetteur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Récepteur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Amplificateur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Entrée API « FLACON VIDE »</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Programme API</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix des composants</strong></p>
+<ol start="6" type="1">
+<li><p>À partir des documentations constructeurs fournies, choisissez
+une cellule barrage (émetteur + récepteur) répondant au cahier des
+charges. Justifiez votre choix fonction par fonction (FC1 à
+FC5).</p></li>
+<li><p>Expliquez le rôle de la sortie d'alarme de réserve de
+fonctionnement : dans quel état est-elle en fonctionnement normal ? Que
+signifie son changement d'état ? Proposez une conduite à tenir pour
+l'opérateur.</p></li>
+</ol>
+<p><strong>C. Modification des schémas</strong> (en couleur, sur copies
+des folios)</p>
+<ol start="8" type="1">
+<li><p>Folio 04 : barrez l'amplificateur S3, l'émetteur, le récepteur et
+les fils 90 à 93. Dessinez le nouvel émetteur S3E et le nouveau
+récepteur S3 (capteurs 4 fils) : alimentation BN sur le conducteur 1
+(+24 Vcc), BU sur le conducteur 0 (0 V) ; sortie Q1 (BK) sur le fil 113
+; sortie d'alarme Q2 (WH) vers le folio 08.</p></li>
+<li><p>Folio 07 : vérifiez que l'entrée %I.1.5 reste inchangée et notez
+la nouvelle origine du fil 113.</p></li>
+<li><p>Folio 08 : raccordez la sortie d'alarme sur une entrée libre.
+Indiquez le numéro de fil, la borne X1, l'adresse et le nouveau
+libellé.</p></li>
+<li><p>Folio 10 : mettez à jour le bornier X1 (bornes libérées, borne
+ajoutée, borne affectée).</p></li>
+</ol>
+<h2 id="travail-demandé-3-étude-financière-et-commande-4-h">Travail
+demandé 3 : étude financière et commande (4 h)</h2>
+<p><strong>Objectif :</strong> montrer que l'amélioration est rentable,
+puis rédiger la commande du matériel.</p>
+<p><strong>Données de l'entreprise</strong></p>
+<table>
+<colgroup>
+<col style="width: 67%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perte de production pendant un arrêt</td>
+<td>120 €/h</td>
+</tr>
+<tr class="even">
+<td>Coût horaire d'un technicien</td>
+<td>45 €/h</td>
+</tr>
+<tr class="odd">
+<td>Coût de non-qualité par défaillance de S3 (lot bloqué, tri,
+contrôle)</td>
+<td>60 € par événement</td>
+</tr>
+<tr class="even">
+<td>Durée d'installation estimée sur la machine</td>
+<td>2 h</td>
+</tr>
+<tr class="odd">
+<td>Gain attendu (réduction des défaillances de S3)</td>
+<td>75 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. Coût actuel de la défaillance</strong></p>
+<ol type="1">
+<li><p>À partir de votre Pareto, calculez le temps d'arrêt annuel dû à
+la cellule S3 (en heures ; l'historique couvre déjà 12 mois).</p></li>
+<li><p>Calculez le coût annuel des arrêts (perte de production +
+main-d'œuvre).</p></li>
+<li><p>Calculez le coût annuel de non-qualité.</p></li>
+<li><p>En déduire le coût annuel total de la défaillance.</p></li>
+</ol>
+<p><strong>B. Coût de l'amélioration</strong></p>
+<ol start="5" type="1">
+<li><p>Relevez les prix des composants choisis sur le site RS Components
+(fr.rs-online.com) : référence fabricant, code RS, conditionnement et
+prix HT. N'oubliez pas les câbles de raccordement et les équerres de
+fixation.</p></li>
+<li><p>Calculez le coût total de l'amélioration (matériel + main-d'œuvre
+d'installation).</p></li>
+</ol>
+<p><strong>C. Rentabilité</strong></p>
+<ol start="7" type="1">
+<li><p>Calculez le gain annuel attendu.</p></li>
+<li><p>Calculez le temps de retour sur investissement (en
+mois).</p></li>
+<li><p>Rédigez une conclusion de 3 à 5 lignes destinée au responsable
+maintenance. Citez aussi un gain qui ne se chiffre pas
+facilement.</p></li>
+</ol>
+<p>TRI\ (mois) = \frac{\text{Coût de l'amélioration}}{\text{Gain
+annuel}} \times 12</p>
+<p><strong>D. Bon de commande</strong></p>
+<ol start="10" type="1">
+<li><p>Complétez le bon de commande ci-dessous pour les composants à
+installer sur la machine.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repère</th>
+<th>Désignation</th>
+<th>Référence fournisseur</th>
+<th>Fournisseur</th>
+<th>Qté</th>
+<th>Prix unitaire HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total HT</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>TVA 20 %</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total TTC</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Demandeur : ................... Date : .......... Visa responsable :
+...........</p>
+<h2 id="travail-demandé-4-réalisation-sur-platine-et-essais-8-h">Travail
+demandé 4 : réalisation sur platine et essais (8 h)</h2>
+<p><strong>Objectif :</strong> câbler la nouvelle cellule sur la platine
+déportée, la régler et valider son fonctionnement.</p>
+<p><strong>A. Préparation et sécurité</strong></p>
+<ol type="1">
+<li><p>Rédigez la procédure de consignation de la platine (énergie
+électrique 230 Vac côté alimentation, 24 Vcc côté commande).</p></li>
+<li><p>Listez les EPI et les risques (électrique, coupure lors du
+montage du portique, éblouissement par le faisceau).</p></li>
+<li><p>Vérifiez la conformité du matériel reçu par rapport au bon de
+commande.</p></li>
+</ol>
+<p><strong>B. Montage et câblage</strong> (d'après le dossier platine
+fourni par l'enseignant : folio 1 implantation, folio 2 schéma
+électrique, folio 3 tableau de raccordement)</p>
+<ol start="4" type="1">
+<li><p>Montez l'émetteur S3E et le récepteur S3 face à face sur le
+portique, sur leurs équerres, à la hauteur du col du flacon
+d'essai.</p></li>
+<li><p>Réalisez le câblage électrique : disjoncteur Q1, alimentation G1,
+fusible F1, bornier X2, émetteur S3E, récepteur S3, bouton S1 « test
+émetteur », relais KA1, voyants H1 (vert) et H7 (orange). Cochez chaque
+liaison du folio 3 au fur et à mesure.</p></li>
+<li><p>Repérez chaque fil avec les numéros de la machine (1, 0, 113,
+127).</p></li>
+<li><p>Faites contrôler votre câblage par l'enseignant avant toute mise
+sous énergie.</p></li>
+</ol>
+<p><strong>C. Réglage et essais</strong></p>
+<ol start="8" type="1">
+<li><p>Alignez l'émetteur et le récepteur à l'aide de l'indicateur
+d'alignement, puis réalisez l'apprentissage (Teach-in) avec un flacon
+vide dans le faisceau, en suivant la notice constructeur.</p></li>
+<li><p>Réalisez les essais et complétez le tableau :</p></li>
+</ol>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 42%" />
+<col style="width: 12%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>LED du récepteur</th>
+<th>Voyant vert H1</th>
+<th>Voyant orange H7</th>
+<th>Conforme ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Faisceau libre, pas de flacon</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Flacon vide dans le faisceau</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Flacon rempli (16 comprimés)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>Lentille du récepteur encrassée (film translucide)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Émetteur désaligné (équerre desserrée, tournée de quelques
+degrés)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Bouton S1 « test émetteur » appuyé</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="10" type="1">
+<li><p>Concluez : l'amélioration répond-elle aux fonctions FC1 à FC6 du
+cahier des charges ?</p></li>
+<li><p>Rédigez une fiche de maintenance conditionnelle : que doit faire
+l'opérateur quand le voyant orange s'allume ? À quelle fréquence
+nettoyer les lentilles ?</p></li>
+</ol>
+<h2 id="restitution-et-compétences-évaluées-4-h">Restitution et
+compétences évaluées (4 h)</h2>
+<p>Vous présentez votre projet à l'oral (10 min + 5 min de questions) et
+remettez votre dossier complété.</p>
+<p><strong>Contenu attendu du dossier :</strong> tableau et diagramme de
+Pareto, analyse des causes, folios modifiés, justification du choix de
+la cellule, étude financière, bon de commande, tableau de raccordement
+coché, compte rendu d'essais, fiche de maintenance conditionnelle.</p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence du référentiel MSPC</th>
+<th>Ce qui est observé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1.3 Identifier et caractériser la chaîne d'information</td>
+<td>Chaîne capteur – amplificateur – API analysée, folios 04, 07, 08 et
+10 modifiés</td>
+</tr>
+<tr class="even">
+<td>C1.4 Préparer son intervention de maintenance</td>
+<td>Choix de la cellule, étude financière, bon de commande</td>
+</tr>
+<tr class="odd">
+<td>C1.7 Identifier et maîtriser les risques</td>
+<td>Consignation de la platine, EPI, contrôle avant mise sous
+énergie</td>
+</tr>
+<tr class="even">
+<td>C2.3 Participer à la maintenance préventive conditionnelle</td>
+<td>Exploitation de la sortie d'alarme, fiche de nettoyage des
+lentilles</td>
+</tr>
+<tr class="odd">
+<td>C3.3 Communiquer, rendre compte</td>
+<td>Dossier soigné, présentation orale claire</td>
+</tr>
+<tr class="even">
+<td>C4.1 Participer à des travaux de maintenance améliorative</td>
+<td>Pareto juste, solution conforme, essais concluants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning indicatif</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lecture du dossier, analyse de Pareto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Étude et modification des schémas</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Étude financière et bon de commande</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Préparation, consignation, montage et câblage de la platine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Alignement, apprentissage, essais, fiche de maintenance</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Finalisation du dossier et présentation orale</td>
+</tr>
+</tbody>
+</table>

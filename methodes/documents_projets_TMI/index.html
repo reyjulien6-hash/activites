@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets d'amélioration TMI — Documents</title>
+<style>
+  :root{
+    --lav-50:#f7f4fc; --lav-100:#efe9f8; --lav-200:#ddd2f0; --lav-300:#c4b3e4;
+    --lav-500:#8b72c4; --lav-700:#5d4596; --lav-900:#33245c;
+    --ink:#2a2338; --muted:#6c6480; --card:#fff; --accent:#e7a33e; --radius:14px;
+    --vert:#2f7d5b; --vert-bg:#e5f4ec; --brique:#a4512f; --brique-bg:#fbece5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--lav-50);line-height:1.45}
+  a{color:inherit}
+  button{font:inherit}
+
+  header{background:linear-gradient(135deg,var(--lav-700),var(--lav-500));color:#fff;padding:24px 24px 70px}
+  .entete{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px}
+  .logo{width:68px;height:68px;flex:none;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  .logo img{max-width:88%;max-height:88%}
+  .titres h1{margin:0;font-size:clamp(1.35rem,3vw,2rem);font-weight:700;letter-spacing:-.01em}
+  .titres p{margin:4px 0 0;opacity:.9}
+  .retour{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--lav-700);text-decoration:none;font-weight:600;padding:9px 15px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .retour:hover{background:var(--lav-100)}
+
+  main{max-width:1100px;margin:-46px auto 0;padding:0 24px 48px}
+
+  .raccourcis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:18px}
+  .raccourci{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius);padding:14px 16px;text-decoration:none;box-shadow:0 6px 24px rgba(51,36,92,.10);border:1.5px solid transparent}
+  .raccourci:hover{border-color:var(--lav-300)}
+  .raccourci .ico{width:42px;height:42px;border-radius:12px;background:var(--lav-100);color:var(--lav-700);display:flex;align-items:center;justify-content:center;flex:none}
+  .raccourci .ico svg{width:22px;height:22px}
+  .raccourci b{display:block}
+  .raccourci span{font-size:.88rem;color:var(--muted)}
+
+  .onglets{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(51,36,92,.10);margin-bottom:18px;overflow-x:auto}
+  .onglet{flex:1;min-width:150px;border:0;background:transparent;border-radius:10px;padding:11px 14px;cursor:pointer;color:var(--lav-700);font-weight:600;text-align:center}
+  .onglet small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+  .onglet:hover{background:var(--lav-50)}
+  .onglet[aria-selected="true"]{background:var(--lav-700);color:#fff}
+  .onglet[aria-selected="true"] small{color:#e6def6}
+
+  .machine-intro{margin:4px 2px 14px;color:var(--muted)}
+  .machine-intro b{color:var(--ink);font-size:1.15rem}
+
+  .sujets{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .sujet{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 4px 16px rgba(51,36,92,.08);display:flex;flex-direction:column}
+  .sujet .num{align-self:flex-start;font-size:.78rem;font-weight:700;color:var(--lav-700);background:var(--lav-100);padding:3px 9px;border-radius:6px}
+  .sujet h3{margin:10px 0 6px;font-size:1.08rem;line-height:1.3}
+  .sujet .resume{margin:0 0 14px;font-size:.92rem;color:var(--muted)}
+  .docs{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--lav-100)}
+  .docs li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--lav-100)}
+  .docs .nom{flex:1;font-size:.93rem;font-weight:600;display:flex;align-items:center;gap:8px}
+  .pastille{width:9px;height:9px;border-radius:50%;flex:none;background:var(--lav-500)}
+  .p-corrige{background:var(--vert)}
+  .p-ens{background:var(--lav-900)}
+  .p-sch{background:var(--brique)}
+  .p-pla{background:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--lav-200);background:#fff;color:var(--lav-700);text-decoration:none;font-size:.84rem;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .btn:hover{background:var(--lav-100);border-color:var(--lav-300)}
+  .btn.plein{background:var(--lav-700);border-color:var(--lav-700);color:#fff}
+  .btn.plein:hover{background:var(--lav-900)}
+  .btn svg{width:15px;height:15px}
+
+  .origine{margin-top:22px;background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 4px 16px rgba(51,36,92,.08)}
+  .origine h2{margin:0 0 4px;font-size:1.05rem}
+  .origine p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+  .origine ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+  .origine li a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--lav-50);text-decoration:none;font-size:.92rem}
+  .origine li a:hover{background:var(--lav-100)}
+  .origine li svg{width:20px;height:20px;color:var(--brique);flex:none}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 28px}
+
+  /* ---------- Lecteur ---------- */
+  .lecteur{position:fixed;inset:0;background:rgba(42,35,56,.55);display:none;z-index:50}
+  .lecteur.ouvert{display:flex;justify-content:center}
+  .feuille{background:#fff;width:min(920px,100%);height:100%;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .barre{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--lav-200);background:var(--lav-50)}
+  .barre .quoi{flex:1;min-width:0}
+  .barre .quoi b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barre .quoi span{font-size:.8rem;color:var(--muted)}
+  .fermer{border:0;background:var(--lav-700);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1.2rem;line-height:1}
+  .contenu{flex:1;overflow:auto;padding:22px clamp(16px,4vw,44px) 60px}
+  .contenu img{max-width:100%;height:auto;display:block;margin:10px auto;border:1px solid var(--lav-100);border-radius:6px}
+  .contenu h1{font-size:1.45rem;margin:0 0 6px;color:var(--lav-900)}
+  .contenu h2{font-size:1.2rem;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--lav-200);color:var(--lav-900)}
+  .contenu h3{font-size:1.05rem;margin:20px 0 6px}
+  .contenu table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:.9rem;display:block;overflow-x:auto}
+  .contenu th,.contenu td{border:1px solid var(--lav-200);padding:6px 8px;vertical-align:top;text-align:left}
+  .contenu th{background:var(--lav-100)}
+  .contenu tr:nth-child(even) td{background:#fbfaff}
+  .contenu a{color:var(--lav-700)}
+  .contenu .attente{color:var(--muted);text-align:center;margin-top:60px}
+
+  @media (max-width:640px){
+    header{padding:18px 16px 64px}
+    .logo{width:52px;height:52px}
+    .retour span{display:none}
+    main{padding:0 14px 40px}
+    .onglet{min-width:0;padding:10px 6px;font-size:.88rem}
+    .onglet small{display:none}
+    .docs li{flex-wrap:wrap}
+    .docs .nom{flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="entete">
+    <div class="logo"><img src="../../logo.png" alt="Logo du lycée"></div>
+    <div class="titres">
+      <h1>Projets d'amélioration — Titre pro TMI</h1>
+      <p>Tous les documents des 9 sujets : dossiers, corrigés, dossiers techniques, schémas et platines</p>
+    </div>
+    <a class="retour" href="../../index.html" title="Retour au portail des activités">&#8592; <span>Portail</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="raccourcis">
+    <a class="raccourci" href="../Atelier_Pareto_TMI.html">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M9 20V13M14 20v-4M19 20v-2"/><path d="M4 7c5-3 10-4 15-4"/></svg></div>
+      <div><b>Atelier Pareto</b><span>À faire en premier : apprendre l'analyse de Pareto</span></div>
+    </a>
+    <a class="raccourci" href="../Carnet_Projet_TMI.html">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/></svg></div>
+      <div><b>Carnet de projet</b><span>Le carnet de votre binôme, avec le simulateur de platine</span></div>
+    </a>
+  </div>
+
+  <div class="onglets" role="tablist" id="onglets"></div>
+  <div id="panneau" role="tabpanel"></div>
+</main>
+
+<footer>M. Rey — Projets de maintenance améliorative · Ravoux, Ecolpap, Meca System</footer>
+
+<div class="lecteur" id="lecteur" aria-hidden="true">
+  <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="lecteurTitre">
+    <div class="barre">
+      <div class="quoi"><b id="lecteurTitre"></b><span id="lecteurSous"></span></div>
+      <a class="btn" id="lecteurPdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>PDF</a>
+      <button class="fermer" id="lecteurFermer" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="contenu" id="lecteurContenu"></div>
+  </div>
+</div>
+
+<script>
+const MACHINES = [
+ {
+  "id": "Ravoux",
+  "nom": "Ravoux 326 20 01",
+  "sous": "Ligne de conditionnement de comprimés (remplissage + capsulage)",
+  "origine": [
+   {
+    "f": "origine/Ravoux_dossier_technique.pdf",
+    "t": "Dossier technique complet (schémas électriques et pneumatiques, folios d'origine)"
+   }
+  ],
+  "sujets": [
+   {
+    "n": "S1",
+    "titre": "Fiabiliser la préhension des capsules",
+    "resume": "Réduire les arrêts « Défaut vide » du capsulage : vacuostat numérique à la place du convertisseur de vide, et ajout d'un filtre de vide.",
+    "schemas": "schemas/Ravoux_S1_schemas_modifies.pdf",
+    "platine": "schemas/Ravoux_S1_platine_deportee.pdf"
+   },
+   {
+    "n": "S2",
+    "titre": "Variateur de vitesse sur le convoyeur",
+    "resume": "Réduire les arrêts du convoyeur : variateur de vitesse à la place du démarrage direct par contacteur.",
+    "schemas": "schemas/Ravoux_S2_schemas_modifies.pdf",
+    "platine": "schemas/Ravoux_S2_platine_deportee.pdf"
+   },
+   {
+    "n": "S3",
+    "titre": "Fiabiliser le contrôle « flacon plein »",
+    "resume": "Supprimer les doubles remplissages : cellule barrage à amplificateur intégré, réglage par apprentissage et alarme d'encrassement.",
+    "schemas": "schemas/Ravoux_S3_schemas_modifies.pdf",
+    "platine": "schemas/Ravoux_S3_platine_deportee.pdf"
+   }
+  ]
+ },
+ {
+  "id": "Ecolpap",
+  "nom": "Ecolpap M340",
+  "sous": "Presse à papier : compactage hydraulique et soudage",
+  "origine": [
+   {
+    "f": "origine/Ecolpap_schema_electrique.pdf",
+    "t": "Schéma électrique d'origine (M340)"
+   },
+   {
+    "f": "origine/Ecolpap_schema_pneu_hydro.pdf",
+    "t": "Schéma pneumatique et hydraulique d'origine"
+   },
+   {
+    "f": "origine/Ecolpap_dossier_conduite.pdf",
+    "t": "Dossier de conduite"
+   }
+  ],
+  "sujets": [
+   {
+    "n": "S1",
+    "titre": "Pressostat électronique sur la centrale hydraulique",
+    "resume": "Réduire les arrêts du compacteur : pressostat électronique à afficheur à la place du pressostat mécanique 7SP.",
+    "schemas": "schemas/Ecolpap_S1_schemas_modifies.pdf",
+    "platine": "schemas/Ecolpap_S1_platine_deportee.pdf"
+   },
+   {
+    "n": "S2",
+    "titre": "Détecteurs inductifs sur le vérin de compactage",
+    "resume": "Réduire les arrêts du compacteur : détecteurs inductifs à la place des trois interrupteurs à galet du vérin.",
+    "schemas": "schemas/Ecolpap_S2_schemas_modifies.pdf",
+    "platine": "schemas/Ecolpap_S2_platine_deportee.pdf"
+   },
+   {
+    "n": "S3",
+    "titre": "Pression stabilisée au poste de soudage",
+    "resume": "Supprimer les soudures ratées : alimentation en air régulée et tamponnée (clapet, réservoir, régulateur).",
+    "schemas": "schemas/Ecolpap_S3_schema_pneumatique_modifie.pdf",
+    "platine": "schemas/Ecolpap_S3_platine_deportee.pdf"
+   }
+  ]
+ },
+ {
+  "id": "MecaSystem",
+  "nom": "Meca System EMF 25",
+  "sous": "Encaisseuse : formage et remplissage de caisses",
+  "origine": [
+   {
+    "f": "origine/MecaSystem_schema_electrique.pdf",
+    "t": "Schéma électrique d'origine"
+   },
+   {
+    "f": "origine/MecaSystem_schema_pneumatique.pdf",
+    "t": "Schéma pneumatique d'origine"
+   },
+   {
+    "f": "origine/MecaSystem_grafcet_GR7.pdf",
+    "t": "Grafcet GR7"
+   },
+   {
+    "f": "origine/MecaSystem_dossier_technique.pdf",
+    "t": "Dossier technique de la machine"
+   }
+  ],
+  "sujets": [
+   {
+    "n": "S1",
+    "titre": "Variateur de vitesse sur le convoyeur caisses",
+    "resume": "Réduire les arrêts de l'encaisseuse : variateur de vitesse sur le convoyeur caisses à la place du contacteur KM03.",
+    "schemas": "schemas/MecaSystem_S1_Folios_03-09-10_modifies.pdf",
+    "platine": "schemas/S1_platine_variateur.pdf"
+   },
+   {
+    "n": "S2",
+    "titre": "Fiabiliser le traitement de l'air comprimé",
+    "resume": "Réduire les arrêts de l'encaisseuse : filtration à purge automatique à la place du filtre à purge manuelle.",
+    "schemas": "schemas/MecaSystem_S2_Folio_17_modifie.pdf",
+    "platine": "schemas/S2_platine_air.pdf"
+   },
+   {
+    "n": "S3",
+    "titre": "Détecteurs de caisses à suppression d'arrière-plan",
+    "resume": "Réduire les arrêts de l'encaisseuse : détecteurs à suppression d'arrière-plan à la place de S16 et S17.",
+    "schemas": "schemas/MecaSystem_S3_Folio_06_modifie.pdf",
+    "platine": "schemas/S3_platine_detection.pdf"
+   }
+  ]
+ }
+];
+
+const TYPES = [
+  {k:"eleve",      nom:"Dossier élève",                    p:"",          lire:true},
+  {k:"corrige",    nom:"Corrigé du dossier élève",         p:"p-corrige", lire:true},
+  {k:"enseignant", nom:"Dossier enseignant et technique",  p:"p-ens",     lire:true},
+  {k:"schemas",    nom:"Schémas modifiés",                 p:"p-sch"},
+  {k:"platine",    nom:"Platine déportée",                 p:"p-pla"},
+];
+const ICO_LIRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const ICO_PDF  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const onglets = document.getElementById("onglets");
+const panneau = document.getElementById("panneau");
+let machineActive = MACHINES[0].id;
+
+function trouver(code){ // ex. Ravoux_S1_eleve
+  const [mid, sn, k] = code.split("_");
+  const m = MACHINES.find(x => x.id === mid); if(!m) return null;
+  const s = m.sujets.find(x => x.n === sn); const t = TYPES.find(x => x.k === k);
+  return (s && t && t.lire) ? {m, s, t} : null;
+}
+
+function dessinerOnglets(){
+  onglets.innerHTML = MACHINES.map(m =>
+    `<button class="onglet" role="tab" aria-selected="${m.id===machineActive}" data-id="${m.id}">${esc(m.nom)}<small>3 sujets</small></button>`).join("");
+}
+
+function dessinerMachine(){
+  const m = MACHINES.find(x => x.id === machineActive);
+  let h = `<p class="machine-intro"><b>${esc(m.nom)}</b><br>${esc(m.sous)}</p><div class="sujets">`;
+  m.sujets.forEach((s, i) => {
+    const base = `${m.id}_${s.n}`;
+    h += `<article class="sujet"><span class="num">Sujet ${i+1}</span><h3>${esc(s.titre)}</h3><p class="resume">${esc(s.resume)}</p><ul class="docs">`;
+    TYPES.forEach(t => {
+      let boutons;
+      if(t.lire){
+        const code = `${base}_${t.k}`;
+        boutons = `<a class="btn plein" href="#lire=${code}">${ICO_LIRE}Lire</a><a class="btn" href="pdf/${code}.pdf" target="_blank" rel="noopener">${ICO_PDF}PDF</a>`;
+      } else {
+        boutons = `<a class="btn" href="${s[t.k]}" target="_blank" rel="noopener">${ICO_PDF}PDF</a>`;
+      }
+      h += `<li><span class="nom"><i class="pastille ${t.p}"></i>${t.nom}</span>${boutons}</li>`;
+    });
+    h += `</ul></article>`;
+  });
+  h += `</div><section class="origine"><h2>Documents d'origine de la machine</h2><p>Les schémas et dossiers d'origine, sur lesquels on trace les modifications.</p><ul>`;
+  m.origine.forEach(o => { h += `<li><a href="${o.f}" target="_blank" rel="noopener">${ICO_PDF}${esc(o.t)}</a></li>`; });
+  h += `</ul></section>`;
+  panneau.innerHTML = h;
+}
+
+onglets.addEventListener("click", e => {
+  const b = e.target.closest(".onglet"); if(!b) return;
+  machineActive = b.dataset.id;
+  history.replaceState(null, "", "#" + machineActive);
+  dessinerOnglets(); dessinerMachine();
+});
+
+/* ----- Lecteur ----- */
+const lecteur = document.getElementById("lecteur");
+const contenu = document.getElementById("lecteurContenu");
+let cache = {};
+
+async function ouvrir(code){
+  const r = trouver(code); if(!r) return fermerUI();
+  if(machineActive !== r.m.id){ machineActive = r.m.id; dessinerOnglets(); dessinerMachine(); }
+  document.getElementById("lecteurTitre").textContent = r.t.nom + " — " + r.s.titre;
+  document.getElementById("lecteurSous").textContent = r.m.nom + " · Sujet " + (r.m.sujets.indexOf(r.s) + 1);
+  document.getElementById("lecteurPdf").href = `pdf/${code}.pdf`;
+  lecteur.classList.add("ouvert"); lecteur.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  contenu.scrollTop = 0;
+  if(cache[code]){ contenu.innerHTML = cache[code]; return; }
+  contenu.innerHTML = '<p class="attente">Chargement du document…</p>';
+  try{
+    const rep = await fetch(`dossiers/${code}/frag.html`);
+    if(!rep.ok) throw new Error(rep.status);
+    cache[code] = await rep.text();
+    contenu.innerHTML = cache[code];
+    contenu.querySelectorAll("a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  }catch(err){
+    contenu.innerHTML = `<p class="attente">Le document n'a pas pu être affiché ici.<br><a href="pdf/${code}.pdf" target="_blank" rel="noopener">Ouvrir la version PDF</a></p>`;
+  }
+}
+function fermerUI(){
+  lecteur.classList.remove("ouvert"); lecteur.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+function fermer(){
+  if(location.hash.startsWith("#lire=")) history.pushState(null, "", "#" + machineActive);
+  fermerUI();
+}
+document.getElementById("lecteurFermer").addEventListener("click", fermer);
+lecteur.addEventListener("click", e => { if(e.target === lecteur) fermer(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && lecteur.classList.contains("ouvert")) fermer(); });
+
+function suivreAdresse(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith("lire=")) return ouvrir(h.slice(5));
+  fermerUI();
+  if(MACHINES.some(m => m.id === h) && h !== machineActive){ machineActive = h; dessinerOnglets(); dessinerMachine(); }
+}
+window.addEventListener("hashchange", suivreAdresse);
+
+const depart = decodeURIComponent(location.hash.slice(1));
+if(MACHINES.some(m => m.id === depart)) machineActive = depart;
+dessinerOnglets(); dessinerMachine(); suivreAdresse();
+</script>
+</body>
+</html>

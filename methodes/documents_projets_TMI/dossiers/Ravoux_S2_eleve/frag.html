@@ -1,0 +1,1105 @@
+<h1
+id="dossier-élève-variateur-de-vitesse-sur-le-convoyeur-ravoux-326">Dossier
+élève – Variateur de vitesse sur le convoyeur (Ravoux 326)</h1>
+<p>Nov 5, 2026 · @REY</p>
+<h2 id="présentation-du-projet">Présentation du projet</h2>
+<p>Vous allez réduire les arrêts du convoyeur de la ligne RAVOUX en
+remplaçant son démarrage direct par contacteur par un variateur de
+vitesse.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diplôme</td>
+<td>Bac Pro MSPC – Unité U33, Bloc 4 « Amélioration continue »</td>
+</tr>
+<tr class="even">
+<td>Système support</td>
+<td>Machine de conditionnement de comprimés RAVOUX 326 20 01</td>
+</tr>
+<tr class="odd">
+<td>Type d'intervention</td>
+<td>Maintenance améliorative (A4T1) : fiabiliser sans changer la
+fonction</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h (6 séances de 4 h)</td>
+</tr>
+<tr class="odd">
+<td>Organisation</td>
+<td>Binôme</td>
+</tr>
+<tr class="even">
+<td>Réalisation</td>
+<td>Schémas modifiés sur les folios d'origine ; câblage sur platine
+déportée uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Nom(s) des élèves : ............................................
+Classe : .......... Date de début : ..........</p>
+<p><strong>Consigne de sécurité :</strong> aucune intervention n'est
+réalisée sur la machine. Toute la partie pratique se fait sur la platine
+déportée, câblée hors tension et consignée. La platine est alimentée en
+400 V triphasé par fiche : la mise sous tension est faite par
+l'enseignant ou par un élève habilité, après contrôle du câblage. Le
+moteur n'est mis en rotation qu'avec son capot et ses protections en
+place.</p>
+<h2 id="contexte-et-situation-professionnelle">Contexte et situation
+professionnelle</h2>
+<p>Vous êtes technicien de maintenance dans un laboratoire
+pharmaceutique. La ligne de conditionnement RAVOUX 326 remplit des
+flacons de 16 comprimés (module 1) puis les ferme par une capsule
+(module 2).</p>
+<p>Un convoyeur à chaîne transporte les palettes entre les deux modules.
+Son moto-réducteur M1 (0,25 kW, 400 V) est démarré en direct par le
+contacteur KM1 et protégé par le disjoncteur moteur Q4. Quand Q4
+déclenche, l'automate affiche <strong>« Défaut convoyeur »</strong> et
+la production s'arrête. À chaque démarrage et à chaque arrêt, la chaîne
+part ou s'arrête d'un coup : des flacons basculent sur leur palette, et
+tout flacon tombé est détruit (règle qualité).</p>
+<p>Le responsable maintenance constate que ces arrêts se multiplient. Il
+vous confie trois missions :</p>
+<ol type="1">
+<li><p>Analyser l'historique des pannes des 12 derniers mois (méthode de
+Pareto).</p></li>
+<li><p>Proposer une amélioration technique et la reporter sur les
+schémas d'origine.</p></li>
+<li><p>Chiffrer l'amélioration, rédiger la commande, puis valider la
+solution sur une platine d'essai.</p></li>
+</ol>
+<p><strong>Documents ressources :</strong> dossier technique RAVOUX 326
+20 01 (folios 02, 04, 07 et 09, tableau des défauts p. 35 à 40,
+catalogue de pièces détachées p. 51 à 54), documentations constructeurs
+fournies par l'enseignant (variateur ATV320, disjoncteur moteur GV2,
+relais RXM).</p>
+<h2 id="historique-des-pannes-novembre-2025-à-octobre-2026">Historique
+des pannes (novembre 2025 à octobre 2026)</h2>
+<p>La GMAO a enregistré 30 interventions correctives sur la machine en
+12 mois (arrêt en juillet et août). Les durées correspondent au temps
+d'arrêt de production.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 24%" />
+<col style="width: 19%" />
+<col style="width: 18%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Date</th>
+<th>Message IHM ou symptôme</th>
+<th>Cause constatée</th>
+<th>Action réalisée</th>
+<th>Arrêt (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>04/11/2025</td>
+<td>Défaut convoyeur</td>
+<td>Disjoncteur moteur Q4 déclenché</td>
+<td>Réarmement Q4, contrôle serrage des bornes</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>13/11/2025</td>
+<td>Flacons renversés à l'arrêt du convoyeur</td>
+<td>À-coup à l'arrêt (démarrage direct)</td>
+<td>Évacuation des flacons, nettoyage, relance</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>20/11/2025</td>
+<td>Défaut vide, capsule non saisie</td>
+<td>Joint de ventouse poreux</td>
+<td>Remplacement du joint</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>27/11/2025</td>
+<td>Défaut convoyeur après une série de marches pas à pas</td>
+<td>Q4 déclenché, moteur chaud</td>
+<td>Refroidissement, réarmement</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>09/12/2025</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Vibration insuffisante</td>
+<td>Réglage du potentiomètre vibreur</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>16/12/2025</td>
+<td>Flacon tombé au démarrage, bloqué au poste de capsulage</td>
+<td>À-coup au démarrage</td>
+<td>Dégagement, initialisation F1</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>06/01/2026</td>
+<td>Défaut convoyeur</td>
+<td>Q4 déclenché, 0,82 A mesuré après démarrages répétés</td>
+<td>Réarmement, mesure du courant</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>15/01/2026</td>
+<td>Balise blanche éteinte</td>
+<td>Lampe hors service</td>
+<td>Remplacement de la lampe</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>22/01/2026</td>
+<td>Flacon rempli basculé à l'arrêt palette, comprimés au sol</td>
+<td>À-coup à l'arrêt</td>
+<td>Nettoyage, destruction du flacon</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>29/01/2026</td>
+<td>Défaut convoyeur</td>
+<td>Blocage palette puis redémarrage direct, Q4 déclenché</td>
+<td>Dégagement palette, réarmement</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>05/02/2026</td>
+<td>Palette non arrêtée au remplissage</td>
+<td>Détecteur inductif desserré</td>
+<td>Réglage et serrage</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>12/02/2026</td>
+<td>Défaut vide</td>
+<td>Tête de prise mal positionnée</td>
+<td>Réglage position basse ventouse</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>26/02/2026</td>
+<td>Défaut convoyeur</td>
+<td>Q4 déclenché</td>
+<td>Réarmement, contrôle limiteur de couple</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>05/03/2026</td>
+<td>Flacons renversés en sortie du module 2 en marche de clôture</td>
+<td>À-coup à l'arrêt</td>
+<td>Évacuation, nettoyage</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>12/03/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Fourche optique encrassée</td>
+<td>Nettoyage</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>19/03/2026</td>
+<td>Défaut convoyeur, moteur chaud au toucher</td>
+<td>Q4 déclenché</td>
+<td>Refroidissement, réarmement</td>
+<td>55</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>26/03/2026</td>
+<td>Fuite audible sur vérin d'arrêt module 2</td>
+<td>Raccord fissuré</td>
+<td>Remplacement du raccord</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>02/04/2026</td>
+<td>Flacon basculé à l'arrêt palette module 1</td>
+<td>À-coup à l'arrêt</td>
+<td>Nettoyage, destruction du flacon</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>09/04/2026</td>
+<td>Défaut convoyeur</td>
+<td>Q4 déclenché</td>
+<td>Réarmement</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>07/05/2026</td>
+<td>Flacon plein rempli une deuxième fois</td>
+<td>Sensibilité amplificateur cellule</td>
+<td>Réglage</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>12/05/2026</td>
+<td>Défaut convoyeur en marche en ordre</td>
+<td>Q4 déclenché après nombreux démarrages</td>
+<td>Réarmement</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>21/05/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse encrassée</td>
+<td>Nettoyage</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>28/05/2026</td>
+<td>Flacons renversés au démarrage</td>
+<td>À-coup au démarrage</td>
+<td>Évacuation, nettoyage</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>04/06/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Vitesse de sole trop faible</td>
+<td>Réglage vitesse</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>11/06/2026</td>
+<td>Défaut convoyeur</td>
+<td>Q4 déclenché</td>
+<td>Réarmement</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>15/09/2026</td>
+<td>Palette non arrêtée</td>
+<td>Détecteur présence palette déréglé</td>
+<td>Réglage</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>22/09/2026</td>
+<td>Flacon renversé à l'indexage après arrêt brusque</td>
+<td>À-coup à l'arrêt</td>
+<td>Évacuation, nettoyage</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>01/10/2026</td>
+<td>Défaut vide</td>
+<td>Joint de ventouse usé</td>
+<td>Remplacement du joint</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>08/10/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Fourche optique déréglée</td>
+<td>Réglage</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>15/10/2026</td>
+<td>Défaut convoyeur</td>
+<td>Q4 déclenché</td>
+<td>Réarmement</td>
+<td>45</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travail-demandé-1-analyse-de-pareto-4-h">Travail demandé 1 :
+analyse de Pareto (4 h)</h2>
+<p><strong>Objectif :</strong> identifier les défaillances qui
+pénalisent le plus la production, puis leur cause commune.</p>
+<ol type="1">
+<li><p>Regroupez les 30 interventions par type de défaillance. Pour
+chaque type, calculez le nombre d'occurrences et le temps d'arrêt
+total.</p></li>
+<li><p>Classez les types par temps d'arrêt décroissant, puis calculez le
+pourcentage et le pourcentage cumulé.</p></li>
+<li><p>Tracez le diagramme de Pareto (histogramme des temps d'arrêt et
+courbe des pourcentages cumulés) sur papier ou sur tableur.</p></li>
+<li><p>Identifiez les classes A, B et C (A jusqu'à environ 80 %, B
+jusqu'à environ 95 %, C au-delà).</p></li>
+<li><p>Pour les défaillances de classe A, faites un second regroupement
+selon le moment où la panne apparaît (démarrages répétés, blocage,
+démarrage, arrêt…) et concluez sur la cause commune.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 12%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td></td>
+<td></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Circonstance (défaillances de classe A)</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Lien avec le démarrage direct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question de synthèse :</strong> expliquez pourquoi un
+démarrage direct par contacteur peut à la fois faire déclencher le
+disjoncteur moteur Q4 et renverser des flacons. Quelle caractéristique
+du démarrage faudrait-il pouvoir régler ?</p>
+<h2 id="cahier-des-charges-de-lamélioration">Cahier des charges de
+l'amélioration</h2>
+<p>L'amélioration doit supprimer les déclenchements de Q4 et les chutes
+de flacons sans modifier la fonction « transférer les palettes ».</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 23%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction attendue</th>
+<th>Critère</th>
+<th>Niveau exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FC1 Démarrer et arrêter sans à-coup</td>
+<td>Durée d'accélération et de décélération</td>
+<td>Réglable, 1,5 s ± 0,5 s</td>
+</tr>
+<tr class="even">
+<td>FC2 Conserver la cadence</td>
+<td>Vitesse en production</td>
+<td>50 Hz (vitesse actuelle), réglable de 20 à 50 Hz</td>
+</tr>
+<tr class="odd">
+<td>FC3 Protéger le moteur</td>
+<td>Protection thermique</td>
+<td>Électronique, réglée au courant nominal plaqué de M1</td>
+</tr>
+<tr class="even">
+<td>FC4 Protéger la ligne d'alimentation</td>
+<td>Disjoncteur moteur Q4</td>
+<td>Calibre adapté au courant d'entrée du nouveau composant</td>
+</tr>
+<tr class="odd">
+<td>FC5 Signaler un défaut à l'automate</td>
+<td>Entrée %I.1.2 existante</td>
+<td>Message « Défaut convoyeur » si Q4 ou le variateur est en
+défaut</td>
+</tr>
+<tr class="even">
+<td>FC6 S'adapter à la partie commande</td>
+<td>Ordre de marche</td>
+<td>Donné par le relais KA6 existant (sortie %Q.2.14), 24 V cc</td>
+</tr>
+<tr class="odd">
+<td>FC7 Respecter la machine</td>
+<td>Fonction et sécurité d'origine</td>
+<td>Programme API inchangé ; arrêt d'urgence et carters coupent toujours
+la puissance par KA1/KA2</td>
+</tr>
+<tr class="even">
+<td>FC8 Limiter le coût</td>
+<td>Matériel ajouté sur la machine</td>
+<td>Inférieur à 800 € HT</td>
+</tr>
+<tr class="odd">
+<td>FC9 Limiter l'arrêt de production</td>
+<td>Durée d'installation</td>
+<td>Inférieure à 6 h (arrêt programmé)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de réalisation :</strong></p>
+<ul>
+<li><p>les modifications sont tracées en couleur sur des copies des
+folios d'origine, avec les repères de la machine (Q4, KM1, KA6, fils 110
+et 202…) : rouge pour la puissance et les composants ajoutés, magenta
+pour l'ordre de marche du variateur, orange pour le signal de défaut,
+rouge barré pour ce qui est supprimé ;</p></li>
+<li><p>le câblage est réalisé uniquement sur la platine déportée fournie
+;</p></li>
+<li><p>les nouveaux composants respectent la norme de repérage du
+dossier RAVOUX ;</p></li>
+<li><p>aucun contacteur ni interrupteur n'est placé entre le variateur
+et le moteur.</p></li>
+</ul>
+<h2 id="travail-demandé-2-étude-des-schémas-4-h">Travail demandé 2 :
+étude des schémas (4 h)</h2>
+<p><strong>Objectif :</strong> analyser la commande actuelle du
+convoyeur, choisir les composants, puis reporter la solution sur les
+folios d'origine.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Sur le folio 02 (puissance), surlignez le trajet de l'énergie du
+réseau jusqu'au moteur M1 et nommez chaque appareil traversé. Relevez la
+plaque signalétique de M1 et le calibre de Q4.</p></li>
+<li><p>Sur le folio 09 (sorties API), relevez l'adresse et le numéro de
+fil de la sortie « CONVOYEUR », et le relais qu'elle commande.</p></li>
+<li><p>Sur le folio 04 (commande), décrivez le circuit de la bobine de
+KM1 (contact, numéro de fil). Indiquez à quoi sert le contact auxiliaire
+KM1 13-14.</p></li>
+<li><p>Sur le folio 07 (entrées API), relevez l'adresse et le numéro de
+fil de l'information « DISJONCTEUR MOTEUR ». En vous aidant du tableau
+NO/NF de Q4 sur le folio 02, dites si ce contact est fermé ou ouvert
+quand Q4 est armé.</p></li>
+<li><p>Complétez la chaîne d'information et d'énergie de la fonction «
+convoyer les palettes » :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Signal ou énergie d'entrée</th>
+<th>Signal ou énergie de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sortie API « CONVOYEUR »</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Relais d'interface</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Contacteur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Disjoncteur moteur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Moto-réducteur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Entrée API « DISJONCTEUR MOTEUR »</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix des composants</strong></p>
+<ol start="6" type="1">
+<li><p>À partir des documentations constructeurs fournies, choisissez un
+variateur de vitesse compatible avec M1 et le réseau de la machine, et
+le disjoncteur moteur qui protège sa ligne d'alimentation. Justifiez
+chaque choix (tension, puissance, courants d'entrée et de sortie,
+entrées et sorties de commande, encombrement).</p></li>
+<li><p>Choisissez un relais d'interface 24 V cc pour transmettre l'ordre
+de marche au variateur. Expliquez pourquoi on ne commande pas le
+variateur en coupant et rétablissant son alimentation, et pourquoi la
+protection thermique du moteur peut être confiée au variateur.</p></li>
+</ol>
+<p><strong>C. Modification des schémas (en couleur, sur copies des
+folios)</strong></p>
+<ol start="8" type="1">
+<li><p>Folio 02 : barrez KM1, insérez le variateur U4 entre Q4 et le
+bornier X1, modifiez le calibre de Q4, ajoutez le câble blindé W1 vers
+M1 et le potentiomètre de vitesse R2.</p></li>
+<li><p>Folio 04 : remplacez la bobine de KM1 par celle du relais KA7
+(même fil 202). Reportez un contact de KA7 à la place de KM1 13-14.
+Dessinez le nouveau circuit de marche du variateur (contact de KA7 entre
+la sortie 24V et l'entrée DI1 de U4).</p></li>
+<li><p>Folio 07 : insérez le contact de défaut du variateur (relais R1)
+sur l'entrée « DISJONCTEUR MOTEUR », en série ou en parallèle avec Q4
+selon votre réponse à la question 4. Indiquez les numéros de fils et les
+bornes.</p></li>
+<li><p>Mettez à jour la nomenclature et le tableau NO/NF des contacts de
+KA7.</p></li>
+</ol>
+<h2 id="travail-demandé-3-étude-financière-et-commande-4-h">Travail
+demandé 3 : étude financière et commande (4 h)</h2>
+<p><strong>Objectif :</strong> montrer que l'amélioration est rentable,
+puis rédiger la commande du matériel.</p>
+<p><strong>Données de l'entreprise</strong></p>
+<table>
+<colgroup>
+<col style="width: 81%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perte de production pendant un arrêt</td>
+<td>180 €/h</td>
+</tr>
+<tr class="even">
+<td>Coût horaire d'un technicien (présent pendant tout l'arrêt)</td>
+<td>45 €/h</td>
+</tr>
+<tr class="odd">
+<td>Coût d'un incident avec flacon détruit</td>
+<td>12 €</td>
+</tr>
+<tr class="even">
+<td>Durée d'installation estimée sur la machine</td>
+<td>6 h</td>
+</tr>
+<tr class="odd">
+<td>Gain attendu (réduction des pannes de classe A)</td>
+<td>80 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. Coût actuel des défaillances de classe A</strong></p>
+<ol type="1">
+<li><p>À partir de votre Pareto, calculez le temps d'arrêt annuel dû aux
+défaillances de classe A (en heures ; l'historique couvre 12
+mois).</p></li>
+<li><p>Calculez le coût annuel des arrêts (perte de production +
+main-d'œuvre).</p></li>
+<li><p>Calculez le coût annuel des flacons détruits.</p></li>
+<li><p>Déduisez-en le coût annuel total des défaillances de classe
+A.</p></li>
+</ol>
+<p><strong>B. Coût de l'amélioration</strong></p>
+<ol start="5" type="1">
+<li><p>Relevez les prix des composants choisis sur le site RS Components
+(fr.rs-online.com) : référence fabricant, code RS, conditionnement et
+prix HT. Attention aux articles vendus par bobine ou par sachet :
+ramenez le prix à la quantité utilisée (3 m de câble blindé, par
+exemple).</p></li>
+<li><p>Calculez le coût total de l'amélioration (matériel + main-d'œuvre
+d'installation).</p></li>
+</ol>
+<p><strong>C. Rentabilité</strong></p>
+<ol start="7" type="1">
+<li><p>Calculez le gain annuel attendu.</p></li>
+<li><p>Calculez le temps de retour sur investissement (en mois)
+:</p></li>
+</ol>
+<p>TRI\ (mois) = \frac{\text{coût de l'amélioration}}{\text{gain
+annuel}} \times 12</p>
+<ol start="9" type="1">
+<li><p>Rédigez une conclusion de 3 à 5 lignes destinée au responsable
+maintenance.</p></li>
+</ol>
+<p><strong>D. Bon de commande</strong></p>
+<ol start="10" type="1">
+<li><p>Complétez le bon de commande ci-dessous pour les composants à
+installer sur la machine.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repère</th>
+<th>Désignation</th>
+<th>Référence fournisseur</th>
+<th>Fournisseur</th>
+<th>Qté</th>
+<th>Prix unitaire HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total HT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>TVA 20 %</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total TTC</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Demandeur : ................... Date : .......... Visa responsable :
+...........</p>
+<h2 id="travail-demandé-4-réalisation-sur-platine-et-essais-8-h">Travail
+demandé 4 : réalisation sur platine et essais (8 h)</h2>
+<p><strong>Objectif :</strong> câbler la commande du convoyeur améliorée
+sur la platine déportée, paramétrer le variateur et valider le
+fonctionnement.</p>
+<p><strong>A. Préparation et sécurité</strong></p>
+<ol type="1">
+<li><p>Rédigez la procédure de consignation de la platine (alimentation
+400 V par fiche, énergie stockée dans les condensateurs du
+variateur).</p></li>
+<li><p>Listez les risques (électrique 400 V et 24 V, énergie stockée,
+pièces en rotation du moteur d'essai) et les EPI adaptés.</p></li>
+<li><p>Vérifiez la conformité du matériel reçu par rapport au bon de
+commande.</p></li>
+</ol>
+<p><strong>B. Câblage</strong> (d'après le dossier platine fourni par
+l'enseignant : folio 1 implantation, folio 2 schéma électrique, folio 3
+tableau de raccordement)</p>
+<ol start="4" type="1">
+<li><p>Réalisez le câblage puissance hors tension : fiche XP, bornier
+X2, disjoncteur Q4, variateur U4, câble blindé W1 vers le moteur d'essai
+(couplé en étoile), conducteurs de protection.</p></li>
+<li><p>Réalisez le câblage commande : disjoncteur Q1, alimentation 24 V
+cc G1, fusible F1, commutateur S1 « Marche convoyeur » (il simule le
+relais KA6 de la machine), relais KA7, voyant H1 « Image %I.1.2 »,
+potentiomètre R2. Cochez chaque liaison du folio 3 au fur et à
+mesure.</p></li>
+<li><p>Repérez chaque fil avec les numéros de la machine (1, 0, 202,
+110, L211 à L231, L311 à L331).</p></li>
+<li><p>Faites contrôler votre câblage par l'enseignant avant toute mise
+sous tension.</p></li>
+</ol>
+<p><strong>C. Mise en service et essais</strong></p>
+<ol start="8" type="1">
+<li><p>Après autorisation, la platine est mise sous tension par un élève
+habilité ou par l'enseignant. Saisissez les paramètres du variateur
+(données de la plaque du moteur d'essai, rampes, vitesses).</p></li>
+<li><p>Réalisez les essais et complétez le tableau :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 32%" />
+<col style="width: 29%" />
+<col style="width: 13%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Valeur relevée</th>
+<th>Voyant H1</th>
+<th>Conforme ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Mise sous tension, S1 ouvert</td>
+<td>Afficheur :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>S1 fermé (marche)</td>
+<td>Temps d'accélération 0 → 50 Hz (s) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>S1 ouvert (arrêt)</td>
+<td>Temps de décélération 50 Hz → 0 (s) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>R2 au minimum puis au maximum</td>
+<td>Fréquence (Hz) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Marche à 50 Hz</td>
+<td>Courant moteur (A) :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Bouton test de Q4</td>
+<td>État de U4 :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>Q4 réarmé, alimentation de U4 coupée</td>
+<td>État de H1 :</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td>Retour de tension avec S1 ouvert</td>
+<td>Le moteur redémarre-t-il ?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="10" type="1">
+<li><p>Concluez : l'amélioration répond-elle aux fonctions FC1 à FC7 du
+cahier des charges ?</p></li>
+<li><p>Rédigez une fiche de consignes pour l'opérateur et le technicien
+: que faire en cas de « Défaut convoyeur » après l'amélioration ?
+Comment lire le code défaut sur l'afficheur du variateur ?</p></li>
+</ol>
+<h2 id="restitution-et-compétences-évaluées-4-h">Restitution et
+compétences évaluées (4 h)</h2>
+<p>Vous présentez votre projet à l'oral (10 min + 5 min de questions) et
+remettez votre dossier complété.</p>
+<p><strong>Contenu attendu du dossier :</strong> tableau et diagramme de
+Pareto, analyse des circonstances, folios modifiés, justification des
+choix, étude financière, bon de commande, procédure de consignation,
+tableau de raccordement coché, compte rendu d'essais, fiche de
+consignes.</p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence du référentiel MSPC</th>
+<th>Ce qui est observé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1.2 Identifier et caractériser la chaîne d'énergie</td>
+<td>Chaîne de puissance du convoyeur analysée et modifiée (folio
+02)</td>
+</tr>
+<tr class="even">
+<td>C1.3 Identifier et caractériser la chaîne d'information</td>
+<td>Sortie %Q.2.14, relais KA6, entrée %I.1.2 identifiés ; folios 04 et
+07 modifiés</td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer son intervention de maintenance</td>
+<td>Choix des composants, étude financière, bon de commande</td>
+</tr>
+<tr class="even">
+<td>C1.7 Identifier et maîtriser les risques</td>
+<td>Consignation 400 V, énergie stockée du variateur, EPI, contrôle
+avant mise sous tension</td>
+</tr>
+<tr class="odd">
+<td>C3.3 Communiquer, rendre compte</td>
+<td>Dossier soigné, présentation orale claire</td>
+</tr>
+<tr class="even">
+<td>C4.1 Participer à des travaux de maintenance améliorative</td>
+<td>Pareto juste, solution conforme, essais concluants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning indicatif</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lecture du dossier, analyse de Pareto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Étude et modification des schémas</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Étude financière et bon de commande</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Préparation, consignation, câblage de la platine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Mise en service, paramétrage, essais, fiche de consignes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Finalisation du dossier et présentation orale</td>
+</tr>
+</tbody>
+</table>

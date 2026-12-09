@@ -1,0 +1,1131 @@
+<h1
+id="dossier-élève-fiabiliser-la-préhension-des-capsules-ravoux-326">Dossier
+élève – Fiabiliser la préhension des capsules (Ravoux 326)</h1>
+<p>Nov 4, 2026 · @REY</p>
+<h2 id="présentation-du-projet">Présentation du projet</h2>
+<p>Vous allez réduire les arrêts dus au « Défaut vide » du poste de
+capsulage en remplaçant le convertisseur de vide par un vacuostat
+numérique et en ajoutant un filtre de vide.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diplôme</td>
+<td>Bac Pro MSPC – Unité U33, Bloc 4 « Amélioration continue »</td>
+</tr>
+<tr class="even">
+<td>Système support</td>
+<td>Machine de conditionnement de comprimés RAVOUX 326 20 01</td>
+</tr>
+<tr class="odd">
+<td>Type d'intervention</td>
+<td>Maintenance améliorative (A4T1) : fiabiliser sans changer la
+fonction</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h (6 séances de 4 h)</td>
+</tr>
+<tr class="odd">
+<td>Organisation</td>
+<td>Binôme</td>
+</tr>
+<tr class="even">
+<td>Réalisation</td>
+<td>Schémas modifiés sur les folios d'origine ; câblage sur platine
+déportée uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Nom(s) des élèves : ............................................
+Classe : .......... Date de début : ..........</p>
+<p><strong>Consigne de sécurité :</strong> aucune intervention n'est
+réalisée sur la machine. Toute la partie pratique se fait sur la platine
+déportée, câblée hors tension et hors pression. La platine est alimentée
+en 230 V par fiche et en air comprimé (6 bar) par la vanne cadenassable
+0V1 : la mise sous tension et la mise en pression sont faites par
+l'enseignant ou par un élève autorisé, après contrôle du câblage et des
+raccords.</p>
+<h2 id="contexte-et-situation-professionnelle">Contexte et situation
+professionnelle</h2>
+<p>Vous êtes technicien de maintenance dans un laboratoire
+pharmaceutique. La ligne de conditionnement RAVOUX 326 remplit des
+flacons de 16 comprimés (module 1) puis les ferme par une capsule
+(module 2).</p>
+<p>Au module 2, un manipulateur pneumatique saisit la capsule avec une
+ventouse alimentée par un générateur de vide (venturi 8C). Un
+convertisseur de vide (8SP2) signale à l'automate que la capsule est
+bien saisie. Si le vide n'est pas détecté, l'automate déclenche le
+message <strong>« Défaut vide »</strong> : le convoyeur et le cycle de
+bouchage s'arrêtent.</p>
+<p>Le responsable maintenance constate que ces arrêts se multiplient. Il
+vous confie trois missions :</p>
+<ol type="1">
+<li><p>Analyser l'historique des pannes des 6 derniers mois (méthode de
+Pareto).</p></li>
+<li><p>Proposer une amélioration technique et la reporter sur les
+schémas d'origine.</p></li>
+<li><p>Chiffrer l'amélioration, rédiger la commande, puis valider la
+solution sur une platine d'essai.</p></li>
+</ol>
+<p><strong>Documents ressources :</strong> dossier technique RAVOUX 326
+20 01 (folios 07, 08, 09, 10 et 14, catalogue de pièces détachées p. 51
+à 54, tableau des défauts p. 40), documentations constructeurs fournies
+par l'enseignant.</p>
+<h2 id="historique-des-pannes-mai-à-octobre-2026">Historique des pannes
+(mai à octobre 2026)</h2>
+<p>La GMAO a enregistré 40 interventions correctives sur la machine en 6
+mois. Les durées correspondent au temps d'arrêt de production.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 17%" />
+<col style="width: 24%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Date</th>
+<th>Message IHM ou symptôme</th>
+<th>Cause constatée</th>
+<th>Action réalisée</th>
+<th>Arrêt (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>05/05/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse poreuse</td>
+<td>Remplacement ventouse</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>07/05/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Vibration trop faible</td>
+<td>Réglage du potentiomètre vibreur</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>12/05/2026</td>
+<td>Défaut vide</td>
+<td>Venturi et silencieux encrassés par la poussière de comprimés</td>
+<td>Démontage et nettoyage venturi</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>15/05/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Sensibilité de l'amplificateur de cellule dérivée</td>
+<td>Réglage de l'amplificateur</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>19/05/2026</td>
+<td>Défaut vide</td>
+<td>Seuil du convertisseur de vide déréglé</td>
+<td>Réglage du seuil</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>22/05/2026</td>
+<td>Palette non arrêtée au module 1</td>
+<td>Détecteur présence palette desserré</td>
+<td>Réglage et resserrage</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>27/05/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse usée (lèvre déchirée)</td>
+<td>Remplacement ventouse</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>02/06/2026</td>
+<td>Défaut convoyeur</td>
+<td>Disjoncteur moteur déclenché, chaîne encrassée</td>
+<td>Nettoyage chaîne, réarmement</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>05/06/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Fourche optique rampe saturée encrassée</td>
+<td>Nettoyage fourche optique</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>10/06/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse poreuse</td>
+<td>Remplacement ventouse</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>13/06/2026</td>
+<td>Défaut comptage</td>
+<td>Vérin haut de rampe décalé</td>
+<td>Réglage position vérin</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>17/06/2026</td>
+<td>Défaut vide</td>
+<td>Venturi encrassé</td>
+<td>Nettoyage venturi</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>20/06/2026</td>
+<td>Chute de pression, sifflement</td>
+<td>Raccord instantané fuyard au module 1</td>
+<td>Remplacement raccord</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>24/06/2026</td>
+<td>Défaut vide</td>
+<td>Tête de prise mal positionnée</td>
+<td>Réglage position basse ventouse</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>27/06/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Vitesse de sole trop faible</td>
+<td>Réglage vitesse sole sur IHM</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>01/07/2026</td>
+<td>Défaut vide</td>
+<td>Seuil du convertisseur de vide déréglé</td>
+<td>Réglage du seuil</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>04/07/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule barrage désalignée</td>
+<td>Réalignement émetteur/récepteur</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>08/07/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse poreuse</td>
+<td>Remplacement ventouse</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>11/07/2026</td>
+<td>Défaut vide</td>
+<td>Venturi encrassé</td>
+<td>Nettoyage venturi</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>15/07/2026</td>
+<td>Palette non arrêtée au module 1</td>
+<td>Palette posée à l'envers</td>
+<td>Repositionnement, rappel opérateur</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>26/08/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Comprimés bloqués dans la rampe</td>
+<td>Nettoyage rampe</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>28/08/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse usée</td>
+<td>Remplacement ventouse</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>02/09/2026</td>
+<td>Défaut convoyeur</td>
+<td>Disjoncteur moteur déclenché, friction trop serrée</td>
+<td>Réglage limiteur de couple</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>04/09/2026</td>
+<td>Défaut vide</td>
+<td>Seuil du convertisseur de vide déréglé</td>
+<td>Réglage du seuil</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>08/09/2026</td>
+<td>Balise rouge inopérante</td>
+<td>Lampe HS</td>
+<td>Remplacement lampe</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>10/09/2026</td>
+<td>Défaut vide</td>
+<td>Venturi encrassé</td>
+<td>Nettoyage venturi</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>14/09/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Vibration trop faible</td>
+<td>Réglage du potentiomètre vibreur</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>16/09/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Sensibilité de l'amplificateur de cellule dérivée</td>
+<td>Réglage de l'amplificateur</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>18/09/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse poreuse</td>
+<td>Remplacement ventouse</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>22/09/2026</td>
+<td>Défaut comptage</td>
+<td>Vérin haut de rampe décalé</td>
+<td>Réglage position vérin</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>24/09/2026</td>
+<td>Défaut vide</td>
+<td>Tête de prise mal positionnée</td>
+<td>Réglage position basse ventouse</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>29/09/2026</td>
+<td>Chute de pression, sifflement</td>
+<td>Tube fendu au module 2</td>
+<td>Remplacement tube</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>01/10/2026</td>
+<td>Défaut vide</td>
+<td>Venturi encrassé</td>
+<td>Nettoyage venturi</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>06/10/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Fourche optique rampe saturée encrassée</td>
+<td>Nettoyage fourche optique</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>08/10/2026</td>
+<td>Défaut vide</td>
+<td>Seuil du convertisseur de vide déréglé</td>
+<td>Réglage du seuil</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>13/10/2026</td>
+<td>Palette non arrêtée au module 2</td>
+<td>Détecteur présence palette défectueux</td>
+<td>Remplacement détecteur</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>15/10/2026</td>
+<td>Défaut convoyeur</td>
+<td>Disjoncteur moteur déclenché</td>
+<td>Réarmement, contrôle intensité</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>20/10/2026</td>
+<td>Défaut vide</td>
+<td>Ventouse usée</td>
+<td>Remplacement ventouse</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>22/10/2026</td>
+<td>Défaut approvisionnement rampe</td>
+<td>Vitesse de sole trop faible</td>
+<td>Réglage vitesse sole sur IHM</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>27/10/2026</td>
+<td>Flacon rempli deux fois</td>
+<td>Cellule barrage désalignée</td>
+<td>Réalignement émetteur/récepteur</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travail-demandé-1-analyse-de-pareto-4-h">Travail demandé 1 :
+analyse de Pareto (4 h)</h2>
+<p><strong>Objectif :</strong> identifier la défaillance qui pénalise le
+plus la production, puis sa cause principale.</p>
+<ol type="1">
+<li><p>Regroupez les 40 interventions par type de défaillance. Pour
+chaque type, calculez le nombre d'occurrences et le temps d'arrêt
+total.</p></li>
+<li><p>Classez les types par temps d'arrêt décroissant, puis calculez le
+pourcentage et le pourcentage cumulé.</p></li>
+<li><p>Tracez le diagramme de Pareto (histogramme des temps d'arrêt et
+courbe des pourcentages cumulés) sur papier ou sur tableur.</p></li>
+<li><p>Identifiez les classes A, B et C (A jusqu'à environ 50 à 60 %, B
+jusqu'à 80 à 90 %, C au-delà).</p></li>
+<li><p>Pour la défaillance de classe A, faites un second regroupement
+par <strong>cause constatée</strong> et concluez sur les causes à
+traiter.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 12%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cause de la défaillance de classe A</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Action possible pour la supprimer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="6" type="1">
+<li><p><strong>Question de synthèse :</strong> le convertisseur de vide
+actuel ne délivre qu'un signal tout ou rien. Expliquez pourquoi il ne
+permet pas d'anticiper la panne. Quelle information supplémentaire
+faudrait-il à l'opérateur ?</p></li>
+</ol>
+<h2 id="cahier-des-charges-de-lamélioration">Cahier des charges de
+l'amélioration</h2>
+<p>L'amélioration doit supprimer les causes principales du « Défaut vide
+» sans modifier la fonction « boucher le flacon ».</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 25%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction attendue</th>
+<th>Critère</th>
+<th>Niveau exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FC1 Détecter la présence de vide</td>
+<td>Seuil de détection</td>
+<td>Réglable et affiché, de 0 à −100 kPa</td>
+</tr>
+<tr class="even">
+<td>FC2 Prévenir avant la panne</td>
+<td>Information « vide dégradé »</td>
+<td>Une 2ᵉ sortie TOR, seuil indépendant de FC1</td>
+</tr>
+<tr class="odd">
+<td>FC3 Protéger le générateur de vide</td>
+<td>Filtration de l'air aspiré</td>
+<td>Filtre en ligne démontable sans outil</td>
+</tr>
+<tr class="even">
+<td>FC4 S'adapter à la partie commande</td>
+<td>Alimentation et signaux</td>
+<td>24 Vcc, sorties PNP, connecteur M8 4 broches</td>
+</tr>
+<tr class="odd">
+<td>FC5 S'adapter au circuit pneumatique</td>
+<td>Raccordement</td>
+<td>Tube Ø4 ou Ø6, raccords instantanés</td>
+</tr>
+<tr class="even">
+<td>FC6 Respecter la machine</td>
+<td>Fonction d'origine</td>
+<td>Cycle de capsulage inchangé (grafcet module 2)</td>
+</tr>
+<tr class="odd">
+<td>FC7 Limiter le coût</td>
+<td>Matériel ajouté sur la machine</td>
+<td>Inférieur à 400 € HT</td>
+</tr>
+<tr class="even">
+<td>FC8 Limiter l'arrêt de production</td>
+<td>Durée d'installation</td>
+<td>Inférieure à 2 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de réalisation :</strong></p>
+<ul>
+<li><p>les modifications sont tracées en couleur sur des copies des
+folios d'origine, avec les repères de la machine (8SP2, 8C, fil 118…) :
+rouge pour les ajouts et l'alimentation, magenta pour OUT1, orange pour
+OUT2, rouge barré pour ce qui est supprimé ;</p></li>
+<li><p>le câblage est réalisé uniquement sur la platine déportée fournie
+;</p></li>
+<li><p>les nouveaux composants respectent la norme de repérage du
+dossier RAVOUX.</p></li>
+</ul>
+<h2 id="travail-demandé-2-étude-des-schémas-4-h">Travail demandé 2 :
+étude des schémas (4 h)</h2>
+<p><strong>Objectif :</strong> analyser la chaîne de préhension
+existante, puis reporter la solution sur les folios d'origine.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Sur le folio 14 (pneumatique module 2b), repérez la ventouse, le
+venturi 8C, le distributeur 8YV1 et le convertisseur de vide 8SP2.
+Décrivez le trajet de l'air comprimé et celui de l'air aspiré.</p></li>
+<li><p>Sur le folio 07 (entrées API), relevez le numéro de fil et
+l'adresse automate de l'information « PRESENCE VIDE ».</p></li>
+<li><p>Sur le folio 09 (sorties API), relevez le numéro de fil et
+l'adresse de la sortie « VIDE ».</p></li>
+<li><p>Relevez sur les folios 07, 08 et 09 les entrées et sorties notées
+« LIBRE » utilisables pour l'amélioration.</p></li>
+<li><p>Complétez la chaîne d'information et d'énergie de la fonction «
+saisir la capsule » :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Signal ou énergie d'entrée</th>
+<th>Signal ou énergie de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sortie API « VIDE »</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Électrodistributeur</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Générateur de vide</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Ventouse</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Convertisseur de vide</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Entrée API « PRESENCE VIDE »</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix des composants</strong></p>
+<ol start="6" type="1">
+<li><p>À partir des documentations constructeurs fournies, choisissez un
+vacuostat numérique à deux sorties et un filtre de vide répondant au
+cahier des charges. Justifiez chaque choix (plage, sorties,
+alimentation, connectique, raccords).</p></li>
+<li><p>Proposez un seuil pour la sortie « présence vide » et un seuil
+pour la sortie « vide nominal ». Expliquez comment la combinaison des
+deux sorties signale un vide dégradé.</p></li>
+</ol>
+<p><strong>C. Modification des schémas</strong> (en rouge, sur copies
+des folios)</p>
+<ol start="8" type="1">
+<li><p>Folio 14 : insérez le filtre de vide et remplacez 8SP2 par le
+vacuostat numérique. Le vacuostat doit mesurer le vide côté
+ventouse.</p></li>
+<li><p>Folio 07 : raccordez la sortie 1 du vacuostat sur l'entrée «
+PRESENCE VIDE » et la sortie 2 sur une entrée libre. Le vacuostat est un
+capteur 4 fils : alimentez ses bornes BN et BU par les conducteurs 1
+(+24 Vcc) et 0 (0 V), comme les autres détecteurs du folio. Tracez OUT1
+et OUT2 jusqu'à leurs entrées API avec deux couleurs différentes.
+Indiquez couleurs de fils, bornes X1 et adresses.</p></li>
+<li><p>Folio 09 (facultatif) : ajoutez un voyant orange « Maintenance
+préhenseur » sur une sortie libre. Tracez le conducteur complet : sortie
+API, borne X1, voyant H6 (bornes X1/X2), retour au 0 V.</p></li>
+<li><p>Folio 10 : mettez à jour le bornier X1.</p></li>
+</ol>
+<h2 id="travail-demandé-3-étude-financière-et-commande-4-h">Travail
+demandé 3 : étude financière et commande (4 h)</h2>
+<p><strong>Objectif :</strong> montrer que l'amélioration est rentable,
+puis rédiger la commande du matériel.</p>
+<p><strong>Données de l'entreprise</strong></p>
+<table>
+<colgroup>
+<col style="width: 80%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perte de production pendant un arrêt</td>
+<td>120 €/h</td>
+</tr>
+<tr class="even">
+<td>Coût horaire d'un technicien</td>
+<td>45 €/h</td>
+</tr>
+<tr class="odd">
+<td>Prix d'une ventouse de rechange</td>
+<td>15 € HT</td>
+</tr>
+<tr class="even">
+<td>Durée d'installation estimée sur la machine</td>
+<td>3 h</td>
+</tr>
+<tr class="odd">
+<td>Gain attendu (réduction des défauts vide)</td>
+<td>70 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. Coût actuel de la défaillance</strong></p>
+<ol type="1">
+<li><p>À partir de votre Pareto, calculez le temps d'arrêt annuel dû au
+« Défaut vide » (en heures, sur 12 mois).</p></li>
+<li><p>Calculez le coût annuel des arrêts (perte de production +
+main-d'œuvre).</p></li>
+<li><p>Calculez le coût annuel des ventouses remplacées.</p></li>
+<li><p>En déduire le coût annuel total de la défaillance.</p></li>
+</ol>
+<p><strong>B. Coût de l'amélioration</strong></p>
+<ol start="5" type="1">
+<li><p>Relevez les prix des composants choisis sur le site RS Components
+(fr.rs-online.com) : référence fabricant, code RS, conditionnement et
+prix HT. Attention aux articles vendus par sachet : ramenez le prix à
+l'unité.</p></li>
+<li><p>Calculez le coût total de l'amélioration (matériel + main-d'œuvre
+d'installation).</p></li>
+</ol>
+<p><strong>C. Rentabilité</strong></p>
+<ol start="7" type="1">
+<li><p>Calculez le gain annuel attendu.</p></li>
+<li><p>Calculez le temps de retour sur investissement (en
+mois).</p></li>
+<li><p>Rédigez une conclusion de 3 à 5 lignes destinée au responsable
+maintenance.</p></li>
+</ol>
+<p>TRI\ (mois) = \frac{\text{Coût de l'amélioration}}{\text{Gain
+annuel}} \times 12</p>
+<p><strong>D. Bon de commande</strong></p>
+<ol start="10" type="1">
+<li><p>Complétez le bon de commande ci-dessous pour les composants à
+installer sur la machine.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repère</th>
+<th>Désignation</th>
+<th>Référence fournisseur</th>
+<th>Fournisseur</th>
+<th>Qté</th>
+<th>Prix unitaire HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total HT</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>TVA 20 %</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total TTC</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Demandeur : ................... Date : .......... Visa responsable :
+...........</p>
+<h2 id="travail-demandé-4-réalisation-sur-platine-et-essais-8-h">Travail
+demandé 4 : réalisation sur platine et essais (8 h)</h2>
+<p><strong>Objectif :</strong> câbler la chaîne de préhension améliorée
+sur la platine déportée et valider le fonctionnement.</p>
+<p><strong>A. Préparation et sécurité</strong></p>
+<ol type="1">
+<li><p>Rédigez la procédure de consignation de la platine (énergie
+électrique 24 Vcc et énergie pneumatique 6 bar).</p></li>
+<li><p>Listez les EPI et les risques (air comprimé, projection,
+électrique TBTS).</p></li>
+<li><p>Vérifiez la conformité du matériel reçu par rapport au bon de
+commande.</p></li>
+</ol>
+<p><strong>B. Câblage</strong> (d'après le dossier platine fourni par
+l'enseignant : folio 1 implantation, folio 2 schéma électrique, folio 3
+schéma pneumatique, folio 4 tableau de raccordement)</p>
+<ol start="4" type="1">
+<li><p>Réalisez le câblage pneumatique : vanne d'isolement 0V1,
+électrodistributeur 8YV1 sur son embase, venturi 8C, filtre de vide 8Z1,
+vacuostat 8SP2, pointeau 0Z1, ventouse 8C1 (tubes T1 à T6).</p></li>
+<li><p>Réalisez le câblage électrique : disjoncteur Q1, alimentation 24
+Vcc G1, fusible F1, bornier X2, bouton S1 « Aspiration »,
+électrodistributeur 8YV1, vacuostat 8SP2, relais KA1, voyants H1 (vert)
+et H6 (orange). Cochez chaque liaison du folio 4 au fur et à
+mesure.</p></li>
+<li><p>Repérez chaque fil avec les numéros de la machine (1, 0, 118,
+123, 236, 240).</p></li>
+<li><p>Faites contrôler votre câblage par l'enseignant avant toute mise
+sous énergie.</p></li>
+</ol>
+<p><strong>C. Mise en service et essais</strong></p>
+<ol start="8" type="1">
+<li><p>Réglez les seuils du vacuostat (valeurs définies au travail
+2).</p></li>
+<li><p>Réalisez les essais et complétez le tableau :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 40%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Vide affiché (kPa)</th>
+<th>Voyant vert</th>
+<th>Voyant orange</th>
+<th>Conforme ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Aspiration sans capsule</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Aspiration avec capsule, ventouse neuve</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>Fuite simulée (pointeau entrouvert)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>Fuite importante (ventouse usagée)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>Filtre de vide partiellement obstrué</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>Arrêt de l'aspiration</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="10" type="1">
+<li><p>Concluez : l'amélioration répond-elle aux fonctions FC1 à FC5 du
+cahier des charges ?</p></li>
+<li><p>Rédigez une fiche de maintenance conditionnelle : que doit faire
+l'opérateur quand le voyant orange s'allume ? À quelle fréquence
+nettoyer le filtre ?</p></li>
+</ol>
+<h2 id="restitution-et-compétences-évaluées-4-h">Restitution et
+compétences évaluées (4 h)</h2>
+<p>Vous présentez votre projet à l'oral (10 min + 5 min de questions) et
+remettez votre dossier complété.</p>
+<p><strong>Contenu attendu du dossier :</strong> tableau et diagramme de
+Pareto, analyse des causes, folios modifiés, justification des choix,
+étude financière, bon de commande, compte rendu d'essais, tableau de
+raccordement coché, fiche de maintenance conditionnelle.</p>
+<table>
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence du référentiel MSPC</th>
+<th>Ce qui est observé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1.2 Identifier et caractériser la chaîne d'énergie</td>
+<td>Circuit pneumatique analysé et modifié (folio 14)</td>
+</tr>
+<tr class="even">
+<td>C1.3 Identifier et caractériser la chaîne d'information</td>
+<td>Entrées/sorties API identifiées, folios 07 et 09 modifiés</td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer son intervention de maintenance</td>
+<td>Choix des composants, étude financière, bon de commande</td>
+</tr>
+<tr class="even">
+<td>C1.7 Identifier et maîtriser les risques</td>
+<td>Consignation de la platine, EPI, contrôle avant mise sous
+énergie</td>
+</tr>
+<tr class="odd">
+<td>C2.3 Participer à la maintenance préventive conditionnelle</td>
+<td>Seuils réglés, fiche de suivi de la pré-alarme</td>
+</tr>
+<tr class="even">
+<td>C3.3 Communiquer, rendre compte</td>
+<td>Dossier soigné, présentation orale claire</td>
+</tr>
+<tr class="odd">
+<td>C4.1 Participer à des travaux de maintenance améliorative</td>
+<td>Pareto juste, solution conforme, essais concluants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning indicatif</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lecture du dossier, analyse de Pareto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Étude et modification des schémas</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Étude financière et bon de commande</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Préparation, consignation, câblage de la platine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Mise en service, essais, fiche de maintenance</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Finalisation du dossier et présentation orale</td>
+</tr>
+</tbody>
+</table>

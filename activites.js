@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP", "TMI"],
 
   // Date affichée en bas de la page.
-  miseAJour: "07/12/2026",
+  miseAJour: "09/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -51,6 +51,15 @@ const CATEGORIES = [
 // ---------------------------------------------------------------------
 
 const ACTIVITES = [
+
+  {
+    titre: "Documents des projets d'amélioration — Titre pro TMI",
+    categorie: "methodes",
+    fichier: "methodes/documents_projets_TMI/index.html",
+    description: "Les 9 sujets Ravoux, Ecolpap et Meca System : dossier élève, corrigé, dossier enseignant et technique à lire en ligne ou en PDF, schémas modifiés, platines déportées et documents d'origine des machines.",
+    classes: ["TMI"],
+    nouveau: true,
+  },
 
   {
     titre: "Carnet de projet d'amélioration — Titre pro TMI",

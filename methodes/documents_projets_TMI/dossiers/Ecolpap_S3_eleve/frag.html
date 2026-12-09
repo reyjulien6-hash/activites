@@ -1,0 +1,1122 @@
+<h1
+id="dossier-élève-pression-stabilisée-au-poste-de-soudage-ecolpap-m340">Dossier
+élève – Pression stabilisée au poste de soudage (Ecolpap M340)</h1>
+<p>Nov 9, 2026 · @REY</p>
+<h2 id="présentation-du-projet">Présentation du projet</h2>
+<p>Vous allez supprimer les soudures ratées et les alarmes de vérins du
+poste de soudage de l'Ecolpap en leur donnant une alimentation en air
+régulée et tamponnée : clapet anti-retour, réservoir et régulateur de
+pression.</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rubrique</th>
+<th>Information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diplôme</td>
+<td>Bac Pro MSPC – Unité U33, Bloc 4 « Amélioration continue »</td>
+</tr>
+<tr class="even">
+<td>Système support</td>
+<td>Machine à briquettes de papier Ecolpap, version M340 (BEMA)</td>
+</tr>
+<tr class="odd">
+<td>Type d'intervention</td>
+<td>Maintenance améliorative (A4T1) : fiabiliser sans changer la
+fonction</td>
+</tr>
+<tr class="even">
+<td>Durée</td>
+<td>24 h (6 séances de 4 h)</td>
+</tr>
+<tr class="odd">
+<td>Organisation</td>
+<td>Binôme</td>
+</tr>
+<tr class="even">
+<td>Réalisation</td>
+<td>Schéma modifié sur la page pneumatique d'origine ; montage, réglages
+et essais sur platine électro-pneumatique déportée uniquement</td>
+</tr>
+</tbody>
+</table>
+<p>Nom(s) des élèves :
+.................................................. Classe : ..........
+Date de début : ..........</p>
+<p><strong>Consigne de sécurité :</strong> aucune intervention n'est
+réalisée sur la machine. Toute la partie pratique se fait sur la platine
+déportée, montée hors pression et hors tension. La platine est alimentée
+en air par une vanne d'arrêt cadenassable VS et en 24 V cc : la mise en
+air et la mise sous tension sont faites par l'enseignant ou par un élève
+autorisé, après contrôle des raccordements.</p>
+<h2 id="contexte-et-situation-professionnelle">Contexte et situation
+professionnelle</h2>
+<p>Vous êtes technicien de maintenance dans une entreprise qui détruit
+les archives papier confidentielles de ses clients. L'Ecolpap
+déchiquette les feuilles A4, compacte les bandelettes en briquettes,
+puis les enrobe deux à deux dans un film thermo-rétractable avant
+incinération.</p>
+<p>Au poste de soudage, le vérin presseur <strong>6C</strong> maintient
+le film autour des deux briquettes, puis le vérin de soudeuse
+<strong>5C</strong> (Ø 25 mm, course 160 mm, distributeur 5D1, bobines
+Y51 / Y50) descend la barre chauffante et soude le film. Ses détecteurs
+5B0 (rentré) et 5B1 (sorti) informent l'automate. Le lot passe ensuite
+dans le four de rétraction.</p>
+<p>Tous les vérins pneumatiques de la machine sont alimentés par le même
+réseau, réglé à 6,5 bar. Quand le gros vérin du tiroir
+<strong>3C</strong> (Ø 63 mm) sort ou que le soufflage fonctionne, la
+pression chute au poste de soudage. La barre appuie alors trop
+faiblement (lot ouvert à la sortie du four) ou les vérins 5C et 6C
+n'atteignent pas leur position dans le temps prévu : l'automate affiche
+<strong>« Vérin soudeuse »</strong> ou <strong>« Vérin presseur
+»</strong> et la machine s'arrête.</p>
+<p>Le responsable maintenance vous confie trois missions :</p>
+<ol type="1">
+<li><p>Analyser l'historique des pannes des 12 derniers mois (méthode de
+Pareto).</p></li>
+<li><p>Proposer une amélioration technique et la reporter sur le schéma
+pneumatique d'origine.</p></li>
+<li><p>Chiffrer l'amélioration, rédiger la commande, puis valider la
+solution sur une platine électro-pneumatique.</p></li>
+</ol>
+<p><strong>Documents ressources :</strong> dossier technique Ecolpap
+M340 (choix technologiques p. 1.3, conduite du système p. 2.2.5, modes
+de marche et défauts p. 2.2.12 et 2.2.13, réglages p. 2.3.0,
+dysfonctionnements p. 4.2), schéma pneumatique page 3.3.3, schéma
+électrique (folio des entrées TOR automate), documentations
+constructeurs fournies par l'enseignant (régulateurs, réservoirs,
+clapets anti-retour).</p>
+<h2 id="historique-des-pannes-novembre-2025-à-octobre-2026">Historique
+des pannes (novembre 2025 à octobre 2026)</h2>
+<p>La GMAO a enregistré 30 interventions correctives sur la machine en
+12 mois (arrêt en juillet et août). Les durées correspondent au temps
+d'arrêt de production. Un même message peut avoir des causes différentes
+: lisez la colonne « Cause constatée ».</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 16%" />
+<col style="width: 28%" />
+<col style="width: 16%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N°</th>
+<th>Date</th>
+<th>Message IHM ou symptôme</th>
+<th>Cause constatée</th>
+<th>Action réalisée</th>
+<th>Arrêt (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>04/11/2025</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète : pression d'appui trop faible (réseau à 4,6
+bar)</td>
+<td>Tri, reprise des lots</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12/11/2025</td>
+<td>Vérin soudeuse</td>
+<td>5B1 non atteint dans le temps : pression chutée pendant la sortie du
+tiroir</td>
+<td>Réarmement, relance</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>19/11/2025</td>
+<td>Bourrage déchiqueteuse</td>
+<td>Agrafe</td>
+<td>Nettoyage des molettes</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>26/11/2025</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète : manomètre du FRL à 4,8 bar pendant le
+cycle</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>03/12/2025</td>
+<td>Vérin presseur</td>
+<td>6B1 non atteint : chute de pression pendant la sortie du tiroir</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>10/12/2025</td>
+<td>Film mal soudé</td>
+<td>Fil de chauffe coupé</td>
+<td>Remplacement du fil</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>17/12/2025</td>
+<td>Vérin soudeuse</td>
+<td>Pression réseau basse pendant le soufflage</td>
+<td>Réarmement, relance</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>07/01/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète : soudage pendant le soufflage du cycle
+suivant</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>14/01/2026</td>
+<td>Briquette bloquée chaîne</td>
+<td>Lot collé à la soudeuse : téflon usé</td>
+<td>Remplacement du téflon</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>21/01/2026</td>
+<td>Vérin presseur</td>
+<td>Chute de pression au moment de la sortie du tiroir</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>28/01/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète, réseau d'atelier chargé</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>04/02/2026</td>
+<td>Arrêt d'urgence (présence d'air)</td>
+<td>Coupure totale du réseau d'air</td>
+<td>Attente du retour d'air, réarmement</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>11/02/2026</td>
+<td>Vérin soudeuse</td>
+<td>5B1 non atteint (pression 4,5 bar mesurée)</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>25/02/2026</td>
+<td>Temp four basse</td>
+<td>Thermocouple sorti de son support</td>
+<td>Remise en place</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>04/03/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète : soudage pendant la sortie du tiroir</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>11/03/2026</td>
+<td>Vérin presseur</td>
+<td>6B1 non atteint : pression chutée pendant le soufflage</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>18/03/2026</td>
+<td>Vérin hydraulique</td>
+<td>Pressostat 7SP déréglé</td>
+<td>Réglage</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>25/03/2026</td>
+<td>Vérin soudeuse</td>
+<td>Chute de pression pendant le soufflage</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>01/04/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>08/04/2026</td>
+<td>Alarme défaut tapis</td>
+<td>Tension du tapis</td>
+<td>Retension</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>06/05/2026</td>
+<td>Vérin presseur</td>
+<td>Pression basse pendant la sortie du tiroir</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>13/05/2026</td>
+<td>Bourrage déchiqueteuse</td>
+<td>Feuilles trop épaisses</td>
+<td>Débourrage</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>20/05/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète : soudage pendant la sortie du tiroir</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>27/05/2026</td>
+<td>Vérin soudeuse</td>
+<td>5B1 non atteint (réseau à 4,4 bar)</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>03/06/2026</td>
+<td>Défaut chargeur</td>
+<td>Feuilles collées</td>
+<td>Dégagement</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>10/06/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète (pression d'appui faible)</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>16/09/2026</td>
+<td>Lot ouvert à la sortie du four</td>
+<td>Soudure incomplète : soudage pendant le soufflage</td>
+<td>Tri, reprise</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>23/09/2026</td>
+<td>Vérin presseur</td>
+<td>6B1 non atteint : chute de pression pendant la sortie du tiroir</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>30/09/2026</td>
+<td>Voyant « Sous tension » éteint</td>
+<td>Lampe hors service</td>
+<td>Remplacement</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>07/10/2026</td>
+<td>Vérin soudeuse</td>
+<td>Chute de pression pendant le soufflage</td>
+<td>Réarmement</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travail-demandé-1-analyse-de-pareto-4-h">Travail demandé 1 :
+analyse de Pareto (4 h)</h2>
+<p><strong>Objectif :</strong> identifier les défaillances qui
+pénalisent le plus la production, puis leur cause commune.</p>
+<ol type="1">
+<li><p>Regroupez les 30 interventions par type de défaillance. Attention
+: regroupez selon la cause constatée (« Film mal soudé » et « Lot ouvert
+» n'ont pas la même origine). Pour chaque type, calculez le nombre
+d'occurrences et le temps d'arrêt total.</p></li>
+<li><p>Classez les types par temps d'arrêt décroissant, puis calculez le
+pourcentage et le pourcentage cumulé.</p></li>
+<li><p>Tracez le diagramme de Pareto (histogramme des temps d'arrêt et
+courbe des pourcentages cumulés) sur papier ou sur tableur.</p></li>
+<li><p>Identifiez les classes A, B et C (A jusqu'à environ 80 %, B
+jusqu'à environ 95 %, C au-delà).</p></li>
+<li><p>Pour les défaillances de classe A, faites un second regroupement
+selon le moment où la pression a chuté (pendant la sortie du tiroir,
+pendant le soufflage, pression réseau basse relevée, non précisé) et
+concluez sur la cause commune.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 12%" />
+<col style="width: 23%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type de défaillance</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>%</th>
+<th>% cumulé</th>
+<th>Classe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td></td>
+<td></td>
+<td>100 %</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation (défaillances de classe A)</th>
+<th>Nombre</th>
+<th>Arrêt total (min)</th>
+<th>Lien avec l'alimentation en air du poste de soudage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question de synthèse :</strong> expliquez pourquoi la
+pression chute au poste de soudage quand le vérin du tiroir 3C sort ou
+que le soufflage fonctionne, et pourquoi cette chute provoque à la fois
+des soudures incomplètes et des alarmes de vérins. Que faut-il ajouter
+au circuit pour que la soudeuse et le presseur disposent toujours d'une
+pression stable ?</p>
+<h2 id="cahier-des-charges-de-lamélioration">Cahier des charges de
+l'amélioration</h2>
+<p>L'amélioration doit garantir une pression stable aux vérins 5C et 6C
+sans modifier la fonction « souder le film autour du lot » ni le
+programme.</p>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 18%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction attendue</th>
+<th>Critère</th>
+<th>Niveau exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FC1 Alimenter la soudeuse et le presseur à pression constante</td>
+<td>Pression au poste de soudage</td>
+<td>5,0 bar ± 0,2 bar, même quand le réseau descend à 4 bar pendant 2
+s</td>
+</tr>
+<tr class="even">
+<td>FC2 Isoler le poste de soudage des autres consommateurs</td>
+<td>Retour d'air</td>
+<td>Aucun retour d'air du poste de soudage vers le réseau</td>
+</tr>
+<tr class="odd">
+<td>FC3 Stocker une réserve d'air</td>
+<td>Volume utile</td>
+<td>Au moins une sortie de 5C et une de 6C sans apport du réseau</td>
+</tr>
+<tr class="even">
+<td>FC4 Visualiser la pression</td>
+<td>Affichage local</td>
+<td>Manomètre en aval du régulateur</td>
+</tr>
+<tr class="odd">
+<td>FC5 Respecter la machine</td>
+<td>Fonction d'origine</td>
+<td>Programme API, distributeurs et vérins inchangés ; le tiroir 3C
+reste sur le réseau</td>
+</tr>
+<tr class="even">
+<td>FC6 S'adapter au circuit</td>
+<td>Raccordement</td>
+<td>Orifices G1/8 ou G1/4, tube Ø 6 ou Ø 8 comme l'existant</td>
+</tr>
+<tr class="odd">
+<td>FC7 Permettre la consignation</td>
+<td>Purge</td>
+<td>Le réservoir doit pouvoir être vidé avant toute intervention</td>
+</tr>
+<tr class="even">
+<td>FC8 Résister à l'environnement</td>
+<td>Condensats, poussière</td>
+<td>Purge des condensats accessible</td>
+</tr>
+<tr class="odd">
+<td>FC9 Limiter le coût</td>
+<td>Matériel ajouté sur la machine</td>
+<td>Inférieur à 250 € HT</td>
+</tr>
+<tr class="even">
+<td>FC10 Limiter l'arrêt de production</td>
+<td>Durée d'installation</td>
+<td>Inférieure à 2 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contraintes de réalisation :</strong></p>
+<ul>
+<li><p>les modifications sont tracées en rouge sur une copie de la page
+pneumatique 3.3.3 d'origine, avec les repères de la machine (5C, 5D1,
+6C, 6D1, ligne d'alimentation 12) ; rouge barré pour ce qui est supprimé
+;</p></li>
+<li><p>le montage, les réglages et les essais sont réalisés uniquement
+sur la platine électro-pneumatique déportée ;</p></li>
+<li><p>les nouveaux composants sont repérés selon la norme de la machine
+(5V1, 5RS, 5R, 5G) ;</p></li>
+<li><p>le réglage définitif (5,0 bar) et la procédure de purge sont
+notés dans la fiche de consignes pour la mise en service sur la
+machine.</p></li>
+</ul>
+<h2 id="travail-demandé-2-étude-des-schémas-4-h">Travail demandé 2 :
+étude des schémas (4 h)</h2>
+<p><strong>Objectif :</strong> analyser l'alimentation en air du poste
+de soudage, dimensionner et choisir les composants, puis reporter la
+solution sur le schéma pneumatique d'origine.</p>
+<p><strong>A. Analyse de l'existant</strong></p>
+<ol type="1">
+<li><p>Sur la page pneumatique 3.3.3, repérez le vérin de soudeuse 5C,
+le vérin presseur 6C, leurs distributeurs, leurs détecteurs de position
+et la ligne d'alimentation 12. Indiquez le type de chaque distributeur
+(nombre d'orifices, de positions, commande).</p></li>
+<li><p>Repérez le vérin du tiroir 3C et le circuit de soufflage. Montrez
+qu'ils sont alimentés par la même conduite que le poste de
+soudage.</p></li>
+<li><p>Calculez le volume d'air (en litres) consommé par une sortie du
+vérin 3C (Ø 63) et par une sortie du vérin 5C (Ø 25, course 160 mm).
+Relevez la course de 3C sur la page 3.3.3. Comparez et expliquez
+pourquoi la sortie de 3C fait chuter la pression.</p></li>
+<li><p>Calculez l'effort de poussée de 5C à 6,5 bar et à 4,5 bar (F = p
+× S). Expliquez la conséquence sur la soudure.</p></li>
+<li><p>Complétez la chaîne d'énergie de la fonction « appliquer la barre
+chauffante sur le film » :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>Repère</th>
+<th>Fonction</th>
+<th>Énergie d'entrée</th>
+<th>Énergie ou information de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Réseau d'air et FRL de la machine</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Distributeur de la soudeuse</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Vérin de soudeuse</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Détecteur « soudeuse sortie »</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Message IHM si la position n'est pas atteinte</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. Choix et dimensionnement des composants</strong></p>
+<ol start="6" type="1">
+<li><p>Expliquez le rôle de chacun des trois composants à ajouter :
+clapet anti-retour, réservoir tampon, régulateur de pression avec
+manomètre. Pourquoi le clapet doit-il être placé avant le réservoir
+?</p></li>
+<li><p>Dimensionnez le réservoir : le réseau est à 6,5 bar et le
+régulateur est réglé à 5,0 bar. Calculez le volume d'air (en litres
+normaux) que fournit un réservoir de V litres quand sa pression descend
+de 6,5 à 5,0 bar, puis le volume nécessaire pour une sortie de 5C et une
+sortie de 6C. Choisissez la capacité normalisée.</p></li>
+</ol>
+<p>V_{fourni}\ (NL) = V \times (p_{1\,abs} - p_{2\,abs}) \qquad
+V_{vérin}\ (NL) = S \times course \times p_{abs}</p>
+<ol start="8" type="1">
+<li><p>À partir des documentations constructeurs fournies, choisissez le
+clapet, le réservoir et le régulateur (plage de réglage, orifices,
+manomètre, débit). Justifiez vos choix.</p></li>
+</ol>
+<p><strong>C. Modification du schéma (en couleur, sur une copie de la
+page 3.3.3)</strong></p>
+<ol start="9" type="1">
+<li><p>Coupez la liaison entre la ligne 12 et l'alimentation des
+distributeurs du poste de soudage.</p></li>
+<li><p>Dessinez la nouvelle branche : clapet anti-retour 5V1, réservoir
+5RS avec purge, régulateur 5R et manomètre 5G, puis l'alimentation des
+distributeurs de 5C et 6C. Notez le réglage.</p></li>
+<li><p>Vérifiez que le tiroir 3C et les autres consommateurs restent
+alimentés directement par le réseau.</p></li>
+<li><p>Mettez à jour le cartouche (indice, date, nature de la
+modification).</p></li>
+</ol>
+<h2 id="travail-demandé-3-étude-financière-et-commande-4-h">Travail
+demandé 3 : étude financière et commande (4 h)</h2>
+<p><strong>Objectif :</strong> montrer que l'amélioration est rentable,
+puis rédiger la commande du matériel.</p>
+<p><strong>Données de l'entreprise</strong></p>
+<table>
+<colgroup>
+<col style="width: 81%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Donnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perte de production pendant un arrêt</td>
+<td>120 €/h</td>
+</tr>
+<tr class="even">
+<td>Coût horaire d'un technicien (présent pendant tout l'arrêt)</td>
+<td>45 €/h</td>
+</tr>
+<tr class="odd">
+<td>Film et briquettes perdus par lot ouvert</td>
+<td>4 €</td>
+</tr>
+<tr class="even">
+<td>Durée d'installation estimée sur la machine</td>
+<td>2 h</td>
+</tr>
+<tr class="odd">
+<td>Gain attendu (réduction des pannes de classe A)</td>
+<td>80 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. Coût actuel des défaillances de classe A</strong></p>
+<ol type="1">
+<li><p>À partir de votre Pareto, calculez le temps d'arrêt annuel dû aux
+défaillances de classe A (en heures).</p></li>
+<li><p>Calculez le coût annuel des arrêts (perte de production +
+main-d'œuvre).</p></li>
+<li><p>Calculez le coût annuel des lots perdus.</p></li>
+<li><p>Déduisez-en le coût annuel total des défaillances de classe
+A.</p></li>
+</ol>
+<p><strong>B. Coût de l'amélioration</strong></p>
+<ol start="5" type="1">
+<li><p>Relevez les prix des composants choisis sur le site RS Components
+(fr.rs-online.com) : référence fabricant, code RS, prix HT, pour le
+clapet, le réservoir et le régulateur. Ajoutez 20 € pour les raccords et
+le tube.</p></li>
+<li><p>Calculez le coût total de l'amélioration (matériel + main-d'œuvre
+d'installation).</p></li>
+</ol>
+<p><strong>C. Rentabilité</strong></p>
+<ol start="7" type="1">
+<li><p>Calculez le gain annuel attendu.</p></li>
+<li><p>Calculez le temps de retour sur investissement (en mois)
+:</p></li>
+</ol>
+<p>TRI\ (mois) = \frac{\text{coût de l'amélioration}}{\text{gain
+annuel}} \times 12</p>
+<ol start="9" type="1">
+<li><p>Rédigez une conclusion de 3 à 5 lignes destinée au responsable
+maintenance.</p></li>
+</ol>
+<p><strong>D. Bon de commande</strong></p>
+<ol start="10" type="1">
+<li><p>Complétez le bon de commande ci-dessous pour les composants à
+installer sur la machine.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repère</th>
+<th>Désignation</th>
+<th>Référence fournisseur</th>
+<th>Fournisseur</th>
+<th>Qté</th>
+<th>Prix unitaire HT</th>
+<th>Total HT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total HT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>TVA 20 %</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total TTC</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Demandeur : ................... Date : .......... Visa responsable :
+...........</p>
+<h2 id="travail-demandé-4-réalisation-sur-platine-et-essais-8-h">Travail
+demandé 4 : réalisation sur platine et essais (8 h)</h2>
+<p><strong>Objectif :</strong> monter la nouvelle alimentation sur la
+platine électro-pneumatique déportée, la régler et vérifier que le vérin
+de soudeuse garde sa pression quand le réseau chute.</p>
+<p><strong>A. Préparation et sécurité</strong></p>
+<ol type="1">
+<li><p>Rédigez la procédure de consignation de la platine : électrique
+(24 V cc) et pneumatique (vanne VS cadenassée, mise à l'échappement).
+Attention : le clapet 5V1 garde de l'air sous pression dans le réservoir
+5RS quand VS est fermée. Précisez comment le vider.</p></li>
+<li><p>Listez les risques (air comprimé, énergie résiduelle dans 5RS,
+mouvement du vérin 5C, projection au débranchement d'un tube,
+électrique) et les EPI adaptés.</p></li>
+<li><p>Vérifiez la conformité du matériel reçu par rapport au bon de
+commande.</p></li>
+</ol>
+<p><strong>B. Montage et raccordement</strong> (d'après le dossier
+platine fourni par l'enseignant : folio 1 implantation, folio 2 schémas
+pneumatique et électrique, folio 3 tableaux de raccordement et
+réglages)</p>
+<ol start="4" type="1">
+<li><p>Montez hors pression : vanne VS, FRL avec manomètre M0, vanne
+perturbatrice VP (elle simule la consommation du tiroir et du
+soufflage), clapet 5V1, réservoir 5RS, régulateur 5R avec manomètre 5G,
+distributeur 5D1, réducteurs de débit, vérin 5C avec détecteurs 5B0 et
+5B1. Cochez chaque liaison pneumatique du folio 3.</p></li>
+<li><p>Câblez hors tension : boutons S1 « sortir 5C » (Y51) et S2 «
+rentrer 5C » (Y50), voyants H1 (5B0) et H2 (5B1). Cochez chaque liaison
+électrique du folio 3.</p></li>
+<li><p>Faites contrôler votre montage par l'enseignant avant toute mise
+en air ou sous tension.</p></li>
+</ol>
+<p><strong>C. Réglages et essais</strong></p>
+<ol start="7" type="1">
+<li><p>Réglez le FRL à 6,5 bar (M0), puis 5R à 5,0 bar (5G). Réglez les
+réducteurs de débit pour une sortie et une rentrée d'environ 1
+s.</p></li>
+<li><p>Réalisez les essais et complétez le tableau :</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 32%" />
+<col style="width: 42%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Essai</th>
+<th>Condition</th>
+<th>Résultat attendu / mesuré</th>
+<th>Conforme ?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>Mise en air et sous tension, 5C rentré</td>
+<td>M0 : … bar ; 5G : … bar ; H1 :</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>Appui sur S1 puis sur S2</td>
+<td>Temps de sortie et de rentrée ; H2 puis H1 :</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>VP ouverte brièvement pendant la sortie de 5C</td>
+<td>Pression mini lue sur M0 ; pression mini lue sur 5G ; temps de
+sortie :</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>20 cycles avec ouverture de VP à chaque sortie</td>
+<td>Nombre de sorties complètes (H2) en moins de 2 s sur 20 :</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>VS fermée (réseau coupé), cycles de 5C</td>
+<td>Nombre de sorties complètes avec 5G ≥ 4,5 bar :</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>VS fermée et mise à l'échappement</td>
+<td>Pression restante lue sur 5G :</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>Purge de 5RS</td>
+<td>5G à 0 bar ? Présence d'eau ?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="9" type="1">
+<li><p>Concluez : l'amélioration répond-elle aux fonctions FC1 à FC8 du
+cahier des charges ?</p></li>
+<li><p>Rédigez une fiche de consignes pour l'opérateur et le technicien
+: pression à lire sur 5G, conduite à tenir en cas d'alarme « Vérin
+soudeuse » ou « Vérin presseur », purge hebdomadaire des condensats,
+procédure de consignation modifiée (vidange de 5RS).</p></li>
+</ol>
+<h2 id="restitution-et-compétences-évaluées-4-h">Restitution et
+compétences évaluées (4 h)</h2>
+<p>Vous présentez votre projet à l'oral (10 min + 5 min de questions) et
+remettez votre dossier complété.</p>
+<p><strong>Contenu attendu du dossier :</strong> tableau et diagramme de
+Pareto, analyse des situations, calculs de consommation et d'effort,
+dimensionnement du réservoir, page 3.3.3 modifiée, justification des
+choix, étude financière, bon de commande, procédure de consignation,
+tableaux de raccordement cochés, compte rendu d'essais, fiche de
+consignes.</p>
+<table>
+<colgroup>
+<col style="width: 47%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Compétence du référentiel MSPC</th>
+<th>Ce qui est observé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1.2 Identifier et caractériser la chaîne d'énergie</td>
+<td>Réseau, FRL, distributeurs et vérins identifiés ; consommations et
+efforts calculés ; réservoir dimensionné</td>
+</tr>
+<tr class="even">
+<td>C1.3 Identifier et caractériser la chaîne d'information</td>
+<td>Détecteurs 5B0 / 5B1, alarmes « Vérin soudeuse » et « Vérin presseur
+» expliquées</td>
+</tr>
+<tr class="odd">
+<td>C1.4 Préparer son intervention de maintenance</td>
+<td>Choix des composants, page 3.3.3 modifiée, étude financière, bon de
+commande</td>
+</tr>
+<tr class="even">
+<td>C1.7 Identifier et maîtriser les risques</td>
+<td>Consignation pneumatique avec vidange de 5RS, EPI, contrôle avant
+mise en air</td>
+</tr>
+<tr class="odd">
+<td>C3.3 Communiquer, rendre compte</td>
+<td>Dossier soigné, présentation orale claire</td>
+</tr>
+<tr class="even">
+<td>C4.1 Participer à des travaux de maintenance améliorative</td>
+<td>Pareto juste, solution conforme, essais concluants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planning indicatif</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Séance</th>
+<th>Activité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lecture du dossier, analyse de Pareto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Étude du circuit, calculs, modification de la page 3.3.3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Étude financière et bon de commande</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Préparation, consignation, montage de la platine</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Réglages, essais, fiche de consignes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Finalisation du dossier et présentation orale</td>
+</tr>
+</tbody>
+</table>
