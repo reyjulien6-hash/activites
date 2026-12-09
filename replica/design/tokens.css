@@ -5,7 +5,7 @@
   --text:#ffffff; --text-muted:#b3b3b3; --text-subtle:#8c8c8c;
   --btn-primary-bg:#ffffff; --btn-primary-text:#141414;
   --btn-secondary-bg:rgba(109,109,110,.7); --btn-secondary-bg-hover:rgba(109,109,110,.45);
-  --accent:#e7a33e; --on-accent:#141414;
+  --accent:#e50914; --on-accent:#ffffff;
   --danger:#f26b6b; --success:#46d369;
 
   --font-sans:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;
