@@ -41,7 +41,7 @@ const CATEGORIES = [
 //  {
 //    titre: "Nom de l'activité",
 //    categorie: "pneumatique",                      // un id de la liste CATEGORIES
-//    fichier: "../pneumatique/mon-activite.html",      // chemin du fichier
+//    fichier: "https://reyjulien6-hash.github.io/activites/pneumatique/mon-activite.html",      // chemin du fichier
 //    description: "Une phrase pour dire ce qu'on y fait.",
 //    classes: ["1MSPC1", "1MSPC3"],                 // [] = toutes les classes
 //    id: "Mon-Activite",                            // facultatif : identifiant interne de l'activité (activite: dans Eleve.init)
@@ -51,7 +51,7 @@ const CATEGORIES = [
 //
 //  Activité avec des images ou d'autres fichiers à côté : mettre tout son
 //  dossier dans la catégorie, et indiquer la page principale, par exemple
-//    fichier: "../pneumatique/verins/index.html",
+//    fichier: "https://reyjulien6-hash.github.io/activites/pneumatique/verins/index.html",
 // ---------------------------------------------------------------------
 
 const ACTIVITES = [
@@ -59,7 +59,7 @@ const ACTIVITES = [
   {
     titre: "Documents des projets d'amélioration — Titre pro TMI",
     categorie: "methodes",
-    fichier: "../methodes/documents_projets_TMI/index.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/methodes/documents_projets_TMI/index.html",
     description: "Les 9 sujets Ravoux, Ecolpap et Meca System : dossier élève, corrigé, dossier enseignant et technique à lire en ligne ou en PDF, schémas modifiés, platines déportées et documents d'origine des machines.",
     classes: ["TMI"],
     nouveau: true,
@@ -68,7 +68,7 @@ const ACTIVITES = [
   {
     titre: "Carnet de projet d'amélioration — Titre pro TMI",
     categorie: "methodes",
-    fichier: "../methodes/Carnet_Projet_TMI.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/methodes/Carnet_Projet_TMI.html",
     id: "Carnet-Projet-TMI",                          // identifiant interne (suivi dans « Mon espace »)
     description: "En binôme : analyse de Pareto sur l'historique du sujet, étude de l'existant, solution et schémas modifiés, bon de commande, étude financière. Données propres à chaque binôme, fiche rendue dans le Drive (CP 9 et CP 10).",
     classes: ["TMI"],
@@ -78,7 +78,7 @@ const ACTIVITES = [
   {
     titre: "Atelier Pareto — Titre pro TMI",
     categorie: "methodes",
-    fichier: "../methodes/Atelier_Pareto_TMI.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/methodes/Atelier_Pareto_TMI.html",
     id: "Pareto-TMI",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Deux séances pour apprendre l'analyse de Pareto avant le projet d'amélioration : regrouper un historique GMAO, tableau et diagramme, classes A B C, second niveau, coût des arrêts. Évaluation finale sur 20 (CP 9), fiche rendue dans le Drive.",
     classes: ["TMI"],
@@ -88,7 +88,7 @@ const ACTIVITES = [
   {
     titre: "Simulateur Langlois — Câblage 2nde",
     categorie: "electrotechnique",
-    fichier: "../electrotechnique/simulateur-2nde-exercices.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/electrotechnique/simulateur-2nde-exercices.html",
     id: "SIMU-2NDE",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Trois modes : parcours guidé (fiches ressources, indices, câblage à partir du schéma, mesures guidées), banque de 15 câblages notés du voyant au moteur, simulateur libre avec montages enregistrés. Fiches rendues dans le Drive.",
     classes: ["2MSPC3", "2MSPCAP"],
@@ -98,7 +98,7 @@ const ACTIVITES = [
   {
     titre: "Atelier pneumatique — TP101",
     categorie: "pneumatique",
-    fichier: "../pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
     id: "TP101",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Atelier pneumatique interactif, avec le schéma.",
     classes: [],
@@ -108,7 +108,7 @@ const ACTIVITES = [
   {
     titre: "Platine 100 × 100 — Séance 2 : taraudage, lamage, sciage, limage",
     categorie: "mecanique",
-    fichier: "../mecanique/Fab_Platine_S2.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/mecanique/Fab_Platine_S2.html",
     id: "Fab-Platine-S2",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Contrôle de sa pièce sur photo, mesures au pied à coulisse, préparation avec fiches ressources, puis taraudage M8, lamage et chanfreins guidés par animations. 4 h, évaluation formative.",
     classes: ["2MSPC3", "2MSPCAP"],
@@ -128,7 +128,7 @@ const ACTIVITES = [
   {
     titre: "Démontage / remontage du moteur asynchrone",
     categorie: "mecanique",
-    fichier: "../mecanique/Dem_Rem_Moteur.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/mecanique/Dem_Rem_Moteur.html",
     id: "Dem_Rem_Moteur",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Simulateur 3D du moteur ABB, puis fiche de démontage-remontage en binôme ou trinôme, avec photos, rendue dans le Drive.",
     classes: [],
@@ -148,7 +148,7 @@ const ACTIVITES = [
   {
     titre: "Gammes et filogrammes de démontage / remontage",
     categorie: "mecanique",
-    fichier: "../mecanique/Gammes_Filogrammes.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/mecanique/Gammes_Filogrammes.html",
     id: "Gammes",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Cours en 6 chapitres, évaluation sur 20 et exercices de niveau 1 (palier UCP, accouplement, courroie) avec démontage en 3D interactive. Fiche rendue dans le Drive.",
     classes: [],
@@ -158,7 +158,7 @@ const ACTIVITES = [
   {
     titre: "TP Logique combinatoire — Niveau 0",
     categorie: "automatismes",
-    fichier: "../automatismes/TP_Logique_Combinatoire_Niveau0.html",
+    fichier: "https://reyjulien6-hash.github.io/activites/automatismes/TP_Logique_Combinatoire_Niveau0.html",
     id: "TP-Logique-Combinatoire-N0",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Contacts NO / NF, ET, OU, NON : tables de vérité, équations, schémas ladder, câblage simulé puis sur le banc, diagnostic.",
     classes: ["1MSPC1", "1MSPC3"],
