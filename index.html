@@ -118,69 +118,6 @@
   .erreur{background:#fff3f2;border:1.5px solid #f0b9b3;color:#8a2a20;border-radius:var(--radius);padding:16px 18px;margin-top:22px}
   .erreur code{background:#fde2df;padding:1px 6px;border-radius:4px}
 
-  [hidden]{display:none!important}
-  /* ---------- Compte élève ---------- */
-  .compte{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-  .compte .qui{font-size:.95rem;opacity:.95;text-align:right;line-height:1.25}
-  .compte .qui b{display:block;font-size:1.02rem}
-  .btn-blanc{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--lav-700);font:inherit;font-weight:600;
-    padding:10px 16px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none}
-  .btn-blanc:hover{background:var(--lav-100)}
-  .btn-blanc svg{width:18px;height:18px}
-  .btn-trans{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none}
-  .btn-trans:hover{background:rgba(255,255,255,.15)}
-  .entete .btn-depot{margin-left:0}
-
-  /* ---------- Mon espace ---------- */
-  .espace{margin-top:18px;background:var(--card);border-radius:var(--radius);padding:16px 18px;border:1.5px solid var(--lav-200);
-    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-  .espace h2{margin:0;font-size:1.15rem;color:var(--lav-900);flex-basis:100%}
-  .compteurs{display:flex;gap:8px;flex-wrap:wrap}
-  .compteur{font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px}
-  .espace .maj{margin-left:auto;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .lien{background:none;border:0;color:var(--lav-700);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
-
-  .etat{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:8px}
-  .etat .pt{width:9px;height:9px;border-radius:50%;flex:none}
-  .e-afaire{background:#f1f0f4;color:#5f5a6e}.e-afaire .pt{background:#a9a3b8}
-  .e-encours{background:#fff4dc;color:#8a5a00}.e-encours .pt{background:#e7a33e}
-  .e-rendue{background:#e4f5e9;color:#16632f}.e-rendue .pt{background:#2e9e52}
-  .etat .nt{margin-left:auto;font-size:1.05rem}
-  .etat .nt small{font-size:.78rem;font-weight:600}
-  .sousnotes{flex-basis:100%;display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:.8rem}
-  .sousnotes span{display:flex;justify-content:space-between;gap:8px}
-  .sousnotes.deux{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
-  .sousnotes span span:last-child{white-space:nowrap}
-
-  /* ---------- Fenêtres ---------- */
-  .ov{position:fixed;inset:0;z-index:50;background:rgba(30,20,50,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-  .boite{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:22px 22px 16px;box-shadow:0 16px 48px rgba(0,0,0,.3)}
-  .boite h2{margin:0 0 6px;color:var(--lav-900);font-size:1.3rem}
-  .boite p{margin:0 0 12px;color:var(--muted)}
-  .boite .ligne{display:flex;gap:8px}
-  .boite input{flex:1;min-width:0;font:20px ui-monospace,Consolas,monospace;letter-spacing:.12em;padding:9px 12px;border:2px solid var(--lav-500);border-radius:10px}
-  .boite input.pw{text-transform:uppercase}
-  .btn-plein{font:inherit;font-weight:700;background:var(--lav-700);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
-  .btn-plein:disabled{opacity:.6;cursor:default}
-  .msg{color:#b42318;font-weight:600;min-height:1.3em;margin:8px 0 4px;font-size:.92rem}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lav-900);color:#fff;padding:10px 18px;border-radius:999px;z-index:60;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-
-  /* ---------- Page professeur ---------- */
-  .prof{max-width:1400px;margin:0 auto;padding:18px 24px 40px}
-  .prof-tete{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
-  .prof-tete h2{margin:0;color:var(--lav-900);font-size:1.35rem;margin-right:auto}
-  .table-zone{overflow:auto;background:#fff;border-radius:var(--radius);border:1.5px solid var(--lav-200);max-height:calc(100vh - 220px)}
-  table.suivi{border-collapse:separate;border-spacing:0;font-size:.88rem;min-width:100%}
-  table.suivi th,table.suivi td{border-bottom:1px solid var(--lav-100);border-right:1px solid var(--lav-100);padding:6px 8px;text-align:center;white-space:nowrap}
-  table.suivi thead th{position:sticky;top:0;background:var(--lav-100);color:var(--lav-900);z-index:2;font-size:.8rem;max-width:150px;white-space:normal;vertical-align:bottom}
-  table.suivi tbody th{position:sticky;left:0;background:#fff;text-align:left;z-index:1;font-weight:600}
-  table.suivi thead th:first-child{left:0;z-index:3}
-  table.suivi td.r{background:#eef8f1;color:#16632f;font-weight:700}
-  table.suivi td.c{background:#fff6e3;color:#8a5a00}
-  table.suivi td.a{color:#b9b4c6}
-  table.suivi tfoot td,table.suivi tfoot th{background:var(--lav-50);font-weight:700;position:sticky;bottom:0}
-  .lien-prof{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;margin-left:10px}
-
   footer{max-width:1100px;margin:0 auto;padding:10px 24px 32px;color:var(--muted);font-size:.85rem;text-align:center}
 
   @media (max-width:820px){
@@ -200,7 +137,7 @@
   <div class="entete">
     <div class="logo" id="logo">
       <!-- Déposer un fichier logo.png à côté de cette page : il s'affichera ici. -->
-      <img src="https://reyjulien6-hash.github.io/activites/logo.png" alt="Logo du lycée"
+      <img src="logo.png" alt="Logo du lycée"
            onerror="this.remove();document.getElementById('sans-logo').style.display='block';">
       <svg id="sans-logo" class="sans-logo" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v5"/></svg>
     </div>
@@ -208,18 +145,10 @@
       <h1 id="titre">Activités</h1>
       <p id="sous-titre"></p>
     </div>
-    <div class="compte" id="compte">
-      <span class="qui" id="qui" hidden></span>
-      <button class="btn-blanc" id="btn-espace" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-        Mon espace
-      </button>
-      <a class="btn-blanc btn-depot" id="btn-depot" hidden target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        Déposer un travail
-      </a>
-      <button class="btn-blanc btn-trans" id="btn-sortir" type="button" hidden>Me déconnecter</button>
-    </div>
+    <a class="btn-depot" id="btn-depot" hidden target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      Déposer un travail
+    </a>
   </div>
 </header>
 
@@ -233,13 +162,11 @@
     </label>
   </div>
 
-  <section class="espace" id="espace" hidden aria-live="polite"></section>
   <nav class="raccourcis" id="raccourcis" aria-label="Catégories"></nav>
   <div id="contenu"></div>
 </main>
-<div class="prof" id="prof" hidden></div>
 
-<footer><span id="pied"></span><button class="lien-prof" id="btn-prof" type="button">Espace professeur</button></footer>
+<footer id="pied"></footer>
 
 <script>
   // ---------- Icônes ----------
@@ -320,202 +247,18 @@
     return true;
   }
 
-  /* =====================================================================
-     Espace élève : connexion par le code de dépôt, partagée avec les activités
-     (même clé que eleve.js 1.3 : une seule saisie du code pour tout le site)
-     ===================================================================== */
-  var SERVEUR = PORTAIL.serveur || PORTAIL.lienDepot || '';
-  var SESS = PORTAIL.cleSession || 'eleve-sess';
-  var SESSION_MIN = 30;
-  var espace = null;          // {nom, classe, activites:{cle:{statut, note, sur, titre, date}}}
-  var majEspace = 0, chargement = false, erreurEspace = '';
-
-  function jget(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
-  function jset(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-  function sessionLue(){
-    var x = jget(SESS);
-    if (!x || !x.code) return null;
-    if (!x.t || Date.now() - x.t > SESSION_MIN * 60000) { jset(SESS, null); return null; }
-    return x;
-  }
-  var dernierTouche = 0;
-  function touche(){
-    var n = Date.now(); if (n - dernierTouche < 15000) return; dernierTouche = n;
-    var x = sessionLue(); if (x) { x.t = n; jset(SESS, x); }
-  }
-  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){ addEventListener(ev, touche, {passive:true, capture:true}); });
-
-  async function appel(corps){
-    if (!SERVEUR) throw new Error('Adresse du serveur absente de activites.js.');
-    var r;
-    try { r = await fetch(SERVEUR, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(corps), redirect:'follow'}); }
-    catch(e){ throw new Error('Pas de connexion avec le Drive du professeur : vérifiez l\'accès à Internet.'); }
-    var j = null; try { j = await r.json(); } catch(e){}
-    if (!j) throw new Error('Réponse illisible du serveur : réessayez dans un instant.');
-    if (!j.ok) throw new Error(String(j.erreur || 'Demande refusée.'));
-    return j;
-  }
-  function fmt(x){ return (Math.round(x * 100) / 100).toString().replace('.', ','); }
-  function prenomDe(full){
-    var t = String(full || '').trim().split(/\s+/), i = 0;
-    while (i < t.length && t[i] === t[i].toUpperCase() && /\p{L}/u.test(t[i])) i++;
-    return t.slice(i).join(' ') || full;
-  }
-  function toast(t){
-    var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);
-    setTimeout(function(){ d.remove(); }, 4500);
-  }
-
-  // ---------- Statut d'une activité du portail ----------
-  // a.id : identifiant interne de l'activité (ou tableau d'identifiants). Correspond aussi aux variantes
-  // « id-… » et « id_… » (ex. SIMU-2NDE-BANQUE, Gammes_Evaluation_Cours).
-  function cles(a){ return a.id == null ? [] : (Array.isArray(a.id) ? a.id : [a.id]); }
-  function correspond(k, ids){
-    return ids.some(function(id){ return k === id || k.indexOf(id + '-') === 0 || k.indexOf(id + '_') === 0; });
-  }
-  // Nom court d'une partie : « TP101-TP4 » → « TP4 », « SIMU-2NDE-BANQUE » → « Banque »
-  function court(k, ids){
-    for (var i = 0; i < ids.length; i++) if (k.indexOf(ids[i]) === 0 && k.length > ids[i].length) {
-      var x = k.slice(ids[i].length + 1).replace(/[-_]+/g, ' ').trim();
-      return /^[A-Z]{2,}\d/.test(x) ? x : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
-    }
-    return '';
-  }
-  function naturel(x, y){ return x.lab.localeCompare(y.lab, 'fr', { numeric: true }); }
-  // a.parties : nombre de parties rendues séparément (ex. 18 TP) → « Rendue » seulement quand tout est rendu
-  function statutDe(a, acts){
-    var ids = cles(a); if (!ids.length || !acts) return null;
-    var ks = Object.keys(acts).filter(function(k){ return correspond(k, ids); });
-    var rendus = ks.filter(function(k){ return acts[k].statut === 'rendue'; });
-    var notes = rendus.map(function(k){
-      return { k: k, lab: court(k, ids) || acts[k].titre || k, titre: acts[k].titre || k, note: acts[k].note, sur: acts[k].sur || 20 };
-    }).sort(naturel);
-    var n = a.parties || 0;
-    var etat = rendus.length && (!n || rendus.length >= n) ? 'rendue' : (ks.length ? 'encours' : 'afaire');
-    return { etat: etat, notes: notes, nbRendus: rendus.length, parties: n };
-  }
-  function noteTxt(n){ return n.note == null ? 'note en attente' : fmt(n.note) + ' / ' + n.sur; }
-  function blocEtat(st){
-    if (!st) return '';
-    var lab = { afaire: 'À faire', encours: 'En cours', rendue: 'Rendue' }[st.etat];
-    if (st.parties) lab += ' · ' + st.nbRendus + ' / ' + st.parties + ' rendu' + (st.nbRendus > 1 ? 's' : '');
-    var h = '<div class="etat e-' + st.etat + '"><span class="pt"></span>' + lab;
-    if (st.notes.length === 1 && !st.parties) {
-      h += st.notes[0].note == null ? '<span class="nt"><small>note en attente</small></span>'
-                                     : '<span class="nt">' + fmt(st.notes[0].note) + '<small> / ' + st.notes[0].sur + '</small></span>';
-    } else if (st.notes.length) {
-      h += '<span class="sousnotes' + (st.notes.length > 4 ? ' deux' : '') + '">' + st.notes.map(function(n){
-        return '<span title="' + echap(n.titre + ' : ' + noteTxt(n)) + '"><span>' + echap(n.lab) + '</span><span>' + (n.note == null ? 'en attente' : noteTxt(n)) + '</span></span>'; }).join('') + '</span>';
-    }
-    return h + '</div>';
-  }
-
-  // ---------- En-tête et bandeau « Mon espace » ----------
-  function dessinerCompte(){
-    var x = sessionLue();
-    var qui = document.getElementById('qui');
-    document.getElementById('btn-espace').hidden = !!x;
-    document.getElementById('btn-sortir').hidden = !x;
-    qui.hidden = !x;
-    if (x) qui.innerHTML = '<b>' + echap(prenomDe(x.nomComplet)) + '</b>' + echap(x.classe);
-    var zone = document.getElementById('espace');
-    zone.hidden = !x;
-    if (!x) { zone.innerHTML = ''; return; }
-    var t = '<h2>Mon espace — ' + echap(x.nomComplet) + ' · ' + echap(x.classe) + '</h2>';
-    if (espace) {
-      var c = { afaire: 0, encours: 0, rendue: 0 };
-      ACTIVITES.forEach(function(a){
-        var cl = a.classes || [];
-        if (cl.length && cl.indexOf(x.classe) < 0) return;
-        var st = statutDe(a, espace.activites); if (st) c[st.etat]++;
-      });
-      t += '<div class="compteurs"><span class="compteur e-rendue">' + c.rendue + ' rendue' + (c.rendue > 1 ? 's' : '') + '</span>' +
-           '<span class="compteur e-encours">' + c.encours + ' en cours</span>' +
-           '<span class="compteur e-afaire">' + c.afaire + ' à faire</span></div>';
-    }
-    t += '<span class="maj">' + (chargement ? 'Mise à jour…' : erreurEspace ? '<span style="color:#b42318">' + echap(erreurEspace) + '</span>'
-         : majEspace ? 'À jour à ' + new Date(majEspace).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '') +
-         ' <button class="lien" id="btn-actualiser" type="button">Actualiser</button></span>';
-    zone.innerHTML = t;
-  }
-
-  async function chargerEspace(){
-    var x = sessionLue(); if (!x || chargement) return;
-    chargement = true; erreurEspace = ''; dessinerCompte();
-    try {
-      var j = await appel({ action: 'espace', code: x.code });
-      espace = { nom: j.nom, classe: j.classe, activites: j.activites || {} };
-      majEspace = Date.now();
-    } catch(e){ erreurEspace = e.message; }
-    chargement = false; afficher();
-  }
-
-  function seDeconnecter(info){
-    jset(SESS, null); espace = null; majEspace = 0;
-    afficher(); if (info) toast(info);
-  }
-
-  function fenetreCode(){
-    var ov = document.createElement('div'); ov.className = 'ov';
-    ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-code"><h2 id="t-code">Mon espace</h2>' +
-      '<p>Tapez votre <b>code de dépôt</b>. Vous verrez où vous en êtes dans chaque activité, et vous n\'aurez plus à retaper le code dans les activités.</p>' +
-      '<form><div class="ligne"><input class="pw" type="password" autocomplete="off" maxlength="12" placeholder="••••••" required aria-label="Code de dépôt">' +
-      '<button class="btn-plein" type="submit">Entrer</button></div></form><p class="msg" role="status"></p>' +
-      '<button class="lien" type="button" data-x>Annuler</button></div>';
-    document.body.appendChild(ov);
-    var inp = ov.querySelector('input'), msg = ov.querySelector('.msg'), b = ov.querySelector('button[type=submit]');
-    inp.focus();
-    ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
-    ov.addEventListener('keydown', function(e){ if (e.key === 'Escape') ov.remove(); });
-    ov.querySelector('form').onsubmit = async function(e){
-      e.preventDefault(); b.disabled = true; b.textContent = '…'; msg.textContent = '';
-      var code = inp.value.toUpperCase().replace(/\s+/g, '');
-      try {
-        var j = await appel({ action: 'espace', code: code });
-        jset(SESS, { code: code, nomComplet: String(j.nom || ''), classe: String(j.classe || ''),
-                     sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers : [], t: Date.now() });
-        espace = { nom: j.nom, classe: j.classe, activites: j.activites || {} }; majEspace = Date.now(); erreurEspace = '';
-        if (classes.indexOf(j.classe) >= 0) classe = j.classe;
-        ov.remove(); afficher();
-      } catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
-    };
-  }
-
-  document.getElementById('btn-espace').onclick = fenetreCode;
-  document.getElementById('btn-sortir').onclick = function(){ seDeconnecter('Vous êtes déconnecté, ici et dans les activités.'); };
-  document.getElementById('espace').addEventListener('click', function(e){ if (e.target.id === 'btn-actualiser') chargerEspace(); });
-
-  // Fin de session : 30 min sans activité, ou déconnexion depuis une activité (autre onglet)
-  var etaitConnecte = !!sessionLue();
-  function surveiller(){
-    var x = sessionLue();
-    if (etaitConnecte && !x) { espace = null; majEspace = 0; afficher(); toast('Session terminée : tapez à nouveau votre code pour revoir votre espace.'); }
-    if (!etaitConnecte && x) { chargerEspace(); }
-    etaitConnecte = !!x;
-  }
-  setInterval(surveiller, 30000);
-  addEventListener('storage', function(e){ if (e.key === SESS) surveiller(); });
-  document.addEventListener('visibilitychange', function(){
-    if (document.visibilityState === 'visible') { surveiller(); if (sessionLue() && Date.now() - majEspace > 60000) chargerEspace(); }
-  });
-
-  // ---------- Cartes ----------
   function carte(a){
     var badges = (a.classes && a.classes.length ? a.classes : ['Toutes classes'])
       .map(function(c){ return '<span class="badge">' + echap(c) + '</span>'; }).join('');
-    var x = sessionLue();
-    var st = (x && espace) ? statutDe(a, espace.activites) : null;
     return '<a class="carte" href="' + echap(a.fichier) + '" target="_blank" rel="noopener">' +
       (a.nouveau ? '<span class="nouveau">Nouveau</span>' : '') +
       '<h3>' + echap(a.titre) + '</h3>' +
       '<p>' + echap(a.description) + '</p>' +
-      blocEtat(st) +
       '<div class="bas">' + badges + '<span class="ouvrir">Ouvrir ' + ICONES.fleche + '</span></div>' +
       '</a>';
   }
 
   function afficher(){
-    dessinerCompte();
     [].forEach.call(puces.children, function(p){
       p.setAttribute('aria-pressed', p.dataset.classe === classe ? 'true' : 'false');
     });
@@ -547,88 +290,7 @@
     if (s) s.scrollIntoView({behavior:'smooth'});
   });
 
-  /* =====================================================================
-     Espace professeur : tableau de suivi par classe (code vérifié par le script Google)
-     ===================================================================== */
-  var motProf = '', suivi = null, classeProf = '';
-  function fenetreProf(){
-    var ov = document.createElement('div'); ov.className = 'ov';
-    ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-prof"><h2 id="t-prof">Espace professeur</h2>' +
-      '<p>Code professeur.</p><form><div class="ligne"><input class="pw" type="password" autocomplete="off" required aria-label="Code professeur">' +
-      '<button class="btn-plein" type="submit">Entrer</button></div></form><p class="msg" role="status"></p>' +
-      '<button class="lien" type="button" data-x>Annuler</button></div>';
-    document.body.appendChild(ov);
-    var inp = ov.querySelector('input'), msg = ov.querySelector('.msg'), b = ov.querySelector('button[type=submit]');
-    inp.focus();
-    ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
-    ov.addEventListener('keydown', function(e){ if (e.key === 'Escape') ov.remove(); });
-    ov.querySelector('form').onsubmit = async function(e){
-      e.preventDefault(); b.disabled = true; b.textContent = '…'; msg.textContent = '';
-      try { await chargerSuivi(inp.value.trim().toUpperCase()); ov.remove(); ouvrirProf(); }
-      catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
-    };
-  }
-  async function chargerSuivi(mdp){
-    var j = await appel({ action: 'suivi', motdepasse: mdp });
-    motProf = mdp; suivi = j.eleves || [];
-  }
-  function ouvrirProf(){
-    document.querySelector('main').hidden = true; document.querySelector('header').hidden = true;
-    var zone = document.getElementById('prof'); zone.hidden = false;
-    var cls = []; suivi.forEach(function(e){ if (cls.indexOf(e.classe) < 0) cls.push(e.classe); });
-    cls.sort(function(a, b){ var ia = classes.indexOf(a), ib = classes.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : 1); });
-    if (cls.indexOf(classeProf) < 0) classeProf = cls[0] || '';
-    var acts = ACTIVITES.filter(function(a){ var cl = a.classes || []; return cles(a).length && (!cl.length || cl.indexOf(classeProf) >= 0); });
-    var el = suivi.filter(function(e){ return e.classe === classeProf; });
-    var h = '<div class="prof-tete"><h2>Suivi des activités</h2><div class="puces">' +
-      cls.map(function(c){ return '<button class="puce" type="button" data-cl="' + echap(c) + '" aria-pressed="' + (c === classeProf) + '">' + echap(c) + '</button>'; }).join('') +
-      '</div><button class="btn-plein" type="button" data-act="maj">Actualiser</button><button class="btn-plein" type="button" data-act="fermer" style="background:#6c6480">Fermer</button></div>';
-    if (!acts.length) h += '<p>Aucune activité suivie pour cette classe.</p>';
-    else {
-      var tot = acts.map(function(){ return { r: 0, c: 0, s: 0, n: 0 }; });
-      h += '<div class="table-zone"><table class="suivi"><thead><tr><th>Élève (' + el.length + ')</th>' +
-        acts.map(function(a){ return '<th title="' + echap(a.titre) + '">' + echap(a.titre.length > 42 ? a.titre.slice(0, 40) + '…' : a.titre) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        el.map(function(e){
-          return '<tr><th>' + echap(e.nom) + '</th>' + acts.map(function(a, i){
-            var st = statutDe(a, e.activites || {});
-            var notees = st.notes.filter(function(n){ return n.note != null; });
-            var moy = notees.length ? notees.reduce(function(t, n){ return t + n.note / n.sur * 20; }, 0) / notees.length : null;
-            var info = st.notes.map(function(n){ return n.titre + ' : ' + noteTxt(n); }).join('\n');
-            var txt = st.parties ? st.nbRendus + ' / ' + st.parties + (moy != null ? ' · moy. ' + fmt(Math.round(moy * 10) / 10) : '')
-                    : notees.length === 1 && st.notes.length === 1 ? fmt(notees[0].note) + ' / ' + notees[0].sur
-                    : notees.length ? notees.map(function(n){ return fmt(n.note); }).join(' · ')
-                    : st.etat === 'rendue' ? 'rendue' : 'en cours';
-            if (moy != null) { tot[i].s += moy; tot[i].n++; }
-            if (st.etat === 'rendue') { tot[i].r++; return '<td class="r" title="' + echap(info || 'Rendue (note en attente)') + '">' + txt + '</td>'; }
-            if (st.etat === 'encours') { tot[i].c++; return '<td class="c" title="' + echap(info) + '">' + txt + '</td>'; }
-            return '<td class="a">—</td>';
-          }).join('') + '</tr>';
-        }).join('') + '</tbody><tfoot><tr><th>Rendues / en cours · moyenne</th>' +
-        tot.map(function(t){ return '<td>' + t.r + ' / ' + t.c + (t.n ? ' · ' + fmt(Math.round(t.s / t.n * 10) / 10) : '') + '</td>'; }).join('') +
-        '</tr></tfoot></table></div><p style="color:var(--muted);font-size:.85rem">Note affichée : la meilleure de tous les rendus de l\'élève (ajustement compris). Moyenne ramenée sur 20.</p>';
-    }
-    zone.innerHTML = h;
-  }
-  document.getElementById('prof').addEventListener('click', async function(e){
-    var c = e.target.closest('[data-cl]');
-    if (c) { classeProf = c.dataset.cl; ouvrirProf(); return; }
-    var a = e.target.closest('[data-act]'); if (!a) return;
-    if (a.dataset.act === 'fermer') {
-      motProf = ''; suivi = null;
-      document.getElementById('prof').hidden = true; document.querySelector('main').hidden = false; document.querySelector('header').hidden = false;
-    } else if (a.dataset.act === 'maj') {
-      a.disabled = true; a.textContent = '…';
-      try { await chargerSuivi(motProf); ouvrirProf(); } catch(err){ toast(err.message); a.disabled = false; a.textContent = 'Actualiser'; }
-    }
-  });
-  document.getElementById('btn-prof').onclick = fenetreProf;
-
   afficher();
-  if (sessionLue()) {
-    var x0 = sessionLue();
-    if (classes.indexOf(x0.classe) >= 0 && !h) classe = x0.classe;
-    chargerEspace();
-  }
 })();
 </script>
 </body>
