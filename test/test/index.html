@@ -538,7 +538,7 @@
   function fenetreProf(){
     var ov = document.createElement('div'); ov.className = 'ov';
     ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-prof"><h2 id="t-prof">Espace professeur</h2>' +
-      '<p>Code professeur.</p><form><div class="ligne"><input type="password" autocomplete="off" required aria-label="Code professeur">' +
+      '<p>Code professeur.</p><form><div class="ligne"><input class="pw" type="password" autocomplete="off" required aria-label="Code professeur">' +
       '<button class="btn-plein" type="submit">Entrer</button></div></form><p class="msg" role="status"></p>' +
       '<button class="lien" type="button" data-x>Annuler</button></div>';
     document.body.appendChild(ov);
@@ -548,7 +548,7 @@
     ov.addEventListener('keydown', function(e){ if (e.key === 'Escape') ov.remove(); });
     ov.querySelector('form').onsubmit = async function(e){
       e.preventDefault(); b.disabled = true; b.textContent = '…'; msg.textContent = '';
-      try { await chargerSuivi(inp.value); ov.remove(); ouvrirProf(); }
+      try { await chargerSuivi(inp.value.trim().toUpperCase()); ov.remove(); ouvrirProf(); }
       catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
     };
   }
