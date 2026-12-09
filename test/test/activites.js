@@ -46,6 +46,7 @@ const CATEGORIES = [
 //    classes: ["1MSPC1", "1MSPC3"],                 // [] = toutes les classes
 //    id: "Mon-Activite",                            // facultatif : identifiant interne de l'activité (activite: dans Eleve.init)
 //                                                   //   → statut et note de l'élève dans « Mon espace »
+//    parties: 18,                                   // facultatif : activité rendue en plusieurs fiches (ex. 18 TP)
 //    nouveau: true,                                 // facultatif : badge « Nouveau »
 //  },
 //
@@ -100,6 +101,7 @@ const ACTIVITES = [
     categorie: "pneumatique",
     fichier: "https://reyjulien6-hash.github.io/activites/pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
     id: "TP101",                          // identifiant interne (suivi dans « Mon espace »)
+    parties: 18,                       // 18 TP rendus séparément : « Rendue » quand les 18 sont rendus
     description: "Atelier pneumatique interactif, avec le schéma.",
     classes: [],
     nouveau: true,

@@ -149,6 +149,8 @@
   .etat .nt small{font-size:.78rem;font-weight:600}
   .sousnotes{flex-basis:100%;display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:.8rem}
   .sousnotes span{display:flex;justify-content:space-between;gap:8px}
+  .sousnotes.deux{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .sousnotes span span:last-child{white-space:nowrap}
 
   /* ---------- Fenêtres ---------- */
   .ov{position:fixed;inset:0;z-index:50;background:rgba(30,20,50,.55);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -371,26 +373,40 @@
   function correspond(k, ids){
     return ids.some(function(id){ return k === id || k.indexOf(id + '-') === 0 || k.indexOf(id + '_') === 0; });
   }
+  // Nom court d'une partie : « TP101-TP4 » → « TP4 », « SIMU-2NDE-BANQUE » → « Banque »
+  function court(k, ids){
+    for (var i = 0; i < ids.length; i++) if (k.indexOf(ids[i]) === 0 && k.length > ids[i].length) {
+      var x = k.slice(ids[i].length + 1).replace(/[-_]+/g, ' ').trim();
+      return /^[A-Z]{2,}\d/.test(x) ? x : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
+    }
+    return '';
+  }
+  function naturel(x, y){ return x.lab.localeCompare(y.lab, 'fr', { numeric: true }); }
+  // a.parties : nombre de parties rendues séparément (ex. 18 TP) → « Rendue » seulement quand tout est rendu
   function statutDe(a, acts){
     var ids = cles(a); if (!ids.length || !acts) return null;
     var ks = Object.keys(acts).filter(function(k){ return correspond(k, ids); });
     var rendus = ks.filter(function(k){ return acts[k].statut === 'rendue'; });
-    if (rendus.length) {
-      var notes = rendus.filter(function(k){ return acts[k].note != null; })
-        .map(function(k){ return { k: k, titre: acts[k].titre || k, note: acts[k].note, sur: acts[k].sur || 20 }; })
-        .sort(function(x, y){ return x.titre < y.titre ? -1 : 1; });
-      return { etat: 'rendue', notes: notes };
-    }
-    if (ks.length) return { etat: 'encours', notes: [] };
-    return { etat: 'afaire', notes: [] };
+    var notes = rendus.map(function(k){
+      return { k: k, lab: court(k, ids) || acts[k].titre || k, titre: acts[k].titre || k, note: acts[k].note, sur: acts[k].sur || 20 };
+    }).sort(naturel);
+    var n = a.parties || 0;
+    var etat = rendus.length && (!n || rendus.length >= n) ? 'rendue' : (ks.length ? 'encours' : 'afaire');
+    return { etat: etat, notes: notes, nbRendus: rendus.length, parties: n };
   }
+  function noteTxt(n){ return n.note == null ? 'note en attente' : fmt(n.note) + ' / ' + n.sur; }
   function blocEtat(st){
     if (!st) return '';
     var lab = { afaire: 'À faire', encours: 'En cours', rendue: 'Rendue' }[st.etat];
+    if (st.parties) lab += ' · ' + st.nbRendus + ' / ' + st.parties + ' rendu' + (st.nbRendus > 1 ? 's' : '');
     var h = '<div class="etat e-' + st.etat + '"><span class="pt"></span>' + lab;
-    if (st.notes.length === 1) h += '<span class="nt">' + fmt(st.notes[0].note) + '<small> / ' + st.notes[0].sur + '</small></span>';
-    else if (st.notes.length > 1) h += '<span class="sousnotes">' + st.notes.map(function(n){
-      return '<span><span>' + echap(n.titre) + '</span><span>' + fmt(n.note) + ' / ' + n.sur + '</span></span>'; }).join('') + '</span>';
+    if (st.notes.length === 1 && !st.parties) {
+      h += st.notes[0].note == null ? '<span class="nt"><small>note en attente</small></span>'
+                                     : '<span class="nt">' + fmt(st.notes[0].note) + '<small> / ' + st.notes[0].sur + '</small></span>';
+    } else if (st.notes.length) {
+      h += '<span class="sousnotes' + (st.notes.length > 4 ? ' deux' : '') + '">' + st.notes.map(function(n){
+        return '<span title="' + echap(n.titre + ' : ' + noteTxt(n)) + '"><span>' + echap(n.lab) + '</span><span>' + (n.note == null ? 'en attente' : noteTxt(n)) + '</span></span>'; }).join('') + '</span>';
+    }
     return h + '</div>';
   }
 
@@ -575,15 +591,16 @@
         el.map(function(e){
           return '<tr><th>' + echap(e.nom) + '</th>' + acts.map(function(a, i){
             var st = statutDe(a, e.activites || {});
-            if (st.etat === 'rendue') {
-              tot[i].r++;
-              var best = st.notes.length ? st.notes.map(function(n){ return n.note / n.sur * 20; }) : [];
-              if (st.notes.length === 1) { tot[i].s += st.notes[0].note / st.notes[0].sur * 20; tot[i].n++; }
-              var txt = st.notes.length === 1 ? fmt(st.notes[0].note) + ' / ' + st.notes[0].sur
-                      : st.notes.length ? st.notes.map(function(n){ return fmt(n.note); }).join(' · ') : 'rendue';
-              return '<td class="r" title="' + echap(st.notes.map(function(n){ return n.titre + ' : ' + fmt(n.note) + ' / ' + n.sur; }).join('\n') || 'Rendue (note provisoire)') + '">' + txt + '</td>';
-            }
-            if (st.etat === 'encours') { tot[i].c++; return '<td class="c">en cours</td>'; }
+            var notees = st.notes.filter(function(n){ return n.note != null; });
+            var moy = notees.length ? notees.reduce(function(t, n){ return t + n.note / n.sur * 20; }, 0) / notees.length : null;
+            var info = st.notes.map(function(n){ return n.titre + ' : ' + noteTxt(n); }).join('\n');
+            var txt = st.parties ? st.nbRendus + ' / ' + st.parties + (moy != null ? ' · moy. ' + fmt(Math.round(moy * 10) / 10) : '')
+                    : notees.length === 1 && st.notes.length === 1 ? fmt(notees[0].note) + ' / ' + notees[0].sur
+                    : notees.length ? notees.map(function(n){ return fmt(n.note); }).join(' · ')
+                    : st.etat === 'rendue' ? 'rendue' : 'en cours';
+            if (moy != null) { tot[i].s += moy; tot[i].n++; }
+            if (st.etat === 'rendue') { tot[i].r++; return '<td class="r" title="' + echap(info || 'Rendue (note en attente)') + '">' + txt + '</td>'; }
+            if (st.etat === 'encours') { tot[i].c++; return '<td class="c" title="' + echap(info) + '">' + txt + '</td>'; }
             return '<td class="a">—</td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody><tfoot><tr><th>Rendues / en cours · moyenne</th>' +
