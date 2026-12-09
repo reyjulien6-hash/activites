@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activités — M. Rey</title>
+<style>
+/* ===== Tokens (copie de replica/design/tokens.css) ===== */
+:root{
+  --bg:#141414; --surface:#181818; --surface-raised:#232323;
+  --border:#404040; --border-input:#8c8c8c;
+  --text:#ffffff; --text-muted:#b3b3b3; --text-subtle:#8c8c8c;
+  --btn-primary-bg:#ffffff; --btn-primary-text:#141414;
+  --btn-secondary-bg:rgba(109,109,110,.7); --btn-secondary-bg-hover:rgba(109,109,110,.45);
+  --accent:#e7a33e; --on-accent:#141414;
+  --danger:#f26b6b; --success:#46d369;
+  --font-sans:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --gutter:4vw; --header-h:68px;
+  --r-sm:4px; --r-md:6px; --r-lg:8px;
+  --sh-pop:0 14px 40px rgba(0,0,0,.75);
+  --t-fast:150ms; --t-base:300ms; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);line-height:1.4;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Boutons ===== */
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:var(--r-sm);
+  height:44px;padding:0 24px 0 18px;font-size:17px;font-weight:700;transition:background var(--t-fast),opacity var(--t-fast)}
+.btn svg{width:24px;height:24px}
+.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-text)}
+.btn-primary:hover{opacity:.78}
+.btn-secondary{background:var(--btn-secondary-bg);color:var(--text)}
+.btn-secondary:hover{background:var(--btn-secondary-bg-hover)}
+.btn-accent{background:var(--accent);color:var(--on-accent);height:34px;padding:0 14px 0 10px;font-size:14px}
+.btn-accent svg{width:18px;height:18px}
+.btn-accent:hover{filter:brightness(1.1)}
+.rond{width:36px;height:36px;border-radius:50%;border:2px solid var(--border-input);background:rgba(42,42,42,.6);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;transition:border-color var(--t-fast)}
+.rond:hover{border-color:var(--text)}
+.rond svg{width:18px;height:18px}
+.rond.plein{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* ===== S01 Choix de classe ===== */
+#profils{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:32px;padding:24px;transition:opacity var(--t-base)}
+#profils[hidden]{display:none}
+#profils h1{font-size:clamp(28px,3.5vw,48px);font-weight:500;margin:0;text-align:center}
+#profils p{margin:-18px 0 0;color:var(--text-muted)}
+.profils{display:flex;flex-wrap:wrap;justify-content:center;gap:2vw;max-width:900px}
+.profil{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0;width:clamp(96px,10vw,140px)}
+.profil .tuile{width:100%;aspect-ratio:1;border-radius:var(--r-md);border:3px solid transparent;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,1.8vw,26px);
+  color:#fff;letter-spacing:.02em;transition:border-color var(--t-fast)}
+.profil span:last-child{color:var(--text-muted);font-size:clamp(14px,1.2vw,18px)}
+.profil:hover .tuile,.profil:focus-visible .tuile{border-color:var(--text)}
+.profil:hover span:last-child,.profil:focus-visible span:last-child{color:var(--text)}
+.profil:focus-visible{outline:none}
+
+/* ===== En-tête ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--header-h);display:flex;align-items:center;
+  gap:28px;padding:0 var(--gutter);background:linear-gradient(180deg,rgba(0,0,0,.75) 10%,transparent);transition:background var(--t-base)}
+header.plein{background:var(--bg)}
+.marque{display:flex;align-items:center;gap:10px;flex:none}
+.marque img{height:34px;width:34px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.marque b{color:var(--accent);font-size:22px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+nav.liens{display:flex;gap:20px;font-size:14px}
+nav.liens a{color:#e5e5e5;transition:color var(--t-fast);white-space:nowrap}
+nav.liens a:hover{color:var(--text-muted)}
+nav.liens a.actif{color:var(--text);font-weight:700}
+.outils{margin-left:auto;display:flex;align-items:center;gap:16px}
+.recherche{display:flex;align-items:center;border:1px solid transparent;transition:all var(--t-base)}
+.recherche.ouverte{border-color:var(--text);background:rgba(0,0,0,.75)}
+.recherche button{background:none;border:0;padding:6px}
+.recherche svg{width:22px;height:22px}
+.recherche input{width:0;padding:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:14px;transition:width var(--t-base)}
+.recherche.ouverte input{width:220px;padding:6px 8px 6px 0}
+.recherche input:focus{outline:none}
+.pastille{background:none;border:0;display:flex;align-items:center;gap:6px;padding:0}
+.pastille .tuile{width:32px;height:32px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.pastille svg{width:12px;height:12px;transition:transform var(--t-fast)}
+.pastille:hover svg{transform:rotate(180deg)}
+
+/* ===== S02 Bandeau à la une ===== */
+.une{position:relative;height:min(56.25vw,82vh);min-height:440px;overflow:hidden}
+.une .art{position:absolute;inset:0}
+.une .art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(77deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 55%,transparent 85%),
+             linear-gradient(180deg,transparent 60%,rgba(20,20,20,.6) 80%,var(--bg) 100%)}
+.une .infos{position:absolute;left:var(--gutter);bottom:30%;width:min(40%,560px);z-index:1}
+.une .genre{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#e5e5e5;margin-bottom:10px}
+.une .genre i{width:18px;height:26px;background:var(--accent);border-radius:2px;display:inline-block}
+.une h1{font-size:clamp(32px,4.6vw,64px);line-height:1.02;margin:0 0 16px;font-weight:900;letter-spacing:-.02em;text-shadow:2px 2px 6px rgba(0,0,0,.45)}
+.une p{font-size:clamp(14px,1.25vw,19px);margin:0 0 22px;text-shadow:2px 2px 4px rgba(0,0,0,.45);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.une .actions{display:flex;gap:10px;flex-wrap:wrap}
+.une .classe-flag{position:absolute;right:0;bottom:34%;z-index:1;background:rgba(51,51,51,.6);border-left:3px solid #dcdcdc;
+  padding:6px 40px 6px 12px;font-size:16px}
+
+/* ===== Illustrations générées (pas de photos) ===== */
+.vign{position:relative;overflow:hidden;background:var(--c1)}
+.vign::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 85% 15%,var(--c2) 0%,transparent 60%),
+             radial-gradient(90% 80% at 0% 100%,var(--c3) 0%,transparent 65%)}
+.vign .motif{position:absolute;inset:0;opacity:.13;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px}
+.vign .pic{position:absolute;right:-6%;top:50%;transform:translateY(-50%) rotate(-8deg);width:58%;color:rgba(255,255,255,.22)}
+.vign .pic svg{width:100%;height:auto}
+.une .vign .pic{right:4%;width:38%;color:rgba(255,255,255,.16)}
+.une .vign .motif{background-size:48px 48px}
+
+/* ===== Rangées ===== */
+main{position:relative;z-index:2;margin-top:-9vw;padding-bottom:40px}
+main.sans-une{margin-top:0;padding-top:calc(var(--header-h) + 30px)}
+.rangee{margin:0 0 3vw;position:relative}
+.rangee h2{margin:0 0 10px;padding:0 var(--gutter);font-size:clamp(16px,1.4vw,22px);font-weight:700;color:#e5e5e5;display:flex;align-items:baseline;gap:12px}
+.rangee h2 small{font-size:13px;color:var(--text-subtle);font-weight:600}
+.piste{display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;padding:28px var(--gutter);margin:-28px 0;scrollbar-width:none}
+.piste::-webkit-scrollbar{display:none}
+.fl{position:absolute;top:34px;bottom:0;width:calc(var(--gutter) - 4px);z-index:4;border:0;background:rgba(20,20,20,.55);
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--t-fast)}
+.rangee:hover .fl,.fl:focus-visible{opacity:1}
+.fl:hover{background:rgba(20,20,20,.8)}
+.fl svg{width:30px;height:30px;transition:transform var(--t-fast)}
+.fl:hover svg{transform:scale(1.25)}
+.fl.g{left:0;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.fl.d{right:0;border-radius:var(--r-sm) 0 0 var(--r-sm)}
+.fl[hidden]{display:none}
+
+/* ===== Carte ===== */
+.carte{position:relative;flex:0 0 clamp(200px,calc((100vw - 8vw - 40px)/5.2),320px);transition:transform var(--t-base) var(--ease),z-index 0s .3s;z-index:1}
+.carte .ouvrir{display:block;width:100%;border:0;padding:0;background:none;text-align:left;border-radius:var(--r-sm)}
+.carte .vign{aspect-ratio:16/9;border-radius:var(--r-sm);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.carte .titre-art{position:absolute;left:10px;right:34%;bottom:9px;z-index:1;font-weight:800;font-size:15px;line-height:1.15;
+  text-shadow:0 1px 4px rgba(0,0,0,.7);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.carte .cat-art{position:absolute;left:10px;top:8px;z-index:1;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.carte .neuf{position:absolute;top:0;right:8px;z-index:1;background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:800;
+  padding:4px 6px 3px;border-radius:0 0 3px 3px;text-transform:uppercase;letter-spacing:.06em}
+.carte .prog{position:absolute;left:10px;right:10px;bottom:5px;height:3px;background:rgba(255,255,255,.3);z-index:2}
+.carte .prog i{display:block;height:100%;background:var(--accent)}
+.carte .panneau{position:absolute;left:0;right:0;top:100%;background:var(--surface);padding:12px 14px 14px;border-radius:0 0 var(--r-sm) var(--r-sm);
+  box-shadow:var(--sh-pop);opacity:0;visibility:hidden;transition:opacity var(--t-fast)}
+.carte .panneau .rb{display:flex;gap:8px;margin-bottom:10px}
+.carte .panneau .rb .rond:last-child{margin-left:auto}
+.carte .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-bottom:6px}
+.carte .meta .ok{color:var(--success);font-weight:700}
+.tag{border:1px solid rgba(255,255,255,.4);padding:0 5px;border-radius:3px;font-size:11px;color:var(--text-muted)}
+.carte .resume{font-size:12px;color:var(--text-muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (hover:hover){
+  .carte.zoom{transform:scale(1.32) translateY(-14%);z-index:10;transition:transform var(--t-base) var(--ease),z-index 0s}
+  .carte.zoom .vign{border-radius:var(--r-sm) var(--r-sm) 0 0;box-shadow:none}
+  .carte.zoom .panneau{opacity:1;visibility:visible}
+  .carte.zoom.bord-g{transform-origin:left center}
+  .carte.zoom.bord-d{transform-origin:right center}
+}
+
+/* ===== S03 Recherche ===== */
+.resultats{padding:calc(var(--header-h) + 40px) var(--gutter) 40px}
+.resultats h2{font-size:15px;font-weight:400;color:var(--text-muted);margin:0 0 20px}
+.resultats h2 b{color:var(--text)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:48px 8px}
+.grille .carte{flex:none}
+.vide{color:var(--text-muted);font-size:16px;max-width:520px}
+.vide b{color:var(--text)}
+
+/* ===== S04 Fiche ===== */
+dialog{border:0;padding:0;background:var(--surface);color:var(--text);border-radius:var(--r-lg);width:min(850px,94vw);
+  max-height:none;margin:32px auto;box-shadow:var(--sh-pop);overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog .vign{aspect-ratio:16/8}
+dialog .vign::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--surface) 0%,transparent 55%)}
+dialog .tete{position:absolute;left:48px;right:48px;bottom:40px;z-index:1}
+dialog .tete h2{font-size:clamp(26px,3.4vw,42px);line-height:1.05;margin:0 0 20px;font-weight:900;text-shadow:2px 2px 6px rgba(0,0,0,.5)}
+dialog .tete .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+dialog .fermer{position:absolute;top:16px;right:16px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);display:flex;align-items:center;justify-content:center}
+dialog .fermer svg{width:20px;height:20px}
+dialog .corps{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding:0 48px 32px}
+dialog .corps p{margin:0;font-size:16px;line-height:1.5}
+dialog .corps .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:15px}
+dialog .corps .meta .ok{color:var(--success);font-weight:700}
+dialog .corps dl{margin:0;font-size:14px}
+dialog .corps dt{display:inline;color:var(--text-subtle)}
+dialog .corps dd{display:inline;margin:0}
+dialog .corps dd::after{content:"";display:block;margin-bottom:10px}
+dialog h3{font-size:22px;margin:0 0 16px;padding:0 48px}
+dialog .memes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:0 48px 48px}
+.mini{background:var(--surface-raised);border-radius:var(--r-sm);overflow:hidden;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+.mini .vign{aspect-ratio:16/9}
+.mini .vign::after{display:none}
+.mini div:last-child{padding:12px 14px 16px}
+.mini b{display:block;font-size:14px;margin-bottom:6px}
+.mini small{color:var(--text-muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mini:hover{background:#2c2c2c}
+
+footer{padding:24px var(--gutter) 40px;color:var(--text-subtle);font-size:13px;max-width:980px}
+footer a{text-decoration:underline}
+.erreur{margin:120px var(--gutter);padding:20px;border:1px solid var(--danger);color:var(--danger);border-radius:var(--r-md)}
+
+/* Bandeau d'aperçu (maquette seulement) */
+.apercu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:var(--accent);color:var(--on-accent);
+  font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:var(--sh-pop);white-space:nowrap}
+
+@media (max-width:1320px){ nav.liens a[data-cible^="r-"]:not([data-cible="r-nouveau"]){display:none} }
+@media (max-width:900px){
+  nav.liens{display:none}
+  .une .infos{width:auto;right:var(--gutter);bottom:18%}
+  .une .classe-flag{display:none}
+  dialog .corps{grid-template-columns:1fr;padding:0 24px 24px}
+  dialog .tete{left:24px;right:24px;bottom:24px}
+  dialog h3,dialog .memes{padding-left:24px;padding-right:24px}
+  .recherche.ouverte input{width:130px}
+  .btn-accent span{display:none}
+  .btn-accent{padding:0 8px}
+}
+@media (max-width:560px){ .marque b{font-size:16px} main{margin-top:0} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<!-- S01 : choix de la classe -->
+<div id="profils" hidden>
+  <h1>Qui travaille aujourd'hui ?</h1>
+  <p>Choisis ta classe pour voir tes activités.</p>
+  <div class="profils" id="liste-profils"></div>
+</div>
+
+<header id="entete">
+  <a class="marque" href="#" id="accueil">
+    <img src="logo.png" alt="" onerror="this.remove()">
+    <b id="nom-marque">Activités</b>
+  </a>
+  <nav class="liens" id="liens" aria-label="Catégories"></nav>
+  <div class="outils">
+    <div class="recherche" id="boite-recherche">
+      <button type="button" id="btn-recherche" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <label class="sr" for="recherche">Rechercher une activité</label>
+      <input type="search" id="recherche" placeholder="Titre, machine, notion…">
+    </div>
+    <a class="btn btn-accent" id="btn-depot" hidden target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <span>Déposer un travail</span>
+    </a>
+    <button class="pastille" id="pastille" type="button" aria-label="Changer de classe">
+      <span class="tuile" id="pastille-tuile"></span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12l-6 7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="une"></div>
+<main id="contenu"></main>
+<div id="annonce" class="sr" aria-live="polite"></div>
+<footer id="pied"></footer>
+
+<dialog id="fiche" aria-labelledby="fiche-titre"></dialog>
+
+<!-- Données : le même fichier que la page actuelle -->
+<script>
+  document.write('<script src="activites.js?v=' + Date.now() + '"><\/script>');
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+
+  if (typeof PORTAIL === 'undefined' || typeof CATEGORIES === 'undefined' || typeof ACTIVITES === 'undefined') {
+    $('contenu').innerHTML = '<div class="erreur"><b>La liste des activités n\'a pas pu être lue.</b><br>' +
+      'Vérifiez le fichier activites.js : il manque peut-être une virgule, un guillemet ou une accolade.</div>';
+    return;
+  }
+
+  var APERCU = !!window.MODE_APERCU;   // vrai seulement dans la maquette publiée
+
+  // ---------- Pictogrammes (dessinés pour le portail) ----------
+  var P = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONES = {
+    automate: '<svg '+P+' stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="7" cy="6.5" r=".6" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".6" fill="currentColor"/><path d="M7 13h2v3M12 13v3M15 13h2v3"/></svg>',
+    verin:    '<svg '+P+' stroke-width="1.6"><rect x="2" y="8" width="13" height="8" rx="1.5"/><path d="M9 8v8"/><path d="M9 12h13"/><path d="M5 16v3M12 16v3"/></svg>',
+    eclair:   '<svg '+P+' stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
+    engrenage:'<svg '+P+' stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    graphe:   '<svg '+P+' stroke-width="1.6"><path d="M3 3v18h18"/><rect x="6" y="10" width="3" height="8"/><rect x="11" y="6" width="3" height="12"/><rect x="16" y="13" width="3" height="5"/></svg>'
+  };
+  var UI = {
+    play:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+    info:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.1"/></svg>',
+    bas:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    depot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
+    g:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+    d:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+    x:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  };
+
+  // Couleurs d'ambiance par catégorie (c1 fond, c2 lumière, c3 reflet)
+  var AMBIANCES = {
+    automatismes:     ['#0d1b2e','#1f6fd1','#0a3b5c'],
+    pneumatique:      ['#06211f','#14a39a','#0b4b5e'],
+    electrotechnique: ['#241703','#e7a33e','#6b2b0b'],
+    mecanique:        ['#1a1d22','#8a96a8','#5a2a12'],
+    methodes:         ['#1a1230','#8b72c4','#3b1f5c']
+  };
+  var AMB_DEF = ['#1b1b1b','#555','#2a2a2a'];
+  var COUL_CLASSES = ['#2f7de1','#d4513b','#2f9e6a','#c99a1c','#8b5cc4','#3aa0a8','#c0508a'];
+
+  function echap(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function sansAccent(t){ return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  function hash(s){ var h=0; for (var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return Math.abs(h); }
+  function catDe(a){ for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===a.categorie) return CATEGORIES[i]; return {id:a.categorie,nom:a.categorie,icone:'engrenage'}; }
+  function icone(cat){ return cat.id==='methodes' ? ICONES.graphe : (ICONES[cat.icone] || ICONES.engrenage); }
+
+  function vignette(a, avecTitre){
+    var cat = catDe(a), amb = AMBIANCES[cat.id] || AMB_DEF, h = hash(a.titre);
+    // léger décalage de teinte par activité pour que deux cartes voisines ne soient pas identiques
+    var rot = (h % 50) - 25;
+    return '<div class="vign" style="--c1:'+amb[0]+';--c2:'+amb[1]+';--c3:'+amb[2]+';--grid:#fff;filter:hue-rotate('+rot+'deg)" aria-hidden="true">' +
+      '<div class="motif"></div><div class="pic">'+icone(cat)+'</div>' +
+      (avecTitre ? '<span class="cat-art">'+echap(cat.nom)+'</span><span class="titre-art">'+echap(titreCourt(a.titre))+'</span>' : '') +
+      '</div>';
+  }
+  function titreCourt(t){ return String(t).split(/\s[—–-]\s/)[0]; }
+  function sousTitre(t){ var p = String(t).split(/\s[—–-]\s/); return p.length>1 ? p.slice(1).join(' — ') : ''; }
+  function couleurClasse(c){ var i = (PORTAIL.classes||[]).indexOf(c); return i<0 ? '#555' : COUL_CLASSES[i % COUL_CLASSES.length]; }
+
+  // ---------- État ----------
+  var classes = PORTAIL.classes || [];
+  var classe = null;
+  var h0 = decodeURIComponent(location.hash.replace('#','')).toUpperCase();
+  if (classes.indexOf(h0) >= 0) classe = h0;
+  else { try { var m = localStorage.getItem('portail-classe'); if (m === 'toutes' || classes.indexOf(m) >= 0) classe = m; } catch(e){} }
+
+  function vus(){ try { return JSON.parse(localStorage.getItem('portail-vus') || '[]'); } catch(e){ return []; } }
+  function marquerVu(a){
+    var l = vus().filter(function(f){ return f !== a.fichier; }); l.unshift(a.fichier);
+    try { localStorage.setItem('portail-vus', JSON.stringify(l.slice(0,10))); } catch(e){}
+  }
+
+  function pourClasse(a){
+    var cl = a.classes || [];
+    return !classe || classe === 'toutes' || !cl.length || cl.indexOf(classe) >= 0;
+  }
+
+  // ---------- En-tête ----------
+  $('nom-marque').textContent = PORTAIL.titre ? PORTAIL.titre.replace(/^Activités de /,'Activités · ') : 'Activités';
+  document.title = PORTAIL.titre || 'Activités';
+  if (PORTAIL.lienDepot) { $('btn-depot').href = PORTAIL.lienDepot; $('btn-depot').hidden = false; }
+  $('pied').innerHTML = echap(PORTAIL.titre || '') + ' · ' + echap(PORTAIL.sousTitre || '') +
+    (PORTAIL.miseAJour ? '<br>Mis à jour le ' + echap(PORTAIL.miseAJour) : '') +
+    (PORTAIL.lienDepot ? ' · <a href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener">Déposer un travail</a>' : '');
+
+  var entete = $('entete');
+  addEventListener('scroll', function(){ entete.classList.toggle('plein', scrollY > 40); }, {passive:true});
+
+  $('accueil').onclick = function(e){ e.preventDefault(); champ.value=''; boite.classList.remove('ouverte'); afficher(); scrollTo({top:0}); };
+
+  // Recherche dépliable
+  var boite = $('boite-recherche'), champ = $('recherche');
+  $('btn-recherche').onclick = function(){ boite.classList.add('ouverte'); champ.focus(); };
+  champ.addEventListener('blur', function(){ if (!champ.value) boite.classList.remove('ouverte'); });
+  champ.addEventListener('keydown', function(e){ if (e.key==='Escape'){ champ.value=''; champ.blur(); afficher(); } });
+  champ.addEventListener('input', function(){ afficher(); scrollTo({top:0}); });
+
+  // ---------- S01 Choix de classe ----------
+  function montrerProfils(){
+    var html = '';
+    classes.concat(['toutes']).forEach(function(c){
+      var coul = c==='toutes' ? '#3a3a3a' : couleurClasse(c);
+      var lib = c==='toutes' ? 'Toutes' : c;
+      html += '<button class="profil" type="button" data-c="'+echap(c)+'">' +
+        '<span class="tuile" style="background:linear-gradient(135deg,'+coul+','+coul+'99)">'+echap(c==='toutes'?'★':c.replace('MSPC',''))+'</span>' +
+        '<span>'+echap(c==='toutes'?'Toutes les classes':lib)+'</span></button>';
+    });
+    $('liste-profils').innerHTML = html;
+    $('profils').hidden = false;
+    document.body.style.overflow = 'hidden';
+    var b = $('liste-profils').querySelector('.profil'); if (b) b.focus();
+  }
+  $('liste-profils').addEventListener('click', function(e){
+    var b = e.target.closest('.profil'); if (!b) return;
+    classe = b.dataset.c;
+    try { localStorage.setItem('portail-classe', classe); } catch(e){}
+    history.replaceState(null,'', classe==='toutes' ? location.pathname : '#'+classe);
+    $('profils').hidden = true; document.body.style.overflow = '';
+    afficher(); scrollTo({top:0});
+  });
+  $('pastille').onclick = montrerProfils;
+
+  function majPastille(){
+    var t = $('pastille-tuile');
+    t.textContent = classe && classe!=='toutes' ? classe.replace('MSPC','') : '★';
+    t.style.background = classe && classe!=='toutes' ? couleurClasse(classe) : '#3a3a3a';
+  }
+
+  // ---------- Cartes ----------
+  var INDEX = [];
+  function carte(a, opts){
+    opts = opts || {};
+    var i = INDEX.indexOf(a); if (i < 0) { INDEX.push(a); i = INDEX.length-1; }
+    var cat = catDe(a);
+    var cl = (a.classes && a.classes.length) ? a.classes : ['Toutes classes'];
+    return '<div class="carte" data-i="'+i+'">' +
+      '<button class="ouvrir" type="button" aria-label="'+echap(a.titre)+' : voir la fiche">' + vignette(a, true) +
+        (a.nouveau ? '<span class="neuf">Nouveau</span>' : '') +
+        (opts.prog ? '<span class="prog"><i style="width:'+opts.prog+'%"></i></span>' : '') +
+      '</button>' +
+      '<div class="panneau">' +
+        '<div class="rb">' +
+          '<a class="rond plein" href="'+echap(a.fichier)+'" target="_blank" rel="noopener" data-go="'+i+'" aria-label="Commencer '+echap(a.titre)+'">'+UI.play+'</a>' +
+          (PORTAIL.lienDepot ? '<a class="rond" href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener" aria-label="Déposer un travail">'+UI.depot+'</a>' : '') +
+          '<button class="rond" type="button" data-fiche="'+i+'" aria-label="Plus d\'infos">'+UI.bas+'</button>' +
+        '</div>' +
+        '<div class="meta">' + (a.nouveau ? '<span class="ok">Nouveau</span>' : '') +
+          cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('') + '</div>' +
+        '<p class="resume">'+echap(a.description)+'</p>' +
+      '</div></div>';
+  }
+
+  function rangee(id, titre, liste, opts){
+    if (!liste.length) return '';
+    return '<section class="rangee" id="'+id+'" aria-labelledby="'+id+'-t">' +
+      '<h2 id="'+id+'-t">'+echap(titre)+(opts && opts.sous ? '<small>'+echap(opts.sous)+'</small>' : '')+'</h2>' +
+      '<button class="fl g" type="button" aria-label="Activités précédentes" hidden>'+UI.g+'</button>' +
+      '<div class="piste">' + liste.map(function(a, k){ return carte(a, opts && opts.prog ? {prog:opts.prog[k]} : null); }).join('') + '</div>' +
+      '<button class="fl d" type="button" aria-label="Activités suivantes">'+UI.d+'</button>' +
+      '</section>';
+  }
+
+  // ---------- S02 Accueil / S03 Recherche ----------
+  function afficher(){
+    INDEX = [];
+    majPastille();
+    var q = sansAccent(champ.value.trim());
+    var visibles = ACTIVITES.filter(pourClasse);
+
+    // Liens de catégories dans l'en-tête
+    $('liens').innerHTML = '<a href="#" class="actif" data-cible="top">Accueil</a>' +
+      '<a href="#" data-cible="r-nouveau">Nouveautés</a>' +
+      CATEGORIES.map(function(c){ return '<a href="#" data-cible="r-'+echap(c.id)+'">'+echap(c.nom)+'</a>'; }).join('');
+
+    if (q) {
+      var res = visibles.filter(function(a){ return sansAccent(a.titre+' '+(a.description||'')+' '+catDe(a).nom).indexOf(q) >= 0; });
+      $('une').innerHTML = '';
+      $('contenu').className = '';
+      $('contenu').innerHTML = '<div class="resultats"><h2>Résultats pour <b>« '+echap(champ.value.trim())+' »</b>' +
+        (classe && classe!=='toutes' ? ' dans les activités de '+echap(classe) : '') + '</h2>' +
+        (res.length ? '<div class="grille">'+res.map(function(a){ return carte(a); }).join('')+'</div>'
+          : '<div class="vide">Rien trouvé pour <b>'+echap(champ.value.trim())+'</b>.<br>Essaie un autre mot (une machine, une notion, une catégorie)' +
+            (classe && classe!=='toutes' ? ' ou passe sur « Toutes les classes ».' : '.') + '</div>') + '</div>';
+      $('annonce').textContent = res.length + ' activité' + (res.length>1?'s':'') + ' trouvée' + (res.length>1?'s':'');
+      brancher();
+      return;
+    }
+
+    // Bandeau à la une : première activité « nouveau » de la classe
+    var une = visibles.filter(function(a){ return a.nouveau; })[0] || visibles[0];
+    if (une) {
+      INDEX.push(une);
+      var c = catDe(une);
+      $('une').innerHTML = '<section class="une" aria-labelledby="une-t"><div class="art">'+vignette(une,false)+'</div>' +
+        '<div class="infos"><div class="genre"><i></i>'+echap(c.nom)+'</div>' +
+        '<h1 id="une-t">'+echap(titreCourt(une.titre))+'</h1>' +
+        '<p>'+echap(une.description)+'</p>' +
+        '<div class="actions"><a class="btn btn-primary" href="'+echap(une.fichier)+'" target="_blank" rel="noopener" data-go="0">'+UI.play+'Commencer</a>' +
+        '<button class="btn btn-secondary" type="button" data-fiche="0">'+UI.info+'Plus d\'infos</button></div></div>' +
+        (classe && classe!=='toutes' ? '<div class="classe-flag">'+echap(classe)+'</div>' : '') +
+        '</section>';
+      $('contenu').className = '';
+    } else { $('une').innerHTML = ''; $('contenu').className = 'sans-une'; }
+
+    // Rangées
+    var html = '';
+    var dejaVus = vus().map(function(f){ return visibles.filter(function(a){ return a.fichier===f; })[0]; }).filter(Boolean);
+    html += rangee('r-reprendre', 'Reprendre où tu en étais', dejaVus, {prog: dejaVus.map(function(a){ return 25 + hash(a.titre)%60; })});
+    html += rangee('r-nouveau', 'Nouveautés', visibles.filter(function(a){ return a.nouveau; }),
+      {sous: classe && classe!=='toutes' ? 'pour '+classe : ''});
+    CATEGORIES.forEach(function(cat){
+      var l = visibles.filter(function(a){ return a.categorie === cat.id; });
+      html += rangee('r-'+cat.id, cat.nom, l, {sous: l.length + ' activité' + (l.length>1?'s':'')});
+    });
+    if (!visibles.length) html = '<div class="vide" style="padding:0 var(--gutter)">Pas encore d\'activité pour '+echap(classe)+'. Elles arrivent bientôt.</div>';
+    $('contenu').innerHTML = html;
+    brancher();
+  }
+
+  // ---------- Interactions ----------
+  var minuteur = null;
+  function brancher(){
+    // flèches des rangées
+    [].forEach.call(document.querySelectorAll('.rangee'), function(r){
+      var piste = r.querySelector('.piste'), g = r.querySelector('.fl.g'), d = r.querySelector('.fl.d');
+      function maj(){ g.hidden = piste.scrollLeft < 10; d.hidden = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 10; }
+      g.onclick = function(){ piste.scrollBy({left:-piste.clientWidth*.9}); };
+      d.onclick = function(){ piste.scrollBy({left: piste.clientWidth*.9}); };
+      piste.addEventListener('scroll', maj, {passive:true}); maj();
+    });
+    // agrandissement au survol (avec délai, comme une vraie plateforme vidéo)
+    [].forEach.call(document.querySelectorAll('.carte'), function(c){
+      c.addEventListener('mouseenter', function(){
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function(){
+          var r = c.getBoundingClientRect();
+          c.classList.toggle('bord-g', r.left < innerWidth*.08);
+          c.classList.toggle('bord-d', r.right > innerWidth*.92);
+          c.classList.add('zoom');
+        }, 350);
+      });
+      c.addEventListener('mouseleave', function(){ clearTimeout(minuteur); c.classList.remove('zoom'); });
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var lien = e.target.closest('#liens a');
+    if (lien) {
+      e.preventDefault();
+      if (champ.value) { champ.value=''; boite.classList.remove('ouverte'); afficher(); }
+      var cible = lien.dataset.cible === 'top' ? null : $(lien.dataset.cible);
+      if (cible) scrollTo({top: cible.getBoundingClientRect().top + scrollY - 90, behavior:'smooth'});
+      else scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+    var go = e.target.closest('[data-go]');
+    if (go) {
+      var a = INDEX[+go.dataset.go]; if (a) marquerVu(a);
+      if (APERCU) { e.preventDefault(); alerteApercu(a); }
+      return;
+    }
+    var f = e.target.closest('[data-fiche]');
+    if (f) { ouvrirFiche(INDEX[+f.dataset.fiche], f); return; }
+    var o = e.target.closest('.carte .ouvrir');
+    if (o) { ouvrirFiche(INDEX[+o.closest('.carte').dataset.i], o); return; }
+    var mi = e.target.closest('.mini');
+    if (mi) { ouvrirFiche(ACTIVITES[+mi.dataset.a], null); }
+  });
+
+  function alerteApercu(a){
+    var t = document.querySelector('.apercu');
+    if (!t) return;
+    var ancien = t.textContent;
+    t.textContent = 'Dans le vrai site, « ' + titreCourt(a.titre) + ' » s\'ouvrirait ici.';
+    setTimeout(function(){ t.textContent = ancien; afficher(); }, 2200);
+  }
+
+  // ---------- S04 Fiche ----------
+  var fiche = $('fiche'), retourFocus = null;
+  function ouvrirFiche(a, depuis){
+    if (!a) return;
+    retourFocus = depuis;
+    var i = INDEX.indexOf(a); if (i < 0) { INDEX.push(a); i = INDEX.length-1; }
+    var cat = catDe(a);
+    var cl = (a.classes && a.classes.length) ? a.classes : ['Toutes classes'];
+    var memes = ACTIVITES.filter(function(b){ return b !== a && b.categorie === a.categorie && pourClasse(b); });
+    fiche.innerHTML =
+      '<button class="fermer" type="button" aria-label="Fermer">'+UI.x+'</button>' +
+      '<div style="position:relative">'+vignette(a,false) +
+        '<div class="tete"><h2 id="fiche-titre">'+echap(titreCourt(a.titre))+'</h2>' +
+        '<div class="actions"><a class="btn btn-primary" href="'+echap(a.fichier)+'" target="_blank" rel="noopener" data-go="'+i+'">'+UI.play+'Commencer</a>' +
+        (PORTAIL.lienDepot ? '<a class="rond" href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener" aria-label="Déposer un travail" title="Déposer un travail">'+UI.depot+'</a>' : '') +
+        '</div></div></div>' +
+      '<div class="corps"><div>' +
+        '<div class="meta">'+(a.nouveau?'<span class="ok">Nouveau</span>':'')+cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('')+'</div>' +
+        '<p>'+echap(a.description)+'</p></div>' +
+        '<dl><dt>Catégorie : </dt><dd>'+echap(cat.nom)+'</dd>' +
+        (sousTitre(a.titre) ? '<dt>Séquence : </dt><dd>'+echap(sousTitre(a.titre))+'</dd>' : '') +
+        '<dt>Classes : </dt><dd>'+echap(cl.join(', '))+'</dd></dl>' +
+      '</div>' +
+      (memes.length ? '<h3>Dans la même catégorie</h3><div class="memes">' + memes.map(function(b){
+          return '<button class="mini" type="button" data-a="'+ACTIVITES.indexOf(b)+'">'+vignette(b,false)+
+            '<div><b>'+echap(titreCourt(b.titre))+'</b><small>'+echap(b.description)+'</small></div></button>';
+        }).join('') + '</div>' : '');
+    fiche.querySelector('.fermer').onclick = function(){ fiche.close(); };
+    if (!fiche.open) fiche.showModal(); else fiche.scrollTop = 0;
+    fiche.querySelector('.fermer').focus();
+  }
+  fiche.addEventListener('click', function(e){ if (e.target === fiche) fiche.close(); });
+  fiche.addEventListener('close', function(){ if (retourFocus && document.contains(retourFocus)) retourFocus.focus(); });
+
+  // ---------- Démarrage ----------
+  afficher();
+  if (!classe) montrerProfils();
+})();
+</script>
+</body>
+</html>
