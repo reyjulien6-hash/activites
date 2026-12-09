@@ -1,7 +1,7 @@
 # Composants — portail « Activités de M. Rey », version sombre
 
 Système relevé sur netflix.com (structure, rythme, comportements). Rien n'est repris de
-ses images, logos, police ou textes. Accent = ambre du portail, pas le rouge Netflix.
+ses images, logos, police ou textes. Accent = rouge (#e50914), choisi par REY.
 Le site est en HTML/JS sans framework : pas de Tailwind, les composants lisent `tokens.css`.
 
 ```
