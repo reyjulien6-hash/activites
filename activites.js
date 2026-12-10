@@ -111,7 +111,7 @@ const ACTIVITES = [
     id: "TP101",                          // identifiant interne (suivi dans « Mon espace »)
     parties: 18,                       // 18 TP rendus séparément : « Rendue » quand les 18 sont rendus
     description: "Atelier pneumatique interactif, avec le schéma.",
-    classes: [],
+    classes: ["2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
 
@@ -141,7 +141,7 @@ const ACTIVITES = [
     fichier: "mecanique/Dem_Rem_Moteur.html",
     id: "Dem_Rem_Moteur",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Simulateur 3D du moteur ABB, puis fiche de démontage-remontage en binôme ou trinôme, avec photos, rendue dans le Drive.",
-    classes: [],
+    classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
 
@@ -151,7 +151,7 @@ const ACTIVITES = [
     fichier: "mecanique/Dem_Rem_Verin.html",
     id: "Dem_Rem_Verin",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Simulateur 3D d’un vérin ISO 15552, puis fiche de démontage-remontage en binôme ou trinôme, avec photos, rendue dans le Drive.",
-    classes: [],
+    classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
 
@@ -161,7 +161,7 @@ const ACTIVITES = [
     fichier: "mecanique/Gammes_Filogrammes.html",
     id: "Gammes",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Cours en 6 chapitres, évaluation sur 20 et exercices de niveau 1 (palier UCP, accouplement, courroie) avec démontage en 3D interactive. Fiche rendue dans le Drive.",
-    classes: [],
+    classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
 
@@ -171,7 +171,7 @@ const ACTIVITES = [
     fichier: "automatismes/TP_Logique_Combinatoire_Niveau0.html",
     id: "TP-Logique-Combinatoire-N0",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Contacts NO / NF, ET, OU, NON : tables de vérité, équations, schémas ladder, câblage simulé puis sur le banc, diagnostic.",
-    classes: ["1MSPC1", "1MSPC3"],
+    classes: ["2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
   
