@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP", "TMI"],
 
   // Date affichée en bas de la page.
-  miseAJour: "09/12/2026",
+  miseAJour: "10/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -81,6 +81,16 @@ const ACTIVITES = [
     id: "Pareto-TMI",                          // identifiant interne (suivi dans « Mon espace »)
     description: "Deux séances pour apprendre l'analyse de Pareto avant le projet d'amélioration : regrouper un historique GMAO, tableau et diagramme, classes A B C, second niveau, coût des arrêts. Évaluation finale sur 20 (CP 9), fiche rendue dans le Drive.",
     classes: ["TMI"],
+    nouveau: true,
+  },
+
+  {
+    titre: "Recâblage des platines — liaisons à cocher",
+    categorie: "electrotechnique",
+    fichier: "electrotechnique/Recablage_Platines.html",
+    id: "Recablage-Platines",                          // identifiant interne (suivi dans « Mon espace »)
+    description: "Recâbler les armoires (barrière, portail, carrière, perceuse) liaison par liaison sur le schéma, en binôme. Avancement partagé par armoire avec son code, fiche rendue dans le Drive.",
+    classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
     nouveau: true,
   },
 
