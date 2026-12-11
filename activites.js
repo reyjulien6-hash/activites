@@ -18,7 +18,7 @@ const PORTAIL = {
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP", "TMI"],
 
   // Date affichée en bas de la page.
-  miseAJour: "10/12/2026",
+  miseAJour: "11/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).
@@ -29,6 +29,7 @@ const CATEGORIES = [
   { id: "electrotechnique", nom: "Électrotechnique", icone: "eclair"    },
   { id: "mecanique",        nom: "Mécanique",        icone: "engrenage" },
   { id: "methodes",         nom: "Méthodes de maintenance", icone: "engrenage" },
+  { id: "ressources",       nom: "Ressources",       icone: "document"  },
 ];
 
 // ---------------------------------------------------------------------
@@ -54,6 +55,15 @@ const CATEGORIES = [
 // ---------------------------------------------------------------------
 
 const ACTIVITES = [
+
+  {
+    titre: "Feuille petits carreaux — lycée / MSPC",
+    categorie: "ressources",
+    fichier: "ressources/Feuille_petits_carreaux_MSPC.pdf",
+    description: "Feuille A4 recto verso à imprimer : en-tête du lycée, cadre Nom / Prénom / Classe / Date et titre, carreaux 5 mm avec marge. Imprimer en taille réelle (100 %).",
+    classes: [],
+    nouveau: true,
+  },
 
   {
     titre: "Documents des projets d'amélioration — Titre pro TMI",
