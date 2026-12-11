@@ -109,7 +109,7 @@ const ACTIVITES = [
     categorie: "pneumatique",
     fichier: "pneumatique/Atelier_pneumatique_TP101_V2_avec_schema.html",
     id: "TP101",                          // identifiant interne (suivi dans « Mon espace »)
-    parties: 18,                       // 18 TP rendus séparément : « Rendue » quand les 18 sont rendus
+    parties: 15,                       // TP4 à TP18 rendus séparément (TP1 à TP3 non comptés) : « Rendue » quand les 15 sont rendus
     description: "Atelier pneumatique interactif, avec le schéma.",
     classes: ["2MSPC3", "2MSPCAP"],
     nouveau: true,
