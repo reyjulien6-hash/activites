@@ -486,10 +486,12 @@
     var x = new Date(d); if (isNaN(x)) return '';
     return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
   }
-  function trimestreDe(d, trimestres){
-    var j = jourParis(d); if (!j) return '';
+  // Trimestre d'une fiche : imposé par le script (anciennes copies → T1), sinon d'après la date et les bornes reçues
+  function trimestreDe(e, trimestres){
+    if (e.trimestre) return e.trimestre;
+    var j = jourParis(e.date); if (!j) return '';
     for (var i = 0; i < (trimestres || []).length; i++) if (j <= trimestres[i].fin) return trimestres[i].nom;
-    return 'T' + ((trimestres || []).length + 1);
+    return '';
   }
   // Fiche retenue pour une activité : meilleure note ; sinon (que des fiches provisoires) meilleur partiel ; sinon la plus récente
   function meilleureFiche(a, b){
@@ -505,7 +507,7 @@
   function calculCompetences(evals, periode, trimestres){
     var parAct = {};
     (evals || []).forEach(function(e){
-      if (periode !== 'annee' && trimestreDe(e.date, trimestres) !== periode) return;
+      if (periode !== 'annee' && trimestreDe(e, trimestres) !== periode) return;
       parAct[e.cle] = meilleureFiche(parAct[e.cle], e);
     });
     var res = {};
@@ -515,7 +517,7 @@
         if (x.t == null || isNaN(x.t)) return;                       // A (absent), D (dispensé), non évaluée
         var r = res[x.c] || (res[x.c] = { s: 0, n: 0, evals: [] });
         r.s += x.t; r.n++;
-        r.evals.push({ cle: e.cle, titre: titreActivite(e.cle, e.titre), date: e.date, taux: x.t, niveau: niveauDeTaux(x.t), provisoire: e.note == null });
+        r.evals.push({ cle: e.cle, titre: titreActivite(e.cle, e.titre), date: e.date, taux: x.t, niveau: niveauDeTaux(x.t), provisoire: e.note == null && !e.ancienne });
       });
     });
     Object.keys(res).forEach(function(c){
