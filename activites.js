@@ -17,8 +17,15 @@ const PORTAIL = {
   // Classes proposées dans le filtre en haut de la page.
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP", "TMI"],
 
+  // Bascule vers Pronote (page professeur, onglet « Pronote ») :
+  //   classes : classes présentes dans Pronote ; sauf : parties à ne jamais basculer.
+  pronote: {
+    classes: ["1MSPC1", "1MSPC3", "2MSPC3"],
+    sauf: ["TP101-TP1", "TP101-TP2", "TP101-TP3"],
+  },
+
   // Date affichée en bas de la page.
-  miseAJour: "11/12/2026",
+  miseAJour: "14/12/2026",
 };
 
 // Catégories (l'ordre ici = l'ordre d'affichage).

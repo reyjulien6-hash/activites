@@ -210,6 +210,15 @@
   table.suivi td.cp{padding:4px 6px}
   table.suivi thead th.cp{min-width:46px}
   table.suivi tbody th button{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--lav-700);text-decoration:underline;cursor:pointer;text-align:left}
+  /* ---------- Bascule Pronote ---------- */
+  .pn-barre{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+  .pn-barre .btn-plein{padding:8px 14px}
+  table.suivi.pn td,table.suivi.pn th{text-align:left;white-space:normal}
+  table.suivi.pn td.ctr{text-align:center}
+  table.suivi.pn .st{font-size:.85rem;font-weight:600}
+  .st-jamais{color:var(--muted)}.st-attente{color:#8a5a00}.st-ok{color:#16632f}.st-modif{color:#b54708}.st-err{color:#b42318}
+  table.suivi.pn button.mini{font:inherit;font-size:.82rem;font-weight:700;border:1.5px solid var(--lav-300);background:#fff;color:var(--lav-700);border-radius:8px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+  table.suivi.pn button.mini:disabled{opacity:.5;cursor:default}
   .boite.large{max-width:760px;max-height:calc(100vh - 32px);overflow:auto}
   .det-comp{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
   .det-comp th,.det-comp td{border-bottom:1px solid var(--lav-100);padding:6px;text-align:left;vertical-align:top}
@@ -725,6 +734,7 @@
      Espace professeur : tableau de suivi par classe (code vérifié par le script Google)
      ===================================================================== */
   var motProf = '', suivi = null, classeProf = '', compSuivi = {}, ongletProf = 'notes', periodeProf = 'annee';
+  var basculesSuivi = [], pnChoix = {}, pnComp = {}, pnEnvoi = false;
   function fenetreProf(){
     var ov = document.createElement('div'); ov.className = 'ov';
     ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-prof"><h2 id="t-prof">Espace professeur</h2>' +
@@ -744,7 +754,7 @@
   }
   async function chargerSuivi(mdp){
     var j = await appel({ action: 'suivi', motdepasse: mdp });
-    motProf = mdp; suivi = j.eleves || []; compSuivi = j.competences || {};
+    motProf = mdp; suivi = j.eleves || []; compSuivi = j.competences || {}; basculesSuivi = j.bascules || [];
   }
   function ouvrirProf(){
     document.querySelector('main').hidden = true; document.querySelector('header').hidden = true;
@@ -758,8 +768,10 @@
       cls.map(function(c){ return '<button class="puce" type="button" data-cl="' + echap(c) + '" aria-pressed="' + (c === classeProf) + '">' + echap(c) + '</button>'; }).join('') +
       '</div><button class="btn-plein" type="button" data-act="maj">Actualiser</button><button class="btn-plein" type="button" data-act="fermer" style="background:#6c6480">Fermer</button></div>' +
       '<div class="onglets"><button type="button" data-ong="notes" aria-pressed="' + (ongletProf === 'notes') + '">Notes</button>' +
-      '<button type="button" data-ong="comp" aria-pressed="' + (ongletProf === 'comp') + '">Compétences</button></div>';
+      '<button type="button" data-ong="comp" aria-pressed="' + (ongletProf === 'comp') + '">Compétences</button>' +
+      '<button type="button" data-ong="pronote" aria-pressed="' + (ongletProf === 'pronote') + '">Pronote</button></div>';
     if (ongletProf === 'comp') h += tableCompetences(el);
+    else if (ongletProf === 'pronote') h += tablePronote(el);
     else if (!acts.length) h += '<p>Aucune activité suivie pour cette classe.</p>';
     else {
       var tot = acts.map(function(){ return { r: 0, c: 0, s: 0, n: 0 }; });
@@ -808,6 +820,147 @@
     return h;
   }
 
+  /* ---------- Onglet « Pronote » : devoirs à reporter dans Pronote ----------
+     Un devoir = une activité (ou une partie : TP101-TP4…) d'une classe. Le bouton met le devoir en file
+     (onglet « Bascules Pronote » du classeur) ; la saisie dans Pronote web est faite ensuite par Claude
+     (/bascule-pronote). Données envoyées : note ramenée sur 20 (fiche provisoire : parties déjà notées),
+     et, si « avec compétences », le niveau 1-4 de chaque compétence de la fiche retenue. */
+  var PN = PORTAIL.pronote || {};
+  function pnClasseOk(cl){ return !PN.classes || PN.classes.indexOf(cl) >= 0; }
+  function pnSauf(k){ return (PN.sauf || []).indexOf(k) >= 0; }
+  function pnId(d){ return d.classe + '|' + d.cle; }
+  function pnDevoirs(el){
+    var res = [];
+    ACTIVITES.forEach(function(a){
+      var cl = a.classes || [], ids = cles(a);
+      if (!ids.length || (cl.length && cl.indexOf(classeProf) < 0)) return;
+      var ks = [];
+      el.forEach(function(e){ Object.keys(e.activites || {}).forEach(function(k){
+        if (correspond(k, ids) && !pnSauf(k) && e.activites[k].statut === 'rendue' && ks.indexOf(k) < 0) ks.push(k); }); });
+      ks.map(function(k){ var c = court(k, ids); return { k: k, lab: c || '' }; }).sort(naturel).forEach(function(x){
+        res.push(pnDonnees(el, x.k, a.titre + (x.lab ? ' – ' + x.lab : '')));
+      });
+    });
+    return res;
+  }
+  // Ce qui partirait dans Pronote pour ce devoir (compétences toujours calculées ; retirées à l'envoi si non cochées)
+  function pnDonnees(el, k, titre){
+    var d = { classe: classeProf, cle: k, titre: titre, eleves: [], nbNotes: 0, nbProv: 0, nbComp: 0 };
+    el.forEach(function(e){
+      var a = (e.activites || {})[k], x = { nom: e.nom, note: null, brut: '', prov: false, comp: [] };
+      if (a && a.statut === 'rendue') {
+        if (a.note != null) { x.note = Math.round(a.note / (a.sur || 20) * 2000) / 100; x.brut = fmt(a.note) + ' / ' + (a.sur || 20); }
+        else if (a.partiel && a.partiel.max) { x.note = Math.round(a.partiel.pts / a.partiel.max * 2000) / 100; x.brut = fmt(a.partiel.pts) + ' / ' + fmt(a.partiel.max) + ' (parties notées)'; x.prov = true; }
+      }
+      var f = null;
+      (e.evaluations || []).forEach(function(ev){ if (ev.cle === k) f = meilleureFiche(f, ev); });
+      if (f) (f.comp || []).forEach(function(c){ if (c.t != null && !isNaN(c.t)) x.comp.push({ c: c.c, n: niveauDeTaux(c.t) }); });
+      if (x.note != null) { d.nbNotes++; if (x.prov) d.nbProv++; }
+      if (x.comp.length) d.nbComp++;
+      d.eleves.push(x);
+    });
+    return d;
+  }
+  function pnBascule(d){ return basculesSuivi.filter(function(b){ return b.classe === d.classe && b.cle === d.cle; })[0]; }
+  function pnAvecComp(d){ var id = pnId(d), b = pnBascule(d); return id in pnComp ? pnComp[id] : (b ? b.avecComp : d.nbComp > 0); }
+  // Nombre d'élèves dont la note (ou les compétences) a changé depuis la dernière saisie dans Pronote
+  function pnChangements(d, env, avecComp){
+    if (!env || !env.eleves) return 0;
+    var n = 0, parNom = {};
+    env.eleves.forEach(function(x){ parNom[x.nom] = x; });
+    d.eleves.forEach(function(x){
+      var y = parNom[x.nom];
+      if (x.note == null && (!y || y.note == null)) return;
+      if (!y || y.note !== x.note || !!y.prov !== x.prov) { n++; return; }
+      if (avecComp && JSON.stringify((y.comp || []).map(function(c){ return c.c + c.n; }).sort()) !==
+                      JSON.stringify(x.comp.map(function(c){ return c.c + c.n; }).sort())) n++;
+    });
+    return n;
+  }
+  function pnStatut(d){
+    var b = pnBascule(d);
+    if (!b) return { cls: 'st-jamais', txt: 'Pas encore dans Pronote' };
+    if (b.statut === 'en attente') return { cls: 'st-attente', txt: 'En attente depuis le ' + b.demande, attente: true };
+    if (b.statut === 'erreur') return { cls: 'st-err', txt: 'Erreur : ' + (b.remarque || 'voir le classeur') };
+    var n = pnChangements(d, b.envoye, b.avecComp);
+    return n ? { cls: 'st-modif', txt: 'Basculé le ' + b.bascule + ' · ' + n + ' changement' + (n > 1 ? 's' : '') + ' depuis' }
+             : { cls: 'st-ok', txt: 'Basculé le ' + b.bascule };
+  }
+  var pnListe = [];
+  function tablePronote(el){
+    if (!pnClasseOk(classeProf)) return '<p>Cette classe n\'est pas dans Pronote : rien à basculer.</p>';
+    pnListe = pnDevoirs(el);
+    if (!pnListe.length) return '<p>Aucun devoir rendu dans cette classe pour l\'instant.</p>';
+    var nbSel = pnListe.filter(function(d){ return pnChoix[pnId(d)]; }).length;
+    var attente = basculesSuivi.filter(function(b){ return b.statut === 'en attente'; }).length;
+    var h = '<div class="pn-barre"><button class="btn-plein" type="button" data-pn="envoyer"' + (nbSel && !pnEnvoi ? '' : ' disabled') + '>Basculer la sélection (' + nbSel + ')</button>' +
+      '<button class="lien" type="button" data-pn="tout">' + (nbSel === pnListe.length ? 'Tout décocher' : 'Tout cocher') + '</button>' +
+      '<span style="color:var(--muted);font-size:.88rem">' + (attente ? attente + ' devoir' + (attente > 1 ? 's' : '') + ' en attente (toutes classes) : dans une conversation avec Claude, tapez <b>/bascule-pronote</b>.' : '') + '</span></div>';
+    h += '<div class="table-zone"><table class="suivi pn"><thead><tr><th></th><th>Devoir</th><th>Notes</th><th>Avec les compétences</th><th>Dans Pronote</th><th></th></tr></thead><tbody>' +
+      pnListe.map(function(d, i){
+        var id = pnId(d), st = pnStatut(d);
+        return '<tr><td class="ctr"><input type="checkbox" data-pnsel="' + i + '"' + (pnChoix[id] ? ' checked' : '') + ' aria-label="Choisir ' + echap(d.titre) + '"></td>' +
+          '<th><button type="button" data-pnvoir="' + i + '">' + echap(d.titre) + '</button></th>' +
+          '<td>' + d.nbNotes + ' / ' + d.eleves.length + (d.nbProv ? ' <span class="st-attente">(' + d.nbProv + ' prov.)</span>' : '') + '</td>' +
+          '<td class="ctr">' + (d.nbComp ? '<input type="checkbox" data-pncomp="' + i + '"' + (pnAvecComp(d) ? ' checked' : '') + ' aria-label="Avec les compétences">' : '<span style="color:var(--muted)">aucune</span>') + '</td>' +
+          '<td class="st ' + st.cls + '">' + echap(st.txt) + '</td>' +
+          '<td>' + (st.attente ? '<button class="mini" type="button" data-pnann="' + i + '">Annuler</button>'
+                                : '<button class="mini" type="button" data-pnun="' + i + '"' + (pnEnvoi || !d.nbNotes ? ' disabled' : '') + '>Basculer</button>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p style="color:var(--muted);font-size:.85rem">Notes ramenées sur 20, devoir créé en Maintenance (ou Réalisation de projet pour le groupe qui n\'a que ce service), coef 1, date du jour. ' +
+      'Fiche provisoire : note des parties déjà notées. Élève sans rendu : case laissée vide. Cliquez sur un devoir pour voir ce qui partira.</p>';
+    return h;
+  }
+  async function pnEnvoyer(liste){
+    if (!liste.length || pnEnvoi) return;
+    pnEnvoi = true; ouvrirProf();
+    var devoirs = liste.map(function(d){
+      var avec = pnAvecComp(d) && d.nbComp > 0;
+      return { classe: d.classe, cle: d.cle, titre: d.titre, avecComp: avec,
+               eleves: d.eleves.map(function(x){ return { nom: x.nom, note: x.note, brut: x.brut, prov: x.prov, comp: avec ? x.comp : [] }; }) };
+    });
+    try {
+      var j = await appel({ action: 'pronoteFile', motdepasse: motProf, devoirs: devoirs });
+      var quand = new Date().toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+      devoirs.forEach(function(x){
+        var b = pnBascule(x);
+        if (!b) { b = { classe: x.classe, cle: x.cle, titre: x.titre, envoye: null }; basculesSuivi.push(b); }
+        b.statut = 'en attente'; b.demande = quand; b.avecComp = x.avecComp;
+        delete pnChoix[pnId(x)];
+      });
+      toast(j.enAttente + ' devoir' + (j.enAttente > 1 ? 's' : '') + ' en attente : tapez /bascule-pronote dans une conversation avec Claude.');
+    } catch(err){ toast(err.message); }
+    pnEnvoi = false; ouvrirProf();
+  }
+  async function pnAnnuler(d){
+    try {
+      await appel({ action: 'pronoteAnnuler', motdepasse: motProf, classe: d.classe, cle: d.cle });
+      var b = pnBascule(d);
+      if (b && b.envoye) { b.statut = 'basculé'; } else basculesSuivi = basculesSuivi.filter(function(x){ return x !== b; });
+    } catch(err){ toast(err.message); }
+    ouvrirProf();
+  }
+  function pnApercu(d){
+    var avec = pnAvecComp(d) && d.nbComp > 0, b = pnBascule(d), env = {};
+    ((b && b.envoye && b.envoye.eleves) || []).forEach(function(x){ env[x.nom] = x; });
+    var ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = '<div class="boite large" role="dialog" aria-modal="true" aria-labelledby="t-pn"><h2 id="t-pn">' + echap(d.titre) + ' · ' + echap(d.classe) + '</h2>' +
+      '<p>Ce qui partira dans Pronote' + (avec ? ' (avec les compétences)' : ' (sans les compétences)') + '.</p>' +
+      '<table class="det-comp"><thead><tr><th>Élève</th><th>Note / 20</th><th>Fiche</th>' + (avec ? '<th>Compétences</th>' : '') + (b && b.envoye ? '<th>Déjà dans Pronote</th>' : '') + '</tr></thead><tbody>' +
+      d.eleves.map(function(x){
+        var y = env[x.nom];
+        return '<tr><td>' + echap(x.nom) + '</td><td><b>' + (x.note == null ? '—' : fmt(x.note)) + '</b>' + (x.prov ? ' <span class="st-attente">prov.</span>' : '') + '</td>' +
+          '<td>' + echap(x.brut || (x.note == null ? 'pas de rendu' : '')) + '</td>' +
+          (avec ? '<td>' + x.comp.map(function(c){ return '<span style="display:inline-flex;align-items:center;gap:3px;margin-right:6px">' + pastille(c.n, true, NIV_LAB[c.n]) + echap(c.c) + '</span>'; }).join('') + '</td>' : '') +
+          (b && b.envoye ? '<td>' + (y && y.note != null ? fmt(y.note) : '—') + '</td>' : '') + '</tr>';
+      }).join('') + '</tbody></table><p style="margin-top:12px"><button class="btn-plein" type="button" data-x>Fermer</button></p></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
+    ov.addEventListener('click', function(ev){ if (ev.target === ov) ov.remove(); });
+    ov.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') ov.remove(); });
+    ov.querySelector('[data-x]').focus({ preventScroll: true });
+  }
+
   // ---------- Fiche d'un élève : niveau, taux et activités pour chaque compétence ----------
   function ficheEleveProf(e){
     var trim = compSuivi.trimestres || [], libs = compSuivi.libelles || {};
@@ -835,11 +988,22 @@
     if (c) { classeProf = c.dataset.cl; ouvrirProf(); return; }
     var o = e.target.closest('[data-ong]'); if (o) { ongletProf = o.dataset.ong; ouvrirProf(); return; }
     var pp = e.target.closest('[data-pp]'); if (pp) { periodeProf = pp.dataset.pp; ouvrirProf(); return; }
+    var ps = e.target.closest('[data-pnsel]'); if (ps) { var d1 = pnListe[+ps.dataset.pnsel]; pnChoix[pnId(d1)] = ps.checked; ouvrirProf(); return; }
+    var pc = e.target.closest('[data-pncomp]'); if (pc) { pnComp[pnId(pnListe[+pc.dataset.pncomp])] = pc.checked; return; }
+    var pv = e.target.closest('[data-pnvoir]'); if (pv) { pnApercu(pnListe[+pv.dataset.pnvoir]); return; }
+    var pu = e.target.closest('[data-pnun]'); if (pu) { pnEnvoyer([pnListe[+pu.dataset.pnun]]); return; }
+    var pa = e.target.closest('[data-pnann]'); if (pa) { pa.disabled = true; pnAnnuler(pnListe[+pa.dataset.pnann]); return; }
+    var pb = e.target.closest('[data-pn]');
+    if (pb && pb.dataset.pn === 'envoyer') { pnEnvoyer(pnListe.filter(function(d){ return pnChoix[pnId(d)]; })); return; }
+    if (pb && pb.dataset.pn === 'tout') {
+      var tous = pnListe.every(function(d){ return pnChoix[pnId(d)]; });
+      pnListe.forEach(function(d){ pnChoix[pnId(d)] = !tous; }); ouvrirProf(); return;
+    }
     var be = e.target.closest('[data-el]');
     if (be) { ficheEleveProf(suivi.filter(function(x){ return x.classe === classeProf; })[+be.dataset.el]); return; }
     var a = e.target.closest('[data-act]'); if (!a) return;
     if (a.dataset.act === 'fermer') {
-      motProf = ''; suivi = null; compSuivi = {};
+      motProf = ''; suivi = null; compSuivi = {}; basculesSuivi = []; pnChoix = {};
       document.getElementById('prof').hidden = true; document.querySelector('main').hidden = false; document.querySelector('header').hidden = false;
     } else if (a.dataset.act === 'maj') {
       a.disabled = true; a.textContent = '…';
