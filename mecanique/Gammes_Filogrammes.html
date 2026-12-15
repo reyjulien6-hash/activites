@@ -176,6 +176,44 @@ footer{text-align:center;color:var(--gris);font-size:13px;padding:16px}
 .ev-row{display:flex;gap:8px;flex-wrap:wrap}
 .ev-b{font:600 14px system-ui,Arial,sans-serif;min-height:44px;padding:7px 14px;border-radius:7px;border:1px solid #b9b1dc;background:#fff;cursor:pointer}.ev-b.p{background:#5b4bb5;color:#fff;border-color:#5b4bb5}
 @media print{header.site,.nav,footer,#zone-eleve{display:none}}
+
+/* --- niveau 2 : étiquettes --- */
+.eti{font:inherit;font-size:13.5px;line-height:1.25;text-align:left;border:1.5px solid var(--c-300);background:#fff;color:var(--c-900);border-radius:8px;padding:6px 10px;cursor:grab;box-shadow:0 1px 2px #0001;min-height:36px;max-width:100%}
+.eti:hover{border-color:var(--c-700)}.eti.sel{outline:3px solid var(--accent,#f28c00);outline-offset:1px}.eti.tire{opacity:.4}
+.eti[disabled]{cursor:default}
+.reserve{margin:12px 0;border:2px dashed var(--c-300);border-radius:12px;padding:10px;background:var(--fond)}
+.reserve.survol{border-color:var(--c-700)}
+.res-t{font-weight:700;margin-bottom:8px}.res-t .sous{font-weight:400}
+.res-l{display:flex;flex-wrap:wrap;gap:6px}
+.case{display:flex;align-items:center;min-height:38px;min-width:120px;border:2px dashed var(--c-300);border-radius:8px;padding:2px;background:#fff}
+.case i{color:#8a94a0;font-size:12.5px;padding:0 8px}
+.case.pleine{border-style:solid;border-color:transparent;padding:0}
+.case.pleine .eti{width:100%}
+.case.survol{border-color:var(--c-700);background:var(--c-100)}
+.choisit .case:not(.pleine){border-color:var(--c-700)}
+.case.bon{border:2px solid var(--vert)!important;background:#e5f4ea}.case.faux{border:2px solid var(--rouge)!important;background:#fbe9e8}
+.case.bon .eti,.case.faux .eti{background:transparent;border-color:transparent;box-shadow:none}
+select.bon{border-color:var(--vert);background:#e5f4ea}select.faux{border-color:var(--rouge);background:#fbe9e8}
+.slots{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.slots li{display:flex;gap:10px;align-items:center}.slots .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c-100);display:grid;place-items:center;font-weight:800;color:var(--c-900)}
+.slots .case{flex:1}
+.tab-scroll{overflow-x:auto}
+.gamme2 td{vertical-align:middle;font-size:13.5px}.gamme2 td:first-child{width:40px}.gamme2 .case{min-width:110px}
+.nomen2 td:first-child,.nomen2 td:nth-child(2){width:56px;text-align:center}.nomen2 tr.donne td{color:#5b6672}.nomen2 tr.usure td:first-child b{color:#c2410c}
+.fig-coupe{background:#fff;border:1px solid var(--c-300);border-radius:12px;padding:6px;margin:10px 0;overflow-x:auto}.fig-coupe svg{display:block;width:100%;min-width:560px;height:auto;font-family:Arial,sans-serif}
+.filo2{margin:12px 0;padding:12px;background:#fff;border:1px solid var(--c-300);border-radius:12px}
+.f-titre,.f-base>.case,.se-t{font-weight:700}
+.f-titre{display:inline-block;border:2px solid var(--c-900);border-radius:8px;padding:6px 12px}
+.f-tronc,.f-branche{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--c-900);margin-left:22px}
+.f-tronc>li,.f-branche>li{position:relative;padding:8px 0 8px 18px}
+.f-tronc>li::before,.f-branche>li::before{content:"";position:absolute;left:-3px;top:27px;width:18px;border-top:3px solid var(--c-900)}
+.f-tronc>li>.case,.f-branche>li>.case{max-width:420px}
+.se-t{display:inline-block;background:var(--c-100);border-radius:8px;padding:4px 10px;margin-bottom:4px}
+.f-branche{border-left-style:dashed}
+.f-base{margin:4px 0 0 0}.f-base .case{max-width:440px;border-width:3px}
+.se .f-base{margin-left:22px}
+@media (max-width:640px){.gamme2 thead{display:none}.gamme2,.gamme2 tbody,.gamme2 tr,.gamme2 td{display:block;width:auto!important}.gamme2 tr{border:1px solid var(--c-300);border-radius:10px;margin:0 0 10px;padding:6px 8px;background:#fff}.gamme2 td{border:0!important;padding:3px 0!important}.gamme2 td::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:#5b6672;text-transform:uppercase;letter-spacing:.04em}.gamme2 .case{min-width:0}}
+.cr{border:1px solid var(--c-300);border-radius:12px;padding:0 0 10px;background:#fff;overflow:hidden}.cr p{padding:4px 14px;line-height:2.2}.cr select{max-width:100%}
 </style>
 </head>
 <body>
@@ -214,19 +252,14 @@ footer{text-align:center;color:var(--gris);font-size:13px;padding:16px}
     "C1.3": "Identifier et caractériser la chaîne d'information",
     "C1.4": "Préparer son intervention de maintenance",
     "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
-    "C1.6": "Respecter les règles environnementales",
+    "C1.6": "Participer à la mise en œuvre d'un plan de prévention",
     "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
     "C2.1": "Exécuter des opérations de surveillance et d'inspection",
-    "C2.2": "Réaliser des opérations de maintenance préventive systématique",
-    "C2.3": "Réaliser des opérations de maintenance préventive conditionnelle",
+    "C2.2": "Réaliser des opérations de maintenance préventive",
     "C3.1": "Diagnostiquer les pannes",
-    "C3.2": "Dépanner, réparer un composant",
-    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral",
-    "C3.4": "Conseiller l'exploitant du système",
-    "C4.1": "Participer à des travaux de maintenance améliorative sur un système et son environnement",
-    "C4.2": "Participer à des modifications sur un système et son environnement",
-    "C4.3": "Participer à des travaux de modernisation sur un système et son environnement"
-  };   // intitulés identiques au référentiel MSPC de Pronote (vérifié le 08/12/2026)
+    "C3.2": "Réaliser des opérations de maintenance corrective",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral"
+  };
   var NIVEAUX = [
     { min: 0.8, code: "4", lab: "Très bonne maîtrise", col: "#0a7a2f" },
     { min: 0.6, code: "3", lab: "Maîtrise satisfaisante", col: "#4cbb5a" },
@@ -355,25 +388,6 @@ footer{text-align:center;color:var(--gris);font-size:13px;padding:16px}
     sale = true; ecrireLocal(); barre(); notifier(); sauver();
   }
 
-  /* ---------- Bloc standard pour la saisie dans Pronote (format « fiche-pronote », v1) ----------
-     Ajouté à chaque fiche rendue, à côté du bloc « eleve-fiche » (qui reste inchangé).
-     Lu par l'outil de contrôle et le tableau récapitulatif ; ne sert à rien d'autre. */
-  function fichePronote(d, e, comp, note, sur, encours) {
-    var cl = String(e.classe || ""), aj = !!(d.ajust && d.ajust.note != null && d.ajust.note !== "");
-    return {
-      format: "fiche-pronote", v: 1, final: !encours || aj,
-      connecte: !!(S && !S.horsLigne),
-      activite: d.activite || (C && C.activite) || "", titre: d.titre || "",
-      titreCourt: (C && C.titreCourt) || d.activite || (C && C.activite) || "",
-      referentiel: (C && C.referentielPronote) || (/^2/.test(cl) ? "PMIA" : "MSPC"),
-      eleve: { nom: String(e.nom || "").toUpperCase(), prenom: String(e.prenom || ""), classe: cl },
-      groupe: (d.groupe || []).filter(function (n) { return n && n !== (e.nomComplet || ""); }),
-      date: new Date().toISOString().slice(0, 10),
-      note: (encours && !aj) ? null : note, sur: sur, ajustee: aj,
-      competences: comp.map(function (r) { return { code: r.c, lab: r.lab, niveau: r.niv.code, taux: r.taux == null ? null : Math.round(r.taux * 100) / 100 }; })
-    };
-  }
-
   /* ---------- Fiche A4 ---------- */
   function ficheHTML(d) {
     // d : {activite, titre, eleve:{nom,prenom,classe}, groupe:[noms], parties:[{lab,note,max,detail,C}], sur20, appreciation, ajust:{note,motif}, html, provisoire}
@@ -416,7 +430,6 @@ footer{text-align:center;color:var(--gris);font-size:13px;padding:16px}
       '<div class="foot"><div><h2>Appréciation</h2><div class="box">' + esc(d.appreciation || "") + '</div></div><div><h2>Visa de l\'enseignant</h2><div class="box"></div></div></div></div>' +
       '<script>(function(){var p=document.getElementById("pg");addEventListener("beforeprint",function(){p.style.zoom="";var h=(297-18)*96/25.4,r=p.scrollHeight/h;if(r>1)p.style.zoom=String(Math.floor(100/r)/100);});addEventListener("afterprint",function(){p.style.zoom="";});})();<\/script>' +
       (d.donnees ? '<script type="application/json" id="eleve-fiche">' + JSON.stringify(d.donnees).replace(/</g, "\\u003c") + '<\/script>' : "") +
-      '<script type="application/json" id="fiche-pronote">' + JSON.stringify(fichePronote(d, e, comp, note, sur, encours)).replace(/</g, "\\u003c") + '<\/script>' +
       '</body></html>';
   }
 
@@ -1289,6 +1302,155 @@ var EXOS = [
     astuces: { p1: "La vue 2D montre la transmission de face : on voit les deux poulies et la courroie.", p3: "Le moteur n'est pas déposé : on le rapproche pour détendre la courroie.", dem: "Pour détendre, il faut d'abord desserrer ce qui bloque le moteur sur la glissière.", rem: "On tend la courroie, puis on vérifie l'alignement AVANT de bloquer le moteur." }
   }
 ];
+/* ===== Exercices — niveau 2 « Compléter » =====
+   gamme : lignes [opération, repères, outillage, contrôle] ; trous : colonnes vides de la ligne (o r t c)
+   filo2 : tronc de cases à remplir en glissant des étiquettes (se = sous-ensemble en dérivation)
+   rem2 : remontage = opérations inversées + étapes ajoutées (pièges compris) */
+EXOS.push({
+  id: "N2_POM", niveau: 2, titre: "Pompe centrifuge monobloc", court: "Pompe",
+  bon: {
+    machine: "Pompe de circulation P3 — eau de refroidissement de la presse hydraulique",
+    constat: "Fuite d'eau au goutte-à-goutte sous la lanterne, entre le moteur et le corps de pompe. Une flaque se forme au pied de la pompe.",
+    type: "Maintenance corrective",
+    travail: "Remplacer la garniture mécanique et le joint torique de corps. Le corps de pompe reste raccordé à la tuyauterie : on démonte par l'arrière.",
+    pieces: "1 garniture mécanique Ø24 + 1 joint torique de corps"
+  },
+  pieces: [
+    { rep: 1, nb: 1, des: "Moteur électrique", donne: true },
+    { rep: 2, nb: 1, des: "Corps de pompe (volute)", donne: true },
+    { rep: 3, nb: 1, des: "Roue" },
+    { rep: 4, nb: 1, des: "Écrou de roue" },
+    { rep: 5, nb: 1, des: "Garniture mécanique", usure: true },
+    { rep: 6, nb: 1, des: "Lanterne" },
+    { rep: 7, nb: 8, des: "Vis à tête hexagonale M12" },
+    { rep: 8, nb: 1, des: "Joint torique de corps" },
+    { rep: 9, nb: 1, des: "Clavette" },
+    { rep: 10, nb: 1, des: "Bouchon de vidange" }
+  ],
+  piegesNomen: ["Roulement à billes", "Presse-étoupe", "Accouplement élastique"],
+  nbChoix: [1, 2, 4, 8],
+  consignation: {
+    etapes: ["Arrêter la pompe à la commande", "Ouvrir le sectionneur et le condamner avec son cadenas personnel", "Vérifier l'absence de tension au VAT", "Fermer et condamner les vannes d'aspiration et de refoulement", "Ouvrir le bouchon de vidange 10 et vérifier que la pression est nulle"],
+    pieges: ["Ouvrir les vannes pour vider la tuyauterie"]
+  },
+  epi: [["Lunettes de protection (projection d'eau)", 1], ["Gants de manutention", 1], ["Chaussures de sécurité (moteur lourd)", 1], ["Masque respiratoire", 0], ["Casque antibruit", 0], ["Gilet de sauvetage", 0]],
+  gamme: [
+    { l: ["Consigner la pompe et vidanger le corps 2", "10", "Cadenas, clé plate de 22", "VAT, vannes fermées, pression nulle"], trous: "c" },
+    { l: ["Repérer la position du moteur sur le corps", "1, 2", "Marqueur", "—"], trous: "o" },
+    { l: ["Desserrer et déposer les vis 7", "7", "Clé plate de 19", "Soutenir le moteur"], trous: "rt" },
+    { l: ["Extraire l'ensemble moteur-lanterne-roue par l'arrière", "1, 6, 3", "Palan + élingue", "Moteur lourd : ne pas le porter seul"], trous: "oc" },
+    { l: ["Déposer le joint torique 8", "8", "À la main", "Joint à remplacer"], trous: "r" },
+    { l: ["Desserrer et déposer l'écrou de roue 4", "4", "Clé à douille de 24", "Bloquer l'arbre côté ventilateur"], trous: "ot" },
+    { l: ["Extraire la roue 3 et la clavette 9", "3, 9", "Extracteur à griffes", "Ne jamais frapper la roue"], trous: "tc" },
+    { l: ["Extraire la garniture 5 : partie tournante, puis grain fixe", "5, 6", "Chasse en plastique", "Ne pas rayer l'arbre ni le logement"], trous: "or" }
+  ],
+  piegesGamme: ["Déposer le corps de pompe 2 de la tuyauterie", "Démarrer la pompe pour voir la fuite", "Marteau", "2, 10", "Clé à molette"],
+  filo2: {
+    titre: "Pompe en place sur la tuyauterie",
+    tronc: [{ r: "10", lab: "Bouchon de vidange" }, { r: "7", lab: "Vis (×8)" },
+      { se: { titre: "Ensemble moteur extrait par l'arrière", cases: [{ r: "4", lab: "Écrou de roue" }, { r: "3", lab: "Roue" }, { r: "9", lab: "Clavette" }, { r: "5", lab: "Garniture mécanique" }], base: { r: "6", lab: "Lanterne + moteur 1" } } },
+      { r: "8", lab: "Joint torique" }],
+    base: { r: "2", lab: "Corps de pompe (reste en place)" },
+    pieges: [{ r: "11", lab: "Roulement côté pompe" }, { r: "12", lab: "Accouplement" }]
+  },
+  rem2: {
+    ordre: [
+      "Nettoyer le logement de la lanterne 6 et contrôler l'arbre (pas de rayure)",
+      "Monter la garniture 5 neuve : grain fixe, puis partie tournante, lubrifiés à l'eau savonneuse",
+      "Poser la clavette 9 et la roue 3",
+      "Serrer l'écrou de roue 4 au couple — clé dynamométrique",
+      "Poser un joint torique 8 neuf",
+      "Engager l'ensemble moteur dans le corps 2 en respectant le repérage",
+      "Serrer les vis 7 en croix, au couple",
+      "Remonter le bouchon 10, ouvrir les vannes, remplir le corps et purger l'air",
+      "Déconsigner, puis essai : sens de rotation correct et aucune fuite à la garniture"
+    ],
+    ajoutes: [0, 7, 8],
+    pieges: ["Graisser les faces de frottement de la garniture 5", "Démarrer la pompe à vide pour tester le sens de rotation", "Remonter l'ancien joint torique 8"]
+  },
+  cr: {
+    texte: "Intervention sur la pompe P3 : remplacement {0} et {1}. Cause de la fuite : {2}. Contrôle avant remontage : {3}. Essai après remontage : {4}. État du matériel : {5}.",
+    trous: [
+      ["de la garniture mécanique 5", "de la roue 3", "du moteur 1", "du corps de pompe 2"],
+      ["du joint torique de corps 8", "de l'écrou de roue 4", "de la lanterne 6"],
+      ["faces de frottement de la garniture usées", "roue déséquilibrée", "vis 7 desserrées", "tuyauterie percée"],
+      ["état de l'arbre sous la garniture", "tension de la courroie", "niveau d'huile du moteur"],
+      ["aucune fuite, sens de rotation correct", "pompe démarrée à vide sans bruit", "aucun essai nécessaire"],
+      ["remis en service", "en attente de pièces", "rebuté"]
+    ]
+  },
+  astuces: {
+    p1: "Suivez chaque trait de repère jusqu'à la pièce hachurée. La 3D permet de vérifier la forme de chaque pièce.",
+    p2: "On coupe d'abord l'énergie électrique, puis on isole le fluide. On n'ouvre la pompe que quand la pression est nulle.",
+    dem: "Le corps 2 reste sur la tuyauterie : tout ce qui sort, sort par l'arrière avec le moteur.",
+    filo: "L'ensemble extrait par l'arrière est un sous-ensemble : on le démonte ensuite à l'établi, de la roue vers le moteur.",
+    rem: "Une garniture mécanique ne se graisse jamais, et une pompe ne tourne jamais à vide : elle détruirait la garniture neuve.",
+    cr: "Le compte rendu reprend le bon de travail : ce qui a été changé, pourquoi, ce qui a été contrôlé et l'essai final."
+  },
+  coupe: function (o) {
+    o = o || {};
+    var H = function (id, ang, col, sp) { return '<pattern id="' + id + '" width="' + sp + '" height="' + sp + '" patternUnits="userSpaceOnUse" patternTransform="rotate(' + ang + ')"><rect width="' + sp + '" height="' + sp + '" fill="#fff"/><line x1="0" y1="0" x2="0" y2="' + sp + '" stroke="' + col + '" stroke-width="1"/></pattern>'; };
+    var sym = function (pts) { return pts.concat(pts.slice().reverse().map(function (p) { return [p[0], 420 - p[1]]; })); };
+    var poly = function (pts, fill, extra) { return '<polygon points="' + pts.map(function (p) { return p.join(","); }).join(" ") + '" fill="' + fill + '" stroke="#1d2733" stroke-width="1.6" stroke-linejoin="round"' + (extra || "") + "/>"; };
+    var orange = "#f28c00";
+    var s = '<svg class="coupe" viewBox="0 0 760 430" role="img" aria-label="Dessin d\'ensemble en coupe de la pompe centrifuge monobloc"><defs>' +
+      H("hC", 45, "#1d2733", 7) + H("hL", -45, "#1d2733", 7) + H("hR", 45, "#1d2733", 4) + H("hG", -45, orange, 4) + "</defs>";
+    // sol
+    s += '<path d="M10 372 H750" stroke="#1d2733" stroke-width="1.2"/><path d="' + Array.from({ length: 37 }, function (_, i) { return "M" + (14 + i * 20) + " 372 l-8 10"; }).join("") + '" stroke="#1d2733" stroke-width="0.8"/>';
+    // moteur 1 (non coupé)
+    s += '<rect x="34" y="112" width="252" height="196" rx="14" fill="#fff" stroke="#1d2733" stroke-width="1.6"/>';
+    s += '<path d="' + [130, 146, 162, 178, 242, 258, 274, 290].map(function (y) { return "M48 " + y + " H272"; }).join("") + '" stroke="#1d2733" stroke-width="0.8"/>';
+    s += '<rect x="14" y="128" width="22" height="164" rx="6" fill="#fff" stroke="#1d2733" stroke-width="1.4"/><path d="M18 150 H32 M18 170 H32 M18 190 H32 M18 230 H32 M18 250 H32 M18 270 H32" stroke="#1d2733" stroke-width="0.8"/>';
+    s += '<rect x="120" y="84" width="84" height="30" rx="3" fill="#fff" stroke="#1d2733" stroke-width="1.4"/><rect x="58" y="308" width="196" height="14" fill="#fff" stroke="#1d2733" stroke-width="1.4"/><path d="M80 322 v50 M232 322 v50" stroke="#1d2733" stroke-width="1.4"/><rect x="66" y="322" width="28" height="50" fill="#fff" stroke="#1d2733" stroke-width="1.4"/><rect x="218" y="322" width="28" height="50" fill="#fff" stroke="#1d2733" stroke-width="1.4"/>';
+    // arbre (non coupé, axe)
+    s += '<rect x="286" y="198" width="222" height="24" fill="#fff" stroke="#1d2733" stroke-width="1.6"/>';
+    // lanterne 6
+    s += poly(sym([[286, 128], [304, 128], [304, 142], [400, 142], [400, 184], [386, 184], [386, 158], [304, 158], [304, 172], [286, 172]]).slice(0, 10), "url(#hL)");
+    s += poly(sym([[286, 128], [304, 128], [304, 142], [400, 142], [400, 184], [386, 184], [386, 158], [304, 158], [304, 172], [286, 172]]).slice(10), "url(#hL)");
+    s += '<path d="M330 158 v104 M360 158 v104" stroke="#1d2733" stroke-width="0.8" stroke-dasharray="5 3"/>';
+    // corps 2 (volute)
+    var corpsH = [[400, 140], [418, 140], [418, 60], [450, 60], [450, 34], [436, 34], [436, 22], [516, 22], [516, 34], [502, 34], [502, 60], [544, 60], [544, 168], [604, 168], [604, 150], [616, 150], [616, 178], [534, 178], [534, 72], [428, 72], [428, 150], [400, 150]];
+    s += poly(corpsH, "url(#hC)");
+    var corpsB = [[400, 270], [418, 270], [418, 344], [544, 344], [544, 252], [604, 252], [604, 270], [616, 270], [616, 242], [534, 242], [534, 334], [428, 334], [428, 270], [400, 270]];
+    s += poly(corpsB, "url(#hC)");
+    s += '<path d="M450 34 V60 M502 34 V60" stroke="#1d2733" stroke-width="0.8"/>';
+    // pied de pompe
+    s += '<path d="M504 344 L498 372 H548 L540 344 Z" fill="#fff" stroke="#1d2733" stroke-width="1.4"/>';
+    // 10 bouchon de vidange
+    s += '<rect x="468" y="344" width="22" height="10" fill="' + (o.usure === false ? "#fff" : "#fff") + '" stroke="#1d2733" stroke-width="1.4"/><rect x="472" y="354" width="14" height="6" fill="#fff" stroke="#1d2733" stroke-width="1.2"/>';
+    // 8 joints toriques (section)
+    s += '<circle cx="404" cy="146" r="3.4" fill="#1d2733"/><circle cx="404" cy="274" r="3.4" fill="#1d2733"/>';
+    // 7 vis (×8 : deux visibles)
+    [124, 296].forEach(function (y) { s += '<rect x="370" y="' + (y - 7) + '" width="14" height="14" fill="#fff" stroke="#1d2733" stroke-width="1.4"/><rect x="384" y="' + (y - 4) + '" width="46" height="8" fill="#fff" stroke="#1d2733" stroke-width="1.4"/>'; });
+    // 3 roue (coupée)
+    var roue = [[466, 198], [500, 198], [500, 176], [478, 176], [478, 122], [470, 122], [470, 176], [466, 176]];
+    s += poly(roue, "url(#hR)") + poly(roue.map(function (p) { return [p[0], 420 - p[1]]; }), "url(#hR)");
+    s += '<path d="M478 124 C500 126 512 140 524 172 L516 174 C506 146 496 134 478 132 Z" fill="url(#hR)" stroke="#1d2733" stroke-width="1.4"/>';
+    s += '<path d="M478 296 C500 294 512 280 524 248 L516 246 C506 274 496 286 478 288 Z" fill="url(#hR)" stroke="#1d2733" stroke-width="1.4"/>';
+    // 9 clavette
+    s += '<rect x="470" y="193" width="28" height="5" fill="#1d2733"/>';
+    // 4 écrou de roue
+    s += '<rect x="500" y="194" width="16" height="32" rx="2" fill="#fff" stroke="#1d2733" stroke-width="1.6"/><path d="M500 202 H516 M500 218 H516" stroke="#1d2733" stroke-width="0.8"/>';
+    // 5 garniture mécanique : grain fixe dans la lanterne + partie tournante sur l'arbre
+    var gc = o.usure === false ? "url(#hR)" : "url(#hG)", gs = o.usure === false ? "#1d2733" : orange;
+    [[188, 197], [223, 232]].forEach(function (yy) {
+      s += '<rect x="388" y="' + yy[0] + '" width="12" height="' + (yy[1] - yy[0]) + '" fill="' + gc + '" stroke="' + gs + '" stroke-width="1.6"/>';
+      s += '<rect x="402" y="' + yy[0] + '" width="10" height="' + (yy[1] - yy[0]) + '" fill="' + gc + '" stroke="' + gs + '" stroke-width="1.6"/>';
+      var y0 = yy[0] + 1, y1 = yy[1] - 1, d = "M414 " + y1; for (var k = 0; k < 8; k++) d += " L" + (418 + k * 5) + " " + (k % 2 ? y1 : y0); s += '<path d="' + d + '" fill="none" stroke="' + gs + '" stroke-width="1.4"/>';
+      s += '<rect x="456" y="' + yy[0] + '" width="8" height="' + (yy[1] - yy[0]) + '" fill="' + gc + '" stroke="' + gs + '" stroke-width="1.4"/>';
+    });
+    // axe
+    s += '<path d="M6 210 H636" stroke="#1d2733" stroke-width="0.8" stroke-dasharray="18 4 3 4"/>';
+    // repères
+    var R = [[1, 160, 112, 160, 54], [6, 345, 150, 330, 54], [7, 377, 124, 392, 92], [2, 540, 100, 600, 70], [3, 474, 150, 560, 120], [4, 510, 200, 600, 196], [9, 486, 195, 470, 92], [8, 404, 274, 380, 400], [5, 430, 232, 440, 400], [10, 480, 358, 520, 400]];
+    R.forEach(function (r) {
+      var col = (r[0] === 5 && o.usure !== false) ? orange : "#1d2733";
+      s += '<path d="M' + r[1] + " " + r[2] + " L" + r[3] + " " + r[4] + '" stroke="' + col + '" stroke-width="1"/><circle cx="' + r[1] + '" cy="' + r[2] + '" r="2.2" fill="' + col + '"/><circle cx="' + r[3] + '" cy="' + r[4] + '" r="13" fill="#fff" stroke="' + col + '" stroke-width="1.6"/><text x="' + r[3] + '" y="' + (r[4] + 4.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' + r[0] + "</text>";
+    });
+    s += '<text x="740" y="22" text-anchor="end" font-size="12" fill="#5b6672">Coupe par le plan vertical de l\'axe · éch. 1:2</text></svg>';
+    return s;
+  }
+});
 /* ===== Vues des exercices : 2D éclatée, 3D, filogramme ===== */
 var VUES = (function () {
   "use strict";
@@ -1829,6 +1991,11 @@ var VUES = (function () {
     st.ex = st.ex || {};
     if (!st.ex[id] || neuf) {
       var ancien = st.ex[id];
+      if (EX[id].niveau === 2) {
+        st.ex[id] = nouvelEx2(EX[id]);
+        if (ancien) { st.ex[id].essai = (ancien.essai || 1) + 1; st.ex[id].reussi = !!ancien.reussi; st.ex[id].meilleur = ancien.meilleur || (ancien.rendu ? { note: ancien.rendu.note, date: ancien.rendu.date } : null); }
+        return st.ex[id];
+      }
       var e = EX[id], f = VUES.filo(e.filo, { trous: true });
       var opts = e.pieces.map(function (p) { return p.des; }).concat(e.leurres);
       st.ex[id] = {
@@ -1847,6 +2014,7 @@ var VUES = (function () {
 
   /* --- notation --- */
   function scoresEx(id) {
+    if (EX[id].niveau === 2) return scoresEx2(EX[id], stEx(id));
     var e = EX[id], x = stEx(id), r = x.rep, f = VUES.filo(e.filo, { trous: true });
     var okA = 0; e.assoc.forEach(function (rep, i) { var p = e.pieces.filter(function (pp) { return pp.rep === rep; })[0]; if (r.assoc[i] >= 0 && x.opts[r.assoc[i]] === p.des) okA++; });
     var p1 = okA / e.assoc.length * 3 + (r.usure === 0 ? 1 : 0);
@@ -1865,12 +2033,12 @@ var VUES = (function () {
   /* --- page d'un exercice --- */
   function pExo() {
     var e = EX[vue.exo], x = stEx(vue.exo); VUES.arreter();
-    var n = x.etape;
+    var n = x.etape, N2 = e.niveau === 2, ET = N2 ? ETAPES_EX2 : ETAPES_EX, DER = ET.length - 1;
     main.innerHTML = '<nav class="fil"><button class="lien" data-r="1">← Les exercices</button><span>Niveau ' + e.niveau + "</span></nav><h1>" + esc(e.titre) + '</h1>' +
-      '<ol class="etapes-ex">' + ETAPES_EX.map(function (t, i) { return '<li><button class="ee' + (i === n ? " on" : "") + (x.vu[i] ? " vu" : "") + '" data-e="' + i + '"><span>' + (i + 1) + "</span>" + t + "</button></li>"; }).join("") + "</ol>" +
-      (n < 6 ? '<details class="dossier"' + (n === 0 || n === 1 ? " open" : "") + '><summary>Dossier technique : 3D, vue éclatée, liste des pièces</summary><div class="dos-onglets"><button class="btn p" data-d="3d">Vue 3D</button><button class="btn" data-d="2d">Vue éclatée 2D</button><button class="btn" data-d="liste">Liste des pièces</button></div><div id="dos"></div></details>' : "") +
+      '<ol class="etapes-ex">' + ET.map(function (t, i) { return '<li><button class="ee' + (i === n ? " on" : "") + (x.vu[i] ? " vu" : "") + '" data-e="' + i + '"><span>' + (i + 1) + "</span>" + t + "</button></li>"; }).join("") + "</ol>" +
+      (n < DER ? '<details class="dossier"' + (n === 0 || (n === 1 && !N2) ? " open" : "") + '><summary>Dossier technique : ' + (N2 ? "plan en coupe, 3D" : "3D, vue éclatée, liste des pièces") + '</summary><div class="dos-onglets"><button class="btn p" data-d="3d">Vue 3D</button>' + (N2 ? '<button class="btn" data-d="coupe">Plan en coupe</button>' : '<button class="btn" data-d="2d">Vue éclatée 2D</button><button class="btn" data-d="liste">Liste des pièces</button>') + '</div><div id="dos"></div></details>' : "") +
       '<section class="etape-ex" id="ee"></section>' +
-      '<nav class="pied-chap">' + (n > 0 ? '<button class="btn" data-go="' + (n - 1) + '">← ' + ETAPES_EX[n - 1] + "</button>" : "<span></span>") + (n < 6 ? '<button class="btn p" data-go="' + (n + 1) + '">' + ETAPES_EX[n + 1] + " →</button>" : "<span></span>") + "</nav>";
+      '<nav class="pied-chap">' + (n > 0 ? '<button class="btn" data-go="' + (n - 1) + '">← ' + ET[n - 1] + "</button>" : "<span></span>") + (n < DER ? '<button class="btn p" data-go="' + (n + 1) + '">' + ET[n + 1] + " →</button>" : "<span></span>") + "</nav>";
     $("[data-r]", main).onclick = function () { aller("niveaux"); };
     main.querySelectorAll("[data-e],[data-go]").forEach(function (b) { b.onclick = function () { x.vu[x.etape] = true; x.etape = +(b.dataset.e || b.dataset.go); modifie(); pExo(); window.scrollTo(0, 0); }; });
     var dos = $("#dos");
@@ -1880,14 +2048,15 @@ var VUES = (function () {
         VUES.arreter();
         if (k === "3d") {
           dos.innerHTML = '<div class="td-cadre"><iframe src="Gammes_3D.html#' + e.id + '&exo" title="Vue 3D : ' + esc(e.titre) + '" allow="fullscreen"></iframe></div><p class="sous">Faites tourner la machine à la souris, zoomez avec la molette. Cliquez une pièce pour voir son repère. Les boutons démontent la machine étape par étape. <a href="Gammes_3D.html#' + e.id + '&exo" target="_blank" rel="noopener">Ouvrir en plein écran</a></p>';
-        } else if (k === "2d") dos.innerHTML = VUES.vue2D(e) + '<p class="sous">Vue éclatée générée à partir du modèle 3D' + (e.vue2d === "zy" ? " (vue de face)" : " (vue de côté)") + ". La pièce d'usure est en orange.</p>";
+        } else if (k === "coupe") dos.innerHTML = '<div class="fig-coupe">' + e.coupe() + '</div>';
+        else if (k === "2d") dos.innerHTML = VUES.vue2D(e) + '<p class="sous">Vue éclatée générée à partir du modèle 3D' + (e.vue2d === "zy" ? " (vue de face)" : " (vue de côté)") + ". La pièce d'usure est en orange.</p>";
         else dos.innerHTML = '<p class="sous">Les pièces du dossier, <b>dans le désordre</b> et sans leur repère. À vous de retrouver qui est qui.</p><ul class="liste-pieces">' + e.pieces.map(function (p) { return p.des; }).sort().map(function (d) { var p = e.pieces.filter(function (q) { return q.des === d; })[0]; return "<li>" + esc(d) + (p.nb > 1 ? " <i>(×" + p.nb + ")</i>" : "") + "</li>"; }).join("") + "</ul>";
       };
       main.querySelectorAll("[data-d]").forEach(function (b) { b.onclick = function () { montre(b.dataset.d); }; });
       var det = $("details.dossier", main);
       if (det.open) montre("3d"); else det.addEventListener("toggle", function () { if (det.open && !$("#dos").innerHTML) montre("3d"); }, { once: true });
     }
-    [etBon, etDecoder, etSecu, etDem, etFilo, etRem, etBilan][n](e, x, $("#ee"));
+    (N2 ? [e2Bon, e2Decoder, e2Secu, e2Dem, e2Filo, e2Rem, e2Cr, e2Bilan] : [etBon, etDecoder, etSecu, etDem, etFilo, etRem, etBilan])[n](e, x, $("#ee"));
   }
 
   function verifBloc(x, cle, onVerif, onCorr, astuce) {
@@ -1969,25 +2138,32 @@ var VUES = (function () {
       "<tr><td>Décoder le dossier technique</td><td>C1.4</td><td>" + fmt(s.p1) + " / 4</td></tr><tr><td>Identifier et maîtriser les risques</td><td>C1.7</td><td>" + fmt(s.p2) + " / 3</td></tr>" +
       "<tr><td>Gamme de démontage</td><td>C3.2</td><td>" + fmt(s.dem) + " / 4</td></tr><tr><td>Filogramme</td><td>C3.2</td><td>" + fmt(s.filo) + " / 3</td></tr><tr><td>Gamme de remontage</td><td>C3.2</td><td>" + fmt(s.rem) + " / 3</td></tr>" +
       '<tr class="tot"><td colspan="2"><b>Note</b> (sur 17, ramenée sur 20)</td><td><b>' + fmt(s.note) + " / 20</b></td></tr></tbody></table>" +
-      '<p class="' + (s.note >= SEUIL_EXO ? "ok" : "avert") + '">' + (s.note >= SEUIL_EXO ? "Exercice réussi : il compte pour ouvrir le niveau suivant (2 exercices réussis par niveau)." : "Il faut " + SEUIL_EXO + "/20 pour réussir l'exercice. Revenez sur les étapes et utilisez « Vérifier ».") + "</p>" +
+      blocRendu(e, x, z, s, etBilan);
+  }
+
+  function blocRendu(e, x, z, s, refaire) {
+    var h = '<p class="' + (s.note >= SEUIL_EXO ? "ok" : "avert") + '">' + (s.note >= SEUIL_EXO ? "Exercice réussi : il compte pour ouvrir le niveau suivant (2 exercices réussis par niveau)." : "Il faut " + SEUIL_EXO + "/20 pour réussir l'exercice. Revenez sur les étapes et utilisez « Vérifier ».") + "</p>" +
       (x.rendu ? '<p class="sous">Fiche déjà rendue le ' + new Date(x.rendu.date).toLocaleDateString("fr-FR") + " avec " + fmt(x.rendu.note) + "/20 · " + (x.rendu.depot === "ok" ? "✓ déposée dans votre dossier" : x.rendu.depot === "fichier" ? "téléchargée" : '<span class="avert">non déposée (' + esc(x.rendu.depot) + ")</span>") + "</p>" : "") +
       (x.essai > 1 || x.meilleur ? '<p class="sous">Essai n° ' + (x.essai || 1) + (x.meilleur ? " · meilleure note : <b>" + fmt(x.meilleur.note) + "/20</b>" : "") + (x.reussi ? " · exercice déjà réussi" : "") + "</p>" : "") +
       '<button class="btn p" id="ex-rendre">' + (x.rendu ? "Rendre à nouveau ma fiche" : "Rendre ma fiche") + "</button>" +
       (x.rendu ? ' <button class="btn" id="ex-refaire">Recommencer l\'exercice</button>' : "");
-    var rf = $("#ex-refaire");
-    if (rf) rf.onclick = async function () {
-      if (!(await demande("Recommencer l'exercice à zéro ? Vos réponses seront effacées. Votre meilleure note est gardée" + (x.reussi ? " et l'exercice reste réussi." : ".")))) return;
-      stEx(e.id, true); modifie(); enregistrer(); pExo(); window.scrollTo(0, 0);
-    };
-    $("#ex-rendre").onclick = async function () {
-      var b = this; b.disabled = true; b.textContent = "Dépôt en cours…";
-      var sc = scoresEx(e.id), dep;
-      try { dep = await deposerFiche(ficheExo(e, x, sc)); } catch (err) { dep = err.message || "erreur"; }
-      x.rendu = { date: new Date().toISOString(), note: sc.note, depot: dep };
-      if (!x.meilleur || sc.note > x.meilleur.note) x.meilleur = { note: sc.note, date: x.rendu.date };
-      if (sc.note >= SEUIL_EXO) x.reussi = true;
-      enregistrer(); etBilan(e, x, z);
-    };
+    setTimeout(function () {
+      var rf = $("#ex-refaire");
+      if (rf) rf.onclick = async function () {
+        if (!(await demande("Recommencer l'exercice à zéro ? Vos réponses seront effacées. Votre meilleure note est gardée" + (x.reussi ? " et l'exercice reste réussi." : ".")))) return;
+        stEx(e.id, true); modifie(); enregistrer(); pExo(); window.scrollTo(0, 0);
+      };
+      var bt = $("#ex-rendre"); if (bt) bt.onclick = async function () {
+        var b = this; b.disabled = true; b.textContent = "Dépôt en cours…";
+        var sc = scoresEx(e.id), dep;
+        try { dep = await deposerFiche(e.niveau === 2 ? ficheExo2(e, x, sc) : ficheExo(e, x, sc)); } catch (err) { dep = err.message || "erreur"; }
+        x.rendu = { date: new Date().toISOString(), note: sc.note, depot: dep };
+        if (!x.meilleur || sc.note > x.meilleur.note) x.meilleur = { note: sc.note, date: x.rendu.date };
+        if (sc.note >= SEUIL_EXO) x.reussi = true;
+        enregistrer(); refaire(e, x, z);
+      };
+    }, 0);
+    return h;
   }
 
   function ficheExo(e, x, s) {
@@ -2011,7 +2187,263 @@ var VUES = (function () {
     };
   }
 
-  /* ---------- Niveaux ---------- */
+  /* ===================== Niveau 2 « Compléter » : étiquettes à glisser ===================== */
+  var ETAPES_EX2 = ["Bon de travail", "Décoder", "Sécurité", "Démontage", "Filogramme", "Remontage", "Compte rendu", "Bilan"];
+  var COLS = { o: 0, r: 1, t: 2, c: 3 }, COL_LAB = ["Opération", "Repère(s)", "Outillage", "Contrôles / sécurité"];
+  function filoCases(e) { // liste ordonnée des cases du filogramme : [{id, r, lab}]
+    var out = [], k = 0;
+    e.filo2.tronc.forEach(function (t) {
+      if (t.se) { t.se.cases.forEach(function (c) { out.push({ id: "f" + k++, r: c.r, lab: c.lab }); }); out.push({ id: "f" + k++, r: t.se.base.r, lab: t.se.base.lab }); }
+      else out.push({ id: "f" + k++, r: t.r, lab: t.lab });
+    });
+    out.push({ id: "f" + k++, r: e.filo2.base.r, lab: e.filo2.base.lab });
+    return out;
+  }
+  var etiFilo = function (c) { return c.r + " · " + c.lab; };
+  function attendus2(e) { // cases attendues par partie : {cle: {slot: étiquette}}
+    var a = { nomen: {}, consig: {}, gamme: {}, filo: {}, rem: {} };
+    e.pieces.forEach(function (p) { if (!p.donne) a.nomen["d" + p.rep] = p.des; });
+    e.consignation.etapes.forEach(function (t, i) { a.consig["k" + i] = t; });
+    e.gamme.forEach(function (g, i) { g.trous.split("").forEach(function (c) { a.gamme[i + c] = g.l[COLS[c]]; }); });
+    filoCases(e).forEach(function (c) { a.filo[c.id] = etiFilo(c); });
+    e.rem2.ordre.forEach(function (t, i) { a.rem["m" + i] = t; });
+    return a;
+  }
+  function reserves2(e) {
+    var a = attendus2(e), v = function (o) { return Object.keys(o).map(function (k) { return o[k]; }); };
+    return {
+      nomen: melange(v(a.nomen).concat(e.piegesNomen)),
+      consig: melange(v(a.consig).concat(e.consignation.pieges)),
+      gamme: melange(v(a.gamme).concat(e.piegesGamme)),
+      filo: melange(v(a.filo).concat(e.filo2.pieges.map(etiFilo))),
+      remInv: melange(e.rem2.ordre.filter(function (t, i) { return e.rem2.ajoutes.indexOf(i) < 0; })),
+      remAjout: melange(e.rem2.ordre.filter(function (t, i) { return e.rem2.ajoutes.indexOf(i) >= 0; }).concat(e.rem2.pieges))
+    };
+  }
+  function nouvelEx2(e) {
+    return {
+      etape: 0, t0: Date.now(), rendu: null, reussi: false, niveau: 2,
+      res: reserves2(e),
+      rep: { nomen: {}, nb: {}, consig: {}, epi: e.epi.map(function () { return false; }), gamme: {}, filo: {}, rem: {}, cr: e.cr.trous.map(function () { return -1; }) },
+      ordCr: e.cr.trous.map(function (t) { return melange(idx(t.length)); }), ordEpi: melange(idx(e.epi.length)),
+      verif: { p1: 0, p2: 0, dem: 0, filo: 0, rem: 0, cr: 0 }, corr: { p1: false, p2: false, dem: false, filo: false, rem: false, cr: false }, vu: {},
+      essai: 1, meilleur: null
+    };
+  }
+  function compte(placees, att) { var ok = 0, n = 0; for (var k in att) { n++; if (placees[k] === att[k]) ok++; } return { ok: ok, n: n }; }
+  function scoresEx2(e, x) {
+    var a = attendus2(e), r = x.rep;
+    var nd = compte(r.nomen, a.nomen), nbOk = 0, nbN = 0;
+    e.pieces.forEach(function (p) { if (!p.donne) { nbN++; if (+r.nb[p.rep] === p.nb) nbOk++; } });
+    var cg = compte(r.consig, a.consig), bons = e.epi.filter(function (s) { return s[1]; }).length, b = 0, m = 0;
+    e.epi.forEach(function (s, i) { if (r.epi[i]) { if (s[1]) b++; else m++; } });
+    var gm = compte(r.gamme, a.gamme), fl = compte(r.filo, a.filo), rm = compte(r.rem, a.rem), cr = 0;
+    e.cr.trous.forEach(function (t, i) { if (r.cr[i] === 0) cr++; });
+    function cap(v, k) { return Math.round((x.corr[k] ? v * 0.5 : v) * 100) / 100; }
+    var s = {
+      p1: cap((nd.ok + nbOk) / (nd.n + nbN) * 4, "p1"), p2: cap(cg.ok / cg.n * 2 + Math.max(0, (b - m) / bons), "p2"),
+      dem: cap(gm.ok / gm.n * 4, "dem"), filo: cap(fl.ok / fl.n * 3, "filo"), rem: cap(rm.ok / rm.n * 3, "rem"), cr: cap(cr / e.cr.trous.length * 3, "cr"),
+      nd: nd, nbOk: nbOk, nbN: nbN, cg: cg, b: b, m: m, bons: bons, gm: gm, fl: fl, rm: rm, crOk: cr, crN: e.cr.trous.length
+    };
+    s.p3 = Math.round((s.dem + s.filo + s.rem) * 100) / 100;
+    s.total = Math.round((s.p1 + s.p2 + s.p3 + s.cr) * 100) / 100; s.note = s.total;
+    return s;
+  }
+
+  /* --- étiquettes : glisser-déposer (souris) ou toucher l'étiquette puis la case (téléphone) --- */
+  function etiquettes(z, x, cle, place, reserves, refaire) {
+    var sel = null;
+    z.querySelectorAll(".eti").forEach(function (b) {
+      b.addEventListener("dragstart", function (ev) { ev.dataTransfer.setData("text/plain", JSON.stringify({ lab: b.dataset.lab, de: b.dataset.de || "" })); ev.dataTransfer.effectAllowed = "move"; b.classList.add("tire"); });
+      b.addEventListener("dragend", function () { b.classList.remove("tire"); });
+    });
+    function poser(lab, de, vers) {
+      if (de && de === vers) return;
+      var ancien = vers ? place[vers] : null;
+      if (de) { if (ancien) place[de] = ancien; else delete place[de]; }
+      else if (vers) for (var k in place) if (place[k] === lab) delete place[k];
+      if (vers) place[vers] = lab;
+      x.montre = null; modifie(); refaire();
+    }
+    z.querySelectorAll("[data-slot],.reserve").forEach(function (c) {
+      c.addEventListener("dragover", function (ev) { ev.preventDefault(); c.classList.add("survol"); });
+      c.addEventListener("dragleave", function () { c.classList.remove("survol"); });
+      c.addEventListener("drop", function (ev) {
+        ev.preventDefault(); c.classList.remove("survol");
+        var d; try { d = JSON.parse(ev.dataTransfer.getData("text/plain")); } catch (er) { return; }
+        if (c.classList.contains("reserve")) { if (d.de) { delete place[d.de]; x.montre = null; modifie(); refaire(); } }
+        else poser(d.lab, d.de, c.dataset.slot);
+      });
+    });
+    z.onclick = function (ev) {
+      var t = ev.target.closest(".eti, [data-slot]"); if (!t || t.disabled) return;
+      if (t.classList.contains("eti") && !t.dataset.de) { // étiquette de la réserve
+        z.querySelectorAll(".eti.sel").forEach(function (o) { o.classList.remove("sel"); });
+        if (sel === t.dataset.lab) { sel = null; return; }
+        sel = t.dataset.lab; t.classList.add("sel"); z.classList.add("choisit"); return;
+      }
+      var slot = t.dataset.slot || t.dataset.de;
+      if (sel) { var l = sel; sel = null; poser(l, "", slot); }
+      else if (place[slot]) { delete place[slot]; x.montre = null; modifie(); refaire(); }
+    };
+  }
+  function caseHtml(place, att, id, mon, cor, vide) {
+    var v = place[id], etat = mon ? (v === att[id] ? " bon" : " faux") : "";
+    return '<span class="case' + (v ? " pleine" : "") + etat + '" data-slot="' + id + '">' + (v ? '<button type="button" class="eti" draggable="' + !cor + '" data-lab="' + esc(v) + '" data-de="' + id + '"' + (cor ? " disabled" : "") + ">" + esc(v) + "</button>" : '<i>' + esc(vide || "Déposer ici") + "</i>") + "</span>";
+  }
+  function reserveHtml(labs, place, titre, cor) {
+    var pris = {}; for (var k in place) pris[place[k]] = 1;
+    var libres = labs.filter(function (l) { return !pris[l]; });
+    return '<div class="reserve"' + (cor ? ' hidden' : "") + '><div class="res-t">' + esc(titre || "Étiquettes") + ' <span class="sous">— glissez une étiquette dans une case, ou touchez l\'étiquette puis la case. Touchez une étiquette posée pour la retirer.</span></div><div class="res-l">' +
+      (libres.length ? libres.map(function (l) { return '<button type="button" class="eti" draggable="true" data-lab="' + esc(l) + '">' + esc(l) + "</button>"; }).join("") : '<span class="sous">Toutes les étiquettes sont posées.</span>') + "</div></div>";
+  }
+  function bilanLigne(ok, n, txt) { return '<p class="' + (ok === n ? "ok" : "avert") + '">' + ok + " " + txt + " sur " + n + "</p>"; }
+
+  /* --- les étapes --- */
+  function e2Bon(e, x, z) {
+    z.innerHTML = '<div class="bon"><div class="bon-tete">BON DE TRAVAIL</div><dl><dt>Machine</dt><dd>' + esc(e.bon.machine) + "</dd><dt>Constat</dt><dd>" + esc(e.bon.constat) + "</dd><dt>Type</dt><dd>" + esc(e.bon.type) + "</dd><dt>Travail demandé</dt><dd><b>" + esc(e.bon.travail) + "</b></dd><dt>Pièces fournies</dt><dd>" + esc(e.bon.pieces) + "</dd></dl></div>" +
+      '<div class="consigne"><h2>Votre mission — niveau 2 : compléter</h2><ol><li><b>Décoder</b> le dessin en coupe : compléter la nomenclature.</li><li>Mettre en <b>sécurité</b> : remettre la consignation dans l\'ordre et choisir les EPI.</li><li>Compléter la <b>gamme de démontage</b> : cases vides dans toutes les colonnes.</li><li>Construire le <b>filogramme</b>.</li><li>Déduire la <b>gamme de remontage</b> : inverser le démontage et ajouter les étapes qui manquent.</li><li>Rédiger le <b>compte rendu</b> d\'intervention.</li></ol>' +
+      '<p class="sous">Note sur 20. Exercice réussi à partir de ' + SEUIL_EXO + '/20. Les réponses se donnent avec des <b>étiquettes</b> : glissez-les dans les cases (ou touchez l\'étiquette, puis la case). Attention : certaines étiquettes sont des <b>pièges</b>. « Vérifier » dit ce qui est juste sans donner la réponse ; après 3 vérifications, le corrigé est possible mais la partie ne compte plus que 50 %.</p><p class="astuce">💡 ' + esc(e.astuces.p1) + "</p></div>";
+  }
+  function corriger(x, cle, place, att) { if (x.corr[cle]) { for (var k in place) delete place[k]; for (var a in att) place[a] = att[a]; } }
+
+  function e2Decoder(e, x, z) {
+    var att = attendus2(e).nomen, cor = x.corr.p1, mon = x.montre === "p1" || cor, s = scoresEx2(e, x), r = x.rep;
+    corriger(x, "p1", r.nomen, att); if (cor) e.pieces.forEach(function (p) { r.nb[p.rep] = p.nb; });
+    var h = "<h2>1. Décoder le dessin d'ensemble</h2><p>Lisez le <b>dessin en coupe</b> (le dossier technique ci-dessus le montre aussi en 3D). Complétez la nomenclature : la <b>désignation</b> de chaque repère, et le <b>nombre</b> de pièces. La pièce d'usure est en orange.</p>" +
+      '<div class="fig-coupe">' + e.coupe() + "</div>" +
+      '<table class="tab nomen2"><thead><tr><th>Rep.</th><th>Nb</th><th>Désignation</th></tr></thead><tbody>' + e.pieces.map(function (p) {
+        if (p.donne) return '<tr class="donne"><td><b>' + p.rep + "</b></td><td>" + p.nb + "</td><td>" + esc(p.des) + "</td></tr>";
+        var nb = r.nb[p.rep], okNb = +nb === p.nb;
+        return "<tr" + (p.usure ? ' class="usure"' : "") + "><td><b>" + p.rep + '</b></td><td><select data-nb="' + p.rep + '" class="' + (mon ? (okNb ? "bon" : "faux") : "") + '"' + (cor ? " disabled" : "") + '><option value="">?</option>' + e.nbChoix.map(function (n) { return '<option' + (+nb === n ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></td><td>" + caseHtml(r.nomen, att, "d" + p.rep, mon, cor) + "</td></tr>";
+      }).join("") + "</tbody></table>" + reserveHtml(x.res.nomen, r.nomen, "Désignations", cor) +
+      (mon ? bilanLigne(s.nd.ok + s.nbOk, s.nd.n + s.nbN, "réponse(s) juste(s)") : "") + verifBloc(x, "p1", null, null, e.astuces.p1);
+    z.innerHTML = h;
+    etiquettes(z, x, "p1", r.nomen, null, function () { e2Decoder(e, x, z); });
+    z.onchange = function (ev) { var sl = ev.target.closest("[data-nb]"); if (sl) { r.nb[sl.dataset.nb] = sl.value; x.montre = null; modifie(); } };
+    brancheVerif(z, x, "p1", function () { e2Decoder(e, x, z); });
+  }
+
+  function listeSlots(place, att, prefix, n, mon, cor) {
+    var h = '<ol class="slots">';
+    for (var i = 0; i < n; i++) h += "<li><span class=\"num\">" + (i + 1) + "</span>" + caseHtml(place, att, prefix + i, mon, cor) + "</li>";
+    return h + "</ol>";
+  }
+  function e2Secu(e, x, z) {
+    var att = attendus2(e).consig, cor = x.corr.p2, mon = x.montre === "p2" || cor, r = x.rep;
+    corriger(x, "p2", r.consig, att); if (cor) r.epi = e.epi.map(function (s) { return !!s[1]; });
+    var s = scoresEx2(e, x);
+    z.innerHTML = "<h2>2. Mettre en sécurité</h2><p>Remettez les étapes de la <b>consignation</b> dans l'ordre. Une étiquette est un piège : elle ne doit pas être posée.</p>" +
+      listeSlots(r.consig, att, "k", e.consignation.etapes.length, mon, cor) + reserveHtml(x.res.consig, r.consig, "Étapes de consignation", cor) +
+      (mon ? bilanLigne(s.cg.ok, s.cg.n, "étape(s) à la bonne place") : "") +
+      "<h3>Les EPI</h3><p>Cochez les équipements de protection nécessaires, et seulement ceux-là.</p><div class=\"secu\">" +
+      x.ordEpi.map(function (k) { var it = e.epi[k], c = r.epi[k]; return '<label class="sc' + (mon && c ? (it[1] ? " bon" : " faux") : "") + '"><input type="checkbox" data-epi="' + k + '"' + (c ? " checked" : "") + (cor ? " disabled" : "") + "> " + esc(it[0]) + "</label>"; }).join("") + "</div>" +
+      (mon ? '<p class="' + (s.b === s.bons && !s.m ? "ok" : "avert") + '">' + s.b + " EPI juste(s) sur " + s.bons + (s.m ? " · " + s.m + " EPI inutile(s) coché(s)" : "") + "</p>" : "") + verifBloc(x, "p2", null, null, e.astuces.p2);
+    etiquettes(z, x, "p2", r.consig, null, function () { e2Secu(e, x, z); });
+    z.onchange = function (ev) { var c = ev.target.closest("[data-epi]"); if (c) { r.epi[+c.dataset.epi] = c.checked; x.montre = null; modifie(); } };
+    brancheVerif(z, x, "p2", function () { e2Secu(e, x, z); });
+  }
+
+  function e2Dem(e, x, z) {
+    var att = attendus2(e).gamme, cor = x.corr.dem, mon = x.montre === "dem" || cor, r = x.rep;
+    corriger(x, "dem", r.gamme, att);
+    var s = scoresEx2(e, x);
+    z.innerHTML = "<h2>3. Compléter la gamme de démontage</h2><p>Les phases sont dans l'ordre, mais il manque des éléments dans chaque colonne. Glissez les étiquettes dans les cases vides. Certaines étiquettes sont des <b>pièges</b>.</p>" +
+      '<div class="tab-scroll"><table class="tab gamme2"><thead><tr><th>N°</th>' + COL_LAB.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      e.gamme.map(function (g, i) {
+        return '<tr><td data-l="Phase"><b>' + (i + 1) * 10 + "</b></td>" + g.l.map(function (v, j) {
+          var c = "ortc"[j]; return '<td data-l="' + COL_LAB[j] + '">' + (g.trous.indexOf(c) >= 0 ? caseHtml(r.gamme, att, i + c, mon, cor) : esc(v)) + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>" + reserveHtml(x.res.gamme, r.gamme, "Étiquettes", cor) +
+      (mon ? bilanLigne(s.gm.ok, s.gm.n, "case(s) juste(s)") : "") + verifBloc(x, "dem", null, null, e.astuces.dem);
+    etiquettes(z, x, "dem", r.gamme, null, function () { e2Dem(e, x, z); });
+    brancheVerif(z, x, "dem", function () { e2Dem(e, x, z); });
+  }
+
+  function e2Filo(e, x, z) {
+    var att = attendus2(e).filo, cor = x.corr.filo, mon = x.montre === "filo" || cor, r = x.rep;
+    corriger(x, "filo", r.filo, att);
+    var s = scoresEx2(e, x), k = 0, F = e.filo2;
+    var nd = function () { var id = "f" + k++; return '<li class="nd">' + caseHtml(r.filo, att, id, mon, cor, "Pièce ?") + "</li>"; };
+    var h = '<div class="filo2"><div class="f-titre">' + esc(F.titre) + '</div><ol class="f-tronc">';
+    F.tronc.forEach(function (t) {
+      if (t.se) {
+        h += '<li class="se"><div class="se-t">' + esc(t.se.titre) + '</div><ol class="f-branche">';
+        t.se.cases.forEach(function () { h += nd(); });
+        h += '</ol><div class="f-base se-b">' + caseHtml(r.filo, att, "f" + k++, mon, cor, "Base du sous-ensemble ?") + "</div></li>";
+      } else h += nd();
+    });
+    h += '</ol><div class="f-base">' + caseHtml(r.filo, att, "f" + k++, mon, cor, "Reste en place ?") + "</div></div>";
+    z.innerHTML = "<h2>4. Construire le filogramme</h2><p>Le trait principal est tracé de haut en bas, dans l'ordre du démontage. Glissez chaque pièce (repère + nom) à sa place. Le <b>sous-ensemble</b> sort d'un bloc, puis se démonte sur sa dérivation. En bas : ce qui reste en place.</p>" + h +
+      reserveHtml(x.res.filo, r.filo, "Pièces", cor) + (mon ? bilanLigne(s.fl.ok, s.fl.n, "case(s) juste(s)") : "") + verifBloc(x, "filo", null, null, e.astuces.filo);
+    etiquettes(z, x, "filo", r.filo, null, function () { e2Filo(e, x, z); });
+    brancheVerif(z, x, "filo", function () { e2Filo(e, x, z); });
+  }
+
+  function e2Rem(e, x, z) {
+    var att = attendus2(e).rem, cor = x.corr.rem, mon = x.montre === "rem" || cor, r = x.rep;
+    corriger(x, "rem", r.rem, att);
+    var s = scoresEx2(e, x);
+    z.innerHTML = "<h2>5. Déduire la gamme de remontage</h2><p>Remontez dans l'ordre <b>inverse</b> du démontage, puis <b>insérez</b> aux bons endroits les étapes qui n'existent pas au démontage : nettoyage, contrôle, remplissage, essai. Attention aux pièges.</p>" +
+      listeSlots(r.rem, att, "m", e.rem2.ordre.length, mon, cor) +
+      reserveHtml(x.res.remInv, r.rem, "Opérations du démontage, à inverser", cor) + reserveHtml(x.res.remAjout, r.rem, "Étapes à ajouter", cor) +
+      (mon ? bilanLigne(s.rm.ok, s.rm.n, "étape(s) à la bonne place") : "") + verifBloc(x, "rem", null, null, e.astuces.rem);
+    etiquettes(z, x, "rem", r.rem, null, function () { e2Rem(e, x, z); });
+    brancheVerif(z, x, "rem", function () { e2Rem(e, x, z); });
+  }
+
+  function e2Cr(e, x, z) {
+    var cor = x.corr.cr, mon = x.montre === "cr" || cor, r = x.rep;
+    if (cor) r.cr = e.cr.trous.map(function () { return 0; });
+    var s = scoresEx2(e, x);
+    var txt = esc(e.cr.texte).replace(/\{(\d)\}/g, function (_, i) {
+      i = +i; var v = r.cr[i];
+      return '<select data-cr="' + i + '" class="' + (mon ? (v === 0 ? "bon" : "faux") : "") + '"' + (cor ? " disabled" : "") + '><option value="-1">…</option>' + x.ordCr[i].map(function (k) { return '<option value="' + k + '"' + (v === k ? " selected" : "") + ">" + esc(e.cr.trous[i][k]) + "</option>"; }).join("") + "</select>";
+    });
+    z.innerHTML = "<h2>6. Rédiger le compte rendu d'intervention</h2><p>Complétez le compte rendu que vous remettez au responsable de maintenance.</p><div class=\"cr\"><div class=\"bon-tete\">COMPTE RENDU D'INTERVENTION</div><p>" + txt + "</p></div>" +
+      (mon ? bilanLigne(s.crOk, s.crN, "choix juste(s)") : "") + verifBloc(x, "cr", null, null, e.astuces.cr);
+    z.onchange = function (ev) { var sl = ev.target.closest("[data-cr]"); if (sl) { r.cr[+sl.dataset.cr] = +sl.value; x.montre = null; modifie(); } };
+    brancheVerif(z, x, "cr", function () { e2Cr(e, x, z); });
+  }
+
+  function e2Bilan(e, x, z) {
+    var s = scoresEx2(e, x);
+    z.innerHTML = "<h2>Bilan</h2><table class=\"tab\"><thead><tr><th>Partie</th><th>Compétence</th><th>Points</th></tr></thead><tbody>" +
+      "<tr><td>Décoder le dessin d'ensemble</td><td>C1.4</td><td>" + fmt(s.p1) + " / 4</td></tr><tr><td>Mise en sécurité (consignation, EPI)</td><td>C1.7 · C1.5</td><td>" + fmt(s.p2) + " / 3</td></tr>" +
+      "<tr><td>Gamme de démontage</td><td>C3.2</td><td>" + fmt(s.dem) + " / 4</td></tr><tr><td>Filogramme</td><td>C3.2</td><td>" + fmt(s.filo) + " / 3</td></tr><tr><td>Gamme de remontage</td><td>C3.2</td><td>" + fmt(s.rem) + " / 3</td></tr>" +
+      "<tr><td>Compte rendu d'intervention</td><td>C3.3</td><td>" + fmt(s.cr) + " / 3</td></tr>" +
+      '<tr class="tot"><td colspan="2"><b>Note</b></td><td><b>' + fmt(s.note) + " / 20</b></td></tr></tbody></table>" + blocRendu(e, x, z, s, e2Bilan);
+  }
+
+  function ficheExo2(e, x, s) {
+    var id = Eleve.identite(), a = attendus2(e), r = x.rep, dur = Math.round((Date.now() - x.t0) / 60000);
+    var V = "#0a7a2f", R = "#c3352d", col = function (ok) { return ok ? V : R; };
+    var cnote = function (k) { return x.corr[k] ? ["Corrigé consulté : partie sur 50 %"] : []; };
+    var parties = [
+      { lab: "Décoder le dessin d'ensemble (nomenclature)", note: s.p1, max: 4, C: ["C1.4"], detail: [(s.nd.ok === s.nd.n ? "✓ " : "✗ ") + "Désignations justes : " + s.nd.ok + " / " + s.nd.n, (s.nbOk === s.nbN ? "✓ " : "✗ ") + "Nombres justes : " + s.nbOk + " / " + s.nbN].concat(cnote("p1")) },
+      { lab: "Mise en sécurité : consignation et EPI", note: s.p2, max: 3, C: ["C1.7", "C1.5"], detail: [(s.cg.ok === s.cg.n ? "✓ " : "✗ ") + "Étapes de consignation à leur place : " + s.cg.ok + " / " + s.cg.n, (s.b === s.bons && !s.m ? "✓ " : "✗ ") + "EPI justes : " + s.b + " / " + s.bons + (s.m ? " · inutiles cochés : " + s.m : "")].concat(cnote("p2")) },
+      { lab: "Gamme de démontage, filogramme, gamme de remontage", note: s.p3, max: 10, C: ["C3.2"], detail: ["Gamme de démontage : " + s.gm.ok + " case(s) sur " + s.gm.n + " → " + fmt(s.dem) + " / 4" + (x.corr.dem ? " (corrigé consulté)" : ""), "Filogramme : " + s.fl.ok + " case(s) sur " + s.fl.n + " → " + fmt(s.filo) + " / 3" + (x.corr.filo ? " (corrigé consulté)" : ""), "Gamme de remontage : " + s.rm.ok + " étape(s) sur " + s.rm.n + " → " + fmt(s.rem) + " / 3" + (x.corr.rem ? " (corrigé consulté)" : "")] },
+      { lab: "Compte rendu d'intervention", note: s.cr, max: 3, C: ["C3.3"], detail: [(s.crOk === s.crN ? "✓ " : "✗ ") + "Choix justes : " + s.crOk + " / " + s.crN].concat(cnote("cr")) }
+    ];
+    var cell = function (place, k) { var v = place[k], ok = v === a.gamme[k]; return '<span style="color:' + col(ok) + '">' + esc(v || "—") + (ok ? "" : " <i>(attendu : " + esc(a.gamme[k]) + ")</i>") + "</span>"; };
+    var liste = function (place, att, pre, n) { var h = "<ol>"; for (var i = 0; i < n; i++) { var v = place[pre + i], ok = v === att[pre + i]; h += '<li style="color:' + col(ok) + '">' + esc(v || "—") + (ok ? "" : " <i>(attendu : " + esc(att[pre + i]) + ")</i>") + "</li>"; } return h + "</ol>"; };
+    var cr = esc(e.cr.texte).replace(/\{(\d)\}/g, function (_, i) { i = +i; var v = r.cr[i]; return '<b style="color:' + col(v === 0) + '">' + esc(v >= 0 ? e.cr.trous[i][v] : "…") + "</b>"; });
+    var html = '<h2>Intervention</h2><table><tr><th style="width:30mm">Machine</th><td>' + esc(e.bon.machine) + "</td></tr><tr><th>Travail</th><td>" + esc(e.bon.travail) + "</td></tr><tr><th>Durée</th><td>" + dur + " min · vérifications : " + Object.keys(x.verif).reduce(function (t, k) { return t + x.verif[k]; }, 0) + "</td></tr></table>" +
+      '<h2>Consignation</h2><div style="font-size:10px">' + liste(r.consig, a.consig, "k", e.consignation.etapes.length) + "</div>" +
+      '<h2>Gamme de démontage de l\'élève</h2><table style="font-size:9.5px"><tr><th>N°</th>' + COL_LAB.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr>" +
+      e.gamme.map(function (g, i) { return "<tr><td>" + (i + 1) * 10 + "</td>" + g.l.map(function (v, j) { var c = "ortc"[j]; return '<td data-l="' + COL_LAB[j] + '">' + (g.trous.indexOf(c) >= 0 ? cell(r.gamme, i + c) : esc(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>" +
+      '<h2>Filogramme (ordre de sortie des pièces)</h2><div style="font-size:10px">' + liste(r.filo, a.filo, "f", Object.keys(a.filo).length) + "</div>" +
+      '<h2>Gamme de remontage de l\'élève</h2><div style="font-size:10px">' + liste(r.rem, a.rem, "m", e.rem2.ordre.length) + "</div>" +
+      '<h2>Compte rendu</h2><p style="font-size:10.5px">' + cr + "</p>";
+    return {
+      activite: "Gammes_" + e.id, titre: "Gamme et filogramme — " + e.titre + " (niveau 2)", sur20: true,
+      eleve: { nom: id.nom, prenom: id.prenom, classe: id.classe }, parties: parties,
+      appreciation: (x.essai > 1 ? "Essai n° " + x.essai + ". " : "") + (x.meilleur && x.meilleur.note > s.note ? "Meilleure note obtenue auparavant : " + fmt(x.meilleur.note) + "/20. " : "") + (x.reussi && s.note < SEUIL_EXO ? "Exercice déjà réussi lors d'un essai précédent." : ""), html: html,
+      donnees: { activite: "Gammes_" + e.id, date: new Date().toISOString().slice(0, 10), note: s.note, reussi: s.note >= SEUIL_EXO, niveau: 2, parties: parties.map(function (p) { return { lab: p.lab, C: p.C, note: p.note, max: p.max }; }), corriges: x.corr, verifications: x.verif, essai: x.essai || 1, dureeMin: dur, groupe: [id.prenom + " " + id.nom] }
+    };
+  }
+
+
   function pNiveaux() {
     main.innerHTML = "<h1>Les exercices</h1><p class=\"sous\">Pour chaque composant, une pièce d'usure à changer : décoder la vue éclatée, le plan ou la 3D, puis compléter ou rédiger la gamme et le filogramme.</p>" +
       NIVEAUX.map(function (n) {
