@@ -127,6 +127,7 @@
     padding:10px 16px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none}
   .btn-blanc:hover{background:var(--lav-100)}
   .btn-blanc svg{width:18px;height:18px}
+  .btn-direct .pt-direct{width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}
   .btn-trans{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none}
   .btn-trans:hover{background:rgba(255,255,255,.15)}
   .entete .btn-depot{margin-left:0}
@@ -254,6 +255,12 @@
     </div>
     <div class="compte" id="compte">
       <span class="qui" id="qui" hidden></span>
+      <!-- Direct du prof : adresse du PC de M. Rey dans la salle (fonctionne uniquement en classe) -->
+      <a class="btn-blanc btn-direct" id="btn-direct" href="http://172.20.150.4:8080/" target="_blank" rel="noopener"
+         title="Écran de M. Rey en direct — fonctionne uniquement en classe">
+        <span class="pt-direct"></span>
+        Direct du prof
+      </a>
       <button class="btn-blanc" id="btn-espace" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
         Mon espace
