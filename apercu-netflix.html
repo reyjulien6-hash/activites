@@ -190,13 +190,13 @@ dialog .corps dd{display:inline;margin:0}
 dialog .corps dd::after{content:"";display:block;margin-bottom:10px}
 dialog h3{font-size:22px;margin:0 0 16px;padding:0 48px}
 dialog .memes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:0 48px 48px}
-.mini{background:var(--surface-raised);border-radius:var(--r-sm);overflow:hidden;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
-.mini .vign{aspect-ratio:16/9}
-.mini .vign::after{display:none}
-.mini div:last-child{padding:12px 14px 16px}
-.mini b{display:block;font-size:14px;margin-bottom:6px}
-.mini small{color:var(--text-muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.mini:hover{background:#2c2c2c}
+dialog .mini{background:var(--surface-raised);border-radius:var(--r-sm);overflow:hidden;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+dialog .mini .vign{aspect-ratio:16/9}
+dialog .mini .vign::after{display:none}
+dialog .mini div:last-child{padding:12px 14px 16px}
+dialog .mini b{display:block;font-size:14px;margin-bottom:6px}
+dialog .mini small{color:var(--text-muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+dialog .mini:hover{background:#2c2c2c}
 
 footer{padding:24px var(--gutter) 40px;color:var(--text-subtle);font-size:13px;max-width:980px}
 footer a{text-decoration:underline}
@@ -282,7 +282,7 @@ table.suivi tfoot td,table.suivi tfoot th{background:var(--surface-raised);font-
   background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 55%,transparent 80%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 55%)}
 .une .vign .art-scene{right:3%;width:56%;top:14%;bottom:20%}
 dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
-.mini .vign .art-scene{width:90%;right:5%}
+dialog .mini .vign .art-scene{width:90%;right:5%}
 .s-courant,.s-air,.s-flux{opacity:0}
 .joue .scene{transform-origin:50% 50%;animation:kb 9s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-2%,1.5%)}}
@@ -293,6 +293,11 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
 .joue .s-point{animation:pop 3.4s infinite both}
 @keyframes pop{0%,30%{opacity:0}60%,100%{opacity:1}}
 .joue .s-coche{stroke-dasharray:1;animation:coche 3.2s var(--d,0s) infinite both}
+@keyframes fil{0%{stroke-dashoffset:1}25%,100%{stroke-dashoffset:0}}
+.joue .s-fil{stroke-dasharray:1;animation:fil 3.2s var(--d,0s) infinite both}
+.joue .s-ecrit{stroke-dasharray:1;animation:fil 3.4s var(--d,0s) infinite both}
+.joue .s-crayon{animation:crayon 3.4s ease-in-out infinite}
+@keyframes crayon{0%{transform:translate(0,0)}25%{transform:translate(-24px,2px)}50%{transform:translate(-4px,26px)}75%{transform:translate(-30px,28px)}100%{transform:translate(0,0)}}
 @keyframes coche{0%{stroke-dashoffset:1}15%,100%{stroke-dashoffset:0}}
 .joue .s-rot,.joue .s-rot2{transform-box:fill-box;transform-origin:center;animation:tourne 3s linear infinite}
 .joue .s-rot2{animation-duration:1.1s}
@@ -329,6 +334,67 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
 @keyframes etape{0%,100%{opacity:.4}12%,40%{opacity:1}}
 .joue .s-flux{stroke-dasharray:1;animation:flux 2.8s var(--d,0s) infinite both}
 @keyframes flux{0%{stroke-dashoffset:1;opacity:.95}30%{stroke-dashoffset:0}85%{opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
+
+/* ===== Habillage sombre du code du portail (compétences, page professeur, Pronote) ===== */
+:root{--muted:var(--text-muted)}
+.cache{display:none!important}
+.espace h2{flex:0 0 auto}
+.espace .maj{display:flex;align-items:center;gap:8px}
+.espace>.lien{font-weight:700}
+.boite form{display:block}
+.boite .ligne{display:flex;gap:8px}
+.btn-plein{font:inherit;font-weight:700;background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--r-sm);padding:9px 16px}
+.btn-plein:hover{filter:brightness(1.1)}
+.btn-plein:disabled{opacity:.55}
+.boite .btn-plein{height:46px}
+.boite.large{max-width:780px;max-height:calc(100vh - 32px);overflow:auto}
+.niv{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-weight:800;font-size:13px;color:#fff;flex:none}
+.niv.n4{background:#0f9b3c}.niv.n3{background:#4cbb5a;color:#0b2a14}.niv.n2{background:#f5d000;color:#3d3200}.niv.n1{background:#e53225}
+.niv.n0{background:transparent;border:2px dashed #5e5e5e;color:#8c8c8c}
+.niv.p{width:18px;height:18px;font-size:11px}
+.comp-zone{flex-basis:100%;border-top:1px solid var(--border);padding-top:14px}
+.comp-tete{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.comp-tete h3{margin:0 auto 0 0;font-size:18px}
+.periodes{display:inline-flex;gap:4px;flex-wrap:wrap}
+.periodes button{font-size:13px;font-weight:700;border:1px solid var(--border);background:transparent;color:var(--text-muted);border-radius:999px;padding:4px 12px}
+.periodes button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.comp-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:6px}
+.comp-l{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-raised)}
+.comp-l>button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:8px 10px}
+.comp-l>button:disabled{cursor:default;opacity:.7}
+.comp-l>button:not(:disabled):hover{background:#2e2e2e}
+.comp-l .cd{font-weight:800;min-width:36px}
+.comp-l .lb{flex:1;font-size:13px;line-height:1.25;color:var(--text-muted)}
+.comp-l .dt{padding:2px 12px 10px 56px;font-size:13px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px}
+.comp-l .dt span{display:flex;align-items:center;gap:8px}
+.comp-l .dt i{font-style:normal;margin-left:auto;white-space:nowrap;color:var(--text-subtle)}
+.leg-comp{font-size:12px;color:var(--text-subtle);margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.leg-comp span{display:inline-flex;align-items:center;gap:5px}
+#prof .puces{display:flex;gap:6px;flex-wrap:wrap}
+#prof .puce{background:transparent;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--text-muted)}
+#prof .puce[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#prof .prof-tete [data-act=fermer]{background:var(--text)!important;color:var(--bg)!important}
+#prof .onglets{display:flex;gap:6px;margin:4px 0 14px;border-bottom:1px solid var(--border)}
+#prof .onglets button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--text-muted);padding:8px 16px;font-weight:700;font-size:15px}
+#prof .onglets button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent)}
+#prof p{color:var(--text-subtle);font-size:13px}
+table.suivi td.cp{padding:4px 6px}
+table.suivi thead th.cp{min-width:46px}
+table.suivi tbody th button{background:none;border:0;padding:0;font-weight:600;color:var(--text);text-decoration:underline;text-align:left}
+.pn-barre{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+table.suivi.pn td,table.suivi.pn th{text-align:left;white-space:normal}
+table.suivi.pn td.ctr{text-align:center}
+table.suivi.pn .st{font-size:13px;font-weight:600}
+table.suivi input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.st-jamais{color:var(--text-subtle)}.st-attente{color:#f3c27a}.st-ok{color:#86e8a0}.st-modif{color:#ffab6b}.st-err{color:var(--danger)}
+table.suivi.pn button.mini{font-size:13px;font-weight:700;border:1px solid var(--border-input);background:transparent;color:var(--text);border-radius:var(--r-sm);padding:4px 10px;white-space:nowrap}
+table.suivi.pn button.mini:hover{border-color:var(--text)}
+table.suivi.pn button.mini:disabled{opacity:.4}
+.det-comp{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.det-comp th,.det-comp td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left;vertical-align:top}
+.det-comp th{color:var(--text-subtle);font-size:12px}
+.det-comp td.t{white-space:nowrap;text-align:right;font-weight:700}
+.det-comp ul{margin:2px 0 0;padding-left:16px;color:var(--text-muted);font-size:12px}
 
 /* Bandeau d'aperçu (maquette seulement) */
 .apercu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:var(--accent);color:var(--on-accent);
@@ -387,12 +453,16 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12l-6 7z"/></svg>
       </button>
       <div id="menu-compte" hidden></div>
+      <span id="qui" class="cache"></span><button id="btn-sortir" class="cache" type="button" tabindex="-1">Me déconnecter</button>
     </div>
   </div>
 </header>
 
 <div id="une"></div>
-<main id="contenu"></main>
+<main id="zone">
+  <section class="espace" id="espace" hidden aria-live="polite"></section>
+  <div id="contenu"></div>
+</main>
 <div id="annonce" class="sr" aria-live="polite"></div>
 <footer><span id="pied"></span><button class="lien-prof" id="btn-prof" type="button">Espace professeur</button></footer>
 <div id="prof" hidden></div>
@@ -442,7 +512,8 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     pneumatique:      ['#06211f','#14a39a','#0b4b5e'],
     electrotechnique: ['#241703','#e7a33e','#6b2b0b'],
     mecanique:        ['#1a1d22','#8a96a8','#5a2a12'],
-    methodes:         ['#1a1230','#8b72c4','#3b1f5c']
+    methodes:         ['#1a1230','#8b72c4','#3b1f5c'],
+    ressources:       ['#1c1a12','#b9a24a','#3a3320']
   };
   var AMB_DEF = ['#1b1b1b','#555','#2a2a2a'];
   var COUL_CLASSES = ['#2f7de1','#d4513b','#2f9e6a','#c99a1c','#8b5cc4','#3aa0a8','#c0508a'];
@@ -459,6 +530,28 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
   var L = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
   var F = 'fill="rgba(255,255,255,.13)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"';
   var SCENES = {
+    feuille: function(){
+      var g = '';
+      for (var x = 118; x < 214; x += 8) g += 'M'+x+' 52V164';
+      for (var y = 56; y < 164; y += 8) g += 'M112 '+y+'H212';
+      return '<rect x="104" y="14" width="114" height="156" rx="3" fill="#f4f4ef" fill-opacity=".92" stroke="currentColor" stroke-width="2"/>' +
+        '<path d="'+g+'" stroke="#7aa7d6" stroke-width=".7" opacity=".8"/><path d="M126 52V164" stroke="#e05a5a" stroke-width="1.4"/>' +
+        '<rect x="112" y="22" width="98" height="24" rx="2" fill="none" stroke="#555" stroke-width="1.4"/><path d="M118 30h40M118 38h28M170 30h32" stroke="#777" stroke-width="2" stroke-linecap="round"/>' +
+        '<path class="s-ecrit" d="M134 76c8-6 14 6 22 0s14 6 22 0 14 6 22 0" fill="none" stroke="#1d3d8f" stroke-width="2.2" stroke-linecap="round" pathLength="1"/>' +
+        '<path class="s-ecrit" style="--d:.9s" d="M134 100c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="#1d3d8f" stroke-width="2.2" stroke-linecap="round" pathLength="1"/>' +
+        '<g class="s-crayon"><path d="M200 72l44-30 8 10-44 30z" fill="#ffd36b" stroke="currentColor" stroke-width="2"/><path d="M200 72l-4 12 12-2z" fill="#333" stroke="currentColor" stroke-width="1.6"/></g>' +
+        '<text x="250" y="160" fill="currentColor" font-size="12" font-weight="800" opacity=".85">A4 · 5 mm</text>';
+    },
+    recablage: function(){
+      var b = '';
+      for (var i = 0; i < 8; i++) b += '<rect x="'+(92+i*18)+'" y="132" width="12" height="20" rx="1.5" fill="#2c2c2c" stroke="currentColor" stroke-width="1.8"/>';
+      var fils = [['M110 66V100H98V132','#e05a5a'],['M150 66V110H134V132','#5fd0ff'],['M190 66V100H170V132','#7ee39a'],['M226 66V116H206V132','#ffd36b']];
+      return '<rect x="74" y="16" width="176" height="152" rx="6" '+F+'/><path d="M82 126H242" stroke="currentColor" stroke-width="3"/>' +
+        '<rect x="94" y="30" width="32" height="36" rx="3" '+F+'/><rect x="134" y="30" width="32" height="36" rx="3" '+F+'/><rect x="174" y="30" width="32" height="36" rx="3" '+F+'/><rect x="212" y="30" width="28" height="36" rx="3" '+F+'/>' +
+        '<text x="110" y="52" fill="currentColor" font-size="9" text-anchor="middle">KM1</text><text x="150" y="52" fill="currentColor" font-size="9" text-anchor="middle">KM2</text><text x="190" y="52" fill="currentColor" font-size="9" text-anchor="middle">F1</text><text x="226" y="52" fill="currentColor" font-size="9" text-anchor="middle">Q1</text>' + b +
+        fils.map(function(f, i){ return '<path class="s-fil" style="--d:'+(i*.5)+'s" d="'+f[0]+'" fill="none" stroke="'+f[1]+'" stroke-width="3" stroke-linejoin="round" pathLength="1"/>'; }).join('') +
+        [0,1,2,3].map(function(i){ return '<path class="s-coche" style="--d:'+(i*.5+.4)+'s" d="M'+(262)+' '+(36+i*22)+'l4 5 8-10" fill="none" stroke="#7ee39a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><rect x="258" y="'+(28+i*22)+'" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>'; }).join('');
+    },
     pareto: function(){
       var h = [100,70,45,30,20,14,10,6], cum = [111,83,66,55,47,41,37,35], b = '', pts = [];
       h.forEach(function(v, i){
@@ -577,10 +670,10 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
         '<text x="160" y="176" fill="#ffd36b" font-size="12" font-weight="800" text-anchor="middle">S1 · S2 = KM1</text>';
     }
   };
-  var PAR_CATEGORIE = { automatismes: 'logique', pneumatique: 'verin', electrotechnique: 'cablage', mecanique: 'gammes', methodes: 'pareto' };
+  var PAR_CATEGORIE = { automatismes: 'logique', pneumatique: 'verin', electrotechnique: 'cablage', mecanique: 'gammes', methodes: 'pareto', ressources: 'feuille' };
   function sceneDe(a){
     var t = sansAccent(a.fichier + ' ' + a.titre);
-    var k = /pareto/.test(t) ? 'pareto' : /carnet/.test(t) ? 'carnet' : /documents/.test(t) ? 'documents'
+    var k = /carreaux|feuille/.test(t) ? 'feuille' : /recablage/.test(t) ? 'recablage' : /pareto/.test(t) ? 'pareto' : /carnet/.test(t) ? 'carnet' : /documents/.test(t) ? 'documents'
       : /verin/.test(t) && /dem|montage/.test(t) ? 'demverin' : /moteur/.test(t) ? 'moteur' : /percage/.test(t) ? 'percage'
       : /platine|taraud/.test(t) ? 'platine' : /gamme|filogramme/.test(t) ? 'gammes' : /logique|ladder|grafcet/.test(t) ? 'logique'
       : /simulateur|cablage/.test(t) ? 'cablage' : /pneumatique|verin/.test(t) ? 'verin' : (PAR_CATEGORIE[a.categorie] || 'gammes');
@@ -709,6 +802,7 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     INDEX = [];
     majPastille();
     dessinerCompte();
+    dessinerEntete();
     var q = sansAccent(champ.value.trim());
     var visibles = ACTIVITES.filter(pourClasse);
 
@@ -720,7 +814,7 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     if (q) {
       var res = visibles.filter(function(a){ return sansAccent(a.titre+' '+(a.description||'')+' '+catDe(a).nom).indexOf(q) >= 0; });
       $('une').innerHTML = '';
-      $('contenu').className = '';
+      $('zone').className = '';
       $('contenu').innerHTML = '<div class="resultats"><h2>Résultats pour <b>« '+echap(champ.value.trim())+' »</b>' +
         (classe && classe!=='toutes' ? ' dans les activités de '+echap(classe) : '') + '</h2>' +
         (res.length ? '<div class="grille">'+res.map(function(a){ return carte(a); }).join('')+'</div>'
@@ -744,13 +838,13 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
         '<button class="btn btn-secondary" type="button" data-fiche="0">'+UI.info+'Plus d\'infos</button></div></div>' +
         (classe && classe!=='toutes' ? '<div class="classe-flag">'+echap(classe)+'</div>' : '') +
         '</section>';
-      $('contenu').className = '';
+      $('zone').className = '';
       var bandeau = $('une').firstChild;
       clearTimeout(window.__uneT); window.__uneT = setTimeout(function(){ bandeau.classList.add('joue'); }, 1500);
-    } else { $('une').innerHTML = ''; $('contenu').className = 'sans-une'; }
+    } else { $('une').innerHTML = ''; $('zone').className = 'sans-une'; }
 
     // Rangées
-    var html = blocEspace();
+    var html = '';
     var dejaVus = vus().map(function(f){ return visibles.filter(function(a){ return a.fichier===f; })[0]; }).filter(Boolean);
     var enCours = visibles.filter(function(a){ var st = etatDe(a); return st && st.etat === 'encours'; });
     var reprendre = enCours.concat(dejaVus.filter(function(a){ var st = etatDe(a); return enCours.indexOf(a) < 0 && !(st && st.etat === 'rendue'); }));
@@ -863,14 +957,16 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
   fiche.addEventListener('click', function(e){ if (e.target === fiche) fiche.close(); });
   fiche.addEventListener('close', function(){ if (retourFocus && document.contains(retourFocus)) retourFocus.focus(); });
 
+  // <<< PORTAIL — code copié de index.html par replica/skin_sync.py : ne pas modifier ici, modifier index.html puis relancer le script
   /* =====================================================================
-     Espace élève : même connexion que index.html et eleve.js 1.3
-     (clé de session partagée, 30 min sans activité = déconnexion)
+     Espace élève : connexion par le code de dépôt, partagée avec les activités
+     (même clé que eleve.js 1.3 : une seule saisie du code pour tout le site)
      ===================================================================== */
   var SERVEUR = PORTAIL.serveur || PORTAIL.lienDepot || '';
   var SESS = PORTAIL.cleSession || 'eleve-sess';
   var SESSION_MIN = 30;
-  var espace = null, majEspace = 0, chargement = false, erreurEspace = '';
+  var espace = null;          // {nom, classe, activites:{cle:{statut, note, sur, titre, date}}}
+  var majEspace = 0, chargement = false, erreurEspace = '';
 
   function jget(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
   function jset(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -909,11 +1005,14 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     setTimeout(function(){ d.remove(); }, 4500);
   }
 
-  // ---------- Statut d'une activité (mêmes règles que index.html) ----------
+  // ---------- Statut d'une activité du portail ----------
+  // a.id : identifiant interne de l'activité (ou tableau d'identifiants). Correspond aussi aux variantes
+  // « id-… » et « id_… » (ex. SIMU-2NDE-BANQUE, Gammes_Evaluation_Cours).
   function cles(a){ return a.id == null ? [] : (Array.isArray(a.id) ? a.id : [a.id]); }
   function correspond(k, ids){
     return ids.some(function(id){ return k === id || k.indexOf(id + '-') === 0 || k.indexOf(id + '_') === 0; });
   }
+  // Nom court d'une partie : « TP101-TP4 » → « TP4 », « SIMU-2NDE-BANQUE » → « Banque »
   function court(k, ids){
     for (var i = 0; i < ids.length; i++) if (k.indexOf(ids[i]) === 0 && k.length > ids[i].length) {
       var x = k.slice(ids[i].length + 1).replace(/[-_]+/g, ' ').trim();
@@ -922,6 +1021,7 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     return '';
   }
   function naturel(x, y){ return x.lab.localeCompare(y.lab, 'fr', { numeric: true }); }
+  // a.parties : nombre de parties rendues séparément (ex. 18 TP) → « Rendue » seulement quand tout est rendu
   function statutDe(a, acts){
     var ids = cles(a); if (!ids.length || !acts) return null;
     var ks = Object.keys(acts).filter(function(k){ return correspond(k, ids); });
@@ -933,6 +1033,7 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     var etat = rendus.length && (!n || rendus.length >= n) ? 'rendue' : (ks.length ? 'encours' : 'afaire');
     return { etat: etat, notes: notes, nbRendus: rendus.length, parties: n };
   }
+  // Fiche provisoire : points des parties déjà notées, en attendant la note finale
   function provTxt(n){ return n.partiel ? fmt(n.partiel.pts) + ' / ' + fmt(n.partiel.max) + ' prov.' : 'en attente'; }
   function noteTxt(n){ return n.note == null ? (n.partiel ? 'provisoire : ' + fmt(n.partiel.pts) + ' / ' + fmt(n.partiel.max) + ' sur les parties déjà notées, note finale en attente' : 'note en attente') : fmt(n.note) + ' / ' + n.sur; }
   function blocEtat(st){
@@ -949,41 +1050,128 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
     }
     return h + '</div>';
   }
-  function etatDe(a){ var x = sessionLue(); return (x && espace) ? statutDe(a, espace.activites) : null; }
-  // Pastille posée sur la vignette : « Rendue 15/20 », barre de progression pour « En cours »
-  function marqueEtat(st){
-    if (!st || st.etat === 'afaire') return '';
-    if (st.etat === 'rendue') {
-      var n = st.notes.length === 1 && st.notes[0].note != null ? ' · ' + fmt(st.notes[0].note) + '/' + st.notes[0].sur : '';
-      return '<span class="m-rendue">✓ Rendue' + echap(n) + '</span>';
+
+  /* ---------- Compétences ----------
+     Le script renvoie toutes les fiches qui contiennent des compétences (« evaluations »).
+     Ici : pour chaque activité, on garde la fiche de la meilleure note (dans la période choisie),
+     puis on fait la moyenne des taux par compétence, convertie en niveau 1-4 (mêmes seuils que eleve.js). */
+  var REF_MSPC = {
+    "C1.1": "Analyser l'organisation fonctionnelle, structurelle et temporelle d'un système",
+    "C1.2": "Identifier et caractériser la chaîne d'énergie",
+    "C1.3": "Identifier et caractériser la chaîne d'information",
+    "C1.4": "Préparer son intervention de maintenance",
+    "C1.5": "Participer à l'arrêt, à la remise en service d'un système dans le respect des procédures",
+    "C1.6": "Respecter les règles environnementales",
+    "C1.7": "Identifier et maîtriser les risques pour les biens et les personnes",
+    "C2.1": "Exécuter des opérations de surveillance et d'inspection",
+    "C2.2": "Réaliser des opérations de maintenance préventive systématique",
+    "C2.3": "Réaliser des opérations de maintenance préventive conditionnelle",
+    "C3.1": "Diagnostiquer les pannes",
+    "C3.2": "Dépanner, réparer un composant",
+    "C3.3": "Communiquer, rendre compte de son intervention à l'écrit et/ou à l'oral",
+    "C3.4": "Conseiller l'exploitant du système",
+    "C4.1": "Participer à des travaux de maintenance améliorative sur un système et son environnement",
+    "C4.2": "Participer à des modifications sur un système et son environnement",
+    "C4.3": "Participer à des travaux de modernisation sur un système et son environnement"
+  };
+  var NIV_LAB = { 4: 'Très bonne maîtrise', 3: 'Maîtrise satisfaisante', 2: 'Maîtrise fragile', 1: 'Maîtrise insuffisante', 0: 'Pas encore évaluée' };
+  var PERIODES = ['annee', 'T1', 'T2', 'T3'];
+  function nomPeriode(p){ return p === 'annee' ? 'Année' : p; }
+  function niveauDeTaux(t){
+    if (t == null) return 0;
+    var p = Math.round(t * 100);
+    return p >= 80 ? 4 : p >= 60 ? 3 : p >= 40 ? 2 : 1;
+  }
+  function pastille(n, petit, titre){
+    return '<span class="niv n' + n + (petit ? ' p' : '') + '"' + (titre ? ' title="' + echap(titre) + '"' : '') + '>' + (n || '–') + '</span>';
+  }
+  function jourParis(d){
+    var x = new Date(d); if (isNaN(x)) return '';
+    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  }
+  // Trimestre d'une fiche : imposé par le script (anciennes copies → T1), sinon d'après la date et les bornes reçues
+  function trimestreDe(e, trimestres){
+    if (e.trimestre) return e.trimestre;
+    var j = jourParis(e.date); if (!j) return '';
+    for (var i = 0; i < (trimestres || []).length; i++) if (j <= trimestres[i].fin) return trimestres[i].nom;
+    return '';
+  }
+  // Fiche retenue pour une activité : meilleure note ; sinon (que des fiches provisoires) meilleur partiel ; sinon la plus récente
+  function meilleureFiche(a, b){
+    if (!a) return b;
+    var na = a.note != null, nb = b.note != null;
+    if (na !== nb) return na ? a : b;
+    if (na) return b.note / (b.sur || 20) > a.note / (a.sur || 20) ? b : a;
+    var pa = a.partiel ? a.partiel.pts / a.partiel.max : -1, pb = b.partiel ? b.partiel.pts / b.partiel.max : -1;
+    if (pa !== pb) return pb > pa ? b : a;
+    return String(b.date) > String(a.date) ? b : a;
+  }
+  // → { code: { taux, niveau, n, evals: [{cle, titre, date, taux, niveau}] } }
+  function calculCompetences(evals, periode, trimestres){
+    var parAct = {};
+    (evals || []).forEach(function(e){
+      if (periode !== 'annee' && trimestreDe(e, trimestres) !== periode) return;
+      parAct[e.cle] = meilleureFiche(parAct[e.cle], e);
+    });
+    var res = {};
+    Object.keys(parAct).forEach(function(k){
+      var e = parAct[k];
+      (e.comp || []).forEach(function(x){
+        if (x.t == null || isNaN(x.t)) return;                       // A (absent), D (dispensé), non évaluée
+        var r = res[x.c] || (res[x.c] = { s: 0, n: 0, evals: [] });
+        r.s += x.t; r.n++;
+        r.evals.push({ cle: e.cle, titre: titreActivite(e.cle, e.titre), date: e.date, taux: x.t, niveau: niveauDeTaux(x.t), provisoire: e.note == null && !e.ancienne });
+      });
+    });
+    Object.keys(res).forEach(function(c){
+      var r = res[c]; r.taux = r.s / r.n; r.niveau = niveauDeTaux(r.taux);
+      r.evals.sort(function(a, b){ return String(a.date) < String(b.date) ? -1 : 1; });
+    });
+    return res;
+  }
+  // Titre lisible d'une fiche : titre de la fiche, sinon celui de l'activité du portail
+  function titreActivite(cle, titre){
+    if (titre) return titre;
+    for (var i = 0; i < ACTIVITES.length; i++) if (correspond(cle, cles(ACTIVITES[i]))) {
+      var c = court(cle, cles(ACTIVITES[i]));
+      return ACTIVITES[i].titre + (c ? ' – ' + c : '');
     }
-    var p = st.parties ? Math.max(6, Math.round(st.nbRendus / st.parties * 100)) : 45;
-    return '<span class="m-encours">En cours' + (st.parties ? ' · ' + st.nbRendus + '/' + st.parties : '') + '</span><span class="prog"><i style="width:' + p + '%"></i></span>';
+    return cle;
+  }
+  function triCodes(a, b){ return a.localeCompare(b, 'fr', { numeric: true }); }
+  // Liste des compétences d'une classe : Premières et Terminales → référentiel MSPC complet ; Secondes → celles des fiches
+  function codesClasse(cl, trouves){
+    var l = /^2/.test(cl) ? [] : Object.keys(REF_MSPC);
+    (trouves || []).forEach(function(c){ if (l.indexOf(c) < 0) l.push(c); });
+    return l.sort(triCodes);
+  }
+  function codesDesFiches(listeEvals){
+    var l = [];
+    listeEvals.forEach(function(ev){ (ev || []).forEach(function(e){ (e.comp || []).forEach(function(x){ if (l.indexOf(x.c) < 0) l.push(x.c); }); }); });
+    return l;
+  }
+  function libelle(c, libs){ return REF_MSPC[c] || (libs && libs[c]) || ''; }
+  function dateCourte(d){ var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }); }
+  function legendeNiveaux(){
+    return '<div class="leg-comp">' + [4, 3, 2, 1, 0].map(function(n){ return '<span>' + pastille(n, true) + NIV_LAB[n] + '</span>'; }).join('') + '</div>';
+  }
+  function boutonsPeriode(actuelle, attr){
+    return '<span class="periodes">' + PERIODES.map(function(p){
+      return '<button type="button" ' + attr + '="' + p + '" aria-pressed="' + (p === actuelle) + '">' + nomPeriode(p) + '</button>'; }).join('') + '</span>';
   }
 
-  // ---------- Compte dans l'en-tête ----------
+  // ---------- En-tête et bandeau « Mon espace » ----------
   function dessinerCompte(){
     var x = sessionLue();
-    $('btn-espace').hidden = !!x;
-    var t = $('pastille-tuile');
-    if (x) {
-      var p = prenomDe(x.nomComplet);
-      t.textContent = (p.charAt(0) + (x.nomComplet.charAt(0) || '')).toUpperCase();
-      t.style.background = couleurClasse(x.classe);
-      $('pastille').setAttribute('aria-label', 'Mon compte : ' + p);
-    } else {
-      $('pastille').setAttribute('aria-label', 'Changer de classe');
-    }
-    $('menu-compte').innerHTML = x
-      ? '<div class="mc-qui"><b>' + echap(x.nomComplet) + '</b>' + echap(x.classe) + '</div>' +
-        '<button type="button" data-m="maj">Actualiser mon espace</button><button type="button" data-m="sortir">Me déconnecter</button>'
-      : '<button type="button" data-m="classe">Changer de classe</button><button type="button" data-m="code">Mon espace (code de dépôt)</button>';
-  }
-
-  // Bandeau « Mon espace » en tête des rangées
-  function blocEspace(){
-    var x = sessionLue(); if (!x) return '';
-    var h = '<section class="espace" aria-live="polite"><div class="esp-tete"><h2>Mon espace</h2><span class="esp-nom">' + echap(prenomDe(x.nomComplet)) + ' · ' + echap(x.classe) + '</span></div>';
+    var qui = document.getElementById('qui');
+    document.getElementById('btn-espace').hidden = !!x;
+    document.getElementById('btn-sortir').hidden = !x;
+    qui.hidden = !x;
+    if (x) qui.innerHTML = '<b>' + echap(prenomDe(x.nomComplet)) + '</b>' + echap(x.classe);
+    var zone = document.getElementById('espace');
+    zone.hidden = !x;
+    if (!x) { zone.innerHTML = ''; return; }
+    var t = '<h2>Mon espace — ' + echap(x.nomComplet) + ' · ' + echap(x.classe) + '</h2>';
     if (espace) {
       var c = { afaire: 0, encours: 0, rendue: 0 };
       ACTIVITES.forEach(function(a){
@@ -991,85 +1179,94 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
         if (cl.length && cl.indexOf(x.classe) < 0) return;
         var st = statutDe(a, espace.activites); if (st) c[st.etat]++;
       });
-      h += '<div class="compteurs"><span class="compteur e-rendue"><b>' + c.rendue + '</b> rendue' + (c.rendue > 1 ? 's' : '') + '</span>' +
-           '<span class="compteur e-encours"><b>' + c.encours + '</b> en cours</span>' +
-           '<span class="compteur e-afaire"><b>' + c.afaire + '</b> à faire</span></div>';
+      t += '<div class="compteurs"><span class="compteur e-rendue">' + c.rendue + ' rendue' + (c.rendue > 1 ? 's' : '') + '</span>' +
+           '<span class="compteur e-encours">' + c.encours + ' en cours</span>' +
+           '<span class="compteur e-afaire">' + c.afaire + ' à faire</span></div>';
     }
-    h += '<span class="maj">' + (chargement ? 'Mise à jour…' : erreurEspace ? '<span class="err">' + echap(erreurEspace) + '</span>'
+    if (espace) t += '<button class="lien" type="button" data-comp="voir">' + (voirComp ? 'Masquer mes compétences' : 'Mes compétences') + '</button>';
+    t += '<span class="maj">' + (chargement ? 'Mise à jour…' : erreurEspace ? '<span style="color:#b42318">' + echap(erreurEspace) + '</span>'
          : majEspace ? 'À jour à ' + new Date(majEspace).toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}) : '') +
-         ' <button class="lien" type="button" data-m="maj">Actualiser</button></span></section>';
+         ' <button class="lien" id="btn-actualiser" type="button">Actualiser</button></span>';
+    if (espace && voirComp) t += panneauCompetences();
+    zone.innerHTML = t;
+  }
+
+  // ---------- « Mes compétences » : niveau seul (pas de taux), détail des activités au clic ----------
+  var voirComp = false, periodeEleve = 'annee', compOuvertes = {};
+  function panneauCompetences(){
+    var trim = (espace.competences || {}).trimestres || [], libs = (espace.competences || {}).libelles || {};
+    var res = calculCompetences(espace.evaluations, periodeEleve, trim);
+    var codes = codesClasse(espace.classe, codesDesFiches([espace.evaluations]));
+    var h = '<div class="comp-zone"><div class="comp-tete"><h3>Mes compétences</h3>' + boutonsPeriode(periodeEleve, 'data-per') + '</div>';
+    if (!codes.length) return h + '<p style="margin:0;color:var(--muted)">Aucune compétence évaluée pour l\'instant : elles apparaîtront quand vous aurez rendu une activité.</p></div>';
+    h += '<div class="comp-liste">' + codes.map(function(c){
+      var r = res[c], n = r ? r.niveau : 0, ouv = r && compOuvertes[c];
+      return '<div class="comp-l"><button type="button" data-cc="' + echap(c) + '"' + (r ? ' aria-expanded="' + !!ouv + '"' : ' disabled') + '>' +
+        pastille(n, false, NIV_LAB[n]) + '<span class="cd">' + echap(c) + '</span><span class="lb">' + echap(libelle(c, libs)) + '</span></button>' +
+        (ouv ? '<div class="dt">' + r.evals.map(function(e){
+          return '<span>' + pastille(e.niveau, true, NIV_LAB[e.niveau]) + echap(e.titre) + (e.provisoire ? ' (provisoire)' : '') + '<i>' + dateCourte(e.date) + '</i></span>'; }).join('') + '</div>' : '') +
+        '</div>';
+    }).join('') + '</div>' + legendeNiveaux() +
+      '<p class="leg-comp" style="margin:4px 0 0">Niveau calculé sur toutes vos activités rendues' + (periodeEleve === 'annee' ? '' : ' pendant le ' + periodeEleve) + ' (pour une activité rendue plusieurs fois : la fiche de la meilleure note). Cliquez sur une compétence pour voir les activités.</p></div>';
     return h;
   }
 
   async function chargerEspace(){
     var x = sessionLue(); if (!x || chargement) return;
-    chargement = true; erreurEspace = ''; afficher();
+    chargement = true; erreurEspace = ''; dessinerCompte();
     try {
       var j = await appel({ action: 'espace', code: x.code });
-      espace = { nom: j.nom, classe: j.classe, activites: j.activites || {} };
+      espace = { nom: j.nom, classe: j.classe, activites: j.activites || {}, evaluations: j.evaluations || [], competences: j.competences || {} };
       majEspace = Date.now();
     } catch(e){ erreurEspace = e.message; }
     chargement = false; afficher();
   }
-  function seDeconnecter(info){ jset(SESS, null); espace = null; majEspace = 0; afficher(); if (info) toast(info); }
 
-  function fenetreCode(titre, texte, valider){
+  function seDeconnecter(info){
+    jset(SESS, null); espace = null; majEspace = 0; voirComp = false; compOuvertes = {};
+    afficher(); if (info) toast(info);
+  }
+
+  function fenetreCode(){
     var ov = document.createElement('div'); ov.className = 'ov';
-    ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-code"><h2 id="t-code">' + titre + '</h2>' +
-      '<p>' + texte + '</p>' +
-      '<form><input class="pw" type="password" autocomplete="off" maxlength="12" placeholder="Code" required aria-label="' + titre + '">' +
-      '<button class="btn btn-accent-l" type="submit">Entrer</button></form><p class="msg" role="status"></p>' +
+    ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-code"><h2 id="t-code">Mon espace</h2>' +
+      '<p>Tapez votre <b>code de dépôt</b>. Vous verrez où vous en êtes dans chaque activité, et vous n\'aurez plus à retaper le code dans les activités.</p>' +
+      '<form><div class="ligne"><input class="pw" type="password" autocomplete="off" maxlength="12" placeholder="••••••" required aria-label="Code de dépôt">' +
+      '<button class="btn-plein" type="submit">Entrer</button></div></form><p class="msg" role="status"></p>' +
       '<button class="lien" type="button" data-x>Annuler</button></div>';
     document.body.appendChild(ov);
     var inp = ov.querySelector('input'), msg = ov.querySelector('.msg'), b = ov.querySelector('button[type=submit]');
     inp.focus();
     ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
-    ov.addEventListener('click', function(e){ if (e.target === ov) ov.remove(); });
     ov.addEventListener('keydown', function(e){ if (e.key === 'Escape') ov.remove(); });
     ov.querySelector('form').onsubmit = async function(e){
       e.preventDefault(); b.disabled = true; b.textContent = '…'; msg.textContent = '';
-      try { await valider(inp.value.toUpperCase().replace(/\s+/g, '')); ov.remove(); }
-      catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
-    };
-  }
-  function connexionEleve(){
-    fenetreCode('Mon espace', 'Tape ton <b>code de dépôt</b>. Tu verras où tu en es dans chaque activité, et tu n\'auras plus à retaper le code dans les activités.' +
-      (APERCU ? '<br><i>Maquette : n\'importe quel code marche, avec un élève fictif.</i>' : ''),
-      async function(code){
+      var code = inp.value.toUpperCase().replace(/\s+/g, '');
+      try {
         var j = await appel({ action: 'espace', code: code });
         jset(SESS, { code: code, nomComplet: String(j.nom || ''), classe: String(j.classe || ''),
                      sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers : [], t: Date.now() });
-        espace = { nom: j.nom, classe: j.classe, activites: j.activites || {} }; majEspace = Date.now(); erreurEspace = '';
-        if (classes.indexOf(j.classe) >= 0) { classe = j.classe; try { localStorage.setItem('portail-classe', classe); } catch(e){} }
-        $('profils').hidden = true; document.body.style.overflow = '';
-        afficher(); scrollTo({top:0});
-      });
+        espace = { nom: j.nom, classe: j.classe, activites: j.activites || {}, evaluations: j.evaluations || [], competences: j.competences || {} }; majEspace = Date.now(); erreurEspace = '';
+        if (classes.indexOf(j.classe) >= 0) classe = j.classe;
+        ov.remove(); afficher();
+      } catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
+    };
   }
 
-  // Menu du compte
-  $('pastille').onclick = function(e){
-    e.stopPropagation();
-    var m = $('menu-compte'); m.hidden = !m.hidden;
-    if (!m.hidden) { var b = m.querySelector('button'); if (b) b.focus(); }
-  };
-  document.addEventListener('click', function(e){
-    var m = e.target.closest('[data-m]');
-    if (!e.target.closest('#menu-compte')) $('menu-compte').hidden = true;
-    if (!m) return;
-    $('menu-compte').hidden = true;
-    var k = m.dataset.m;
-    if (k === 'classe') montrerProfils();
-    else if (k === 'code') connexionEleve();
-    else if (k === 'maj') chargerEspace();
-    else if (k === 'sortir') seDeconnecter('Tu es déconnecté, ici et dans les activités.');
+  document.getElementById('btn-espace').onclick = fenetreCode;
+  document.getElementById('btn-sortir').onclick = function(){ seDeconnecter('Vous êtes déconnecté, ici et dans les activités.'); };
+  document.getElementById('espace').addEventListener('click', function(e){
+    if (e.target.id === 'btn-actualiser') return chargerEspace();
+    if (e.target.closest('[data-comp]')) { voirComp = !voirComp; return dessinerCompte(); }
+    var p = e.target.closest('[data-per]'); if (p) { periodeEleve = p.dataset.per; return dessinerCompte(); }
+    var c = e.target.closest('[data-cc]'); if (c && !c.disabled) { compOuvertes[c.dataset.cc] = !compOuvertes[c.dataset.cc]; dessinerCompte(); }
   });
-  $('btn-espace').onclick = connexionEleve;
 
   // Fin de session : 30 min sans activité, ou déconnexion depuis une activité (autre onglet)
   var etaitConnecte = !!sessionLue();
   function surveiller(){
     var x = sessionLue();
-    if (etaitConnecte && !x) { espace = null; majEspace = 0; afficher(); toast('Session terminée : tape à nouveau ton code pour revoir ton espace.'); }
+    if (etaitConnecte && !x) { espace = null; majEspace = 0; afficher(); toast('Session terminée : tapez à nouveau votre code pour revoir votre espace.'); }
     if (!etaitConnecte && x) { chargerEspace(); }
     etaitConnecte = !!x;
   }
@@ -1080,28 +1277,52 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
   });
 
   /* =====================================================================
-     Espace professeur : tableau de suivi par classe
+     Espace professeur : tableau de suivi par classe (code vérifié par le script Google)
      ===================================================================== */
-  var motProf = '', suivi = null, classeProf = '';
+  var motProf = '', suivi = null, classeProf = '', compSuivi = {}, ongletProf = 'notes', periodeProf = 'annee';
+  var basculesSuivi = [], pnChoix = {}, pnComp = {}, pnEnvoi = false;
+  function fenetreProf(){
+    var ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = '<div class="boite" role="dialog" aria-modal="true" aria-labelledby="t-prof"><h2 id="t-prof">Espace professeur</h2>' +
+      '<p>Code professeur.</p><form><div class="ligne"><input class="pw" type="password" autocomplete="off" required aria-label="Code professeur">' +
+      '<button class="btn-plein" type="submit">Entrer</button></div></form><p class="msg" role="status"></p>' +
+      '<button class="lien" type="button" data-x>Annuler</button></div>';
+    document.body.appendChild(ov);
+    var inp = ov.querySelector('input'), msg = ov.querySelector('.msg'), b = ov.querySelector('button[type=submit]');
+    inp.focus();
+    ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
+    ov.addEventListener('keydown', function(e){ if (e.key === 'Escape') ov.remove(); });
+    ov.querySelector('form').onsubmit = async function(e){
+      e.preventDefault(); b.disabled = true; b.textContent = '…'; msg.textContent = '';
+      try { await chargerSuivi(inp.value.trim().toUpperCase()); ov.remove(); ouvrirProf(); }
+      catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
+    };
+  }
   async function chargerSuivi(mdp){
     var j = await appel({ action: 'suivi', motdepasse: mdp });
-    motProf = mdp; suivi = j.eleves || [];
+    motProf = mdp; suivi = j.eleves || []; compSuivi = j.competences || {}; basculesSuivi = j.bascules || [];
   }
   function ouvrirProf(){
-    var zone = $('prof'); zone.hidden = false; document.body.style.overflow = 'hidden';
+    document.querySelector('main').hidden = true; document.querySelector('header').hidden = true;
+    var zone = document.getElementById('prof'); zone.hidden = false;
     var cls = []; suivi.forEach(function(e){ if (cls.indexOf(e.classe) < 0) cls.push(e.classe); });
     cls.sort(function(a, b){ var ia = classes.indexOf(a), ib = classes.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : 1); });
     if (cls.indexOf(classeProf) < 0) classeProf = cls[0] || '';
     var acts = ACTIVITES.filter(function(a){ var cl = a.classes || []; return cles(a).length && (!cl.length || cl.indexOf(classeProf) >= 0); });
     var el = suivi.filter(function(e){ return e.classe === classeProf; });
-    var h = '<div class="prof-tete"><h2>Suivi des activités</h2><div class="onglets">' +
-      cls.map(function(c){ return '<button type="button" data-cl="' + echap(c) + '" aria-pressed="' + (c === classeProf) + '">' + echap(c) + '</button>'; }).join('') +
-      '</div><button class="btn btn-secondary btn-sm" type="button" data-act="maj">Actualiser</button><button class="btn btn-primary btn-sm" type="button" data-act="fermer">Fermer</button></div>';
-    if (!acts.length) h += '<p class="vide">Aucune activité suivie pour cette classe.</p>';
+    var h = '<div class="prof-tete"><h2>Suivi des activités</h2><div class="puces">' +
+      cls.map(function(c){ return '<button class="puce" type="button" data-cl="' + echap(c) + '" aria-pressed="' + (c === classeProf) + '">' + echap(c) + '</button>'; }).join('') +
+      '</div><button class="btn-plein" type="button" data-act="maj">Actualiser</button><button class="btn-plein" type="button" data-act="fermer" style="background:#6c6480">Fermer</button></div>' +
+      '<div class="onglets"><button type="button" data-ong="notes" aria-pressed="' + (ongletProf === 'notes') + '">Notes</button>' +
+      '<button type="button" data-ong="comp" aria-pressed="' + (ongletProf === 'comp') + '">Compétences</button>' +
+      '<button type="button" data-ong="pronote" aria-pressed="' + (ongletProf === 'pronote') + '">Pronote</button></div>';
+    if (ongletProf === 'comp') h += tableCompetences(el);
+    else if (ongletProf === 'pronote') h += tablePronote(el);
+    else if (!acts.length) h += '<p>Aucune activité suivie pour cette classe.</p>';
     else {
       var tot = acts.map(function(){ return { r: 0, c: 0, s: 0, n: 0 }; });
       h += '<div class="table-zone"><table class="suivi"><thead><tr><th>Élève (' + el.length + ')</th>' +
-        acts.map(function(a){ return '<th title="' + echap(a.titre) + '">' + echap(titreCourt(a.titre)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        acts.map(function(a){ return '<th title="' + echap(a.titre) + '">' + echap(a.titre.length > 42 ? a.titre.slice(0, 40) + '…' : a.titre) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         el.map(function(e){
           return '<tr><th>' + echap(e.nom) + '</th>' + acts.map(function(a, i){
             var st = statutDe(a, e.activites || {});
@@ -1119,38 +1340,293 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
           }).join('') + '</tr>';
         }).join('') + '</tbody><tfoot><tr><th>Rendues / en cours · moyenne</th>' +
         tot.map(function(t){ return '<td>' + t.r + ' / ' + t.c + (t.n ? ' · ' + fmt(Math.round(t.s / t.n * 10) / 10) : '') + '</td>'; }).join('') +
-        '</tr></tfoot></table></div><p class="note-prof">Note affichée : la meilleure de tous les rendus de l\'élève (ajustement compris). Moyenne ramenée sur 20.</p>';
+        '</tr></tfoot></table></div><p style="color:var(--muted);font-size:.85rem">Note affichée : la meilleure de tous les rendus de l\'élève (ajustement compris). Moyenne ramenée sur 20.</p>';
     }
     zone.innerHTML = h;
   }
-  $('prof').addEventListener('click', async function(e){
+
+  // ---------- Onglet « Compétences » : élèves × compétences, taux au survol ----------
+  function tableCompetences(el){
+    var trim = compSuivi.trimestres || [], libs = compSuivi.libelles || {};
+    var codes = codesClasse(classeProf, codesDesFiches(el.map(function(e){ return e.evaluations; })));
+    var h = '<div class="comp-tete"><span style="color:var(--muted);font-size:.9rem">Période :</span>' + boutonsPeriode(periodeProf, 'data-pp') + '</div>';
+    if (!codes.length) return h + '<p>Aucune compétence évaluée pour cette classe' + (periodeProf === 'annee' ? '' : ' au ' + periodeProf) + '.</p>';
+    h += '<div class="table-zone"><table class="suivi"><thead><tr><th>Élève (' + el.length + ')</th>' +
+      codes.map(function(c){ return '<th class="cp" title="' + echap(c + ' – ' + libelle(c, libs)) + '">' + echap(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      el.map(function(e, i){
+        var res = calculCompetences(e.evaluations, periodeProf, trim);
+        return '<tr><th><button type="button" data-el="' + i + '">' + echap(e.nom) + '</button></th>' + codes.map(function(c){
+          var r = res[c];
+          if (!r) return '<td class="cp a">' + pastille(0, true, c + ' : pas encore évaluée') + '</td>';
+          return '<td class="cp">' + pastille(r.niveau, false, c + ' : ' + Math.round(r.taux * 100) + ' % (' + r.n + ' évaluation' + (r.n > 1 ? 's' : '') + ')') + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>' + legendeNiveaux() +
+      '<p style="color:var(--muted);font-size:.85rem">Moyenne des taux de chaque compétence sur les fiches rendues' + (periodeProf === 'annee' ? '' : ' au ' + periodeProf) +
+      ' (une activité rendue plusieurs fois : fiche de la meilleure note ; fiches provisoires comprises). Survolez une case pour le taux, cliquez sur un nom pour le détail.</p>';
+    return h;
+  }
+
+  /* ---------- Onglet « Pronote » : devoirs à reporter dans Pronote ----------
+     Un devoir = une activité (ou une partie : TP101-TP4…) d'une classe. Le bouton met le devoir en file
+     (onglet « Bascules Pronote » du classeur) ; la saisie dans Pronote web est faite ensuite par Claude
+     (/bascule-pronote). Données envoyées : note ramenée sur 20 (fiche provisoire : parties déjà notées),
+     et, si « avec compétences », le niveau 1-4 de chaque compétence de la fiche retenue. */
+  var PN = PORTAIL.pronote || {};
+  function pnClasseOk(cl){ return !PN.classes || PN.classes.indexOf(cl) >= 0; }
+  function pnSauf(k){ return (PN.sauf || []).indexOf(k) >= 0; }
+  function pnId(d){ return d.classe + '|' + d.cle; }
+  function pnDevoirs(el){
+    var res = [];
+    ACTIVITES.forEach(function(a){
+      var cl = a.classes || [], ids = cles(a);
+      if (!ids.length || (cl.length && cl.indexOf(classeProf) < 0)) return;
+      var ks = [];
+      el.forEach(function(e){ Object.keys(e.activites || {}).forEach(function(k){
+        if (correspond(k, ids) && !pnSauf(k) && e.activites[k].statut === 'rendue' && ks.indexOf(k) < 0) ks.push(k); }); });
+      ks.map(function(k){ var c = court(k, ids); return { k: k, lab: c || '' }; }).sort(naturel).forEach(function(x){
+        res.push(pnDonnees(el, x.k, a.titre + (x.lab ? ' – ' + x.lab : '')));
+      });
+    });
+    return res;
+  }
+  // Ce qui partirait dans Pronote pour ce devoir (compétences toujours calculées ; retirées à l'envoi si non cochées)
+  function pnDonnees(el, k, titre){
+    var d = { classe: classeProf, cle: k, titre: titre, eleves: [], nbNotes: 0, nbProv: 0, nbComp: 0 };
+    el.forEach(function(e){
+      var a = (e.activites || {})[k], x = { nom: e.nom, note: null, brut: '', prov: false, comp: [] };
+      if (a && a.statut === 'rendue') {
+        if (a.note != null) { x.note = Math.round(a.note / (a.sur || 20) * 2000) / 100; x.brut = fmt(a.note) + ' / ' + (a.sur || 20); }
+        else if (a.partiel && a.partiel.max) { x.note = Math.round(a.partiel.pts / a.partiel.max * 2000) / 100; x.brut = fmt(a.partiel.pts) + ' / ' + fmt(a.partiel.max) + ' (parties notées)'; x.prov = true; }
+      }
+      var f = null;
+      (e.evaluations || []).forEach(function(ev){ if (ev.cle === k) f = meilleureFiche(f, ev); });
+      if (f) (f.comp || []).forEach(function(c){ if (c.t != null && !isNaN(c.t)) x.comp.push({ c: c.c, n: niveauDeTaux(c.t) }); });
+      if (x.note != null) { d.nbNotes++; if (x.prov) d.nbProv++; }
+      if (x.comp.length) d.nbComp++;
+      d.eleves.push(x);
+    });
+    return d;
+  }
+  function pnBascule(d){ return basculesSuivi.filter(function(b){ return b.classe === d.classe && b.cle === d.cle; })[0]; }
+  function pnAvecComp(d){ var id = pnId(d), b = pnBascule(d); return id in pnComp ? pnComp[id] : (b ? b.avecComp : d.nbComp > 0); }
+  // Nombre d'élèves dont la note (ou les compétences) a changé depuis la dernière saisie dans Pronote
+  function pnChangements(d, env, avecComp){
+    if (!env || !env.eleves) return 0;
+    var n = 0, parNom = {};
+    env.eleves.forEach(function(x){ parNom[x.nom] = x; });
+    d.eleves.forEach(function(x){
+      var y = parNom[x.nom];
+      if (x.note == null && (!y || y.note == null)) return;
+      if (!y || y.note !== x.note || !!y.prov !== x.prov) { n++; return; }
+      if (avecComp && JSON.stringify((y.comp || []).map(function(c){ return c.c + c.n; }).sort()) !==
+                      JSON.stringify(x.comp.map(function(c){ return c.c + c.n; }).sort())) n++;
+    });
+    return n;
+  }
+  function pnStatut(d){
+    var b = pnBascule(d);
+    if (!b) return { cls: 'st-jamais', txt: 'Pas encore dans Pronote' };
+    if (b.statut === 'en attente') return { cls: 'st-attente', txt: 'En attente depuis le ' + b.demande, attente: true };
+    if (b.statut === 'erreur') return { cls: 'st-err', txt: 'Erreur : ' + (b.remarque || 'voir le classeur') };
+    var n = pnChangements(d, b.envoye, b.avecComp);
+    return n ? { cls: 'st-modif', txt: 'Basculé le ' + b.bascule + ' · ' + n + ' changement' + (n > 1 ? 's' : '') + ' depuis' }
+             : { cls: 'st-ok', txt: 'Basculé le ' + b.bascule };
+  }
+  var pnListe = [];
+  function tablePronote(el){
+    if (!pnClasseOk(classeProf)) return '<p>Cette classe n\'est pas dans Pronote : rien à basculer.</p>';
+    pnListe = pnDevoirs(el);
+    if (!pnListe.length) return '<p>Aucun devoir rendu dans cette classe pour l\'instant.</p>';
+    var nbSel = pnListe.filter(function(d){ return pnChoix[pnId(d)]; }).length;
+    var attente = basculesSuivi.filter(function(b){ return b.statut === 'en attente'; }).length;
+    var h = '<div class="pn-barre"><button class="btn-plein" type="button" data-pn="envoyer"' + (nbSel && !pnEnvoi ? '' : ' disabled') + '>Basculer la sélection (' + nbSel + ')</button>' +
+      '<button class="lien" type="button" data-pn="tout">' + (nbSel === pnListe.length ? 'Tout décocher' : 'Tout cocher') + '</button>' +
+      '<span style="color:var(--muted);font-size:.88rem">' + (attente ? attente + ' devoir' + (attente > 1 ? 's' : '') + ' en attente (toutes classes) : dans une conversation avec Claude, tapez <b>/bascule-pronote</b>.' : '') + '</span></div>';
+    h += '<div class="table-zone"><table class="suivi pn"><thead><tr><th></th><th>Devoir</th><th>Notes</th><th>Avec les compétences</th><th>Dans Pronote</th><th></th></tr></thead><tbody>' +
+      pnListe.map(function(d, i){
+        var id = pnId(d), st = pnStatut(d);
+        return '<tr><td class="ctr"><input type="checkbox" data-pnsel="' + i + '"' + (pnChoix[id] ? ' checked' : '') + ' aria-label="Choisir ' + echap(d.titre) + '"></td>' +
+          '<th><button type="button" data-pnvoir="' + i + '">' + echap(d.titre) + '</button></th>' +
+          '<td>' + d.nbNotes + ' / ' + d.eleves.length + (d.nbProv ? ' <span class="st-attente">(' + d.nbProv + ' prov.)</span>' : '') + '</td>' +
+          '<td class="ctr">' + (d.nbComp ? '<input type="checkbox" data-pncomp="' + i + '"' + (pnAvecComp(d) ? ' checked' : '') + ' aria-label="Avec les compétences">' : '<span style="color:var(--muted)">aucune</span>') + '</td>' +
+          '<td class="st ' + st.cls + '">' + echap(st.txt) + '</td>' +
+          '<td>' + (st.attente ? '<button class="mini" type="button" data-pnann="' + i + '">Annuler</button>'
+                                : '<button class="mini" type="button" data-pnun="' + i + '"' + (pnEnvoi || !d.nbNotes ? ' disabled' : '') + '>Basculer</button>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p style="color:var(--muted);font-size:.85rem">Notes ramenées sur 20, devoir créé en Maintenance (ou Réalisation de projet pour le groupe qui n\'a que ce service), coef 1, date du jour. ' +
+      'Fiche provisoire : note des parties déjà notées. Élève sans rendu : case laissée vide. Cliquez sur un devoir pour voir ce qui partira.</p>';
+    return h;
+  }
+  async function pnEnvoyer(liste){
+    if (!liste.length || pnEnvoi) return;
+    pnEnvoi = true; ouvrirProf();
+    var devoirs = liste.map(function(d){
+      var avec = pnAvecComp(d) && d.nbComp > 0;
+      return { classe: d.classe, cle: d.cle, titre: d.titre, avecComp: avec,
+               eleves: d.eleves.map(function(x){ return { nom: x.nom, note: x.note, brut: x.brut, prov: x.prov, comp: avec ? x.comp : [] }; }) };
+    });
+    try {
+      var j = await appel({ action: 'pronoteFile', motdepasse: motProf, devoirs: devoirs });
+      var quand = new Date().toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+      devoirs.forEach(function(x){
+        var b = pnBascule(x);
+        if (!b) { b = { classe: x.classe, cle: x.cle, titre: x.titre, envoye: null }; basculesSuivi.push(b); }
+        b.statut = 'en attente'; b.demande = quand; b.avecComp = x.avecComp;
+        delete pnChoix[pnId(x)];
+      });
+      toast(j.enAttente + ' devoir' + (j.enAttente > 1 ? 's' : '') + ' en attente : tapez /bascule-pronote dans une conversation avec Claude.');
+    } catch(err){ toast(err.message); }
+    pnEnvoi = false; ouvrirProf();
+  }
+  async function pnAnnuler(d){
+    try {
+      await appel({ action: 'pronoteAnnuler', motdepasse: motProf, classe: d.classe, cle: d.cle });
+      var b = pnBascule(d);
+      if (b && b.envoye) { b.statut = 'basculé'; } else basculesSuivi = basculesSuivi.filter(function(x){ return x !== b; });
+    } catch(err){ toast(err.message); }
+    ouvrirProf();
+  }
+  function pnApercu(d){
+    var avec = pnAvecComp(d) && d.nbComp > 0, b = pnBascule(d), env = {};
+    ((b && b.envoye && b.envoye.eleves) || []).forEach(function(x){ env[x.nom] = x; });
+    var ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = '<div class="boite large" role="dialog" aria-modal="true" aria-labelledby="t-pn"><h2 id="t-pn">' + echap(d.titre) + ' · ' + echap(d.classe) + '</h2>' +
+      '<p>Ce qui partira dans Pronote' + (avec ? ' (avec les compétences)' : ' (sans les compétences)') + '.</p>' +
+      '<table class="det-comp"><thead><tr><th>Élève</th><th>Note / 20</th><th>Fiche</th>' + (avec ? '<th>Compétences</th>' : '') + (b && b.envoye ? '<th>Déjà dans Pronote</th>' : '') + '</tr></thead><tbody>' +
+      d.eleves.map(function(x){
+        var y = env[x.nom];
+        return '<tr><td>' + echap(x.nom) + '</td><td><b>' + (x.note == null ? '—' : fmt(x.note)) + '</b>' + (x.prov ? ' <span class="st-attente">prov.</span>' : '') + '</td>' +
+          '<td>' + echap(x.brut || (x.note == null ? 'pas de rendu' : '')) + '</td>' +
+          (avec ? '<td>' + x.comp.map(function(c){ return '<span style="display:inline-flex;align-items:center;gap:3px;margin-right:6px">' + pastille(c.n, true, NIV_LAB[c.n]) + echap(c.c) + '</span>'; }).join('') + '</td>' : '') +
+          (b && b.envoye ? '<td>' + (y && y.note != null ? fmt(y.note) : '—') + '</td>' : '') + '</tr>';
+      }).join('') + '</tbody></table><p style="margin-top:12px"><button class="btn-plein" type="button" data-x>Fermer</button></p></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
+    ov.addEventListener('click', function(ev){ if (ev.target === ov) ov.remove(); });
+    ov.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') ov.remove(); });
+    ov.querySelector('[data-x]').focus({ preventScroll: true });
+  }
+
+  // ---------- Fiche d'un élève : niveau, taux et activités pour chaque compétence ----------
+  function ficheEleveProf(e){
+    var trim = compSuivi.trimestres || [], libs = compSuivi.libelles || {};
+    var res = calculCompetences(e.evaluations, periodeProf, trim);
+    var codes = codesClasse(e.classe, codesDesFiches([e.evaluations]));
+    var ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = '<div class="boite large" role="dialog" aria-modal="true" aria-labelledby="t-fe"><h2 id="t-fe">' + echap(e.nom) + ' · ' + echap(e.classe) + '</h2>' +
+      '<p>Compétences — ' + (periodeProf === 'annee' ? 'toute l\'année' : periodeProf) + '</p>' +
+      (codes.length ? '<table class="det-comp"><tbody>' + codes.map(function(c){
+        var r = res[c];
+        return '<tr><td>' + pastille(r ? r.niveau : 0, false, NIV_LAB[r ? r.niveau : 0]) + '</td><td><b>' + echap(c) + '</b> ' + echap(libelle(c, libs)) +
+          (r ? '<ul>' + r.evals.map(function(x){ return '<li>' + echap(x.titre) + (x.provisoire ? ' (provisoire)' : '') + ' — ' + Math.round(x.taux * 100) + ' % · niveau ' + x.niveau + ' · ' + dateCourte(x.date) + '</li>'; }).join('') + '</ul>' : '') +
+          '</td><td class="t">' + (r ? Math.round(r.taux * 100) + ' %' : '—') + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p>Aucune compétence évaluée.</p>') +
+      '<p style="margin-top:12px"><button class="btn-plein" type="button" data-x>Fermer</button></p></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('[data-x]').onclick = function(){ ov.remove(); };
+    ov.addEventListener('click', function(ev){ if (ev.target === ov) ov.remove(); });
+    ov.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') ov.remove(); });
+    ov.querySelector('[data-x]').focus({ preventScroll: true });
+  }
+
+  document.getElementById('prof').addEventListener('click', async function(e){
     var c = e.target.closest('[data-cl]');
     if (c) { classeProf = c.dataset.cl; ouvrirProf(); return; }
+    var o = e.target.closest('[data-ong]'); if (o) { ongletProf = o.dataset.ong; ouvrirProf(); return; }
+    var pp = e.target.closest('[data-pp]'); if (pp) { periodeProf = pp.dataset.pp; ouvrirProf(); return; }
+    var ps = e.target.closest('[data-pnsel]'); if (ps) { var d1 = pnListe[+ps.dataset.pnsel]; pnChoix[pnId(d1)] = ps.checked; ouvrirProf(); return; }
+    var pc = e.target.closest('[data-pncomp]'); if (pc) { pnComp[pnId(pnListe[+pc.dataset.pncomp])] = pc.checked; return; }
+    var pv = e.target.closest('[data-pnvoir]'); if (pv) { pnApercu(pnListe[+pv.dataset.pnvoir]); return; }
+    var pu = e.target.closest('[data-pnun]'); if (pu) { pnEnvoyer([pnListe[+pu.dataset.pnun]]); return; }
+    var pa = e.target.closest('[data-pnann]'); if (pa) { pa.disabled = true; pnAnnuler(pnListe[+pa.dataset.pnann]); return; }
+    var pb = e.target.closest('[data-pn]');
+    if (pb && pb.dataset.pn === 'envoyer') { pnEnvoyer(pnListe.filter(function(d){ return pnChoix[pnId(d)]; })); return; }
+    if (pb && pb.dataset.pn === 'tout') {
+      var tous = pnListe.every(function(d){ return pnChoix[pnId(d)]; });
+      pnListe.forEach(function(d){ pnChoix[pnId(d)] = !tous; }); ouvrirProf(); return;
+    }
+    var be = e.target.closest('[data-el]');
+    if (be) { ficheEleveProf(suivi.filter(function(x){ return x.classe === classeProf; })[+be.dataset.el]); return; }
     var a = e.target.closest('[data-act]'); if (!a) return;
-    if (a.dataset.act === 'fermer') { motProf = ''; suivi = null; $('prof').hidden = true; document.body.style.overflow = ''; }
-    else if (a.dataset.act === 'maj') {
+    if (a.dataset.act === 'fermer') {
+      motProf = ''; suivi = null; compSuivi = {}; basculesSuivi = []; pnChoix = {};
+      document.getElementById('prof').hidden = true; document.querySelector('main').hidden = false; document.querySelector('header').hidden = false;
+    } else if (a.dataset.act === 'maj') {
       a.disabled = true; a.textContent = '…';
       try { await chargerSuivi(motProf); ouvrirProf(); } catch(err){ toast(err.message); a.disabled = false; a.textContent = 'Actualiser'; }
     }
   });
-  $('btn-prof').onclick = function(){
-    fenetreCode('Espace professeur', 'Code professeur.' + (APERCU ? '<br><i>Maquette : n\'importe quel code marche, avec des élèves fictifs.</i>' : ''),
-      async function(code){ await chargerSuivi(code); ouvrirProf(); });
-  };
+  document.getElementById('btn-prof').onclick = fenetreProf;
+  // >>> PORTAIL
 
-  /* ---------- Données fictives : seulement dans la maquette publiée ---------- */
+  /* ---------- Propre à l'habillage sombre ---------- */
+  function etatDe(a){ var x = sessionLue(); return (x && espace) ? statutDe(a, espace.activites) : null; }
+  // Pastille posée sur la vignette : « Rendue 15/20 », barre de progression pour « En cours »
+  function marqueEtat(st){
+    if (!st || st.etat === 'afaire') return '';
+    if (st.etat === 'rendue') {
+      var n = st.notes.length === 1 && st.notes[0].note != null ? ' · ' + fmt(st.notes[0].note) + '/' + st.notes[0].sur : '';
+      return '<span class="m-rendue">✓ Rendue' + echap(n) + '</span>';
+    }
+    var p = st.parties ? Math.max(6, Math.round(st.nbRendus / st.parties * 100)) : 45;
+    return '<span class="m-encours">En cours' + (st.parties ? ' · ' + st.nbRendus + '/' + st.parties : '') + '</span><span class="prog"><i style="width:' + p + '%"></i></span>';
+  }
+  // Pastille du compte et menu, dans l'en-tête
+  function dessinerEntete(){
+    var x = sessionLue(), t = $('pastille-tuile');
+    if (x) {
+      var p = prenomDe(x.nomComplet);
+      t.textContent = (p.charAt(0) + (x.nomComplet.charAt(0) || '')).toUpperCase();
+      t.style.background = couleurClasse(x.classe);
+      $('pastille').setAttribute('aria-label', 'Mon compte : ' + p);
+      $('profils').hidden = true; document.body.style.overflow = '';
+    } else $('pastille').setAttribute('aria-label', 'Changer de classe');
+    $('menu-compte').innerHTML = x
+      ? '<div class="mc-qui"><b>' + echap(x.nomComplet) + '</b>' + echap(x.classe) + '</div>' +
+        '<button type="button" data-m="comp">Mes compétences</button><button type="button" data-m="maj">Actualiser mon espace</button><button type="button" data-m="sortir">Me déconnecter</button>'
+      : '<button type="button" data-m="classe">Changer de classe</button><button type="button" data-m="code">Mon espace (code de dépôt)</button>';
+  }
+  $('pastille').onclick = function(e){
+    e.stopPropagation();
+    var m = $('menu-compte'); m.hidden = !m.hidden;
+    if (!m.hidden) { var b = m.querySelector('button'); if (b) b.focus(); }
+  };
+  document.addEventListener('click', function(e){
+    var m = e.target.closest('[data-m]');
+    if (!e.target.closest('#menu-compte')) $('menu-compte').hidden = true;
+    if (!m) return;
+    $('menu-compte').hidden = true;
+    var k = m.dataset.m;
+    if (k === 'classe') montrerProfils();
+    else if (k === 'code') fenetreCode();
+    else if (k === 'maj') chargerEspace();
+    else if (k === 'comp') { voirComp = true; dessinerCompte(); var z = $('espace'); if (z) scrollTo({top: z.getBoundingClientRect().top + scrollY - 90, behavior:'smooth'}); }
+    else if (k === 'sortir') seDeconnecter('Vous êtes déconnecté, ici et dans les activités.');
+  });
+
+  /* ---------- Données fictives : seulement dans la maquette publiée (APERCU) ---------- */
+  var COMP_SIMU = ['C1.2','C1.4','C2.1','C2.2','C3.1','C3.2','C3.3'];
   function simuler(corps){
     return new Promise(function(ok){ setTimeout(function(){
+      var TRIM = { trimestres: [{nom:'T1', fin:'2026-11-30'}, {nom:'T2', fin:'2027-03-13'}, {nom:'T3', fin:'2027-07-04'}], libelles: {} };
       var r = function(k, st, note, extra){ var o = { statut: st, titre: k, sur: 20 }; if (note !== undefined) o.note = note; if (extra) o.partiel = extra; return o; };
+      // une fiche « evaluations » par activité rendue, avec 2 ou 3 compétences
+      var fiches = function(acts, graine){
+        return Object.keys(acts).filter(function(k){ return acts[k].statut === 'rendue'; }).map(function(k, i){
+          var h = (graine + i * 7) % 10, d = (i % 2 ? '2026-11-' : '2026-12-') + String(3 + (i * 5) % 24).padStart(2, '0');
+          return { cle: k, titre: '', date: d, note: acts[k].note, sur: 20, partiel: acts[k].partiel || null,
+                   comp: [0, 1, 2].slice(0, 2 + h % 2).map(function(n){ return { c: COMP_SIMU[(i + n + graine) % COMP_SIMU.length], t: ((h * 9 + n * 23 + graine) % 70 + 30) / 100 }; }) };
+        });
+      };
       if (corps.action === 'espace') {
         var acts = {
           'SIMU-2NDE-BANQUE': r('Banque de câblages', 'rendue', 14), 'SIMU-2NDE-GUIDE': r('Parcours guidé', 'encours'),
           'Fab-Platine-S2': r('Platine S2', 'rendue', null, {pts: 7, max: 10}),
           'Percage-Frequence-Rotation': r('Perçage', 'rendue', 16.5),
-          'Dem_Rem_Moteur': r('Moteur', 'encours')
+          'Dem_Rem_Moteur': r('Moteur', 'encours'), 'Recablage-Platines': r('Recâblage', 'encours')
         };
-        for (var i = 1; i <= 7; i++) acts['TP101-TP' + i] = r('TP' + i, i < 7 ? 'rendue' : 'encours', i < 7 ? 10 + (i * 3) % 9 : undefined);
-        return ok({ ok: true, nom: 'MARTIN Léa', classe: '2MSPC3', sousDossiers: [], activites: acts });
+        for (var t = 4; t <= 10; t++) acts['TP101-TP' + t] = r('TP' + t, t < 10 ? 'rendue' : 'encours', t < 10 ? 10 + (t * 3) % 9 : undefined);
+        return ok({ ok: true, nom: 'MARTIN Léa', classe: '2MSPC3', sousDossiers: [], activites: acts, evaluations: fiches(acts, 3), competences: TRIM });
       }
       if (corps.action === 'suivi') {
         var noms = ['BERNARD Lucas','DUBOIS Inès','LEROY Hugo','MARTIN Léa','MOREAU Nolan','PETIT Sarah','ROUX Adam','SIMON Jade'];
@@ -1162,16 +1638,20 @@ dialog .vign .art-scene{right:2%;width:62%;top:6%;bottom:22%}
               var ids = cles(a); if (!ids.length) return;
               var cl = a.classes || []; if (cl.length && cl.indexOf(c) < 0) return;
               var h = (ci * 7 + ni * 13 + ai * 5) % 10;
-              if (a.parties) { for (var p = 1; p <= Math.min(a.parties, h * 2); p++) acts[ids[0] + '-TP' + p] = r('TP' + p, 'rendue', 8 + (p + h) % 12); return; }
+              if (a.parties) { for (var q = 4; q < 4 + Math.min(a.parties, h * 2); q++) acts[ids[0] + '-TP' + q] = r('TP' + q, 'rendue', 8 + (q + h) % 12); return; }
               if (h > 6) acts[ids[0]] = r(a.titre, 'rendue', 9 + (h * 3 + ni) % 11);
               else if (h > 3) acts[ids[0]] = r(a.titre, 'encours');
             });
-            eleves.push({ nom: n, classe: c, activites: acts });
+            eleves.push({ nom: n, classe: c, activites: acts, evaluations: fiches(acts, ci + ni) });
           });
         });
-        return ok({ ok: true, eleves: eleves });
+        var hier = { classe: '2MSPC3', cle: 'Percage-Frequence-Rotation', titre: 'Perçage à colonne — Fréquence de rotation', statut: 'basculé', bascule: '12/12/2026', avecComp: true,
+                     envoye: { eleves: [] } };
+        return ok({ ok: true, eleves: eleves, competences: TRIM, bascules: [hier] });
       }
-      ok({ ok: false });
+      if (corps.action === 'pronoteFile') return ok({ ok: true, enAttente: (corps.devoirs || []).length });
+      if (corps.action === 'pronoteAnnuler') return ok({ ok: true });
+      ok({ ok: false, erreur: 'Maquette : action non simulée.' });
     }, 350); });
   }
 

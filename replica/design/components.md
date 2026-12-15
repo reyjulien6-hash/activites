@@ -77,3 +77,16 @@ Pied de page
 ```
 
 Écrans : S01 choix de classe, S02 accueil, S03 recherche, S04 fiche activité, S05 Mon espace (connexion par code, statuts et notes sur les cartes, rangées À faire et Mes travaux rendus), S06 espace professeur (tableau de suivi).
+
+## Mise à jour de l'habillage quand le portail change
+
+La logique (Mon espace, statuts, compétences, page professeur, Pronote) n'est pas réécrite :
+elle est recopiée de `index.html` entre les repères `// <<< PORTAIL` et `// >>> PORTAIL`
+de `apercu-netflix.html`. Après une modification de `index.html` :
+
+    python3 replica/skin_sync.py
+
+L'habillage ne garde que sa présentation (en-tête, bandeau, rangées, vignettes animées, fiche)
+et les styles sombres des classes produites par ce code (.espace, .comp-*, .niv, table.suivi, .pn-barre…).
+Nouvelle activité : elle prend l'illustration de sa catégorie ; une illustration sur mesure
+s'ajoute dans SCENES et sceneDe().
