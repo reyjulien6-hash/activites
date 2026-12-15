@@ -2667,7 +2667,7 @@ async function sessLogin(code){
     if(cloud) for(const k in cloud.data) if(k.startsWith("tp101-")&&typeof cloud.data[k]==="string") lsRaw(k,cloud.data[k]);
     lsRaw(MTIME_KEY,String(cloud?cloud.t:Date.now()));}
   lsRaw(OWNER_KEY,owner);
-  SESSION=S0; ssSet(SESS_KEY,S0); sessApplyIdentity();
+  SESSION=S0; ssSet(SESS_KEY,S0); sessApplyIdentity(); psEcrire(S0);
   sessDirty=keepLocal&&localT>(cloud?cloud.t:0); sessLast=cloud?new Date(cloud.t):null;
   sessRefreshViews(); if(sessDirty) sessSave();
   return {repris:!!cloud&&!keepLocal};
@@ -2676,7 +2676,7 @@ async function sessLogout(){
   if(SESSION&&SESSION.code){const ok=await sessSave(true);
     if(!ok&&!window.confirm("Le travail n'a pas pu être enregistré dans le Drive. Quitter quand même ? Le travail restera seulement sur ce poste.")) return;}
   Object.keys(SAVE_KEYS()).forEach(k=>lsRaw(k,null)); lsRaw(OWNER_KEY,null);
-  ssSet(SESS_KEY,null); SESSION=null; location.reload();
+  psEffacer(SESSION&&SESSION.code); ssSet(SESS_KEY,null); SESSION=null; location.reload();
 }
 
 /* ---- interface ---- */
@@ -2716,11 +2716,44 @@ function showLogin(manual){
       const m=document.getElementById("sv-msg"); if(m)m.textContent=r.repris?"Travail enregistré dans le Drive repris.":"";}
     catch(err){$("sess-msg").textContent=String(err&&err.message||err);b.disabled=false;b.textContent="Se connecter";$("sess-code").select();}};
 }
+/* ---- Connexion partagée avec le portail et les autres activités (même principe que eleve.js 1.3) ----
+   Session rangée dans localStorage « eleve-sess » : {code, nomComplet, classe, sousDossiers, t}, t = dernière activité.
+   Une seule saisie du code pour tout le site ; déconnexion partout après 30 min sans activité ou « Me déconnecter ». */
+const PSESS="eleve-sess", PSESS_MIN=30;
+function psLire(){let x=null;try{x=JSON.parse(localStorage.getItem(PSESS));}catch(e){}
+  if(!x||!x.code)return null; if(!x.t||Date.now()-x.t>PSESS_MIN*60000){try{localStorage.removeItem(PSESS);}catch(e){}return null;} return x;}
+function psEcrire(S0){try{localStorage.setItem(PSESS,JSON.stringify({code:S0.code,nomComplet:S0.nomComplet,classe:S0.classe,sousDossiers:S0.sousDossiers||[],t:Date.now()}));}catch(e){}}
+function psEffacer(code){try{const x=JSON.parse(localStorage.getItem(PSESS));if(x&&(!code||x.code===code))localStorage.removeItem(PSESS);}catch(e){}}
+let psDernier=0;
+function psToucher(){if(!SESSION||!SESSION.code)return;const n=Date.now();if(n-psDernier<15000)return;psDernier=n;
+  try{const x=JSON.parse(localStorage.getItem(PSESS));if(x&&x.code===SESSION.code){x.t=n;localStorage.setItem(PSESS,JSON.stringify(x));}}catch(e){}}
+let psFin=false;
+async function psFinSession(msg){ /* fin décidée ailleurs : on enregistre, puis on repart sur l'écran de connexion */
+  if(psFin||!SESSION||!SESSION.code)return; psFin=true;
+  const ok=await sessSave(true);
+  if(ok){Object.keys(SAVE_KEYS()).forEach(k=>lsRaw(k,null)); lsRaw(OWNER_KEY,null);} /* sinon le travail reste sur le poste, repris à la reconnexion */
+  ssSet(SESS_KEY,null); try{sessionStorage.setItem("tp101-fin",msg+(ok?"":" Le travail non enregistré reste sur ce poste : reconnectez-vous pour le reprendre."));}catch(e){}
+  location.reload();
+}
+function psVerifier(){
+  if(!SESSION||!SESSION.code||psFin)return; let x=null;try{x=JSON.parse(localStorage.getItem(PSESS));}catch(e){}
+  if(!x||!x.code)return psFinSession("Vous avez été déconnecté.");
+  if(x.code!==SESSION.code)return psFinSession("Un autre élève s'est connecté sur ce poste.");
+  if(!x.t||Date.now()-x.t>PSESS_MIN*60000){psEffacer(x.code);return psFinSession("Déconnexion automatique après "+PSESS_MIN+" minutes sans activité.");}
+}
 if(V2&&DEPOT_URL){
-  const s0=ssGet(SESS_KEY);
-  if(s0&&s0.code&&lsRaw(OWNER_KEY)===s0.classe+"|"+s0.nomComplet){SESSION=s0;sessApplyIdentity();}
+  const s0=ssGet(SESS_KEY), ps=psLire();
+  if(s0&&s0.code&&lsRaw(OWNER_KEY)===s0.classe+"|"+s0.nomComplet&&ps&&ps.code===s0.code){SESSION=s0;sessApplyIdentity();}
+  else if(s0&&s0.code&&!ps){ssSet(SESS_KEY,null);} /* session terminée ailleurs (30 min, « Me déconnecter ») */
   sessBar();
-  if(!SESSION) showLogin(false);
+  if(!SESSION&&ps){ /* déjà connecté sur le portail ou dans une autre activité : pas de code à retaper */
+    sessLogin(ps.code).then(r=>{const m=document.getElementById("sv-msg"); if(m)m.textContent=r.repris?"Travail enregistré dans le Drive repris.":"";})
+      .catch(()=>showLogin(false));
+  } else if(!SESSION) showLogin(false);
+  try{const fin=sessionStorage.getItem("tp101-fin"); if(fin&&!SESSION){sessionStorage.removeItem("tp101-fin"); const m=document.getElementById("sess-msg"); if(m)m.textContent=fin;}}catch(e){}
+  setInterval(psVerifier,30000);
+  window.addEventListener("storage",e=>{if(e.key===PSESS)psVerifier();});
+  ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>window.addEventListener(ev,psToucher,{passive:true,capture:true}));
   sessTimer=setInterval(()=>{if(sessDirty)sessSave();},30000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&sessDirty)sessSave();});
   window.addEventListener("beforeunload",e=>{if(SESSION&&sessDirty){sessSave();e.preventDefault();e.returnValue="";}});
