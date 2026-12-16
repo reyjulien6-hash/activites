@@ -1829,8 +1829,8 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     } else $('pastille').setAttribute('aria-label', 'Changer de classe');
     $('menu-compte').innerHTML = x
       ? '<div class="mc-qui"><b>' + echap(x.nomComplet) + '</b>' + echap(x.classe) + '</div>' +
-        '<button type="button" data-m="comp">Mes compétences</button><button type="button" data-m="maj">Actualiser mon espace</button><button type="button" data-m="sortir">Me déconnecter</button>'
-      : '<button type="button" data-m="classe">Changer de classe</button><button type="button" data-m="code">Mon espace (code de dépôt)</button>';
+        '<button type="button" data-m="comp">Mes compétences</button><button type="button" data-m="maj">Actualiser mon espace</button><button type="button" data-m="intro">Revoir l\'intro</button><button type="button" data-m="sortir">Me déconnecter</button>'
+      : '<button type="button" data-m="classe">Changer de classe</button><button type="button" data-m="code">Mon espace (code de dépôt)</button><button type="button" data-m="intro">Revoir l\'intro</button>';
   }
   $('pastille').onclick = function(e){
     e.stopPropagation();
@@ -1846,6 +1846,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     if (k === 'classe') montrerProfils();
     else if (k === 'code') fenetreCode();
     else if (k === 'maj') chargerEspace();
+    else if (k === 'intro') { try { sessionStorage.removeItem('intro-vue'); sessionStorage.removeItem('profil-choisi'); } catch(e){} location.reload(); }
     else if (k === 'comp') { voirComp = true; dessinerCompte(); var z = $('espace'); if (z) scrollTo({top: z.getBoundingClientRect().top + scrollY - 90, behavior:'smooth'}); }
     else if (k === 'sortir') seDeconnecter('Vous êtes déconnecté, ici et dans les activités.');
   });
