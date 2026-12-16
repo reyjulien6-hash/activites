@@ -53,7 +53,7 @@ const CATEGORIES = [
 //    id: "Mon-Activite",                            // facultatif : identifiant interne de l'activité (activite: dans Eleve.init)
 //                                                   //   → statut et note de l'élève dans « Mon espace »
 //    parties: 18,                                   // facultatif : activité rendue en plusieurs fiches (ex. 18 TP)
-//    nouveau: true,                                 // facultatif : badge « Nouveau »
+//    (le badge « Nouveau » s'affiche seul : élève connecté, activité suivie pas encore commencée)
 //  },
 //
 //  Activité avec des images ou d'autres fichiers à côté : mettre tout son
