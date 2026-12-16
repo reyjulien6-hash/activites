@@ -93,9 +93,19 @@ svg{display:block}
 #profils{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:32px;padding:24px;transition:opacity var(--t-base)}
 #profils[hidden]{display:none}
+#profils .profils-logo{position:absolute;top:22px;left:var(--gutter);display:flex;color:var(--accent);font-weight:900;font-size:34px;line-height:1;
+  text-shadow:0 1px 0 #b20710,0 3px 0 #8a0610}
+#profils .profils-logo span{display:inline-block;transform:scaleY(var(--k))}
+#profils:not([hidden]) h1,#profils:not([hidden]) p,#profils:not([hidden]) .profil{animation:profil-entree .6s var(--ease) both}
+#profils:not([hidden]) .profil{animation-delay:calc(var(--i,0) * 60ms + .15s)}
+@keyframes profil-entree{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.profil.moi .tuile{font-size:clamp(28px,3vw,42px)}
+.profil.code .tuile{background:#2a2a2a;border:2px dashed rgba(255,255,255,.35)}
+.profil.code .tuile svg{width:42%;height:42%}
+.profil .sous{display:block;font-size:12px;color:var(--text-muted);margin-top:-6px}
 #profils h1{font-size:clamp(28px,3.5vw,48px);font-weight:500;margin:0;text-align:center}
 #profils p{margin:-18px 0 0;color:var(--text-muted)}
-.profils{display:flex;flex-wrap:wrap;justify-content:center;gap:2vw;max-width:900px}
+.profils{display:flex;flex-wrap:wrap;justify-content:center;gap:2vw;max-width:1180px}
 .profil{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0;width:clamp(96px,10vw,140px)}
 .profil .tuile{width:100%;aspect-ratio:1;border-radius:var(--r-md);border:3px solid transparent;
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(15px,1.5vw,22px);
@@ -516,10 +526,10 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 
 <!-- S01 : choix de la classe -->
 <div id="profils" hidden>
+  <b class="profils-logo" id="profils-logo" aria-hidden="true"></b>
   <h1>Qui travaille aujourd'hui ?</h1>
-  <p>Choisis ta classe pour voir tes activités.</p>
+  <p>Connecte-toi avec ton code de dépôt, ou choisis simplement ta classe.</p>
   <div class="profils" id="liste-profils"></div>
-  <button class="btn btn-ghost" type="button" data-m="code">J'ai mon code de dépôt : ouvrir mon espace</button>
 </div>
 
 <header id="entete">
@@ -844,12 +854,28 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   champ.addEventListener('input', function(){ afficher(); scrollTo({top:0}); });
 
   // ---------- S01 Choix de classe ----------
+  // Écran d'identification façon « profils » : à chaque arrivée sur le site (une fois par session du navigateur)
+  function profilChoisi(){ try { return !!sessionStorage.getItem('profil-choisi'); } catch(e){ return true; } }
+  function noterProfil(){ try { sessionStorage.setItem('profil-choisi', '1'); } catch(e){} }
   function montrerProfils(){
-    var html = '';
+    var html = '', n = 0, x = sessionLue();
+    var nomP = ((PORTAIL.nomPlateforme) || 'REYFLIX').toUpperCase(), cL = (nomP.length - 1) / 2, lg = '';
+    for (var q = 0; q < nomP.length; q++) { var tq = cL ? (q - cL) / cL : 0; lg += '<span style="--k:' + (1 + .32*tq*tq).toFixed(3) + '">' + echap(nomP[q]) + '</span>'; }
+    $('profils-logo').innerHTML = lg;
+    if (x) {   // élève déjà connecté : son profil en premier
+      var pr = prenomDe(x.nomComplet);
+      html += '<button class="profil moi" type="button" data-c="__moi" style="--i:' + (n++) + '">' +
+        '<span class="tuile" style="background:linear-gradient(135deg,' + couleurClasse(x.classe) + ',' + couleurClasse(x.classe) + '99)">' +
+        echap((pr.charAt(0) + (x.nomComplet.charAt(0) || '')).toUpperCase()) + '</span><span>' + echap(pr) + '<span class="sous">' + echap(x.classe) + '</span></span></button>';
+    } else {
+      html += '<button class="profil code" type="button" data-m="code" style="--i:' + (n++) + '">' +
+        '<span class="tuile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8m-3 3l2 2m-4 0l2 2"/></svg></span>' +
+        '<span>Mon code<span class="sous">mon espace élève</span></span></button>';
+    }
     classes.concat(['toutes']).forEach(function(c){
       var coul = c==='toutes' ? '#3a3a3a' : couleurClasse(c);
       var lib = c==='toutes' ? 'Toutes' : c;
-      html += '<button class="profil" type="button" data-c="'+echap(c)+'">' +
+      html += '<button class="profil" type="button" data-c="'+echap(c)+'" style="--i:'+(n++)+'">' +
         '<span class="tuile" style="background:linear-gradient(135deg,'+coul+','+coul+'99)">'+echap(c==='toutes'?'Toutes':c)+'</span>' +
         '<span>'+echap(c==='toutes'?'Toutes les classes':lib)+'</span></button>';
     });
@@ -860,6 +886,9 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   }
   $('liste-profils').addEventListener('click', function(e){
     var b = e.target.closest('.profil'); if (!b) return;
+    noterProfil();
+    if (b.dataset.m) return;                       // « Mon code » : la fenêtre de connexion s'ouvre (gestionnaire data-m)
+    if (b.dataset.c === '__moi') { var xm = sessionLue(); classe = xm ? xm.classe : classe; $('profils').hidden = true; document.body.style.overflow = ''; afficher(); scrollTo({top:0}); return; }
     classe = b.dataset.c;
     try { localStorage.setItem('portail-classe', classe); } catch(e){}
     history.replaceState(null,'', classe==='toutes' ? location.pathname : '#'+classe);
@@ -1796,7 +1825,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
       t.textContent = (p.charAt(0) + (x.nomComplet.charAt(0) || '')).toUpperCase();
       t.style.background = couleurClasse(x.classe);
       $('pastille').setAttribute('aria-label', 'Mon compte : ' + p);
-      $('profils').hidden = true; document.body.style.overflow = '';
+      if (profilChoisi()) { $('profils').hidden = true; document.body.style.overflow = ''; }
     } else $('pastille').setAttribute('aria-label', 'Changer de classe');
     $('menu-compte').innerHTML = x
       ? '<div class="mc-qui"><b>' + echap(x.nomComplet) + '</b>' + echap(x.classe) + '</div>' +
@@ -1880,7 +1909,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   if (x0 && classes.indexOf(x0.classe) >= 0 && classes.indexOf(h0) < 0) classe = x0.classe;
   afficher();
   if (x0) chargerEspace();
-  else if (!classe) montrerProfils();
+  if (!profilChoisi() || (!x0 && !classe)) montrerProfils();
 })();
 </script>
 <script>
