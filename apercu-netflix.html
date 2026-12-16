@@ -119,9 +119,11 @@ main.sans-une{margin-top:0;padding-top:calc(var(--header-h) + 30px)}
 .rangee{margin:0 0 3vw;position:relative}
 .rangee h2{margin:0 0 10px;padding:0 var(--gutter);font-size:clamp(16px,1.4vw,22px);font-weight:700;color:#e5e5e5;display:flex;align-items:baseline;gap:12px}
 .rangee h2 small{font-size:13px;color:var(--text-subtle);font-weight:600}
-.piste{display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;padding:28px var(--gutter);margin:-28px 0;scrollbar-width:none}
+/* Marges hautes et basses assez grandes pour la carte agrandie et son panneau ; overflow-y:hidden pour que la
+   molette fasse défiler la page et jamais les cartes vers le haut dans leur rangée */
+.piste{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;padding:48px var(--gutter) 320px;margin:-48px 0 -320px;scrollbar-width:none}
 .piste::-webkit-scrollbar{display:none}
-.fl{position:absolute;top:34px;bottom:0;width:calc(var(--gutter) - 4px);z-index:4;border:0;background:rgba(20,20,20,.55);
+.fl{position:absolute;top:38px;height:124px;width:calc(var(--gutter) - 4px);z-index:4;border:0;background:rgba(20,20,20,.55);
   display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--t-fast)}
 .rangee:hover .fl,.fl:focus-visible{opacity:1}
 .fl:hover{background:rgba(20,20,20,.8)}
@@ -902,6 +904,8 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     [].forEach.call(document.querySelectorAll('.rangee'), function(r){
       var piste = r.querySelector('.piste'), g = r.querySelector('.fl.g'), d = r.querySelector('.fl.d');
       function maj(){ g.hidden = piste.scrollLeft < 10; d.hidden = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 10; }
+      var v = piste.querySelector('.vign');   // flèches à la hauteur des vignettes (la piste a de grandes marges invisibles)
+      if (v) [g, d].forEach(function(x){ x.style.top = (piste.offsetTop + 48) + 'px'; x.style.height = v.offsetHeight + 'px'; });
       g.onclick = function(){ piste.scrollBy({left:-piste.clientWidth*.9}); };
       d.onclick = function(){ piste.scrollBy({left: piste.clientWidth*.9}); };
       piste.addEventListener('scroll', maj, {passive:true}); maj();
