@@ -476,13 +476,18 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 /* ===== Saisons (trimestres) et activités fermées ===== */
 .saisons{position:relative;z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 var(--gutter) 2.2vw;padding-top:.6vw;border-top:1px solid rgba(255,255,255,.08)}
 .saisons .lib{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-right:2px}
-.saisons b{font-size:20px}
+.saisons b{font-size:26px;font-weight:900}
 .saisons .encours{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--accent);color:#fff;padding:2px 6px;border-radius:3px}
 /* Menu déroulant des saisons dans l'en-tête */
 .choix-saison{position:relative;margin-left:18px;flex:none}
-#btn-saison{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:3px;cursor:pointer;white-space:nowrap}
-#btn-saison:hover,#btn-saison[aria-expanded="true"]{border-color:#fff;background:rgba(0,0,0,.8)}
-.menu-saison{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;background:rgba(10,10,10,.96);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:6px 0;z-index:30;box-shadow:var(--sh-pop)}
+#btn-saison{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center;text-align:left;background:var(--accent);border:0;color:#fff;
+  padding:5px 12px 5px 14px;border-radius:4px;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 0 rgba(229,9,20,.6);animation:saison-appel 2.4s ease-out 3}
+#btn-saison .s-nom{font-weight:900;font-size:17px;letter-spacing:.01em;line-height:1.1}
+#btn-saison .s-tri{grid-row:2;font-size:11px;font-weight:600;opacity:.85;line-height:1.2}
+#btn-saison .s-fl{grid-row:1 / span 2;grid-column:2;font-size:14px}
+#btn-saison:hover,#btn-saison[aria-expanded="true"]{background:#f6121d}
+@keyframes saison-appel{0%{box-shadow:0 0 0 0 rgba(229,9,20,.6)}70%{box-shadow:0 0 0 12px rgba(229,9,20,0)}100%{box-shadow:0 0 0 0 rgba(229,9,20,0)}}
+.menu-saison{position:absolute;top:calc(100% + 6px);left:0;min-width:250px;background:rgba(10,10,10,.96);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:6px 0;z-index:30;box-shadow:var(--sh-pop)}
 .menu-saison[hidden]{display:none}
 .menu-saison button{display:block;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
 .menu-saison button small{display:block;font-size:11px;color:var(--text-muted);font-weight:500}
@@ -908,6 +913,7 @@ header .btn{white-space:nowrap}
     return trimestrePrevu(a, cl) || TRIM_COURANT;
   }
   function libSaison(t){ return 'Trimestre ' + String(t).replace(/^T/, ''); }
+  function nomSaison(t){ return 'Saison ' + String(t).replace(/^T/, ''); }
   // cadenas qui s'ouvre : une fois par activité et par classe, à la première visite après l'ouverture
   function ouverturesVues(){ try { return JSON.parse(localStorage.getItem('ouvertures-vues') || '{}'); } catch(e){ return {}; } }
   function aDebloquer(a){
@@ -1116,14 +1122,15 @@ header .btn{white-space:nowrap}
     if (!saison) saison = TRIM_COURANT;
     var dansSaison = function(a){ return !programmable(a) || saisonDe(a) === saison; };
     // Choix de la saison : menu déroulant dans l'en-tête ; ici seulement le titre de la saison affichée
-    $('choix-saison').innerHTML = '<button type="button" id="btn-saison" aria-haspopup="true" aria-expanded="false">' + echap(libSaison(saison)) +
-      ' <span aria-hidden="true">▾</span></button><div class="menu-saison" id="menu-saison" role="menu" hidden>' +
+    $('choix-saison').innerHTML = '<button type="button" id="btn-saison" aria-haspopup="true" aria-expanded="false">' +
+      '<span class="s-nom">' + echap(nomSaison(saison)) + '</span><span class="s-tri">' + echap(libSaison(saison)) + (saison === TRIM_COURANT ? ' · en cours' : '') + '</span>' +
+      '<span class="s-fl" aria-hidden="true">▾</span></button><div class="menu-saison" id="menu-saison" role="menu" hidden>' +
       TRIMS.map(function(t){
         var n = visibles.filter(function(a){ return programmable(a) && saisonDe(a) === t.nom; }).length;
-        return '<button type="button" role="menuitemradio" data-saison="'+echap(t.nom)+'" aria-checked="'+(t.nom === saison)+'">'+echap(libSaison(t.nom)) +
-          '<small>'+(t.nom === TRIM_COURANT ? 'en cours · ' : '')+n+' activité'+(n>1?'s':'')+'</small></button>';
+        return '<button type="button" role="menuitemradio" data-saison="'+echap(t.nom)+'" aria-checked="'+(t.nom === saison)+'">'+echap(nomSaison(t.nom)) +
+          '<small>'+echap(libSaison(t.nom))+' · '+(t.nom === TRIM_COURANT ? 'en cours · ' : '')+n+' activité'+(n>1?'s':'')+'</small></button>';
       }).join('') + '</div>';
-    html += '<div class="saisons" id="saisons"><span class="lib">Saison</span><b>' + echap(libSaison(saison)) + '</b>' +
+    html += '<div class="saisons" id="saisons"><b>' + echap(nomSaison(saison)) + '</b><span class="lib">' + echap(libSaison(saison)) + '</span>' +
       (saison === TRIM_COURANT ? '<span class="encours">en cours</span>' : '') + '</div>';
     CATEGORIES.forEach(function(cat){
       if (cat.id === 'ressources') return;
