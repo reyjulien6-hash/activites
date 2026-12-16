@@ -117,6 +117,10 @@ nav.liens a.actif{color:var(--text);font-weight:700}
 main{position:relative;z-index:2;margin-top:-9vw;padding-bottom:40px}
 main.sans-une{margin-top:0;padding-top:calc(var(--header-h) + 30px)}
 .rangee{margin:0 0 3vw;position:relative}
+/* Arrivée des vignettes quand la rangée entre à l'écran */
+.rangee.attend:not(.arrive) .carte{opacity:0}
+.rangee.attend.arrive .carte{animation:arrive .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes arrive{from{opacity:0;translate:60px 0}to{opacity:1;translate:0 0}}
 .rangee h2{margin:0 0 10px;padding:0 var(--gutter);font-size:clamp(16px,1.4vw,22px);font-weight:700;color:#e5e5e5;display:flex;align-items:baseline;gap:12px}
 .rangee h2 small{font-size:13px;color:var(--text-subtle);font-weight:600}
 /* Marges hautes et basses assez grandes pour la carte agrandie et son panneau ; overflow-y:hidden pour que la
@@ -854,7 +858,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
           : '<div class="vide">Rien trouvé pour <b>'+echap(champ.value.trim())+'</b>.<br>Essaie un autre mot (une machine, une notion, une catégorie)' +
             (classe && classe!=='toutes' ? ' ou passe sur « Toutes les classes ».' : '.') + '</div>') + '</div>';
       $('annonce').textContent = res.length + ' activité' + (res.length>1?'s':'') + ' trouvée' + (res.length>1?'s':'');
-      brancher();
+      brancher(); animerRangees();
       return;
     }
 
@@ -894,7 +898,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     html += rangee('r-rendues', 'Mes travaux rendus', rendues);
     if (!visibles.length) html = '<div class="vide" style="padding:0 var(--gutter)">Pas encore d\'activité pour '+echap(classe)+'. Elles arrivent bientôt.</div>';
     $('contenu').innerHTML = html;
-    brancher();
+    brancher(); animerRangees();
   }
 
   // ---------- Interactions ----------
@@ -923,6 +927,49 @@ table.suivi.pn button.mini:disabled{opacity:.4}
       });
       c.addEventListener('mouseleave', function(){ clearTimeout(minuteur); c.classList.remove('zoom', 'joue'); });
     });
+  }
+
+  // ---------- Mouvement des rangées ----------
+  // 1. Les vignettes arrivent en glissant quand leur rangée entre à l'écran (une seule fois).
+  // 2. Pendant le défilement de la page, elles « traînent » un peu derrière, en vague, puis reviennent
+  //    en place comme un ressort. Le décalage est limité à quelques pixels : une rangée ne se vide jamais.
+  var calme = matchMedia('(prefers-reduced-motion: reduce)');
+  var vues = window.IntersectionObserver && new IntersectionObserver(function(entrees){
+    entrees.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('arrive'); vues.unobserve(e.target);
+    });
+  }, {rootMargin:'0px 0px -10% 0px'});
+  function animerRangees(){
+    if (calme.matches || !vues) return;
+    [].forEach.call(document.querySelectorAll('.rangee'), function(r){
+      [].forEach.call(r.querySelectorAll('.carte'), function(c, i){ c.style.setProperty('--i', Math.min(i, 8)); });
+      if (r.getBoundingClientRect().top > innerHeight) { r.classList.add('attend'); vues.observe(r); }
+    });
+  }
+  var ressort = {y:0, cible:0, dernier:scrollY, t:0, actif:false};
+  addEventListener('scroll', function(){
+    if (calme.matches) return;
+    var maintenant = performance.now(), dt = Math.max(16, maintenant - (ressort.t || maintenant - 16));
+    var vitesse = (scrollY - ressort.dernier) / dt;          // px par ms
+    ressort.dernier = scrollY; ressort.t = maintenant;
+    ressort.cible = Math.max(-14, Math.min(14, vitesse * 9));
+    if (!ressort.actif) { ressort.actif = true; requestAnimationFrame(pas); }
+  }, {passive:true});
+  function pas(){
+    ressort.y += (ressort.cible - ressort.y) * .18;
+    ressort.cible *= .82;                                     // la cible retombe à 0 : retour en place
+    var fini = Math.abs(ressort.y) < .15 && Math.abs(ressort.cible) < .15;
+    if (fini) ressort.y = 0;
+    [].forEach.call(document.querySelectorAll('.rangee'), function(r){
+      var b = r.getBoundingClientRect();
+      if (b.bottom < -200 || b.top > innerHeight + 200) return;   // seulement les rangées visibles
+      [].forEach.call(r.querySelectorAll('.carte'), function(c, i){
+        var y = c.classList.contains('zoom') ? 0 : ressort.y * (1 + Math.min(i, 6) * .12);
+        c.style.translate = y ? '0 ' + y.toFixed(1) + 'px' : '';
+      });
+    });
+    if (fini) { ressort.actif = false; ressort.t = 0; } else requestAnimationFrame(pas);
   }
 
   document.addEventListener('click', function(e){
