@@ -64,6 +64,8 @@ html,body{margin:0}
 .boule::after{content:"";position:absolute;left:50%;top:calc(100% + 3px);width:var(--t);height:var(--t);margin-left:calc(var(--t) / -2);border-radius:50%;
   background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85) 0 8%,rgba(255,255,255,.15) 22%,transparent 45%),var(--c);
   box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.4)}
+header.plein .boule{opacity:0;transition:opacity .4s}
+.boule{transition:opacity .4s}
 @keyframes balance{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 body{background:var(--bg);color:var(--text);font-family:var(--font-sans);line-height:1.4;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -189,6 +191,9 @@ main.sans-une{margin-top:0;padding-top:calc(var(--header-h) + 30px)}
 .rangee h2 small{font-size:13px;color:var(--text-subtle);font-weight:600}
 /* Marges hautes et basses assez grandes pour la carte agrandie et son panneau ; overflow-y:hidden pour que la
    molette fasse défiler la page et jamais les cartes vers le haut dans leur rangée */
+/* La piste a de grandes marges invisibles : elles ne doivent jamais capter les clics (pied de page, sélecteur de saison…) */
+.piste{pointer-events:none}
+.piste>*{pointer-events:auto}
 .piste{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;padding:48px var(--gutter) 320px;margin:-48px 0 -320px;scrollbar-width:none}
 .piste::-webkit-scrollbar{display:none}
 .fl{position:absolute;top:38px;height:124px;width:calc(var(--gutter) - 4px);z-index:4;border:0;background:rgba(20,20,20,.55);
@@ -268,7 +273,7 @@ dialog .mini b{display:block;font-size:14px;margin-bottom:6px}
 dialog .mini small{color:var(--text-muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 dialog .mini:hover{background:#2c2c2c}
 
-footer{padding:24px var(--gutter) 40px;color:var(--text-subtle);font-size:13px;max-width:980px}
+footer{position:relative;z-index:3;padding:24px var(--gutter) 40px;color:var(--text-subtle);font-size:13px;max-width:980px}
 footer a{text-decoration:underline}
 .erreur{margin:120px var(--gutter);padding:20px;border:1px solid var(--danger);color:var(--danger);border-radius:var(--r-md)}
 
@@ -468,6 +473,41 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 
 /* ===== Activité terminée, niveau, direct ===== */
 .carte.fini .vign{filter:saturate(.45) brightness(.62)}
+/* ===== Saisons (trimestres) et activités fermées ===== */
+.saisons{position:relative;z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 var(--gutter) 2.2vw;padding-top:.6vw;border-top:1px solid rgba(255,255,255,.08)}
+.saisons .lib{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-right:6px}
+.saisons button{background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--text-muted);border-radius:4px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.saisons button:hover{border-color:var(--text);color:var(--text)}
+.saisons button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.saisons button small{display:block;font-size:11px;font-weight:600;opacity:.75}
+.carte.verrou .vign{filter:grayscale(1) brightness(.45)}
+.carte.verrou.zoom .vign{filter:grayscale(.6) brightness(.6)}
+.carte .cadenas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.carte .cadenas svg{width:34px;height:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.carte .bientot{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(0,0,0,.72);color:#ddd;font-size:11px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;text-align:center}
+.rond.off{opacity:.45;cursor:not-allowed}
+.ferme-txt{color:var(--text-muted);font-size:12px}
+.bloc-ferme{display:flex;gap:10px;align-items:center;background:#262626;border:1px dashed rgba(255,255,255,.25);border-radius:6px;padding:10px 12px;margin:8px 0;color:#ddd;font-size:14px}
+.bloc-ferme svg{width:22px;height:22px;flex:none}
+.btn.btn-ferme{background:#3a3a3a;color:#bbb;cursor:not-allowed}
+/* Déblocage : le cadenas s'ouvre puis s'efface, la vignette reprend ses couleurs */
+.carte.debloque .vign{filter:grayscale(1) brightness(.45);transition:filter .9s ease .9s}
+.carte.debloque.go .vign{filter:none}
+.carte.debloque .cadenas .anse{transform-origin:16px 14px;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .35s}
+.carte.debloque.go .cadenas .anse{transform:translateY(-4px) rotate(-28deg)}
+.carte.debloque.go .cadenas{animation:cadenas-part .7s ease 1.2s forwards}
+@keyframes cadenas-part{to{opacity:0;transform:scale(1.4)}}
+.une .vient{display:inline-block;margin-left:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:3px}
+/* Onglet Programmation (espace prof) */
+table.prog td{text-align:center}
+table.prog td.x{color:#555}
+.interr{position:relative;width:42px;height:24px;border-radius:12px;border:0;background:#4a4a4a;cursor:pointer;vertical-align:middle}
+.interr::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.interr[aria-checked="true"]{background:#2e9d57}
+.interr[aria-checked="true"]::after{left:21px}
+table.prog small{display:block;color:var(--text-muted);font-size:11px;margin-top:3px}
+table.prog th.tri{font-size:12px;color:var(--text-muted);font-weight:600}
 .carte.fini.zoom .vign{filter:none}
 .m-fini{position:absolute;left:8px;top:6px;z-index:2;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid #fff;
   display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
@@ -824,6 +864,58 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     return !classe || classe === 'toutes' || !cl.length || cl.indexOf(classe) >= 0;
   }
 
+  // ---------- Saisons : trimestres et ouverture des activités par le prof ----------
+  // PROG = { classe: { idActivité: { ouvert: true/false, le: 'AAAA-MM-JJ' } } }, enregistré par le script Google
+  // (onglet « Programmation » de l'espace prof). Trimestre prévu : a.trimestre ("T2") ou a.trimestres {"2MSPC3":"T1"}.
+  var TRIMS = PORTAIL.trimestres || [{nom:'T1', fin:'2026-11-30'}, {nom:'T2', fin:'2027-03-13'}, {nom:'T3', fin:'2027-07-04'}];
+  var PROG = null, saison = null;
+  function aujourdhui(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+  function trimestreDate(j){ for (var i = 0; i < TRIMS.length; i++) if (j <= TRIMS[i].fin) return TRIMS[i].nom; return TRIMS[TRIMS.length-1].nom; }
+  var TRIM_COURANT = trimestreDate(aujourdhui());
+  function programmable(a){ return !!a.id && a.categorie !== 'ressources'; }
+  function classeVue(){ var x = sessionLue(); return x ? x.classe : classe; }
+  function infoOuverture(a, cl){
+    if (!programmable(a) || !PROG) return { ouvert: true };
+    cl = cl || classeVue();
+    if (!cl || cl === 'toutes') {   // aucune classe : ouverte si elle l'est pour au moins une classe
+      var le = null, ok = false;
+      Object.keys(PROG).forEach(function(c){ var o = PROG[c][a.id]; if (o && o.ouvert) { ok = true; if (!le || o.le > le) le = o.le; } });
+      return { ouvert: ok, le: le };
+    }
+    var o = (PROG[cl] || {})[a.id];
+    return o ? o : { ouvert: false };
+  }
+  function estOuverte(a){
+    var st = etatDe(a);                       // une activité déjà commencée par l'élève ne se ferme jamais pour lui
+    if (st && (st.etat === 'encours' || st.etat === 'rendue')) return true;
+    return infoOuverture(a).ouvert;
+  }
+  function trimestrePrevu(a, cl){ return (a.trimestres && a.trimestres[cl]) || a.trimestre || null; }
+  function saisonDe(a){
+    var o = infoOuverture(a), cl = classeVue();
+    if (o.ouvert && o.le) return trimestreDate(o.le);   // ouverte : trimestre réel de l'ouverture
+    return trimestrePrevu(a, cl) || TRIM_COURANT;
+  }
+  function libSaison(t){ return 'Trimestre ' + String(t).replace(/^T/, ''); }
+  // cadenas qui s'ouvre : une fois par activité et par classe, à la première visite après l'ouverture
+  function ouverturesVues(){ try { return JSON.parse(localStorage.getItem('ouvertures-vues') || '{}'); } catch(e){ return {}; } }
+  function aDebloquer(a){
+    if (!programmable(a) || !PROG) return false;
+    var o = infoOuverture(a); if (!o.ouvert || !o.le) return false;
+    if ((new Date(aujourdhui()) - new Date(o.le)) / 864e5 > 21) return false;   // seulement les ouvertures récentes (3 semaines)
+    var v = ouverturesVues(), k = classeVue() + '|' + a.id;
+    return v[k] !== o.le;
+  }
+  function noterDebloques(){
+    var v = ouverturesVues(), cl = classeVue();
+    [].forEach.call(document.querySelectorAll('.carte.debloque'), function(c){
+      var a = INDEX[+c.dataset.i]; if (a) v[cl + '|' + a.id] = infoOuverture(a).le;
+    });
+    try { localStorage.setItem('ouvertures-vues', JSON.stringify(v)); } catch(e){}
+  }
+  var CADENAS = '<svg viewBox="0 0 32 32" fill="none"><path class="anse" d="M10 14v-4a6 6 0 0 1 12 0v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<rect x="6" y="14" width="20" height="14" rx="3" fill="#fff"/><circle cx="16" cy="20" r="2.2" fill="#333"/><path d="M16 21v3" stroke="#333" stroke-width="2"/></svg>';
+
   // ---------- En-tête ----------
   // Nom de la plateforme en lettres « bannière » : plus hautes aux extrémités qu'au centre, comme un écran de cinéma courbé
   (function(){
@@ -910,9 +1002,20 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     var cat = catDe(a);
     var cl = (a.classes && a.classes.length) ? a.classes : ['Toutes classes'];
     var st = etatDe(a), nv = st && st.etat !== 'afaire' ? niveauActivite(a) : null, me = marqueEtat(st, nv);
-    return '<div class="carte'+(me ? ' a-etat' : '')+(st && st.etat === 'rendue' ? ' fini' : '')+'" data-i="'+i+'">' +
+    if (!estOuverte(a)) {        // activité pas encore ouverte par le prof : grisée, cadenas, rien à lancer
+      var tp = trimestrePrevu(a, classeVue());
+      return '<div class="carte verrou" data-i="'+i+'">' +
+        '<button class="ouvrir" type="button" aria-label="'+echap(a.titre)+' (pas encore ouverte) : voir la fiche">' + vignette(a, true) +
+          '<span class="cadenas">'+CADENAS+'</span><span class="bientot">Bientôt' + (tp ? ' · ' + libSaison(tp) : '') + '</span></button>' +
+        '<div class="panneau"><div class="rb"><span class="rond off" title="Pas encore ouverte">'+CADENAS.replace('<svg','<svg width="18" height="18"')+'</span>' +
+          '<button class="rond" type="button" data-fiche="'+i+'" aria-label="Plus d\'infos">'+UI.bas+'</button></div>' +
+          '<div class="meta"><span class="ferme-txt">Ouverture en classe par ton prof</span>' + cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('') + '</div>' +
+          '<p class="resume">'+echap(a.description)+'</p></div></div>';
+    }
+    var deb = aDebloquer(a);
+    return '<div class="carte'+(me ? ' a-etat' : '')+(st && st.etat === 'rendue' ? ' fini' : '')+(deb ? ' debloque' : '')+'" data-i="'+i+'">' +
       '<button class="ouvrir" type="button" aria-label="'+echap(a.titre)+(st ? ' ('+{afaire:'à faire',encours:'en cours',rendue:'rendue'}[st.etat]+')' : '')+' : voir la fiche">' + vignette(a, true) +
-        (nouveauPour(a) ? '<span class="neuf">Nouveau</span>' : '') + me +
+        (nouveauPour(a) ? '<span class="neuf">Nouveau</span>' : '') + me + (deb ? '<span class="cadenas">'+CADENAS+'</span>' : '') +
         (opts.prog && !me ? '<span class="prog"><i style="width:'+opts.prog+'%"></i></span>' : '') +
       '</button>' +
       '<div class="panneau">' +
@@ -966,13 +1069,17 @@ table.suivi.pn button.mini:disabled{opacity:.4}
       return;
     }
 
-    // Bandeau à la une : première activité « nouveau » de la classe
-    var une = visibles.filter(nouveauPour)[0] || visibles.filter(function(a){ var st = etatDe(a); return !st || st.etat !== 'rendue'; })[0] || visibles[0];
+    // Bandeau à la une : la dernière activité ouverte par le prof pour la classe, sinon la première « nouveau »
+    var ouvertes = visibles.filter(estOuverte), fermees = visibles.filter(function(a){ return !estOuverte(a); });
+    var recentes = ouvertes.filter(function(a){ return programmable(a) && infoOuverture(a).le; })
+      .sort(function(a, b){ return infoOuverture(b).le < infoOuverture(a).le ? -1 : 1; });
+    var vientDOuvrir = recentes[0] && (function(a){ var st = etatDe(a); return !st || st.etat !== 'rendue'; })(recentes[0]) ? recentes[0] : null;
+    var une = vientDOuvrir || ouvertes.filter(nouveauPour)[0] || ouvertes.filter(function(a){ var st = etatDe(a); return !st || st.etat !== 'rendue'; })[0] || ouvertes[0];
     if (une) {
       INDEX.push(une);
       var c = catDe(une);
       $('une').innerHTML = '<section class="une" aria-labelledby="une-t"><div class="art">'+vignette(une,false)+'</div>' +
-        '<div class="infos"><div class="genre"><i></i>'+echap(c.nom)+'</div>' +
+        '<div class="infos"><div class="genre"><i></i>'+echap(c.nom)+(une === vientDOuvrir ? '<span class="vient">Vient d\'ouvrir</span>' : '')+'</div>' +
         '<h1 id="une-t">'+echap(titreCourt(une.titre))+'</h1>' +
         '<p>'+echap(une.description)+'</p>' +
         '<div class="actions"><a class="btn btn-primary" href="'+echap(une.fichier)+'" target="_blank" rel="noopener" data-go="0">'+UI.play+'Commencer</a>' +
@@ -986,24 +1093,55 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 
     // Rangées
     var html = '';
-    var dejaVus = vus().map(function(f){ return visibles.filter(function(a){ return a.fichier===f; })[0]; }).filter(Boolean);
+    var dejaVus = vus().map(function(f){ return ouvertes.filter(function(a){ return a.fichier===f; })[0]; }).filter(Boolean);
     var enCours = visibles.filter(function(a){ var st = etatDe(a); return st && st.etat === 'encours'; });
     var reprendre = enCours.concat(dejaVus.filter(function(a){ var st = etatDe(a); return enCours.indexOf(a) < 0 && !(st && st.etat === 'rendue'); }));
     html += rangee('r-reprendre', 'Reprendre où tu en étais', reprendre, {prog: reprendre.map(function(a){ return 25 + hash(a.titre)%60; })});
-    var aFaire = visibles.filter(function(a){ var st = etatDe(a); return st && st.etat === 'afaire'; });
+    var aFaire = ouvertes.filter(function(a){ var st = etatDe(a); return st && st.etat === 'afaire'; });
     html += rangee('r-afaire', 'À faire', aFaire, {sous: aFaire.length + ' activité' + (aFaire.length>1?'s':'') + ' pas encore commencée' + (aFaire.length>1?'s':'')});
-    html += rangee('r-nouveau', 'Nouveautés', visibles.filter(nouveauPour),
+    html += rangee('r-nouveau', 'Nouveautés', ouvertes.filter(nouveauPour),
       {sous: classe && classe!=='toutes' ? 'pour '+classe : ''});
+    // Saisons : un trimestre à la fois, le trimestre en cours par défaut
+    if (!saison) saison = TRIM_COURANT;
+    var dansSaison = function(a){ return !programmable(a) || saisonDe(a) === saison; };
+    html += '<div class="saisons" id="saisons" role="group" aria-label="Choisir le trimestre"><span class="lib">Saison</span>' +
+      TRIMS.map(function(t){
+        var n = visibles.filter(function(a){ return programmable(a) && saisonDe(a) === t.nom; }).length;
+        return '<button type="button" data-saison="'+echap(t.nom)+'" aria-pressed="'+(t.nom === saison)+'">'+echap(libSaison(t.nom)) +
+          '<small>'+(t.nom === TRIM_COURANT ? 'en cours · ' : '')+n+' activité'+(n>1?'s':'')+'</small></button>';
+      }).join('') + '</div>';
     CATEGORIES.forEach(function(cat){
-      var l = terminesEnDernier(visibles.filter(function(a){ return a.categorie === cat.id; }));
+      if (cat.id === 'ressources') return;
+      var l = terminesEnDernier(ouvertes.filter(function(a){ return a.categorie === cat.id && dansSaison(a); }));
       html += rangee('r-'+cat.id, cat.nom, l, {sous: l.length + ' activité' + (l.length>1?'s':'')});
     });
+    var bientot = fermees.filter(dansSaison);
+    html += rangee('r-bientot', 'Bientôt sur ' + ((PORTAIL.nomPlateforme || 'REYFLIX').toUpperCase()), bientot,
+      {sous: bientot.length + ' activité' + (bientot.length>1?'s':'') + ' que ton prof ouvrira en classe'});
+    var ressources = ouvertes.filter(function(a){ return a.categorie === 'ressources'; });
+    var catR = CATEGORIES.filter(function(c){ return c.id === 'ressources'; })[0];
+    if (catR) html += rangee('r-ressources', catR.nom, ressources, {sous: 'toujours disponibles'});
     var rendues = visibles.filter(function(a){ var st = etatDe(a); return st && st.etat === 'rendue'; });
     html += rangee('r-rendues', 'Mes travaux rendus', rendues);
     if (!visibles.length) html = '<div class="vide" style="padding:0 var(--gutter)">Pas encore d\'activité pour '+echap(classe)+'. Elles arrivent bientôt.</div>';
     $('contenu').innerHTML = html;
-    brancher(); animerRangees();
+    brancher(); animerRangees(); lancerDeblocages();
   }
+
+  // Animation des cadenas qui s'ouvrent, quand la vignette arrive à l'écran
+  var obsDeb = window.IntersectionObserver && new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('go'); obsDeb.unobserve(e.target); } });
+  }, {threshold: .6});
+  function lancerDeblocages(){
+    var l = document.querySelectorAll('.carte.debloque'); if (!l.length) return;
+    [].forEach.call(l, function(c){ if (obsDeb) obsDeb.observe(c); else c.classList.add('go'); });
+    noterDebloques();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-saison]'); if (!b) return;
+    saison = b.dataset.saison; afficher();
+    var z = $('saisons'); if (z) scrollTo({top: z.getBoundingClientRect().top + scrollY - 90});
+  });
 
   // ---------- Interactions ----------
   var minuteur = null;
@@ -1117,17 +1255,20 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     var cat = catDe(a);
     var cl = (a.classes && a.classes.length) ? a.classes : ['Toutes classes'];
     var memes = ACTIVITES.filter(function(b){ return b !== a && b.categorie === a.categorie && pourClasse(b); });
-    var stF = etatDe(a), nvF = stF && stF.etat !== 'afaire' ? niveauActivite(a) : null;
+    var stF = etatDe(a), nvF = stF && stF.etat !== 'afaire' ? niveauActivite(a) : null, fermee = !estOuverte(a);
+    var tpF = trimestrePrevu(a, classeVue());
     fiche.innerHTML =
       '<button class="fermer" type="button" aria-label="Fermer">'+UI.x+'</button>' +
       '<div style="position:relative" class="joue">'+vignette(a,false) +
         '<div class="tete"><h2 id="fiche-titre">'+echap(titreCourt(a.titre))+'</h2>' +
-        '<div class="actions"><a class="btn btn-primary" href="'+echap(a.fichier)+'" target="_blank" rel="noopener" data-go="'+i+'">'+UI.play+(refaire(stF, nvF) ? 'Refaire pour progresser' : stF && stF.etat === 'encours' ? 'Reprendre' : 'Commencer')+'</a>' +
-        (PORTAIL.lienDepot ? '<a class="rond" href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener" aria-label="Déposer un travail" title="Déposer un travail">'+UI.depot+'</a>' : '') +
+        '<div class="actions">' + (fermee ? '<span class="btn btn-ferme" aria-disabled="true">'+CADENAS.replace('<svg','<svg width="20" height="20"')+'Pas encore ouverte</span>' :
+        '<a class="btn btn-primary" href="'+echap(a.fichier)+'" target="_blank" rel="noopener" data-go="'+i+'">'+UI.play+(refaire(stF, nvF) ? 'Refaire pour progresser' : stF && stF.etat === 'encours' ? 'Reprendre' : 'Commencer')+'</a>' +
+        (PORTAIL.lienDepot ? '<a class="rond" href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener" aria-label="Déposer un travail" title="Déposer un travail">'+UI.depot+'</a>' : '')) +
         '</div></div></div>' +
       '<div class="corps"><div>' +
-        '<div class="meta">'+(nouveauPour(a)?'<span class="ok">Nouveau</span>':'')+cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('')+'</div>' +
-        blocNiveau(a, stF, nvF) + blocEtat(stF) +
+        '<div class="meta">'+(!fermee && nouveauPour(a)?'<span class="ok">Nouveau</span>':'')+cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('')+'</div>' +
+        (fermee ? '<div class="bloc-ferme">'+CADENAS+'<span>Ton prof ouvrira cette activité en classe' + (tpF ? ', prévue au ' + libSaison(tpF).toLowerCase() : '') + '. Tu peux déjà lire de quoi elle parle.</span></div>' : '') +
+        (fermee ? '' : blocNiveau(a, stF, nvF) + blocEtat(stF)) +
         '<p>'+echap(a.description)+'</p></div>' +
         '<dl><dt>Catégorie : </dt><dd>'+echap(cat.nom)+'</dd>' +
         (sousTitre(a.titre) ? '<dt>Séquence : </dt><dd>'+echap(sousTitre(a.titre))+'</dd>' : '') +
@@ -1785,6 +1926,54 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   document.getElementById('btn-prof').onclick = fenetreProf;
   // >>> PORTAIL
 
+  // ---------- Espace prof : onglet « Programmation » (ouvrir / fermer chaque activité, classe par classe) ----------
+  var ouvrirProfBase = ouvrirProf;
+  ouvrirProf = function(){
+    var prog = ongletProf === 'prog';
+    if (prog) ongletProf = 'notes';
+    ouvrirProfBase();
+    if (prog) ongletProf = 'prog';
+    var zone = document.getElementById('prof'), ong = zone.querySelector('.onglets'); if (!ong) return;
+    [].forEach.call(ong.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.ong === ongletProf)); });
+    ong.insertAdjacentHTML('beforeend', '<button type="button" data-ong="prog" aria-pressed="' + prog + '">Programmation</button>');
+    if (!prog) return;
+    while (ong.nextSibling) ong.nextSibling.remove();
+    ong.insertAdjacentHTML('afterend', tableProgrammation());
+  };
+  function tableProgrammation(){
+    var acts = ACTIVITES.filter(programmable), cls = classes;
+    acts.sort(function(a, b){ var ta = trimestrePrevu(a, '') || 'T9', tb = trimestrePrevu(b, '') || 'T9'; return ta < tb ? -1 : ta > tb ? 1 : 0; });
+    var h = '<p style="color:var(--muted);margin:0 0 10px">Ouvre une activité quand tu la lances en classe : elle sort de « Bientôt » pour les élèves de cette classe, ' +
+      'passe à l\'affiche et son cadenas s\'ouvre à leur prochaine visite. Les ressources restent toujours ouvertes.</p>' +
+      '<div class="table-zone"><table class="suivi prog"><thead><tr><th>Activité</th><th class="tri">Prévu</th>' +
+      cls.map(function(c){ return '<th>' + echap(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    acts.forEach(function(a){
+      var tp = trimestrePrevu(a, '');
+      h += '<tr><th title="' + echap(a.titre) + '">' + echap(titreCourt(a.titre)) + '</th><td class="tri">' + (tp ? libSaison(tp) : '—') + '</td>' +
+        cls.map(function(c){
+          if ((a.classes || []).length && a.classes.indexOf(c) < 0) return '<td class="x">—</td>';
+          var o = ((PROG || {})[c] || {})[a.id] || {}, t = trimestrePrevu(a, c);
+          return '<td><button class="interr" type="button" role="switch" aria-checked="' + !!o.ouvert + '" data-prog="' + echap(c) + '|' + echap(a.id) + '" ' +
+            'aria-label="' + echap(titreCourt(a.titre)) + ' pour ' + echap(c) + '"></button>' +
+            '<small>' + (o.ouvert && o.le ? 'ouverte le ' + o.le.slice(8, 10) + '/' + o.le.slice(5, 7) : t && t !== tp ? 'prévu ' + libSaison(t) : 'fermée') + '</small></td>';
+        }).join('') + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  document.addEventListener('click', async function(e){
+    var b = e.target.closest('[data-prog]'); if (!b) return;
+    var k = b.dataset.prog.split('|'), ouvrir = b.getAttribute('aria-checked') !== 'true';
+    b.disabled = true;
+    try {
+      var j = await appel({ action: 'programmer', motdepasse: motProf, classe: k[0], activite: k[1], ouvert: ouvrir });
+      PROG = j.programmation || PROG;
+      ouvrirProf(); afficher();
+    } catch(err){ b.disabled = false; b.title = err.message; }
+  });
+  async function chargerProgrammation(){
+    try { var j = await appel({ action: 'programmation' }); PROG = j.programmation || null; } catch(e){ PROG = null; }
+  }
+
   /* ---------- Propre à l'habillage sombre ---------- */
   function etatDe(a){ var x = sessionLue(); return (x && espace) ? statutDe(a, espace.activites) : null; }
   // Pastille posée sur la vignette : « Rendue 15/20 », barre de progression pour « En cours »
@@ -1853,6 +2042,27 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 
   /* ---------- Données fictives : seulement dans la maquette publiée (APERCU) ---------- */
   var COMP_SIMU = ['C1.2','C1.4','C2.1','C2.2','C3.1','C3.2','C3.3'];
+  // Programmation fictive : trimestre prévu de chaque activité et ouvertures déjà faites (modifiable dans l'onglet Programmation)
+  var PLAN_SIMU = { 'Recablage-Platines':'T1', 'SIMU-2NDE':'T1', 'Dem_Rem_Verin':'T1', 'Carnet-Projet-TMI':'T1',
+    'TP101':'T2', 'Fab-Platine-S2':'T2', 'Percage-Frequence-Rotation':'T2', 'Dem_Rem_Moteur':'T2', 'Gammes':'T2', 'Pareto-TMI':'T2',
+    'TP-Logique-Combinatoire-N0':'T3' };
+  if (APERCU) ACTIVITES.forEach(function(a){ if (a.id && PLAN_SIMU[a.id] && !a.trimestre) a.trimestre = PLAN_SIMU[a.id]; });
+  function progSimu(){
+    try { var m = JSON.parse(localStorage.getItem('maquette-prog') || 'null'); if (m) return m; } catch(e){}
+    var dates = { 'Recablage-Platines':'2026-09-15', 'SIMU-2NDE':'2026-09-29', 'Dem_Rem_Verin':'2026-10-13', 'Carnet-Projet-TMI':'2026-10-06',
+      'TP101':'2026-12-01', 'Fab-Platine-S2':'2026-12-08', 'Dem_Rem_Moteur':'2026-12-15', 'Pareto-TMI':'2026-12-10' };
+    var P = {};
+    classes.forEach(function(c){
+      P[c] = {};
+      ACTIVITES.filter(programmable).forEach(function(a){
+        if ((a.classes || []).length && a.classes.indexOf(c) < 0) return;
+        var d = dates[a.id];
+        if (d && c.charAt(0) === '1' && a.id === 'Dem_Rem_Moteur') d = null;   // les 1res n'en sont pas encore là
+        P[c][a.id] = d ? { ouvert: true, le: d } : { ouvert: false };
+      });
+    });
+    return P;
+  }
   function simuler(corps){
     return new Promise(function(ok){ setTimeout(function(){
       var TRIM = { trimestres: [{nom:'T1', fin:'2026-11-30'}, {nom:'T2', fin:'2027-03-13'}, {nom:'T3', fin:'2027-07-04'}], libelles: {} };
@@ -1899,6 +2109,13 @@ table.suivi.pn button.mini:disabled{opacity:.4}
                      envoye: { eleves: [] } };
         return ok({ ok: true, eleves: eleves, competences: TRIM, bascules: [hier] });
       }
+      if (corps.action === 'programmation') return ok({ ok: true, programmation: progSimu() });
+      if (corps.action === 'programmer') {
+        var P = progSimu(); P[corps.classe] = P[corps.classe] || {};
+        P[corps.classe][corps.activite] = corps.ouvert ? { ouvert: true, le: aujourdhui() } : { ouvert: false };
+        try { localStorage.setItem('maquette-prog', JSON.stringify(P)); } catch(e){}
+        return ok({ ok: true, programmation: P });
+      }
       if (corps.action === 'pronoteFile') return ok({ ok: true, enAttente: (corps.devoirs || []).length });
       if (corps.action === 'pronoteAnnuler') return ok({ ok: true });
       ok({ ok: false, erreur: 'Maquette : action non simulée.' });
@@ -1908,7 +2125,9 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   // ---------- Démarrage ----------
   var x0 = sessionLue();
   if (x0 && classes.indexOf(x0.classe) >= 0 && classes.indexOf(h0) < 0) classe = x0.classe;
+  if (APERCU) PROG = progSimu();
   afficher();
+  if (!APERCU) chargerProgrammation().then(afficher);
   if (x0) chargerEspace();
   if (!profilChoisi() || (!x0 && !classe)) montrerProfils();
 })();
