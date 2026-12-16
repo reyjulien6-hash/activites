@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activités — M. Rey</title>
+<title>Reyflix — Activités de M. Rey</title>
 <style>
 /* ===== Tokens (copie de replica/design/tokens.css) ===== */
 :root{
@@ -93,6 +93,15 @@ header.plein{background:var(--bg)}
 .logo-saison{position:relative;display:inline-flex}
 .houx{position:absolute;right:-17px;bottom:-14px;width:42px;height:35px;display:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 .marque b{color:var(--accent);font-size:22px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+/* Logo REYFLIX : lettres serrées, étirées en arc, ombre portée rouge sombre, apparition à l'ouverture */
+.marque b.banniere{display:inline-flex;align-items:center;font-size:30px;letter-spacing:-.01em;line-height:1;height:40px}
+.marque b.banniere span{display:inline-block;transform:scaleY(var(--k));
+  text-shadow:0 1px 0 #b20710,0 2px 0 #8a0610,0 4px 10px rgba(0,0,0,.6);
+  animation:lettre .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms + .2s)}
+@keyframes lettre{0%{opacity:0;transform:scaleY(calc(var(--k) * 1.8)) translateY(-6px);filter:blur(4px)}
+  60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scaleY(var(--k))}}
+.marque:hover b.banniere span{animation:lettre-survol .5s ease both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes lettre-survol{50%{transform:scaleY(calc(var(--k) * 1.12));color:#ff2a35}100%{transform:scaleY(var(--k))}}
 nav.liens{display:flex;gap:20px;font-size:14px}
 nav.liens a{color:#e5e5e5;transition:color var(--t-fast);white-space:nowrap}
 nav.liens a:hover{color:var(--text-muted)}
@@ -471,7 +480,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   .btn-accent span,#btn-espace span,.btn-direct span:last-child{display:none}
   .btn-accent{padding:0 8px}
 }
-@media (max-width:560px){ .marque b{font-size:16px} main{margin-top:0} }
+@media (max-width:560px){ .marque b{font-size:16px} .marque b.banniere{font-size:22px} main{margin-top:0} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important;animation:none!important} .s-courant,.s-air{opacity:1} }
 </style>
 </head>
@@ -780,7 +789,16 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   }
 
   // ---------- En-tête ----------
-  $('nom-marque').textContent = PORTAIL.titre ? PORTAIL.titre.replace(/^Activités de /,'Activités · ') : 'Activités';
+  // Nom de la plateforme en lettres « bannière » : plus hautes aux extrémités qu'au centre, comme un écran de cinéma courbé
+  (function(){
+    var nom = (PORTAIL.nomPlateforme || 'REYFLIX').toUpperCase(), b = $('nom-marque'), n = nom.length, c = (n - 1) / 2, h = '';
+    for (var i = 0; i < n; i++) {
+      var t = c ? (i - c) / c : 0;
+      h += '<span style="--k:' + (1 + .32 * t * t).toFixed(3) + ';--i:' + i + '">' + echap(nom[i]) + '</span>';
+    }
+    b.innerHTML = h; b.setAttribute('aria-label', nom); b.classList.add('banniere');
+    document.title = nom.charAt(0) + nom.slice(1).toLowerCase() + ' — ' + (PORTAIL.titre || 'Activités');
+  })();
   document.title = PORTAIL.titre || 'Activités';
   if (PORTAIL.lienDepot) { $('btn-depot').href = PORTAIL.lienDepot; $('btn-depot').hidden = false; }
   $('pied').innerHTML = echap(PORTAIL.titre || '') + ' · ' + echap(PORTAIL.sousTitre || '') +
