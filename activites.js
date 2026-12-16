@@ -177,7 +177,7 @@ const ACTIVITES = [
     categorie: "mecanique",
     fichier: "mecanique/Gammes_Filogrammes.html",
     id: "Gammes",                          // identifiant interne (suivi dans « Mon espace »)
-    description: "Cours en 6 chapitres, évaluation sur 20 et exercices de niveau 1 (palier UCP, accouplement, courroie) avec démontage en 3D interactive. Fiche rendue dans le Drive.",
+    description: "Cours en 6 chapitres, évaluation sur 20 et exercices de niveau 1 (palier UCP, accouplement, courroie) et de niveau 2 (pompe, vanne, vérin) avec démontage en 3D interactive. Fiche rendue dans le Drive.",
     classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP"],
     nouveau: true,
   },

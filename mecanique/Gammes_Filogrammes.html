@@ -1222,7 +1222,7 @@ var PARTIES_EVAL = [
 /* Parcours d'exercices (livraisons 2 à 4) */
 var NIVEAUX = [
   { n: 1, titre: "Niveau 1 — Reconnaître et ordonner", condition: "Ouvert avec 12/20 ou plus à l'évaluation du cours.", exos: [["Palier à semelle UCP", "Changer le roulement-insert"], ["Accouplement élastique à mâchoires", "Changer l'étoile en élastomère"], ["Transmission poulies-courroie", "Changer la courroie et la retendre"]] },
-  { n: 2, titre: "Niveau 2 — Compléter", condition: "Ouvert après 2 exercices réussis au niveau 1.", exos: [["Vérin pneumatique ISO 15552", "Changer le jeu de joints"], ["Pompe centrifuge monobloc", "Changer la garniture mécanique"], ["Vanne à boisseau sphérique", "Changer les sièges et les joints"]] },
+  { n: 2, titre: "Niveau 2 — Compléter", condition: "Ouvert après 2 exercices réussis au niveau 1.", exos: [["Vérin pneumatique à tirants", "Changer le jeu de joints"], ["Pompe centrifuge monobloc", "Changer la garniture mécanique"], ["Vanne à boisseau sphérique", "Changer les sièges et les joints"]] },
   { n: 3, titre: "Niveau 3 — Rédiger", condition: "Ouvert après 2 exercices réussis au niveau 2.", exos: [["Moteur asynchrone", "Changer les deux roulements"], ["Palier à deux roulements", "Changer les roulements et les joints à lèvres"], ["Réducteur roue et vis sans fin", "Changer les roulements et les joints"]] }
 ];
 /* ===== Exercices — niveau 1 =====
@@ -1448,6 +1448,278 @@ EXOS.push({
       s += '<path d="M' + r[1] + " " + r[2] + " L" + r[3] + " " + r[4] + '" stroke="' + col + '" stroke-width="1"/><circle cx="' + r[1] + '" cy="' + r[2] + '" r="2.2" fill="' + col + '"/><circle cx="' + r[3] + '" cy="' + r[4] + '" r="13" fill="#fff" stroke="' + col + '" stroke-width="1.6"/><text x="' + r[3] + '" y="' + (r[4] + 4.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' + r[0] + "</text>";
     });
     s += '<text x="740" y="22" text-anchor="end" font-size="12" fill="#5b6672">Coupe par le plan vertical de l\'axe · éch. 1:2</text></svg>';
+    return s;
+  }
+});
+
+EXOS.push({
+  id: "N2_VAN", niveau: 2, titre: "Vanne à boisseau sphérique", court: "Vanne",
+  bon: {
+    machine: "Vanne V12 DN50 PN16 — réseau d'eau glycolée du groupe froid",
+    constat: "La vanne fuit le long de la tige de manœuvre. Fermée, elle laisse encore passer de l'eau : le débit ne s'arrête pas.",
+    type: "Maintenance corrective",
+    travail: "Déposer la vanne de la tuyauterie et remplacer les sièges, le joint de corps et les joints de tige (kit de réparation), à l'établi.",
+    pieces: "1 kit de réparation : 2 sièges PTFE + 1 joint de corps + 2 joints de tige"
+  },
+  pieces: [
+    { rep: 1, nb: 1, des: "Corps", donne: true },
+    { rep: 2, nb: 1, des: "Embout à bride" },
+    { rep: 3, nb: 4, des: "Vis d'assemblage du corps" },
+    { rep: 4, nb: 1, des: "Sphère (boisseau)" },
+    { rep: 5, nb: 2, des: "Siège en PTFE", usure: true },
+    { rep: 6, nb: 1, des: "Joint de corps", usure: true },
+    { rep: 7, nb: 1, des: "Tige de manœuvre" },
+    { rep: 8, nb: 2, des: "Joint de tige", usure: true },
+    { rep: 9, nb: 1, des: "Fouloir" },
+    { rep: 10, nb: 1, des: "Levier", donne: true },
+    { rep: 11, nb: 1, des: "Écrou de levier" }
+  ],
+  piegesNomen: ["Clapet", "Opercule", "Membrane"],
+  nbChoix: [1, 2, 4, 8],
+  consignation: {
+    etapes: ["Prévenir le conducteur de l'installation et arrêter la pompe du circuit", "Fermer et condamner les vannes d'isolement amont et aval", "Ouvrir la purge et vidanger le tronçon", "Vérifier au manomètre que la pression est nulle", "Poser la pancarte « Intervention en cours — ne pas manœuvrer »"],
+    pieges: ["Manœuvrer la vanne V12 sous pression pour la décoller"]
+  },
+  epi: [["Lunettes de protection (projection de fluide)", 1], ["Gants étanches", 1], ["Chaussures de sécurité", 1], ["Casque antibruit", 0], ["Harnais antichute", 0], ["Masque respiratoire", 0]],
+  gamme: [
+    { l: ["Consigner le tronçon, vidanger et vérifier la pression nulle", "—", "Cadenas de vanne, manomètre", "Vanne à mi-course pour vider le boisseau"], trous: "c" },
+    { l: ["Déposer la vanne de la tuyauterie", "1, 2", "2 clés plates de 17", "Soutenir la vanne, joints de bride neufs"], trous: "o" },
+    { l: ["Repérer la position du levier, puis déposer l'écrou 11 et le levier 10", "10, 11", "Clé plate de 13", "—"], trous: "rt" },
+    { l: ["Desserrer et déposer le fouloir 9", "9", "Clé plate de 24", "—"], trous: "o" },
+    { l: ["Déposer les vis 3 et séparer l'embout 2 du corps 1", "3, 2", "Clé plate de 13", "Tracer un repère d'alignement"], trous: "rc" },
+    { l: ["Déposer le joint de corps 6 et le siège 5 côté embout", "6, 5", "Crochet en laiton", "Ne pas rayer les portées"], trous: "ot" },
+    { l: ["Mettre la sphère 4 en position fermée et l'extraire", "4", "À la main", "Ne pas rayer la sphère"], trous: "oc" },
+    { l: ["Extraire le siège 5 côté corps", "5", "Crochet en laiton", "Contrôler l'état du logement"], trous: "r" },
+    { l: ["Pousser la tige 7 vers l'intérieur du corps et l'extraire", "7", "Maillet plastique", "Ne pas déformer la tige"], trous: "ot" },
+    { l: ["Extraire les joints de tige 8", "8", "Crochet en laiton", "Ne pas rayer le logement"], trous: "c" }
+  ],
+  piegesGamme: ["Dévisser la sphère 4", "Chauffer le corps au chalumeau", "Clé à molette", "Tournevis", "1, 4"],
+  filo2: {
+    titre: "Vanne déposée, à l'établi",
+    tronc: [{ r: "11", lab: "Écrou de levier" }, { r: "10", lab: "Levier" }, { r: "9", lab: "Fouloir" }, { r: "3", lab: "Vis (×4)" },
+      { se: { titre: "Embout séparé du corps", cases: [{ r: "6", lab: "Joint de corps" }, { r: "5", lab: "Siège côté embout" }], base: { r: "2", lab: "Embout à bride" } } },
+      { r: "4", lab: "Sphère" }, { r: "5", lab: "Siège côté corps" }, { r: "7", lab: "Tige" }, { r: "8", lab: "Joints de tige (×2)" }],
+    base: { r: "1", lab: "Corps" },
+    pieges: [{ r: "12", lab: "Clapet" }, { r: "13", lab: "Ressort" }]
+  },
+  rem2: {
+    ordre: [
+      "Nettoyer le corps 1, l'embout 2 et la sphère 4, et contrôler qu'ils ne sont pas rayés",
+      "Mettre en place les joints de tige 8 neufs",
+      "Introduire la tige 7 par l'intérieur du corps",
+      "Poser le siège 5 neuf côté corps",
+      "Introduire la sphère 4 en position fermée, rainure engagée sur la tige",
+      "Poser le siège 5 neuf et le joint de corps 6 neuf dans l'embout 2",
+      "Assembler l'embout 2 sur le corps 1 et serrer les vis 3 en croix, au couple",
+      "Serrer modérément le fouloir 9, puis poser le levier 10 et l'écrou 11",
+      "Manœuvrer la vanne : rotation douce sur 90°, sans point dur",
+      "Reposer la vanne avec des joints de bride neufs, déconsigner et contrôler l'étanchéité sous pression"
+    ],
+    ajoutes: [0, 8, 9],
+    pieges: ["Graisser les sièges 5 avec de la graisse minérale", "Serrer le fouloir 9 à bloc", "Remonter le joint de corps 6 d'origine"]
+  },
+  cr: {
+    texte: "Intervention sur la vanne V12 : remplacement {0} et {1}. Cause du défaut : {2}. Contrôle au remontage : {3}. Essai : {4}. État du matériel : {5}.",
+    trous: [
+      ["des deux sièges 5", "de la sphère 4", "du corps 1"],
+      ["des joints de tige 8 et du joint de corps 6", "du levier 10", "de la tige 7"],
+      ["sièges et joints usés : fuite à la tige et passage vanne fermée", "levier tordu", "tuyauterie entartrée"],
+      ["sphère et portées sans rayure, manœuvre douce sur 90°", "tension de la courroie", "sens de rotation du moteur"],
+      ["étanche sous pression, aucune fuite à la tige", "vanne manœuvrée à vide seulement", "aucun essai nécessaire"],
+      ["remis en service", "en attente de pièces", "rebuté"]
+    ]
+  },
+  astuces: {
+    p1: "Les pièces hachurées sont coupées. La sphère est dessinée en position ouverte : son passage est aligné avec la tuyauterie.",
+    p2: "Une vanne manuelle n'a pas d'énergie électrique : le danger, c'est le fluide sous pression. On isole, on vide, puis on vérifie.",
+    dem: "La sphère ne sort qu'en position fermée, une fois l'embout retiré. La tige ne sort que par l'intérieur du corps, après la sphère.",
+    filo: "L'embout sort avec son siège et le joint de corps : c'est un sous-ensemble.",
+    rem: "Le PTFE ne se graisse pas à la graisse minérale, et un fouloir serré à bloc rend la vanne dure à manœuvrer.",
+    cr: "Reprenez le constat du bon de travail : deux fuites, deux causes, et un essai sous pression pour finir."
+  },
+  coupe: function (o) {
+    o = o || {};
+    var orange = "#f28c00", K = "#1d2733";
+    var H = function (id, ang, col, sp) { return '<pattern id="' + id + '" width="' + sp + '" height="' + sp + '" patternUnits="userSpaceOnUse" patternTransform="rotate(' + ang + ')"><rect width="' + sp + '" height="' + sp + '" fill="#fff"/><line x1="0" y1="0" x2="0" y2="' + sp + '" stroke="' + col + '" stroke-width="1"/></pattern>'; };
+    var P = function (d, fill, st, w) { return '<path d="' + d + '" fill="' + fill + '" stroke="' + (st || K) + '" stroke-width="' + (w || 1.6) + '" stroke-linejoin="round"/>'; };
+    var R = function (x, y, w, h, fill, st) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + (st || K) + '" stroke-width="1.4"/>'; };
+    var mir = function (y) { return 460 - y; };
+    var s = '<svg class="coupe" viewBox="0 0 760 470" role="img" aria-label="Dessin d\'ensemble en coupe de la vanne à boisseau sphérique"><defs>' +
+      H("vC", 45, K, 7) + H("vE", -45, K, 7) + H("vS", 45, K, 4) + H("vU", -45, orange, 4) + H("vF", -45, K, 4) + "</defs>";
+    // 1 corps
+    s += P("M60 118 H84 V150 H200 L212 104 L290 96 V60 H370 V96 L440 104 V356 L370 364 H290 L212 356 L200 310 H84 V342 H60 Z", "url(#vC)");
+    // 2 embout
+    s += P("M440 104 H482 V150 H570 V118 H600 V342 H570 V310 H482 V356 H440 Z", "url(#vE)");
+    // évidements (passage, chambre de la sphère, alésage de tige)
+    s += '<circle cx="330" cy="230" r="106" fill="#fff" stroke="' + K + '" stroke-width="1.4"/>';
+    s += R(60, 190, 380, 80, "#fff") + R(440, 190, 160, 80, "#fff") + '<path d="M60 190 H600 M60 270 H600" stroke="' + K + '" stroke-width="1.4"/>';
+    s += R(304, 60, 52, 64, "#fff") + R(318, 124, 24, 22, "#fff");
+    // 4 sphère (coupée) avec passage et rainure
+    s += '<circle cx="330" cy="230" r="98" fill="url(#vS)" stroke="' + K + '" stroke-width="1.6"/>' + R(232, 190, 196, 80, "#fff") + R(320, 130, 20, 14, "#fff");
+    // 5 sièges (×2)
+    var uc = o.usure === false ? "url(#vF)" : "url(#vU)", us = o.usure === false ? K : orange;
+    [[236, 1], [424, -1]].forEach(function (a) {
+      var x = a[0], d = a[1];
+      [0, 1].forEach(function (b) {
+        var y0 = b ? mir(150) : 150, y1 = b ? mir(188) : 188;
+        s += P("M" + x + " " + y0 + " h" + 14 * d + " L" + (x + 22 * d) + " " + y1 + " H" + x + " Z", uc, us);
+      });
+    });
+    // 6 joint de corps
+    s += R(436, 110, 8, 12, uc, us) + R(436, 338, 8, 12, uc, us);
+    // 7 tige (non coupée)
+    s += R(320, 36, 20, 108, "#fff");
+    // 8 joints de tige + 9 fouloir
+    s += R(306, 100, 12, 22, uc, us) + R(342, 100, 12, 22, uc, us);
+    s += R(306, 62, 12, 36, "url(#vF)") + R(342, 62, 12, 36, "url(#vF)") + R(298, 52, 64, 10, "url(#vF)");
+    // 10 levier + 11 écrou
+    s += P("M300 40 H560 Q580 40 584 30 V22 Q580 30 560 30 H300 Z", "#fff") + R(560, 22, 30, 22, "#fff") + R(318, 18, 24, 12, "#fff");
+    // 3 vis (×4, deux visibles)
+    [128, 332].forEach(function (y) { s += R(410, y - 4, 72, 8, "#fff") + R(482, y - 8, 14, 16, "#fff"); });
+    // axes
+    s += '<path d="M40 230 H620 M330 10 V350" stroke="' + K + '" stroke-width="0.8" stroke-dasharray="18 4 3 4"/>';
+    // repères
+    var RP = [[1, 140, 150, 120, 74], [2, 530, 150, 560, 86], [3, 470, 332, 520, 410], [4, 300, 300, 250, 410], [5, 246, 170, 186, 50], [6, 440, 116, 470, 62], [7, 330, 80, 250, 30], [8, 312, 110, 230, 110], [9, 360, 57, 410, 30], [10, 500, 35, 520, 0 + 24], [11, 330, 24, 290, 12]];
+    RP.forEach(function (r) {
+      var u = [5, 6, 8].indexOf(r[0]) >= 0 && o.usure !== false, col = u ? orange : K;
+      s += '<path d="M' + r[1] + " " + r[2] + " L" + r[3] + " " + r[4] + '" stroke="' + col + '" stroke-width="1"/><circle cx="' + r[1] + '" cy="' + r[2] + '" r="2.2" fill="' + col + '"/><circle cx="' + r[3] + '" cy="' + r[4] + '" r="13" fill="#fff" stroke="' + col + '" stroke-width="1.6"/><text x="' + r[3] + '" y="' + (r[4] + 4.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' + r[0] + "</text>";
+    });
+    s += '<text x="750" y="460" text-anchor="end" font-size="12" fill="#5b6672">Coupe par le plan de l\'axe · sphère en position ouverte · éch. 1:1</text></svg>';
+    return s;
+  }
+});
+
+EXOS.push({
+  id: "N2_VER", niveau: 2, titre: "Vérin pneumatique à tirants", court: "Vérin",
+  bon: {
+    machine: "Poste de bridage B2 — vérin de serrage V3 (Ø32, course 100, double effet, à tirants)",
+    constat: "Fuite d'air qu'on entend au niveau de la tige. Sous pression, la tige recule quand on pousse dessus : le vérin ne tient plus l'effort.",
+    type: "Maintenance corrective",
+    travail: "Déposer le vérin et remplacer le jeu de joints (piston, tige, tube), à l'établi.",
+    pieces: "1 pochette de joints Ø32 : 2 joints de piston, 1 joint de tige racleur, 2 joints de tube"
+  },
+  pieces: [
+    { rep: 1, nb: 1, des: "Tube", donne: true },
+    { rep: 2, nb: 1, des: "Tête avant" },
+    { rep: 3, nb: 1, des: "Fond arrière" },
+    { rep: 4, nb: 1, des: "Tige", donne: true },
+    { rep: 5, nb: 1, des: "Piston" },
+    { rep: 6, nb: 2, des: "Joint de piston", usure: true },
+    { rep: 7, nb: 1, des: "Joint de tige racleur", usure: true },
+    { rep: 8, nb: 2, des: "Joint de tube", usure: true },
+    { rep: 9, nb: 4, des: "Tirant" },
+    { rep: 10, nb: 4, des: "Écrou de tirant" },
+    { rep: 11, nb: 4, des: "Rondelle éventail" },
+    { rep: 12, nb: 1, des: "Écrou de piston" }
+  ],
+  piegesNomen: ["Ressort de rappel", "Clapet anti-retour", "Roulement"],
+  nbChoix: [1, 2, 4, 8],
+  consignation: {
+    etapes: ["Arrêter le cycle de la machine et prévenir le conducteur", "Fermer la vanne de sectionnement d'air et la condamner avec son cadenas", "Purger le circuit et les deux chambres du vérin", "Vérifier au manomètre que la pression est nulle (0 bar)", "Poser la pancarte « Intervention en cours »"],
+    pieges: ["Débrancher le tuyau d'air sous pression pour vider le vérin"]
+  },
+  epi: [["Lunettes de protection (projection d'air et de pièces)", 1], ["Gants de manutention", 1], ["Chaussures de sécurité", 1], ["Masque respiratoire", 0], ["Gants isolants électriques", 0], ["Harnais antichute", 0]],
+  gamme: [
+    { l: ["Consigner l'air comprimé, purger et vérifier 0 bar", "—", "Cadenas, manomètre", "Tige et charge immobiles"], trous: "c" },
+    { l: ["Débrancher les tuyaux et déposer le vérin de la machine", "1", "Clé plate de 17", "Boucher les orifices"], trous: "o" },
+    { l: ["Repérer la position des têtes sur le tube", "2, 3", "Marqueur", "—"], trous: "rt" },
+    { l: ["Desserrer et déposer les écrous 10 et les rondelles 11", "10, 11", "Clé plate de 8 + pince-étau", "Tenir le tirant avec la pince"], trous: "oc" },
+    { l: ["Dévisser et extraire les tirants 9", "9", "À la main", "—"], trous: "r" },
+    { l: ["Déposer la tête avant 2 en la faisant glisser sur la tige", "2", "Maillet plastique", "Ne pas rayer la tige"], trous: "ot" },
+    { l: ["Sortir l'ensemble tige-piston du tube 1", "4, 5", "À la main", "Ne pas rayer le tube"], trous: "c" },
+    { l: ["Déposer le fond arrière 3 et extraire son joint de tube 8", "3, 8", "Crochet en laiton", "Ne pas rayer la gorge"], trous: "ot" },
+    { l: ["Extraire le joint de tige 7 et le joint de tube 8 de la tête avant 2", "7, 8", "Crochet en laiton", "Ne pas rayer le logement"], trous: "r" },
+    { l: ["Extraire les joints de piston 6, puis desserrer l'écrou 12 et déposer le piston 5", "6, 12, 5", "Clé de 13 + étau à mors doux", "Serrer la tige entre mors doux"], trous: "otc" }
+  ],
+  piegesGamme: ["Chasser la tige au marteau", "Chauffer le tube au chalumeau", "Clé à molette", "Tournevis", "1, 4"],
+  filo2: {
+    titre: "Vérin déposé, à l'établi",
+    tronc: [{ r: "10", lab: "Écrous de tirants (×4)" }, { r: "11", lab: "Rondelles éventail (×4)" }, { r: "9", lab: "Tirants (×4)" },
+      { se: { titre: "Tête avant", cases: [{ r: "7", lab: "Joint de tige racleur" }, { r: "8", lab: "Joint de tube (tête avant)" }], base: { r: "2", lab: "Tête avant" } } },
+      { se: { titre: "Ensemble tige-piston", cases: [{ r: "6", lab: "Joints de piston (×2)" }, { r: "12", lab: "Écrou de piston" }, { r: "5", lab: "Piston" }], base: { r: "4", lab: "Tige" } } },
+      { r: "3", lab: "Fond arrière" }, { r: "8", lab: "Joint de tube (fond arrière)" }],
+    base: { r: "1", lab: "Tube" },
+    pieges: [{ r: "13", lab: "Ressort de rappel" }, { r: "14", lab: "Capteur de position" }]
+  },
+  rem2: {
+    ordre: [
+      "Nettoyer et contrôler le tube 1 et la tige 4 (rayures, rouille)",
+      "Graisser les joints neufs 6, 7 et 8 avec de la graisse pour pneumatique",
+      "Monter les joints de piston 6, monter le piston 5 sur la tige et serrer l'écrou 12 au couple",
+      "Monter le joint de tige 7 et le joint de tube 8 neufs dans la tête avant 2",
+      "Poser le joint de tube 8 neuf sur le fond arrière 3",
+      "Introduire l'ensemble tige-piston dans le tube 1",
+      "Poser le fond arrière 3 et la tête avant 2 en respectant le repérage",
+      "Mettre les tirants 9, les rondelles 11 et les écrous 10, puis serrer en croix au couple",
+      "Vérifier à la main que la tige coulisse sur toute la course, sans point dur",
+      "Reposer le vérin, rebrancher, déconsigner et faire un essai : aucune fuite, amortissements réglés"
+    ],
+    ajoutes: [0, 1, 8, 9],
+    pieges: ["Graisser les joints avec de la graisse ordinaire au lithium", "Serrer les écrous 10 à fond, l'un après l'autre", "Garder les anciens joints s'ils paraissent bons"]
+  },
+  cr: {
+    texte: "Intervention sur le vérin V3 (Ø32, course 100) : remplacement {0}. Cause du défaut : {1}. Contrôle au remontage : {2}. Réglage : {3}. Essai : {4}. État du matériel : {5}.",
+    trous: [
+      ["du jeu de joints (piston 6, tige 7, tube 8)", "du piston 5", "du tube 1"],
+      ["joints usés : fuite d'air et tige qui recule sous effort", "tirants 9 trop serrés", "tige 4 tordue"],
+      ["tube et tige sans rayure, tige qui coulisse sans point dur", "tension de la courroie", "niveau d'huile du moteur"],
+      ["amortissements réglés en fin de course", "pression montée à 15 bar", "aucun réglage"],
+      ["aucune fuite à 6 bar, vitesse normale", "essai fait sans air", "aucun essai nécessaire"],
+      ["remis en service", "en attente de pièces", "rebuté"]
+    ]
+  },
+  astuces: {
+    p1: "Les têtes, le piston et le tube sont hachurés. Les tirants passent au-dessus et au-dessous du tube, d'une tête à l'autre.",
+    p2: "Un vérin garde de l'air dans ses deux chambres : il faut purger, puis vérifier 0 bar, avant de toucher un raccord.",
+    dem: "Les tirants tiennent les deux têtes serrées sur le tube : tant qu'ils sont en place, rien ne sort.",
+    filo: "La tête avant et l'ensemble tige-piston sortent d'un bloc, puis se démontent sur leur dérivation.",
+    rem: "Les joints de vérin se graissent avec une graisse prévue pour la pneumatique, et les tirants se serrent en croix, progressivement.",
+    cr: "Le constat du bon de travail donne la cause ; l'essai à la pression de service prouve que le défaut a disparu."
+  },
+  coupe: function (o) {
+    o = o || {};
+    var orange = "#f28c00", K = "#1d2733";
+    var H = function (id, ang, col, sp) { return '<pattern id="' + id + '" width="' + sp + '" height="' + sp + '" patternUnits="userSpaceOnUse" patternTransform="rotate(' + ang + ')"><rect width="' + sp + '" height="' + sp + '" fill="#fff"/><line x1="0" y1="0" x2="0" y2="' + sp + '" stroke="' + col + '" stroke-width="1"/></pattern>'; };
+    var R = function (x, y, w, h, fill, st, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + (st || K) + '" stroke-width="' + (sw || 1.5) + '"/>'; };
+    var P = function (d, fill, st) { return '<path d="' + d + '" fill="' + fill + '" stroke="' + (st || K) + '" stroke-width="1.5" stroke-linejoin="round"/>'; };
+    var uc = o.usure === false ? "url(#jK)" : "url(#jU)", us = o.usure === false ? K : orange;
+    var s = '<svg class="coupe" viewBox="0 0 760 440" role="img" aria-label="Dessin d\'ensemble en coupe du vérin pneumatique à tirants"><defs>' +
+      H("jT", 45, K, 7) + H("jF", -45, K, 7) + H("jP", 45, K, 4) + H("jU", -45, orange, 3.5) + H("jK", -45, K, 3.5) + "</defs>";
+    // 3 fond arrière (avec chape) et 2 tête avant
+    s += P("M96 150 H160 V290 H96 Z M160 176 H150 V264 H160", "url(#jT)");
+    s += P("M56 196 H96 V244 H56 Z", "url(#jT)") + '<circle cx="72" cy="220" r="9" fill="#fff" stroke="' + K + '" stroke-width="1.4"/>';
+    s += P("M560 150 H624 V290 H560 Z", "url(#jT)") + R(560, 176, 10, 88, "#fff") + R(570, 212, 54, 16, "#fff");
+    s += P("M624 196 H640 V244 H624 Z", "url(#jT)");
+    // orifices d'alimentation
+    s += R(116, 150, 14, 20, "#fff") + R(580, 150, 14, 20, "#fff");
+    // 1 tube (paroi coupée)
+    s += R(160, 170, 400, 8, "url(#jF)") + R(160, 262, 400, 8, "url(#jF)");
+    // 8 joints de tube (toriques)
+    [[156, 174], [156, 266], [564, 174], [564, 266]].forEach(function (c) { s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="' + (o.usure === false ? K : orange) + '"/>'; });
+    // 4 tige (non coupée) avec filetage
+    s += R(206, 212, 494, 16, "#fff");
+    s += '<path d="' + Array.from({ length: 12 }, function (_, i) { return "M" + (652 + i * 4) + " 212 l2 16"; }).join("") + '" stroke="' + K + '" stroke-width="0.8"/>';
+    // 5 piston + 6 joints
+    s += R(228, 180, 44, 32, "url(#jP)") + R(228, 228, 44, 32, "url(#jP)");
+    s += R(228, 178, 9, 12, uc, us) + R(263, 178, 9, 12, uc, us) + R(228, 250, 9, 12, uc, us) + R(263, 250, 9, 12, uc, us);
+    s += R(240, 182, 20, 6, "#d8dde3", K, 1);
+    // 12 écrou de piston
+    s += R(212, 202, 16, 36, "#fff") + '<path d="M212 214 H228 M212 226 H228" stroke="' + K + '" stroke-width="0.8"/>';
+    // 7 joint de tige racleur
+    s += R(610, 206, 12, 6, uc, us) + R(610, 228, 12, 6, uc, us);
+    // 9 tirants, 10 écrous, 11 rondelles
+    [138, 302].forEach(function (y) {
+      s += R(104, y - 5, 532, 10, "#fff");
+      s += R(624, y - 9, 4, 18, "#fff") + R(628, y - 11, 14, 22, "#fff");
+    });
+    // axe
+    s += '<path d="M40 220 H720" stroke="' + K + '" stroke-width="0.8" stroke-dasharray="18 4 3 4"/>';
+    var RP = [[1, 380, 174, 380, 96], [2, 592, 280, 600, 380], [3, 128, 280, 80, 370], [4, 470, 216, 470, 380], [5, 250, 200, 250, 96], [6, 268, 184, 330, 70], [7, 616, 209, 680, 150], [8, 156, 266, 190, 395], [9, 440, 138, 460, 40], [10, 635, 302, 690, 350], [11, 626, 140, 670, 60], [12, 220, 230, 290, 400]];
+    RP.forEach(function (r) {
+      var u = [6, 7, 8].indexOf(r[0]) >= 0 && o.usure !== false, col = u ? orange : K;
+      s += '<path d="M' + r[1] + " " + r[2] + " L" + r[3] + " " + r[4] + '" stroke="' + col + '" stroke-width="1"/><circle cx="' + r[1] + '" cy="' + r[2] + '" r="2.2" fill="' + col + '"/><circle cx="' + r[3] + '" cy="' + r[4] + '" r="13" fill="#fff" stroke="' + col + '" stroke-width="1.6"/><text x="' + r[3] + '" y="' + (r[4] + 4.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' + r[0] + "</text>";
+    });
+    s += '<text x="750" y="432" text-anchor="end" font-size="12" fill="#5b6672">Coupe par le plan de l\'axe · tige rentrée · éch. 2:1</text></svg>';
     return s;
   }
 });
