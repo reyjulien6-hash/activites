@@ -42,6 +42,14 @@ html,body{margin:0}
 .intro.joue .intro-rais{animation:intro-rais 3.2s ease-in both}
 @keyframes intro-rais{0%,62%{opacity:0;transform:scaleX(.2)}85%{opacity:1;transform:scaleX(1.6)}100%{opacity:0;transform:scaleX(3)}}
 .intro.fin{animation:intro-fondu .5s ease forwards}
+/* Version courte, au lancement d'une activité */
+.intro.court{cursor:default}
+.intro.court .intro-aide{display:none}
+.intro.court.joue .intro-logo span{animation-duration:.4s;animation-delay:calc(var(--i) * 30ms)}
+.intro.court.joue .intro-logo{animation:intro-plonge-court 1.6s cubic-bezier(.6,0,.4,1) both}
+@keyframes intro-plonge-court{0%,45%{transform:scale(1);filter:none}60%{transform:scale(1.05);filter:drop-shadow(0 0 26px rgba(229,9,20,.8))}100%{transform:scale(12);filter:blur(6px)}}
+.intro.court.joue .intro-rais{animation:intro-rais 1.6s ease-in both}
+.intro.court.fin{animation-duration:.25s}
 @keyframes intro-fondu{to{opacity:0;visibility:hidden}}
 /* Fond de saison (neige légère) : derrière tout le contenu, ne capte jamais la souris */
 #neige{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
@@ -1253,7 +1261,11 @@ header .btn{white-space:nowrap}
     var go = e.target.closest('[data-go]');
     if (go) {
       var a = INDEX[+go.dataset.go]; if (a) marquerVu(a);
-      if (APERCU) { e.preventDefault(); alerteApercu(a); }
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) { if (APERCU) e.preventDefault(); return; }   // ouverture voulue dans un autre onglet
+      e.preventDefault();
+      if (fiche.open) fiche.close();
+      var url = go.href;
+      (window.lancerAvecJingle || function(f){ f(); })(function(){ if (APERCU) alerteApercu(a); else location.href = url; });
       return;
     }
     var f = e.target.closest('[data-fiche]');
@@ -2165,14 +2177,27 @@ header .btn{white-space:nowrap}
    PORTAIL.intro = false pour le désactiver. Musique originale, synthétisée en direct (aucun fichier). */
 (function(){
   var el = document.getElementById('intro'); if (!el) return;
+  // Lancement d'une activité : logo + jingle court (1,5 s), puis la suite (ouverture dans le même onglet)
+  window.lancerAvecJingle = function(suite){
+    if (window.PORTAIL && PORTAIL.intro === false) return suite();
+    dessinerLogo();
+    el.classList.remove('joue', 'fin'); el.classList.add('court'); el.hidden = false;
+    void el.offsetWidth; el.classList.add('joue');
+    try { jingle(true); } catch(e) {}
+    setTimeout(function(){ el.classList.add('fin'); }, 1450);
+    setTimeout(function(){ el.hidden = true; el.classList.remove('joue', 'fin', 'court'); suite(); }, 1700);
+  };
+  function dessinerLogo(){
+    var nom = ((window.PORTAIL && PORTAIL.nomPlateforme) || 'REYFLIX').toUpperCase(), n = nom.length, c = (n - 1) / 2, h = '';
+    for (var i = 0; i < n; i++) { var t = c ? (i - c) / c : 0; h += '<span style="--k:' + (1 + .32*t*t).toFixed(3) + ';--i:' + i + '">' + nom[i].replace(/[<&]/g,'') + '</span>'; }
+    document.getElementById('intro-logo').innerHTML = h;
+  }
   var vue = false; try { vue = !!sessionStorage.getItem('intro-vue'); } catch(e) {}
   if ((window.PORTAIL && PORTAIL.intro === false) || vue) return;
-  var nom = ((window.PORTAIL && PORTAIL.nomPlateforme) || 'REYFLIX').toUpperCase(), n = nom.length, c = (n - 1) / 2, h = '';
-  for (var i = 0; i < n; i++) { var t = c ? (i - c) / c : 0; h += '<span style="--k:' + (1 + .32*t*t).toFixed(3) + ';--i:' + i + '">' + nom[i].replace(/[<&]/g,'') + '</span>'; }
-  document.getElementById('intro-logo').innerHTML = h;
+  dessinerLogo();
   el.hidden = false; document.documentElement.style.overflow = 'hidden';
   var parti = false;
-  function jingle(){
+  function jingle(court){
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     var a = new AC(), t0 = a.currentTime + .05, sortie = a.createGain(); sortie.gain.value = .55;
     var comp = a.createDynamicsCompressor(); sortie.connect(comp); comp.connect(a.destination);
@@ -2201,9 +2226,15 @@ header .btn{white-space:nowrap}
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + .9);
       o.connect(g); g.connect(sortie); o.start(t); o.stop(t + 1);
     }
-    frappe(t0, 49); frappe(t0 + .32, 65.4);                         // « boum… boum »
-    nappe(t0 + .6, [130.8, 196, 261.6, 329.6, 392, 587.3], 2.6);   // do majeur avec neuvième
-    [784, 987.8, 1175, 1568].forEach(function(f, k){ cloche(t0 + 1.25 + k * .11, f); });
+    if (court) {                                                     // version courte : lancement d'une activité
+      frappe(t0, 49); frappe(t0 + .22, 65.4);
+      nappe(t0 + .35, [130.8, 196, 261.6, 329.6, 392], 1.5);
+      [987.8, 1568].forEach(function(f, k){ cloche(t0 + .7 + k * .09, f); });
+    } else {
+      frappe(t0, 49); frappe(t0 + .32, 65.4);                         // « boum… boum »
+      nappe(t0 + .6, [130.8, 196, 261.6, 329.6, 392, 587.3], 2.6);   // do majeur avec neuvième
+      [784, 987.8, 1175, 1568].forEach(function(f, k){ cloche(t0 + 1.25 + k * .11, f); });
+    }
     setTimeout(function(){ a.close && a.close(); }, 4500);
   }
   function partir(){
@@ -2213,8 +2244,8 @@ header .btn{white-space:nowrap}
     setTimeout(function(){ el.classList.add('fin'); }, 3100);
     setTimeout(function(){ el.hidden = true; document.documentElement.style.overflow = ''; try { sessionStorage.setItem('intro-vue', '1'); } catch(e) {} }, 3650);
   }
-  el.addEventListener('click', partir);
-  addEventListener('keydown', function(e){ if (!el.hidden) partir(); });
+  el.addEventListener('click', function(){ if (!el.classList.contains('court')) partir(); });
+  addEventListener('keydown', function(e){ if (!el.hidden && !el.classList.contains('court')) partir(); });
   el.focus();
 })();
 </script>
