@@ -1984,13 +1984,31 @@ header .btn{white-space:nowrap}
     if (prog) ongletProf = 'prog';
     var zone = document.getElementById('prof'), ong = zone.querySelector('.onglets'); if (!ong) return;
     [].forEach.call(ong.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.ong === ongletProf)); });
-    if (PROG) ong.insertAdjacentHTML('beforeend', '<button type="button" data-ong="prog" aria-pressed="' + prog + '">Programmation</button>');
+    if (PROG_DISPO) ong.insertAdjacentHTML('beforeend', '<button type="button" data-ong="prog" aria-pressed="' + prog + '">Programmation</button>');
     else if (prog) { ongletProf = 'notes'; return; }
     if (!prog) return;
     while (ong.nextSibling) ong.nextSibling.remove();
     ong.insertAdjacentHTML('afterend', tableProgrammation());
   };
+  // Mise en route : chaque classe garde ouvertes les activités qu'au moins un de ses élèves a déjà commencées
+  function ouverturesDeDepart(){
+    var l = [], vu = {};
+    (suivi || []).forEach(function(e){
+      ACTIVITES.filter(programmable).forEach(function(a){
+        var st = statutDe(a, e.activites || {}), k = e.classe + '|' + a.id;
+        if (!vu[k] && (st.etat === 'encours' || st.etat === 'rendue')) { vu[k] = 1; l.push({ classe: e.classe, activite: a.id, ouvert: true }); }
+      });
+    });
+    return l;
+  }
   function tableProgrammation(){
+    if (!PROG) {
+      var dep = ouverturesDeDepart();
+      return '<div class="bloc-ferme" style="display:block;max-width:760px"><b>Mise en route des saisons</b><br>' +
+        'Un clic ouvre, classe par classe, les ' + dep.length + ' activités déjà commencées par au moins un élève. Toutes les autres passent en « Bientôt », ' +
+        'avec un cadenas, jusqu\'à ce que tu les ouvres ici. Les ressources restent toujours ouvertes.<br><br>' +
+        '<button class="btn-plein" type="button" data-prog-init>Démarrer les saisons</button></div>';
+    }
     var acts = ACTIVITES.filter(programmable), cls = classes;
     acts.sort(function(a, b){ var ta = trimestrePrevu(a, '') || 'T9', tb = trimestrePrevu(b, '') || 'T9'; return ta < tb ? -1 : ta > tb ? 1 : 0; });
     var h = '<p style="color:var(--muted);margin:0 0 10px">Ouvre une activité quand tu la lances en classe : elle sort de « Bientôt » pour les élèves de cette classe, ' +
@@ -2011,17 +2029,29 @@ header .btn{white-space:nowrap}
     return h + '</tbody></table></div>';
   }
   document.addEventListener('click', async function(e){
+    var bi = e.target.closest('[data-prog-init]'); if (!bi) return;
+    bi.disabled = true; bi.textContent = '…';
+    try {
+      var j = await appel({ action: 'programmer', motdepasse: motProf, init: true, classes: classes, ouvertures: ouverturesDeDepart() });
+      PROG = progLue(j.programmation); ouvrirProf(); afficher();
+    } catch(err){ bi.disabled = false; bi.textContent = 'Démarrer les saisons'; bi.title = err.message; }
+  });
+  document.addEventListener('click', async function(e){
     var b = e.target.closest('[data-prog]'); if (!b) return;
     var k = b.dataset.prog.split('|'), ouvrir = b.getAttribute('aria-checked') !== 'true';
     b.disabled = true;
     try {
-      var j = await appel({ action: 'programmer', motdepasse: motProf, classe: k[0], activite: k[1], ouvert: ouvrir });
-      PROG = j.programmation || PROG;
+      var j = await appel({ action: 'programmer', motdepasse: motProf, ouvertures: [{ classe: k[0], activite: k[1], ouvert: ouvrir }] });
+      PROG = progLue(j.programmation) || PROG;
       ouvrirProf(); afficher();
     } catch(err){ b.disabled = false; b.title = err.message; }
   });
+  // PROG_DISPO : le script Google sait gérer la programmation. PROG reste vide (saisons éteintes) tant que le prof
+  // n'a pas fait la mise en route dans l'onglet Programmation.
+  var PROG_DISPO = APERCU;
+  function progLue(p){ return p && Object.keys(p).length ? p : null; }
   async function chargerProgrammation(){
-    try { var j = await appel({ action: 'programmation' }); PROG = j.programmation || null; } catch(e){ PROG = null; }
+    try { var j = await appel({ action: 'programmation' }); PROG_DISPO = true; PROG = progLue(j.programmation); } catch(e){ PROG = null; }
   }
 
   /* ---------- Propre à l'habillage sombre ---------- */
@@ -2161,8 +2191,9 @@ header .btn{white-space:nowrap}
       }
       if (corps.action === 'programmation') return ok({ ok: true, programmation: progSimu() });
       if (corps.action === 'programmer') {
-        var P = progSimu(); P[corps.classe] = P[corps.classe] || {};
-        P[corps.classe][corps.activite] = corps.ouvert ? { ouvert: true, le: aujourdhui() } : { ouvert: false };
+        var P = progSimu();
+        (corps.ouvertures || []).forEach(function(o){ P[o.classe] = P[o.classe] || {};
+          P[o.classe][o.activite] = o.ouvert ? { ouvert: true, le: aujourdhui() } : { ouvert: false }; });
         try { localStorage.setItem('maquette-prog', JSON.stringify(P)); } catch(e){}
         return ok({ ok: true, programmation: P });
       }
@@ -2175,7 +2206,7 @@ header .btn{white-space:nowrap}
   // ---------- Démarrage ----------
   var x0 = sessionLue();
   if (x0 && classes.indexOf(x0.classe) >= 0 && classes.indexOf(h0) < 0) classe = x0.classe;
-  if (APERCU) PROG = progSimu();
+  if (APERCU) PROG = progLue(progSimu());
   afficher();
   if (!APERCU) chargerProgrammation().then(afficher);
   if (x0) chargerEspace();
