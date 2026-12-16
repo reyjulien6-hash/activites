@@ -396,6 +396,34 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 .det-comp td.t{white-space:nowrap;text-align:right;font-weight:700}
 .det-comp ul{margin:2px 0 0;padding-left:16px;color:var(--text-muted);font-size:12px}
 
+/* ===== Activité terminée, niveau, direct ===== */
+.carte.fini .vign{filter:saturate(.45) brightness(.62)}
+.carte.fini.zoom .vign{filter:none}
+.m-fini{position:absolute;left:8px;top:6px;z-index:2;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.65);border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.bandeau-niv{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:5px 10px;font-size:12px;font-weight:800;border-radius:0 0 var(--r-sm) var(--r-sm);text-align:left}
+.carte.fini .titre-art{bottom:30px}
+.carte.fini .cls{bottom:30px}
+.bandeau-niv.n4{background:#0f9b3c;color:#fff}.bandeau-niv.n3{background:#4cbb5a;color:#0b2a14}
+.bandeau-niv.n2{background:#f5d000;color:#3d3200}.bandeau-niv.n1{background:#e53225;color:#fff}
+.bandeau-niv.n0{background:#3a3a3a;color:var(--text-muted)}
+.bandeau-niv.prov{background:rgba(0,0,0,.72)!important;border:2px dashed currentColor;border-bottom-width:0}
+.bandeau-niv.prov.n4{color:#4fd47a}.bandeau-niv.prov.n3{color:#86e8a0}.bandeau-niv.prov.n2{color:#f5d000}.bandeau-niv.prov.n1{color:#ff7a70}
+.prog.n4 i{background:#0f9b3c}.prog.n3 i{background:#4cbb5a}.prog.n2 i{background:#f5d000}.prog.n1 i{background:#e53225}
+.fiche-niv{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);margin-bottom:12px;background:var(--surface-raised);border-left:5px solid #555}
+.fiche-niv.n4{border-left-color:#0f9b3c}.fiche-niv.n3{border-left-color:#4cbb5a}.fiche-niv.n2{border-left-color:#f5d000}.fiche-niv.n1{border-left-color:#e53225}
+.fiche-niv.prov{border-left-style:dashed}
+.fiche-niv .niv{width:34px;height:34px;font-size:16px}
+.fiche-niv b{font-size:17px}
+.fiche-niv small{color:var(--text-muted);font-size:13px}
+.fiche-comp{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:13px;color:var(--text-muted)}
+.fiche-comp span{display:inline-flex;align-items:center;gap:5px}
+.fiche-niv .conseil{display:block;margin-top:8px;color:#f3c27a}
+.btn-direct{height:34px;padding:0 12px;font-size:14px;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.35)}
+.btn-direct:hover{background:rgba(255,255,255,.1)}
+.pt-direct{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(229,9,20,.7);animation:direct 1.6s infinite}
+@keyframes direct{0%{box-shadow:0 0 0 0 rgba(229,9,20,.7)}70%{box-shadow:0 0 0 8px rgba(229,9,20,0)}100%{box-shadow:0 0 0 0 rgba(229,9,20,0)}}
+
 /* Bandeau d'aperçu (maquette seulement) */
 .apercu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:var(--accent);color:var(--on-accent);
   font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;box-shadow:var(--sh-pop);white-space:nowrap}
@@ -410,7 +438,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   dialog .tete{left:24px;right:24px;bottom:24px}
   dialog h3,dialog .memes{padding-left:24px;padding-right:24px}
   .recherche.ouverte input{width:130px}
-  .btn-accent span,#btn-espace span{display:none}
+  .btn-accent span,#btn-espace span,.btn-direct span:last-child{display:none}
   .btn-accent{padding:0 8px}
 }
 @media (max-width:560px){ .marque b{font-size:16px} main{margin-top:0} }
@@ -439,6 +467,9 @@ table.suivi.pn button.mini:disabled{opacity:.4}
       <label class="sr" for="recherche">Rechercher une activité</label>
       <input type="search" id="recherche" placeholder="Titre, machine, notion…">
     </div>
+    <a class="btn btn-direct" id="btn-direct" href="http://172.20.150.4:8080/" target="_blank" rel="noopener" title="Écran de M. Rey en direct — fonctionne uniquement en classe">
+      <span class="pt-direct"></span><span>Direct du prof</span>
+    </a>
     <a class="btn btn-accent" id="btn-depot" hidden target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
       <span>Déposer un travail</span>
@@ -768,10 +799,10 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     var i = INDEX.indexOf(a); if (i < 0) { INDEX.push(a); i = INDEX.length-1; }
     var cat = catDe(a);
     var cl = (a.classes && a.classes.length) ? a.classes : ['Toutes classes'];
-    var st = etatDe(a), me = marqueEtat(st);
-    return '<div class="carte'+(me ? ' a-etat' : '')+'" data-i="'+i+'">' +
+    var st = etatDe(a), nv = st && st.etat !== 'afaire' ? niveauActivite(a) : null, me = marqueEtat(st, nv);
+    return '<div class="carte'+(me ? ' a-etat' : '')+(st && st.etat === 'rendue' ? ' fini' : '')+'" data-i="'+i+'">' +
       '<button class="ouvrir" type="button" aria-label="'+echap(a.titre)+(st ? ' ('+{afaire:'à faire',encours:'en cours',rendue:'rendue'}[st.etat]+')' : '')+' : voir la fiche">' + vignette(a, true) +
-        (a.nouveau ? '<span class="neuf">Nouveau</span>' : '') + me +
+        (nouveauPour(a) ? '<span class="neuf">Nouveau</span>' : '') + me +
         (opts.prog && !me ? '<span class="prog"><i style="width:'+opts.prog+'%"></i></span>' : '') +
       '</button>' +
       '<div class="panneau">' +
@@ -780,7 +811,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
           (PORTAIL.lienDepot ? '<a class="rond" href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener" aria-label="Déposer un travail">'+UI.depot+'</a>' : '') +
           '<button class="rond" type="button" data-fiche="'+i+'" aria-label="Plus d\'infos">'+UI.bas+'</button>' +
         '</div>' +
-        '<div class="meta">' + (a.nouveau ? '<span class="ok">Nouveau</span>' : '') +
+        '<div class="meta">' + (nouveauPour(a) ? '<span class="ok">Nouveau</span>' : '') +
           cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('') + '</div>' +
         blocEtat(st) +
         '<p class="resume">'+echap(a.description)+'</p>' +
@@ -826,7 +857,7 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     }
 
     // Bandeau à la une : première activité « nouveau » de la classe
-    var une = visibles.filter(function(a){ return a.nouveau; })[0] || visibles[0];
+    var une = visibles.filter(nouveauPour)[0] || visibles.filter(function(a){ var st = etatDe(a); return !st || st.etat !== 'rendue'; })[0] || visibles[0];
     if (une) {
       INDEX.push(une);
       var c = catDe(une);
@@ -851,10 +882,10 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     html += rangee('r-reprendre', 'Reprendre où tu en étais', reprendre, {prog: reprendre.map(function(a){ return 25 + hash(a.titre)%60; })});
     var aFaire = visibles.filter(function(a){ var st = etatDe(a); return st && st.etat === 'afaire'; });
     html += rangee('r-afaire', 'À faire', aFaire, {sous: aFaire.length + ' activité' + (aFaire.length>1?'s':'') + ' pas encore commencée' + (aFaire.length>1?'s':'')});
-    html += rangee('r-nouveau', 'Nouveautés', visibles.filter(function(a){ return a.nouveau; }),
+    html += rangee('r-nouveau', 'Nouveautés', visibles.filter(nouveauPour),
       {sous: classe && classe!=='toutes' ? 'pour '+classe : ''});
     CATEGORIES.forEach(function(cat){
-      var l = visibles.filter(function(a){ return a.categorie === cat.id; });
+      var l = terminesEnDernier(visibles.filter(function(a){ return a.categorie === cat.id; }));
       html += rangee('r-'+cat.id, cat.nom, l, {sous: l.length + ' activité' + (l.length>1?'s':'')});
     });
     var rendues = visibles.filter(function(a){ var st = etatDe(a); return st && st.etat === 'rendue'; });
@@ -931,16 +962,17 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     var cat = catDe(a);
     var cl = (a.classes && a.classes.length) ? a.classes : ['Toutes classes'];
     var memes = ACTIVITES.filter(function(b){ return b !== a && b.categorie === a.categorie && pourClasse(b); });
+    var stF = etatDe(a), nvF = stF && stF.etat !== 'afaire' ? niveauActivite(a) : null;
     fiche.innerHTML =
       '<button class="fermer" type="button" aria-label="Fermer">'+UI.x+'</button>' +
       '<div style="position:relative" class="joue">'+vignette(a,false) +
         '<div class="tete"><h2 id="fiche-titre">'+echap(titreCourt(a.titre))+'</h2>' +
-        '<div class="actions"><a class="btn btn-primary" href="'+echap(a.fichier)+'" target="_blank" rel="noopener" data-go="'+i+'">'+UI.play+'Commencer</a>' +
+        '<div class="actions"><a class="btn btn-primary" href="'+echap(a.fichier)+'" target="_blank" rel="noopener" data-go="'+i+'">'+UI.play+(refaire(stF, nvF) ? 'Refaire pour progresser' : stF && stF.etat === 'encours' ? 'Reprendre' : 'Commencer')+'</a>' +
         (PORTAIL.lienDepot ? '<a class="rond" href="'+echap(PORTAIL.lienDepot)+'" target="_blank" rel="noopener" aria-label="Déposer un travail" title="Déposer un travail">'+UI.depot+'</a>' : '') +
         '</div></div></div>' +
       '<div class="corps"><div>' +
-        '<div class="meta">'+(a.nouveau?'<span class="ok">Nouveau</span>':'')+cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('')+'</div>' +
-        blocEtat(etatDe(a)) +
+        '<div class="meta">'+(nouveauPour(a)?'<span class="ok">Nouveau</span>':'')+cl.map(function(c){ return '<span class="tag">'+echap(c)+'</span>'; }).join('')+'</div>' +
+        blocNiveau(a, stF, nvF) + blocEtat(stF) +
         '<p>'+echap(a.description)+'</p></div>' +
         '<dl><dt>Catégorie : </dt><dd>'+echap(cat.nom)+'</dd>' +
         (sousTitre(a.titre) ? '<dt>Séquence : </dt><dd>'+echap(sousTitre(a.titre))+'</dd>' : '') +
@@ -1276,6 +1308,45 @@ table.suivi.pn button.mini:disabled{opacity:.4}
     if (document.visibilityState === 'visible') { surveiller(); if (sessionLue() && Date.now() - majEspace > 60000) chargerEspace(); }
   });
 
+  /* ---------- Badge « Nouveau » et niveau d'une activité terminée ----------
+     Nouveau : seulement pour un élève connecté, sur une activité suivie (champ id) pas encore commencée.
+     (le champ nouveau: true de activites.js n'est plus utilisé)
+     Niveau 1-4 d'une activité : moyenne des taux de compétences des fiches retenues (meilleure fiche
+     par partie) ; sans compétences, moyenne des notes ramenées sur 20 ; fiches non notées → provisoire. */
+  function nouveauPour(a){
+    if (!sessionLue() || !espace || !cles(a).length) return false;
+    var st = statutDe(a, espace.activites);
+    return !!st && st.etat === 'afaire';
+  }
+  function niveauActivite(a){
+    if (!espace) return null;
+    var ids = cles(a); if (!ids.length) return null;
+    var parCle = {};
+    (espace.evaluations || []).forEach(function(e){ if (correspond(e.cle, ids)) parCle[e.cle] = meilleureFiche(parCle[e.cle], e); });
+    var acts = espace.activites || {};
+    Object.keys(acts).forEach(function(k){            // parties rendues sans fiche de compétences : leur note compte
+      if (!parCle[k] && correspond(k, ids) && acts[k].statut === 'rendue')
+        parCle[k] = { cle: k, note: acts[k].note, sur: acts[k].sur || 20, partiel: acts[k].partiel || null, comp: [] };
+    });
+    var cles2 = Object.keys(parCle); if (!cles2.length) return null;
+    var sc = 0, nc = 0, sn = 0, nn = 0, prov = false;
+    cles2.forEach(function(k){
+      var f = parCle[k];
+      if (f.note == null && !f.ancienne) prov = true;
+      (f.comp || []).forEach(function(x){ if (x.t != null && !isNaN(x.t)) { sc += x.t; nc++; } });
+      if (f.note != null) { sn += f.note / (f.sur || 20); nn++; }
+      else if (f.partiel && f.partiel.max) { sn += f.partiel.pts / f.partiel.max; nn++; }
+    });
+    var taux = nc ? sc / nc : nn ? sn / nn : null;
+    if (taux == null) return { niveau: 0, provisoire: true, taux: null };
+    return { niveau: niveauDeTaux(taux), provisoire: prov, taux: taux };
+  }
+  // Activités terminées en fin de liste (ordre d'origine conservé sinon)
+  function terminesEnDernier(liste){
+    return liste.map(function(a, i){ var st = (sessionLue() && espace) ? statutDe(a, espace.activites) : null; return { a: a, i: i, f: st && st.etat === 'rendue' ? 1 : 0 }; })
+      .sort(function(x, y){ return x.f - y.f || x.i - y.i; }).map(function(x){ return x.a; });
+  }
+
   /* =====================================================================
      Espace professeur : tableau de suivi par classe (code vérifié par le script Google)
      ===================================================================== */
@@ -1562,14 +1633,34 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   /* ---------- Propre à l'habillage sombre ---------- */
   function etatDe(a){ var x = sessionLue(); return (x && espace) ? statutDe(a, espace.activites) : null; }
   // Pastille posée sur la vignette : « Rendue 15/20 », barre de progression pour « En cours »
-  function marqueEtat(st){
+  // Terminée : ✓ + bandeau à la couleur du niveau (pointillés si provisoire, gris « En correction » si rien de noté)
+  function marqueEtat(st, nv){
     if (!st || st.etat === 'afaire') return '';
     if (st.etat === 'rendue') {
-      var n = st.notes.length === 1 && st.notes[0].note != null ? ' · ' + fmt(st.notes[0].note) + '/' + st.notes[0].sur : '';
-      return '<span class="m-rendue">✓ Rendue' + echap(n) + '</span>';
+      var n = nv ? nv.niveau : 0;
+      return '<span class="m-fini" aria-hidden="true">✓</span><span class="bandeau-niv n' + n + (nv && nv.provisoire && n ? ' prov' : '') + '">' +
+        (n ? (nv.provisoire ? 'Provisoire · ' : '') + NIV_LAB[n] : '⧗ En correction') + '</span>';
     }
     var p = st.parties ? Math.max(6, Math.round(st.nbRendus / st.parties * 100)) : 45;
-    return '<span class="m-encours">En cours' + (st.parties ? ' · ' + st.nbRendus + '/' + st.parties : '') + '</span><span class="prog"><i style="width:' + p + '%"></i></span>';
+    var c = nv && nv.niveau ? ' n' + nv.niveau : '';
+    return '<span class="m-encours">En cours' + (st.parties ? ' · ' + st.nbRendus + '/' + st.parties : '') + '</span>' +
+      '<span class="prog' + c + '"' + (c ? ' title="Niveau des parties déjà notées : ' + NIV_LAB[nv.niveau] + '"' : '') + '><i style="width:' + p + '%"></i></span>';
+  }
+  function refaire(st, nv){ return st && st.etat === 'rendue' && nv && !nv.provisoire && nv.niveau && nv.niveau <= 2; }
+  // Bloc « niveau » de la fiche : pastille, libellé, compétences de la fiche retenue
+  function blocNiveau(a, st, nv){
+    if (!nv || !st || st.etat === 'afaire') return '';
+    var comps = {};
+    (espace.evaluations || []).forEach(function(e){
+      if (!correspond(e.cle, cles(a))) return;
+      (e.comp || []).forEach(function(x){ if (x.t != null && !isNaN(x.t) && (!comps[x.c] || x.t > comps[x.c])) comps[x.c] = x.t; });
+    });
+    var codes = Object.keys(comps).sort(triCodes);
+    return '<div class="fiche-niv n' + nv.niveau + (nv.provisoire ? ' prov' : '') + '">' + pastille(nv.niveau, false, NIV_LAB[nv.niveau]) +
+      '<div><b>' + (nv.niveau ? NIV_LAB[nv.niveau] : 'En correction') + '</b>' + (nv.provisoire && nv.niveau ? ' <small>provisoire, d\'après les parties déjà notées</small>' : '') +
+      (codes.length ? '<span class="fiche-comp">' + codes.map(function(c){ return '<span title="' + echap(libelle(c, (espace.competences || {}).libelles)) + '">' + pastille(niveauDeTaux(comps[c]), true) + echap(c) + '</span>'; }).join('') + '</span>' : '') +
+      (refaire(st, nv) ? '<small class="conseil">Ton meilleur rendu est celui qui compte : refais l\'activité pour progresser.</small>' : '') +
+      '</div></div>';
   }
   // Pastille du compte et menu, dans l'en-tête
   function dessinerEntete(){
@@ -1626,7 +1717,10 @@ table.suivi.pn button.mini:disabled{opacity:.4}
           'Dem_Rem_Moteur': r('Moteur', 'encours'), 'Recablage-Platines': r('Recâblage', 'encours')
         };
         for (var t = 4; t <= 10; t++) acts['TP101-TP' + t] = r('TP' + t, t < 10 ? 'rendue' : 'encours', t < 10 ? 10 + (t * 3) % 9 : undefined);
-        return ok({ ok: true, nom: 'MARTIN Léa', classe: '2MSPC3', sousDossiers: [], activites: acts, evaluations: fiches(acts, 3), competences: TRIM });
+        acts['Gammes'] = r('Gammes', 'rendue', 7);
+        var ev = fiches(acts, 3);
+        ev.forEach(function(e){ if (e.cle === 'Gammes') e.comp = [{c:'C1.4', t:.3}, {c:'C2.2', t:.42}]; if (e.cle === 'Percage-Frequence-Rotation') e.comp = [{c:'C1.4', t:.9}, {c:'C2.1', t:.85}]; });
+        return ok({ ok: true, nom: 'MARTIN Léa', classe: '2MSPC3', sousDossiers: [], activites: acts, evaluations: ev, competences: TRIM });
       }
       if (corps.action === 'suivi') {
         var noms = ['BERNARD Lucas','DUBOIS Inès','LEROY Hugo','MARTIN Léa','MOREAU Nolan','PETIT Sarah','ROUX Adam','SIMON Jade'];

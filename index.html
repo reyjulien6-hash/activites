@@ -111,6 +111,9 @@
   .badge{font-size:.75rem;font-weight:700;color:var(--lav-700);background:var(--lav-100);padding:2px 8px;border-radius:6px}
   .ouvrir{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--lav-500);display:flex;align-items:center;gap:4px}
   .ouvrir svg{width:14px;height:14px}
+.niv-act{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--lav-900)}
+  .niv-act.prov{opacity:.75;font-style:italic}
+  .carte.finie{background:#fbfaf7}
   .nouveau{align-self:flex-start;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--accent);color:#fff;padding:3px 8px;border-radius:6px}
 
   .vide{background:transparent;border:2px dashed var(--lav-200);border-radius:var(--radius);padding:20px;color:var(--muted);text-align:center}
@@ -689,18 +692,61 @@
     if (document.visibilityState === 'visible') { surveiller(); if (sessionLue() && Date.now() - majEspace > 60000) chargerEspace(); }
   });
 
+  /* ---------- Badge « Nouveau » et niveau d'une activité terminée ----------
+     Nouveau : seulement pour un élève connecté, sur une activité suivie (champ id) pas encore commencée.
+     (le champ nouveau: true de activites.js n'est plus utilisé)
+     Niveau 1-4 d'une activité : moyenne des taux de compétences des fiches retenues (meilleure fiche
+     par partie) ; sans compétences, moyenne des notes ramenées sur 20 ; fiches non notées → provisoire. */
+  function nouveauPour(a){
+    if (!sessionLue() || !espace || !cles(a).length) return false;
+    var st = statutDe(a, espace.activites);
+    return !!st && st.etat === 'afaire';
+  }
+  function niveauActivite(a){
+    if (!espace) return null;
+    var ids = cles(a); if (!ids.length) return null;
+    var parCle = {};
+    (espace.evaluations || []).forEach(function(e){ if (correspond(e.cle, ids)) parCle[e.cle] = meilleureFiche(parCle[e.cle], e); });
+    var acts = espace.activites || {};
+    Object.keys(acts).forEach(function(k){            // parties rendues sans fiche de compétences : leur note compte
+      if (!parCle[k] && correspond(k, ids) && acts[k].statut === 'rendue')
+        parCle[k] = { cle: k, note: acts[k].note, sur: acts[k].sur || 20, partiel: acts[k].partiel || null, comp: [] };
+    });
+    var cles2 = Object.keys(parCle); if (!cles2.length) return null;
+    var sc = 0, nc = 0, sn = 0, nn = 0, prov = false;
+    cles2.forEach(function(k){
+      var f = parCle[k];
+      if (f.note == null && !f.ancienne) prov = true;
+      (f.comp || []).forEach(function(x){ if (x.t != null && !isNaN(x.t)) { sc += x.t; nc++; } });
+      if (f.note != null) { sn += f.note / (f.sur || 20); nn++; }
+      else if (f.partiel && f.partiel.max) { sn += f.partiel.pts / f.partiel.max; nn++; }
+    });
+    var taux = nc ? sc / nc : nn ? sn / nn : null;
+    if (taux == null) return { niveau: 0, provisoire: true, taux: null };
+    return { niveau: niveauDeTaux(taux), provisoire: prov, taux: taux };
+  }
+  // Activités terminées en fin de liste (ordre d'origine conservé sinon)
+  function terminesEnDernier(liste){
+    return liste.map(function(a, i){ var st = (sessionLue() && espace) ? statutDe(a, espace.activites) : null; return { a: a, i: i, f: st && st.etat === 'rendue' ? 1 : 0 }; })
+      .sort(function(x, y){ return x.f - y.f || x.i - y.i; }).map(function(x){ return x.a; });
+  }
+
   // ---------- Cartes ----------
   function carte(a){
     var badges = (a.classes && a.classes.length ? a.classes : ['Toutes classes'])
       .map(function(c){ return '<span class="badge">' + echap(c) + '</span>'; }).join('');
     var x = sessionLue();
     var st = (x && espace) ? statutDe(a, espace.activites) : null;
-    return '<a class="carte" href="' + echap(a.fichier) + '" target="_blank" rel="noopener">' +
-      (a.nouveau ? '<span class="nouveau">Nouveau</span>' : '') +
+    var nv = st && st.etat !== 'afaire' ? niveauActivite(a) : null;
+    var refaire = st && st.etat === 'rendue' && nv && !nv.provisoire && nv.niveau && nv.niveau <= 2;
+    return '<a class="carte' + (st && st.etat === 'rendue' ? ' finie' : '') + '" href="' + echap(a.fichier) + '" target="_blank" rel="noopener">' +
+      (nouveauPour(a) ? '<span class="nouveau">Nouveau</span>' : '') +
       '<h3>' + echap(a.titre) + '</h3>' +
       '<p>' + echap(a.description) + '</p>' +
       blocEtat(st) +
-      '<div class="bas">' + badges + '<span class="ouvrir">Ouvrir ' + ICONES.fleche + '</span></div>' +
+      (nv ? '<div class="niv-act' + (nv.provisoire ? ' prov' : '') + '">' + pastille(nv.niveau, true) +
+            (nv.niveau ? NIV_LAB[nv.niveau] + (nv.provisoire ? ' (provisoire)' : '') : 'En correction') + '</div>' : '') +
+      '<div class="bas">' + badges + '<span class="ouvrir">' + (refaire ? 'Refaire pour progresser ' : 'Ouvrir ') + ICONES.fleche + '</span></div>' +
       '</a>';
   }
 
@@ -712,7 +758,7 @@
 
     var racc = '', html = '';
     CATEGORIES.forEach(function(cat){
-      var liste = ACTIVITES.filter(function(a){ return a.categorie === cat.id && visible(a); });
+      var liste = terminesEnDernier(ACTIVITES.filter(function(a){ return a.categorie === cat.id && visible(a); }));
       var ico = ICONES[cat.icone] || ICONES.engrenage;
       var n = liste.length;
       racc += '<a class="raccourci" href="#cat-' + echap(cat.id) + '" data-cat="' + echap(cat.id) + '">' +
