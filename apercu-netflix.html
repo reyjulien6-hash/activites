@@ -1130,6 +1130,15 @@ header .btn{white-space:nowrap}
     // Saisons : un trimestre à la fois, le trimestre en cours par défaut
     if (!saison) saison = TRIM_COURANT;
     var dansSaison = function(a){ return !programmable(a) || saisonDe(a) === saison; };
+    // Saisons actives seulement si la programmation a pu être lue (script Google à jour) ; sinon tout reste ouvert, rangé par métier
+    if (!PROG) {
+      $('choix-saison').innerHTML = '';
+      CATEGORIES.forEach(function(cat){
+        if (cat.id === 'ressources') return;
+        var l = terminesEnDernier(ouvertes.filter(function(a){ return a.categorie === cat.id; }));
+        html += rangee('r-'+cat.id, cat.nom, l, {sous: l.length + ' activité' + (l.length>1?'s':'')});
+      });
+    } else {
     // Choix de la saison : menu déroulant dans l'en-tête ; ici seulement le titre de la saison affichée
     $('choix-saison').innerHTML = '<button type="button" id="btn-saison" aria-haspopup="true" aria-expanded="false">' +
       '<span class="s-nom">' + echap(nomSaison(saison)) + '</span><span class="s-tri">' + echap(libSaison(saison)) + (saison === TRIM_COURANT ? ' · en cours' : '') + '</span>' +
@@ -1149,6 +1158,7 @@ header .btn{white-space:nowrap}
     var bientot = fermees.filter(dansSaison);
     html += rangee('r-bientot', 'Bientôt sur ' + ((PORTAIL.nomPlateforme || 'REYFLIX').toUpperCase()), bientot,
       {sous: bientot.length + ' activité' + (bientot.length>1?'s':'') + ' que ton prof ouvrira en classe'});
+    }
     var ressources = ouvertes.filter(function(a){ return a.categorie === 'ressources'; });
     var catR = CATEGORIES.filter(function(c){ return c.id === 'ressources'; })[0];
     if (catR) html += rangee('r-ressources', catR.nom, ressources, {sous: 'toujours disponibles'});
@@ -1974,7 +1984,8 @@ header .btn{white-space:nowrap}
     if (prog) ongletProf = 'prog';
     var zone = document.getElementById('prof'), ong = zone.querySelector('.onglets'); if (!ong) return;
     [].forEach.call(ong.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.ong === ongletProf)); });
-    ong.insertAdjacentHTML('beforeend', '<button type="button" data-ong="prog" aria-pressed="' + prog + '">Programmation</button>');
+    if (PROG) ong.insertAdjacentHTML('beforeend', '<button type="button" data-ong="prog" aria-pressed="' + prog + '">Programmation</button>');
+    else if (prog) { ongletProf = 'notes'; return; }
     if (!prog) return;
     while (ong.nextSibling) ong.nextSibling.remove();
     ong.insertAdjacentHTML('afterend', tableProgrammation());
