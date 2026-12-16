@@ -119,9 +119,7 @@ main.sans-une{margin-top:0;padding-top:calc(var(--header-h) + 30px)}
 .rangee{margin:0 0 3vw;position:relative}
 .rangee h2{margin:0 0 10px;padding:0 var(--gutter);font-size:clamp(16px,1.4vw,22px);font-weight:700;color:#e5e5e5;display:flex;align-items:baseline;gap:12px}
 .rangee h2 small{font-size:13px;color:var(--text-subtle);font-weight:600}
-/* overflow-y:hidden : sinon la piste défile aussi verticalement et avale la molette */
-.piste{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);padding:6px var(--gutter) 10px;margin:-6px 0 -10px;scrollbar-width:none}
-.piste .carte{scroll-snap-align:start}
+.piste{display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;padding:28px var(--gutter);margin:-28px 0;scrollbar-width:none}
 .piste::-webkit-scrollbar{display:none}
 .fl{position:absolute;top:34px;bottom:0;width:calc(var(--gutter) - 4px);z-index:4;border:0;background:rgba(20,20,20,.55);
   display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--t-fast)}
@@ -154,15 +152,12 @@ main.sans-une{margin-top:0;padding-top:calc(var(--header-h) + 30px)}
 .carte .meta .ok{color:var(--success);font-weight:700}
 .tag{border:1px solid rgba(255,255,255,.4);padding:0 5px;border-radius:3px;font-size:11px;color:var(--text-muted)}
 .carte .resume{font-size:12px;color:var(--text-muted);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-/* Agrandissement au survol : une copie de la carte flotte au-dessus de la page (la rangée ne bouge pas) */
-.carte.flottante{position:absolute;z-index:40;transform-origin:center center;transition:transform var(--t-base) var(--ease)}
-.carte.flottante.bord-g{transform-origin:left center}
-.carte.flottante.bord-d{transform-origin:right center}
 @media (hover:hover){
-  .carte.flottante.zoom{transform:scale(1.32) translateY(-14%)}
+  .carte.zoom{transform:scale(1.32) translateY(-14%);z-index:10;transition:transform var(--t-base) var(--ease),z-index 0s}
   .carte.zoom .vign{border-radius:var(--r-sm) var(--r-sm) 0 0;box-shadow:none}
   .carte.zoom .panneau{opacity:1;visibility:visible}
-  
+  .carte.zoom.bord-g{transform-origin:left center}
+  .carte.zoom.bord-d{transform-origin:right center}
 }
 
 /* ===== S03 Recherche ===== */
@@ -835,7 +830,6 @@ table.suivi.pn button.mini:disabled{opacity:.4}
 
   // ---------- S02 Accueil / S03 Recherche ----------
   function afficher(){
-    fermerFlottante();
     INDEX = [];
     majPastille();
     dessinerCompte();
@@ -913,35 +907,19 @@ table.suivi.pn button.mini:disabled{opacity:.4}
       piste.addEventListener('scroll', maj, {passive:true}); maj();
     });
     // agrandissement au survol (avec délai, comme une vraie plateforme vidéo)
-    [].forEach.call(document.querySelectorAll('.carte:not(.flottante)'), function(c){
+    [].forEach.call(document.querySelectorAll('.carte'), function(c){
       c.addEventListener('mouseenter', function(){
         clearTimeout(minuteur);
-        minuteur = setTimeout(function(){ ouvrirFlottante(c); }, 350);
+        minuteur = setTimeout(function(){
+          var r = c.getBoundingClientRect();
+          c.classList.toggle('bord-g', r.left < innerWidth*.08);
+          c.classList.toggle('bord-d', r.right > innerWidth*.92);
+          c.classList.add('zoom', 'joue');
+        }, 350);
       });
-      c.addEventListener('mouseleave', function(){ clearTimeout(minuteur); });
+      c.addEventListener('mouseleave', function(){ clearTimeout(minuteur); c.classList.remove('zoom', 'joue'); });
     });
   }
-  // La copie agrandie est posée sur la page à l'endroit exact de la carte : la piste reste immobile
-  var flottante = null;
-  function fermerFlottante(){ if (flottante) { flottante.remove(); flottante = null; } }
-  function ouvrirFlottante(c){
-    fermerFlottante();
-    if (!document.contains(c)) return;
-    var r = c.getBoundingClientRect();
-    if (r.right < 0 || r.left > innerWidth) return;
-    var f = c.cloneNode(true);
-    f.classList.add('flottante', 'joue');
-    f.classList.toggle('bord-g', r.left < innerWidth * .08);
-    f.classList.toggle('bord-d', r.right > innerWidth * .92);
-    f.style.left = (r.left + scrollX) + 'px'; f.style.top = (r.top + scrollY) + 'px'; f.style.width = r.width + 'px';
-    f.addEventListener('mouseleave', fermerFlottante);
-    document.body.appendChild(f);
-    flottante = f;
-    requestAnimationFrame(function(){ f.classList.add('zoom'); });
-  }
-  addEventListener('scroll', fermerFlottante, {passive:true});
-  addEventListener('resize', fermerFlottante);
-  document.addEventListener('scroll', function(e){ if (e.target !== document && e.target.classList && e.target.classList.contains('piste')) fermerFlottante(); }, {capture:true, passive:true});
 
   document.addEventListener('click', function(e){
     var lien = e.target.closest('#liens a');
@@ -978,7 +956,6 @@ table.suivi.pn button.mini:disabled{opacity:.4}
   // ---------- S04 Fiche ----------
   var fiche = $('fiche'), retourFocus = null;
   function ouvrirFiche(a, depuis){
-    fermerFlottante();
     if (!a) return;
     retourFocus = depuis;
     var i = INDEX.indexOf(a); if (i < 0) { INDEX.push(a); i = INDEX.length-1; }
