@@ -132,7 +132,7 @@ header.plein{background:var(--bg)}
 .marque{display:flex;align-items:center;gap:10px;flex:none}
 .marque img{height:34px;width:34px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
 .logo-saison{position:relative;display:inline-flex}
-.houx{position:absolute;right:-17px;bottom:-14px;width:42px;height:35px;display:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.houx{position:absolute;left:-18px;top:-12px;width:40px;height:33px;transform:rotate(-24deg);display:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 .marque b{color:var(--accent);font-size:22px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
 /* Logo REYFLIX : lettres serrées, étirées en arc, ombre portée rouge sombre, apparition à l'ouverture */
 .marque b.banniere{display:inline-flex;align-items:center;font-size:30px;letter-spacing:-.01em;line-height:1;height:40px}
@@ -283,6 +283,8 @@ dialog .mini:hover{background:#2c2c2c}
 
 footer{position:relative;z-index:3;padding:24px var(--gutter) 40px;color:var(--text-subtle);font-size:13px;max-width:980px}
 footer a{text-decoration:underline}
+footer{display:flex;gap:18px;align-items:center}
+.logo-pied{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex:none}
 .erreur{margin:120px var(--gutter);padding:20px;border:1px solid var(--danger);color:var(--danger);border-radius:var(--r-md)}
 
 /* ===== Mon espace / statuts ===== */
@@ -598,12 +600,11 @@ header .btn{white-space:nowrap}
 <header id="entete">
   <div class="guirlande" id="guirlande" aria-hidden="true"></div>
   <a class="marque" href="#" id="accueil">
-    <span class="logo-saison"><img src="logo.png" alt="" onerror="this.remove()"><svg class="houx" id="houx" viewBox="0 0 24 20" aria-hidden="true">
+    <span class="logo-saison"><b id="nom-marque">Activités</b><svg class="houx" id="houx" viewBox="0 0 24 20" aria-hidden="true">
       <path d="M12 12C9 11 7 8 3 9c1 1 0 2 1 3-1 1 1 2 0 3 3 0 5-1 8-3z" fill="#2f8f4e"/>
       <path d="M12 12c3-1 5-4 9-3-1 1 0 2-1 3 1 1-1 2 0 3-3 0-5-1-8-3z" fill="#23703c"/>
       <circle cx="10.6" cy="11.6" r="2.1" fill="#e50914"/><circle cx="13.6" cy="11.4" r="2.1" fill="#c40812"/><circle cx="12.1" cy="9.4" r="2.1" fill="#ff2a35"/>
       <circle cx="11.6" cy="8.8" r=".6" fill="#fff" opacity=".7"/></svg></span>
-    <b id="nom-marque">Activités</b>
   </a>
   <nav class="liens" id="liens" aria-label="Catégories"></nav>
   <div class="choix-saison" id="choix-saison"></div>
@@ -641,7 +642,7 @@ header .btn{white-space:nowrap}
   <div id="contenu"></div>
 </main>
 <div id="annonce" class="sr" aria-live="polite"></div>
-<footer><span id="pied"></span><button class="lien-prof" id="btn-prof" type="button">Espace professeur</button></footer>
+<footer><img class="logo-pied" src="logo.png" alt="Logo du lycée" onerror="this.remove()"><div><span id="pied"></span><button class="lien-prof" id="btn-prof" type="button">Espace professeur</button></div></footer>
 <div id="prof" hidden></div>
 
 <dialog id="fiche" aria-labelledby="fiche-titre"></dialog>
