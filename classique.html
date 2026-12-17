@@ -792,6 +792,7 @@
      Espace professeur : tableau de suivi par classe (code vérifié par le script Google)
      ===================================================================== */
   var motProf = '', suivi = null, classeProf = '', compSuivi = {}, ongletProf = 'notes', periodeProf = 'annee';
+  var horsPronote = [];      // « classe|NOM Prénom » jamais envoyés (liste tenue dans le script Google, Bascule.gs)
   var basculesSuivi = [], pnChoix = {}, pnComp = {}, pnEnvoi = false;
   function fenetreProf(){
     var ov = document.createElement('div'); ov.className = 'ov';
@@ -812,7 +813,7 @@
   }
   async function chargerSuivi(mdp){
     var j = await appel({ action: 'suivi', motdepasse: mdp });
-    motProf = mdp; suivi = (j.eleves || []).map(function(e){ return Object.assign({}, e, { evaluations: evalsReferentiel(e.evaluations, e.classe) }); }); compSuivi = j.competences || {}; basculesSuivi = j.bascules || [];
+    motProf = mdp; suivi = (j.eleves || []).map(function(e){ return Object.assign({}, e, { evaluations: evalsReferentiel(e.evaluations, e.classe) }); }); compSuivi = j.competences || {}; basculesSuivi = j.bascules || []; horsPronote = j.horsPronote || [];
   }
   function ouvrirProf(){
     document.querySelector('main').hidden = true; document.querySelector('header').hidden = true;
@@ -905,6 +906,7 @@
   function pnDonnees(el, k, titre){
     var d = { classe: classeProf, cle: k, titre: titre, eleves: [], nbNotes: 0, nbProv: 0, nbComp: 0 };
     el.forEach(function(e){
+      if (horsPronote.indexOf(classeProf + '|' + e.nom) >= 0) return;
       var a = (e.activites || {})[k], x = { nom: e.nom, note: null, brut: '', prov: false, comp: [] };
       if (a && a.statut === 'rendue') {
         if (a.note != null) { x.note = Math.round(a.note / (a.sur || 20) * 2000) / 100; x.brut = fmt(a.note) + ' / ' + (a.sur || 20); }
