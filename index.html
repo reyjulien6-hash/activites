@@ -894,7 +894,7 @@ header .btn{white-space:nowrap}
   // ---------- Saisons : trimestres et ouverture des activités par le prof ----------
   // PROG = { classe: { idActivité: { ouvert: true/false, le: 'AAAA-MM-JJ' } } }, enregistré par le script Google
   // (onglet « Programmation » de l'espace prof). Trimestre prévu : a.trimestre ("T2") ou a.trimestres {"2MSPC3":"T1"}.
-  var TRIMS = PORTAIL.trimestres || [{nom:'T1', fin:'2026-11-30'}, {nom:'T2', fin:'2027-03-13'}, {nom:'T3', fin:'2027-07-04'}];
+  var TRIMS = PORTAIL.trimestres || [{nom:'T1', fin:'2026-11-27'}, {nom:'T2', fin:'2027-03-05'}, {nom:'T3', fin:'2027-07-03'}];
   var PROG = null, saison = null;
   function aujourdhui(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
   function trimestreDate(j){ for (var i = 0; i < TRIMS.length; i++) if (j <= TRIMS[i].fin) return TRIMS[i].nom; return TRIMS[TRIMS.length-1].nom; }
@@ -1453,6 +1453,66 @@ header .btn{white-space:nowrap}
     "C4.2": "Participer à des modifications sur un système et son environnement",
     "C4.3": "Participer à des travaux de modernisation sur un système et son environnement"
   };
+  // Secondes (famille des métiers PMIA) : les 13 compétences communes
+  var REF_PMIA = {
+    "CC1.1": "Décoder l'organisation de l'installation (structurelle, fonctionnelle, temporelle)",
+    "CC2.1": "Approvisionner et préparer les installations, les matériels, les produits et accessoires",
+    "CC2.2": "Préparer les documents nécessaires à la maintenance de l'installation, organiser son intervention",
+    "CC2.3": "Identifier les risques pour les biens et les personnes",
+    "CC2.4": "Mettre en œuvre et vérifier les mesures de prévention associées aux risques identifiés",
+    "CC3.1": "Piloter une installation, des modules de l'installation, en mode normal",
+    "CC3.2": "Piloter une installation ou une partie en phase transitoire (mise à l'arrêt, remise en service)",
+    "CC3.3": "Assurer le suivi de la production (indicateurs, paramètres)",
+    "CC4.1": "Réaliser des interventions de maintenance de niveau 1 (inspection, surveillance…)",
+    "CC4.2": "Réaliser des interventions de maintenance de niveau 2 (dépose, repose de pièces d'usure, préventif)",
+    "CC5.1": "Adopter une démarche éco-responsable",
+    "CC6.1": "Communiquer à l'écrit et/ou à l'oral dans son environnement professionnel",
+    "CC6.2": "Utiliser les outils numériques et informatiques"
+  };
+  // TMI (titre professionnel Technicien de maintenance industrielle) : les 10 compétences professionnelles
+  var REF_TMI = {
+    "CP1": "Remettre en état ou remplacer des circuits électriques et d'automatisme",
+    "CP2": "Remettre en état ou remplacer des circuits pneumatiques",
+    "CP3": "Remettre en état ou remplacer un mécanisme",
+    "CP4": "Remettre en état ou remplacer des circuits hydrauliques",
+    "CP5": "Diagnostiquer une défaillance sur un équipement industriel automatisé",
+    "CP6": "Mettre en service un équipement industriel et former l'exploitant",
+    "CP7": "Rédiger et renseigner les documents opérationnels de maintenance sur un logiciel informatique",
+    "CP8": "Mettre en œuvre les opérations courantes de maintenance préventive d'équipements industriels",
+    "CP9": "Proposer des actions d'amélioration continue sur un équipement industriel",
+    "CP10": "Réaliser une amélioration technique sur un équipement industriel"
+  };
+  // Activités communes à plusieurs niveaux, évaluées en codes MSPC : équivalent PMIA pour les Secondes
+  // (validé par M. Rey le 17/12/2026 ; C3.1, C3.4 et C4.x : pas d'équivalent, non comptés)
+  var MSPC_VERS_PMIA = { "C1.1": "CC1.1", "C1.2": "CC1.1", "C1.3": "CC1.1", "C1.4": "CC2.2", "C1.5": "CC3.2", "C1.6": "CC5.1", "C1.7": "CC2.3",
+                         "C2.1": "CC4.1", "C2.2": "CC4.2", "C2.3": "CC4.2", "C3.2": "CC4.2", "C3.3": "CC6.1" };
+  // 2MSPC… → PMIA ; TMI → titre professionnel ; 1MSPC…, TMSPC… → Bac Pro MSPC
+  function referentielClasse(cl){ return /^2/.test(cl) ? REF_PMIA : /^TMI/i.test(cl) ? REF_TMI : REF_MSPC; }
+  function codeReferentiel(c, cl){
+    var ref = referentielClasse(cl);
+    if (ref === REF_PMIA) c = MSPC_VERS_PMIA[c] || c;
+    if (ref === REF_TMI) c = c.replace(/^(CP\d+)\.\d+$/, '$1');       // CP9.1, CP9.2, CP9.3 → CP9
+    return ref[c] ? c : '';
+  }
+  // Fiches ramenées au référentiel de la classe. Anciennes copies (Outillage, Traçage…) : retirées, leurs codes
+  // n'avaient pas le sens officiel. Plusieurs codes réunis dans une même compétence : moyenne des taux de la fiche.
+  function evalsReferentiel(evals, cl){
+    var res = [];
+    (evals || []).forEach(function(e){
+      if (e.ancienne) return;
+      // TP101 des Secondes : premières fiches (27/11) en codes MSPC, toutes remplacées depuis par une fiche en codes CC
+      if (/^2/.test(cl) && /^TP101/.test(e.cle) && !(e.comp || []).some(function(x){ return /^CC/.test(x.c); })) return;
+      var par = {}, ordre = [];
+      (e.comp || []).forEach(function(x){
+        var c = codeReferentiel(x.c, cl); if (!c) return;
+        if (!par[c]) { par[c] = { s: 0, n: 0 }; ordre.push(c); }
+        if (x.t != null && !isNaN(x.t)) { par[c].s += x.t; par[c].n++; }
+      });
+      if (!ordre.length) return;
+      res.push(Object.assign({}, e, { compFiche: e.comp, comp: ordre.map(function(c){ return { c: c, t: par[c].n ? par[c].s / par[c].n : null }; }) }));
+    });
+    return res;
+  }
   var NIV_LAB = { 4: 'Très bonne maîtrise', 3: 'Maîtrise satisfaisante', 2: 'Maîtrise fragile', 1: 'Maîtrise insuffisante', 0: 'Pas encore évaluée' };
   var PERIODES = ['annee', 'T1', 'T2', 'T3'];
   function nomPeriode(p){ return p === 'annee' ? 'Année' : p; }
@@ -1468,9 +1528,8 @@ header .btn{white-space:nowrap}
     var x = new Date(d); if (isNaN(x)) return '';
     return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
   }
-  // Trimestre d'une fiche : imposé par le script (anciennes copies → T1), sinon d'après la date et les bornes reçues
+  // Trimestre d'une fiche : d'après sa date et PORTAIL.trimestres (activites.js), comme pour les activités
   function trimestreDe(e, trimestres){
-    if (e.trimestre) return e.trimestre;
     var j = jourParis(e.date); if (!j) return '';
     for (var i = 0; i < (trimestres || []).length; i++) if (j <= trimestres[i].fin) return trimestres[i].nom;
     return '';
@@ -1518,18 +1577,9 @@ header .btn{white-space:nowrap}
     return cle;
   }
   function triCodes(a, b){ return a.localeCompare(b, 'fr', { numeric: true }); }
-  // Liste des compétences d'une classe : Premières et Terminales → référentiel MSPC complet ; Secondes → celles des fiches
-  function codesClasse(cl, trouves){
-    var l = /^2/.test(cl) ? [] : Object.keys(REF_MSPC);
-    (trouves || []).forEach(function(c){ if (l.indexOf(c) < 0) l.push(c); });
-    return l.sort(triCodes);
-  }
-  function codesDesFiches(listeEvals){
-    var l = [];
-    listeEvals.forEach(function(ev){ (ev || []).forEach(function(e){ (e.comp || []).forEach(function(x){ if (l.indexOf(x.c) < 0) l.push(x.c); }); }); });
-    return l;
-  }
-  function libelle(c, libs){ return REF_MSPC[c] || (libs && libs[c]) || ''; }
+  // Liste des compétences d'une classe : tout son référentiel, gris si pas encore évaluée
+  function codesClasse(cl){ return Object.keys(referentielClasse(cl)).sort(triCodes); }
+  function libelle(c){ return REF_MSPC[c] || REF_PMIA[c] || REF_TMI[c] || ''; }
   function dateCourte(d){ var x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }); }
   function legendeNiveaux(){
     return '<div class="leg-comp">' + [4, 3, 2, 1, 0].map(function(n){ return '<span>' + pastille(n, true) + NIV_LAB[n] + '</span>'; }).join('') + '</div>';
@@ -1573,15 +1623,15 @@ header .btn{white-space:nowrap}
   // ---------- « Mes compétences » : niveau seul (pas de taux), détail des activités au clic ----------
   var voirComp = false, periodeEleve = 'annee', compOuvertes = {};
   function panneauCompetences(){
-    var trim = (espace.competences || {}).trimestres || [], libs = (espace.competences || {}).libelles || {};
+    var trim = TRIMS;
     var res = calculCompetences(espace.evaluations, periodeEleve, trim);
-    var codes = codesClasse(espace.classe, codesDesFiches([espace.evaluations]));
+    var codes = codesClasse(espace.classe);
     var h = '<div class="comp-zone"><div class="comp-tete"><h3>Mes compétences</h3>' + boutonsPeriode(periodeEleve, 'data-per') + '</div>';
     if (!codes.length) return h + '<p style="margin:0;color:var(--muted)">Aucune compétence évaluée pour l\'instant : elles apparaîtront quand vous aurez rendu une activité.</p></div>';
     h += '<div class="comp-liste">' + codes.map(function(c){
       var r = res[c], n = r ? r.niveau : 0, ouv = r && compOuvertes[c];
       return '<div class="comp-l"><button type="button" data-cc="' + echap(c) + '"' + (r ? ' aria-expanded="' + !!ouv + '"' : ' disabled') + '>' +
-        pastille(n, false, NIV_LAB[n]) + '<span class="cd">' + echap(c) + '</span><span class="lb">' + echap(libelle(c, libs)) + '</span></button>' +
+        pastille(n, false, NIV_LAB[n]) + '<span class="cd">' + echap(c) + '</span><span class="lb">' + echap(libelle(c)) + '</span></button>' +
         (ouv ? '<div class="dt">' + r.evals.map(function(e){
           return '<span>' + pastille(e.niveau, true, NIV_LAB[e.niveau]) + echap(e.titre) + (e.provisoire ? ' (provisoire)' : '') + '<i>' + dateCourte(e.date) + '</i></span>'; }).join('') + '</div>' : '') +
         '</div>';
@@ -1595,7 +1645,7 @@ header .btn{white-space:nowrap}
     chargement = true; erreurEspace = ''; dessinerCompte();
     try {
       var j = await appel({ action: 'espace', code: x.code });
-      espace = { nom: j.nom, classe: j.classe, activites: j.activites || {}, evaluations: j.evaluations || [], competences: j.competences || {} };
+      espace = { nom: j.nom, classe: j.classe, activites: j.activites || {}, evaluations: evalsReferentiel(j.evaluations, j.classe), competences: j.competences || {} };
       majEspace = Date.now();
     } catch(e){ erreurEspace = e.message; }
     chargement = false; afficher();
@@ -1625,7 +1675,7 @@ header .btn{white-space:nowrap}
         var j = await appel({ action: 'espace', code: code });
         jset(SESS, { code: code, nomComplet: String(j.nom || ''), classe: String(j.classe || ''),
                      sousDossiers: Array.isArray(j.sousDossiers) ? j.sousDossiers : [], t: Date.now() });
-        espace = { nom: j.nom, classe: j.classe, activites: j.activites || {}, evaluations: j.evaluations || [], competences: j.competences || {} }; majEspace = Date.now(); erreurEspace = '';
+        espace = { nom: j.nom, classe: j.classe, activites: j.activites || {}, evaluations: evalsReferentiel(j.evaluations, j.classe), competences: j.competences || {} }; majEspace = Date.now(); erreurEspace = '';
         if (classes.indexOf(j.classe) >= 0) classe = j.classe;
         ov.remove(); afficher();
       } catch(err){ msg.textContent = err.message; b.disabled = false; b.textContent = 'Entrer'; inp.select(); }
@@ -1680,7 +1730,7 @@ header .btn{white-space:nowrap}
     cles2.forEach(function(k){
       var f = parCle[k];
       if (f.note == null && !f.ancienne) prov = true;
-      (f.comp || []).forEach(function(x){ if (x.t != null && !isNaN(x.t)) { sc += x.t; nc++; } });
+      (f.compFiche || f.comp || []).forEach(function(x){ if (x.t != null && !isNaN(x.t)) { sc += x.t; nc++; } });
       if (f.note != null) { sn += f.note / (f.sur || 20); nn++; }
       else if (f.partiel && f.partiel.max) { sn += f.partiel.pts / f.partiel.max; nn++; }
     });
@@ -1718,7 +1768,7 @@ header .btn{white-space:nowrap}
   }
   async function chargerSuivi(mdp){
     var j = await appel({ action: 'suivi', motdepasse: mdp });
-    motProf = mdp; suivi = j.eleves || []; compSuivi = j.competences || {}; basculesSuivi = j.bascules || [];
+    motProf = mdp; suivi = (j.eleves || []).map(function(e){ return Object.assign({}, e, { evaluations: evalsReferentiel(e.evaluations, e.classe) }); }); compSuivi = j.competences || {}; basculesSuivi = j.bascules || [];
   }
   function ouvrirProf(){
     document.querySelector('main').hidden = true; document.querySelector('header').hidden = true;
@@ -1765,12 +1815,12 @@ header .btn{white-space:nowrap}
 
   // ---------- Onglet « Compétences » : élèves × compétences, taux au survol ----------
   function tableCompetences(el){
-    var trim = compSuivi.trimestres || [], libs = compSuivi.libelles || {};
-    var codes = codesClasse(classeProf, codesDesFiches(el.map(function(e){ return e.evaluations; })));
+    var trim = TRIMS;
+    var codes = codesClasse(classeProf);
     var h = '<div class="comp-tete"><span style="color:var(--muted);font-size:.9rem">Période :</span>' + boutonsPeriode(periodeProf, 'data-pp') + '</div>';
     if (!codes.length) return h + '<p>Aucune compétence évaluée pour cette classe' + (periodeProf === 'annee' ? '' : ' au ' + periodeProf) + '.</p>';
     h += '<div class="table-zone"><table class="suivi"><thead><tr><th>Élève (' + el.length + ')</th>' +
-      codes.map(function(c){ return '<th class="cp" title="' + echap(c + ' – ' + libelle(c, libs)) + '">' + echap(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      codes.map(function(c){ return '<th class="cp" title="' + echap(c + ' – ' + libelle(c)) + '">' + echap(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       el.map(function(e, i){
         var res = calculCompetences(e.evaluations, periodeProf, trim);
         return '<tr><th><button type="button" data-el="' + i + '">' + echap(e.nom) + '</button></th>' + codes.map(function(c){
@@ -1927,15 +1977,15 @@ header .btn{white-space:nowrap}
 
   // ---------- Fiche d'un élève : niveau, taux et activités pour chaque compétence ----------
   function ficheEleveProf(e){
-    var trim = compSuivi.trimestres || [], libs = compSuivi.libelles || {};
+    var trim = TRIMS;
     var res = calculCompetences(e.evaluations, periodeProf, trim);
-    var codes = codesClasse(e.classe, codesDesFiches([e.evaluations]));
+    var codes = codesClasse(e.classe);
     var ov = document.createElement('div'); ov.className = 'ov';
     ov.innerHTML = '<div class="boite large" role="dialog" aria-modal="true" aria-labelledby="t-fe"><h2 id="t-fe">' + echap(e.nom) + ' · ' + echap(e.classe) + '</h2>' +
       '<p>Compétences — ' + (periodeProf === 'annee' ? 'toute l\'année' : periodeProf) + '</p>' +
       (codes.length ? '<table class="det-comp"><tbody>' + codes.map(function(c){
         var r = res[c];
-        return '<tr><td>' + pastille(r ? r.niveau : 0, false, NIV_LAB[r ? r.niveau : 0]) + '</td><td><b>' + echap(c) + '</b> ' + echap(libelle(c, libs)) +
+        return '<tr><td>' + pastille(r ? r.niveau : 0, false, NIV_LAB[r ? r.niveau : 0]) + '</td><td><b>' + echap(c) + '</b> ' + echap(libelle(c)) +
           (r ? '<ul>' + r.evals.map(function(x){ return '<li>' + echap(x.titre) + (x.provisoire ? ' (provisoire)' : '') + ' — ' + Math.round(x.taux * 100) + ' % · niveau ' + x.niveau + ' · ' + dateCourte(x.date) + '</li>'; }).join('') + '</ul>' : '') +
           '</td><td class="t">' + (r ? Math.round(r.taux * 100) + ' %' : '—') + '</td></tr>';
       }).join('') + '</tbody></table>' : '<p>Aucune compétence évaluée.</p>') +
@@ -2084,7 +2134,7 @@ header .btn{white-space:nowrap}
     var codes = Object.keys(comps).sort(triCodes);
     return '<div class="fiche-niv n' + nv.niveau + (nv.provisoire ? ' prov' : '') + '">' + pastille(nv.niveau, false, NIV_LAB[nv.niveau]) +
       '<div><b>' + (nv.niveau ? NIV_LAB[nv.niveau] : 'En correction') + '</b>' + (nv.provisoire && nv.niveau ? ' <small>provisoire, d\'après les parties déjà notées</small>' : '') +
-      (codes.length ? '<span class="fiche-comp">' + codes.map(function(c){ return '<span title="' + echap(libelle(c, (espace.competences || {}).libelles)) + '">' + pastille(niveauDeTaux(comps[c]), true) + echap(c) + '</span>'; }).join('') + '</span>' : '') +
+      (codes.length ? '<span class="fiche-comp">' + codes.map(function(c){ return '<span title="' + echap(libelle(c)) + '">' + pastille(niveauDeTaux(comps[c]), true) + echap(c) + '</span>'; }).join('') + '</span>' : '') +
       (refaire(st, nv) ? '<small class="conseil">Ton meilleur rendu est celui qui compte : refais l\'activité pour progresser.</small>' : '') +
       '</div></div>';
   }

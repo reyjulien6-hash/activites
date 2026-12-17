@@ -17,6 +17,14 @@ const PORTAIL = {
   // Classes proposées dans le filtre en haut de la page.
   classes: ["1MSPC1", "1MSPC3", "2MSPC3", "2MSPCAP", "TMI"],
 
+  // Trimestres (dernier jour de chacun) : servent aux activités ET aux compétences.
+  // T1 jusqu'au 27/11 ; T2 du 28/11 au 05/03 ; T3 du 06/03 au 03/07.
+  trimestres: [
+    { nom: "T1", fin: "2026-11-27" },
+    { nom: "T2", fin: "2027-03-05" },
+    { nom: "T3", fin: "2027-07-03" },
+  ],
+
   // Bascule vers Pronote (page professeur, onglet « Pronote ») :
   //   classes : classes présentes dans Pronote ; sauf : parties à ne jamais basculer.
   pronote: {
