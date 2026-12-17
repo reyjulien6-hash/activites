@@ -1,6 +1,7 @@
 /* =====================================================================
  *  eleve.js — module commun des activités élèves (M. Rey, Bac Pro MSPC)
  *  Version 1.1 (option entete : en-tête de la fiche, par défaut « Bac Pro MSPC · Fiche d'évaluation »)
+ *  Version 1.4 (Eleve.deposer : déposer une fiche en plus du bilan, avec la connexion du module)
  *  Version 1.2 (bloc « fiche-pronote » ajouté à chaque fiche : note + niveau par compétence, pour la saisie dans Pronote ;
  *               options titreCourt et referentielPronote)
  *  Version 1.3 (connexion partagée avec le portail : une seule saisie du code pour le portail et toutes les activités,
@@ -460,7 +461,7 @@
 
   /* ---------- API publique ---------- */
   var api = {
-    version: "1.3",
+    version: "1.4",
     init: function (cfg) {
       C = cfg; if (!C || !C.activite || typeof C.etat !== "function" || typeof C.restaurer !== "function" || typeof C.fiche !== "function") throw new Error("Eleve.init : activite, etat, restaurer et fiche sont obligatoires.");
       var etatAct = C.etat; C.etat = function () { var e = etatAct() || {}; if (C.groupe && ajust) e.__ajust = ajust; return e; };
@@ -491,7 +492,18 @@
     referentiel: REFERENTIEL,
     ficheHTML: function (d) { return ficheHTML(d); },
     rendre: function () { if (S) fenetreRendre(); else fenetreConnexion(true); },
-    enregistrer: function () { return sauver(true); }
+    enregistrer: function () { return sauver(true); },
+    /** Dépose une fiche en plus du bilan (ex. fiche d'un exercice), avec la connexion du module.
+     *  d : mêmes données que ficheHTML (activite obligatoire). opts.sousDossier facultatif (défaut "").
+     *  Renvoie "ok" (déposée), "fichier" (hors connexion : téléchargée) ; lève une erreur sinon. */
+    deposer: async function (d, opts) {
+      if (!d || !d.activite) throw new Error("Eleve.deposer : activite obligatoire.");
+      if (!S) throw new Error("élève non connecté");
+      var m = membres[0] || moi(), html = ficheHTML(d), nom = nomFichier(m, d.activite);
+      if (S.horsLigne) { telecharger(nom, html, "text/html"); return "fichier"; }
+      await appel({ action: "deposer", code: S.code, sousDossier: (opts && opts.sousDossier) || "", nomFichier: nom, typeMime: "text/html", contenu: b64(html), activite: d.activite, groupe: "" });
+      touche(); return "ok";
+    }
   };
   window.Eleve = api;
 })();
